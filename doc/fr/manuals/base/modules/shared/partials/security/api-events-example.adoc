@@ -1,0 +1,20 @@
+Diffusez les alarmes de toutes les zones de sécurité avec le client Python. Installez la xref:developer:client_libraries/python.adoc[bibliothèque `blickfeld_qb2`], enregistrez le script ci-dessous sous `stream_alarms.py` et exécutez-le avec le nom d'hôte du capteur et le secret d'une xref:working_principles:authentication.adoc#_application_key[clé d'application] créée dans la WebGUI :
+
+[source,console]
+----
+pip install -U blickfeld_qb2
+python3 stream_alarms.py qb2-<serial number> <application key>
+----
+
+[source,python]
+.stream_alarms.py
+----
+include::shared:attachment$stream_alarms.py[]
+----
+
+Sortie lorsqu'une personne traverse une zone (exemple) :
+
+[source,console]
+----
+include::shared:example$stream_alarms.out[]
+----

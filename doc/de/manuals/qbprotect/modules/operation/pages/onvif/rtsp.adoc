@@ -1,0 +1,140 @@
+= RTSP-Videostream
+:page-lang: de
+:page-translation: ai
+
+Der Sensor rendert seine Punktwolke in ein Video und stellt es über https://en.wikipedia.org/wiki/Real-Time_Streaming_Protocol[RTSP] bereit.
+Ein VMS erhält die Adresse des Streams über ONVIF und zeigt ihn wie das Video einer Kamera an. Ein Videoplayer wie VLC kann den Stream direkt öffnen.
+
+Der Stream überträgt nur das Bild. Alarme erreichen ein VMS als ONVIF-Ereignisse, sodass ein VMS, das nur den RTSP-Stream abspielt, keine Alarme empfängt, siehe xref:onvif/events.adoc[].
+
+Das Video zeigt die Punktwolke mit den Zonen und ihren Namen, unter einer Kopfzeile mit Datum und Uhrzeit des Sensors und über einer Fußzeile mit seinem Hostnamen.
+
+[[rtsp-stream-frame]]
+.Ein Bild des Punktwolkenvideos des Sensors
+image::ROOT:webgui/rtsp-stream-frame.png["Bild des Videos: eine gelbe Kopfzeile mit dem Blickfeld-Logo, dem Datum und der Uhrzeit, die Punktwolke eines Zauns mit einer Person in der Sicherheitszone Pre-Alarm, im Alarm rot gezeichnet, und eine gelbe Fußzeile mit dem Hostnamen qb2-ABC123XYZ",800]
+
+[[_the_stream]]
+== Der Stream
+
+[cols="1,3",options="header"]
+|===
+| Eigenschaft | Wert
+
+| Adresse
+| `rtsp://<user>:<key>@<sensor>:554/local/pointcloud/core`, wobei `<user>` und `<key>` die ONVIF-Zugangsdaten sind, siehe xref:onvif/authentication.adoc[], und `<sensor>` der Hostname oder die IP-Adresse des Sensors ist.
+
+| Bildrate
+| 20 Bilder pro Sekunde, unabhängig von der Bildrate des Scanmusters.
+
+| Auflösung und Kodierung
+| 1920 x 1080 (Full HD) oder 1280 x 720 (HD), kodiert als H.264 oder MJPEG. Das VMS wählt sie in seinen ONVIF-Medieneinstellungen für den Sensor; die WebGUI hat dafür keine Einstellung.
+
+| Mehrere Sensoren
+| In einem Schwarm stellt jeder Sensor seinen eigenen Stream seiner eigenen Punktwolke bereit.
+|===
+
+Setzen Sie eine IPv6-Adresse in eckige Klammern, zum Beispiel `rtsp://<user>:<key>@[fd00::42]:554/local/pointcloud/core`.
+Solange der Sensor keine Punkte sieht, zeigt das Video die leere Szene mit ihren Zonen, und der Stream läuft weiter.
+
+[[_set_the_perspective]]
+== Perspektive festlegen
+
+Der Stream zeigt die Szene aus einer Perspektive, die Sie in der WebGUI wählen.
+
+. Klicken Sie in der Seitenleiste auf image:ROOT:icons/material-visibility.svg[Auge,16] *Ansicht*.
+. Bewegen Sie die Ansicht in die Perspektive, die das VMS zeigen soll.
+. Drücken Sie kbd:[Shift+V].
+
+Der Stream wechselt in diese Perspektive. Eine zuvor eingestellte Drehung des Bildes wird zurückgesetzt.
+
+[[_transports]]
+== Transportarten
+
+Videoplayer und VMS öffnen den Stream über RTSP auf Port 554. Der Sensor stellt ihn auch getunnelt über HTTP (Port 80) und HTTPS (Port 443) bereit, allerdings nicht gleichzeitig für einfache und getunnelte Clients: Solange ein Client über Port 554 streamt, wird ein Client über einen Tunnel abgewiesen, und umgekehrt.
+
+Die Firewall-Konfiguration des Sensors kann den RTSP-Port auf einen Port von 10500 bis 10599 verlegen oder ihn schließen, siehe xref:guides:security_hardening.adoc[].
+
+[[_open_the_stream_in_a_video_player]]
+== Stream in einem Videoplayer öffnen
+
+Die Beispiele verwenden den Hostnamen `qb2-ABC123XYZ.local` und die Zugangsdaten `user:key`. Ersetzen Sie diese durch den Hostnamen Ihres Sensors und Ihre ONVIF-Zugangsdaten.
+
+[[_vlc]]
+=== https://www.videolan.org/[VLC]
+
+. Klicken Sie auf *Media* > *Open Network Stream*.
+. Geben Sie die Adresse ein und klicken Sie auf *Play*:
++
+[,console]
+----
+rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core
+----
++
+[[vlc-url]]
+.Die Adresse des Streams in VLC
+image::operation:onvif/generic/rtsp/vlc_open_network_stream.png["VLC-Dialog Open Media, Tab Network, mit der Netzwerk-URL rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core und der Schaltfläche Play",600]
+
+VLC spielt den Stream mit seinen Standardeinstellungen ab. Kommt das Video nicht über UDP an, wechselt VLC nach 10 Sekunden von selbst zu TCP.
+
+[[_gstreamer]]
+=== https://gstreamer.freedesktop.org/[GStreamer]
+
+[,console]
+----
+$ gst-launch-1.0 rtspsrc location=rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core protocols=tcp ! decodebin ! autovideosink
+----
+
+[[_ffmpeg]]
+=== https://www.ffmpeg.org/[FFmpeg]
+
+[,console]
+----
+$ ffplay -rtsp_transport tcp rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core
+----
+
+[[_stream_into_a_vms]]
+== Stream in ein VMS übertragen
+
+Fügen Sie den Sensor mit dem ONVIF-Treiber des VMS hinzu: Das VMS fragt den Sensor über ONVIF nach der Adresse des Streams und empfängt auch die Alarme. Die Anleitungen für die getesteten VMS finden Sie in xref:onvif/vms/index.adoc[].
+
+Ein VMS kann die Adresse des Streams auch direkt mit seinem generischen RTSP-Treiber öffnen, wie Senstar Symphony mit dem Treiber *RTSP URL*. Es empfängt dann keine Alarme.
+
+[[rtsp-generic-senstar]]
+.Der generische RTSP-Treiber in Senstar Symphony
+image::operation:onvif/generic/rtsp/senstar_generic_rtsp_driver.png["Senstar Symphony, Devices, Cameras, Add Cameras, mit dem für eine neue Kamera ausgewählten Treiber RTSP URL",800]
+
+[[_check_the_stream]]
+== Stream prüfen
+
+. Klicken Sie in der Seitenleiste auf *Konfiguration*.
+. Lesen Sie *Video-/RTSP-Stream* auf der Karte *ONVIF* ab. *Aktiv* bedeutet, dass mindestens ein Client den Stream abspielt.
++
+[[rtsp-dashboard]]
+.Die Karte *ONVIF* mit einem aktiven Videostream
+image::ROOT:webgui/onvif-card-video-active.png["Karte ONVIF, während ein VMS die Ereignisse abonniert hat und ein Videoplayer den Stream abspielt: Ereignisabonnement Aktiv, Video-/RTSP-Stream Aktiv",400]
+. Für die Details klicken Sie auf *System* > *Diagnose* und dann unter *Integrationen* auf den Kasten *RTSP-Video*.
++
+[[rtsp-diagnostics]]
+.Diagnose des Videostreams
+image::ROOT:webgui/rtsp-diagnostics.png["Diagnosegraph mit dem unter Integrationen ausgewählten Kasten RTSP-Video und seinen Details mit Clients, Abrufrate, Renderrate und Push-Rate",800]
++
+[cols="1,3",options="header"]
+|===
+| Detail | Anzeige
+
+| *Clients*
+| Die Anzahl der verbundenen RTSP-Clients.
+
+| *Abrufrate*
+| Wie viele Punktwolken-Frames pro Sekunde das Video aus der Verarbeitungspipeline entnimmt.
+
+| *Renderrate*
+| Wie viele Videobilder pro Sekunde daraus gerendert werden.
+
+| *Push-Rate*
+| Wie viele gerenderte Bilder pro Sekunde in den Videostream gehen.
+|===
+
+Die drei Raten folgen der Bildrate des aktiven Scanmusters; bei einem Muster mit 8 Hz zeigen sie etwa 8 fps. Sie dienen der Diagnose: Der Stream selbst wird immer mit 20 Bildern pro Sekunde geliefert.
+
+Der Zustand des Videos steht Entwicklern auch über die API zur Verfügung, siehe xref:protocol:blickfeld/video/data/health.adoc[].

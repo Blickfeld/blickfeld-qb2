@@ -1,0 +1,93 @@
+= Obtener la nube de puntos
+:page-lang: es
+:page-translation: ai
+:imagesdir: ../assets/images
+
+Los ejemplos utilizan la xref:developer:client_libraries/python.adoc[biblioteca de Python] e inician sesión con una xref:working_principles:authentication.adoc#_application_key[clave de aplicación]. Sustituya `qb2-xxxxxxxxx` por el nombre de host o la dirección IP de su sensor y `application-key-for-qb2-xxxxxxxxx` por el secreto de su clave.
+
+[[_fetching_point_cloud_frames_from_qb2]]
+== Obtener fotogramas de la nube de puntos
+
+El servicio gRPC `PointCloud` de `blickfeld_qb2.core_processing.services` devuelve fotogramas.
+
+[[_fetch_a_single_frame]]
+=== Obtener un único fotograma
+
+El método `get` devuelve un fotograma.
+
+[source,python]
+----
+include::example$point_cloud_get.py[]
+----
+
+Salida:
+
+[,console]
+----
+include::example$point_cloud_get.out[]
+----
+
+[[_stream_frames_continuously]]
+=== Transmitir fotogramas de forma continua
+
+El método `stream` devuelve un fotograma tras otro. El ejemplo se detiene después de tres fotogramas.
+
+[source,python]
+----
+include::example$point_cloud_stream.py[]
+----
+
+Salida:
+
+[,console]
+----
+include::example$point_cloud_stream.out[]
+----
+
+[[_on_a_qbvolume_hemispherical]]
+[.only-volume]
+=== En un QbVolume Hemispherical
+
+En un xref:manual-qbvolume:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical], el servicio `PointCloud` devuelve la nube de puntos hemisférica de la plataforma giratoria, en el sistema de coordenadas de la plataforma, un fotograma por captura.
+Una captura solo se realiza mientras un cliente espera o transmite la nube de puntos.
+
+* `get` devuelve de inmediato la última captura. Si no hay ninguna captura guardada, espera a la siguiente.
+* `stream` devuelve cada captura en cuanto se completa.
+* El metadato `cache-control` cambia qué captura se acepta: `no-cache` solicita una captura nueva, `max-age=<seconds>` acepta una guardada con como máximo esa antigüedad. Con `max-age`, `stream` comienza con la captura guardada.
+* El metadato `blickfeld-proxy-skip-routes: hemispherical` devuelve los fotogramas del propio Qb2.
+
+Una captura nueva lleva la plataforma a su posición de referencia, espera a que el láser se caliente y recorre todas las posiciones, lo que tarda un minuto o más. Asigne a la llamada un tiempo de espera suficientemente largo:
+
+[source,python]
+----
+frame = service.get(metadata={"cache-control": "no-cache"}, timeout=300).frame
+----
+
+[[_read_the_points_of_a_frame]]
+== Leer los puntos de un fotograma
+
+Este ejemplo continúa el de <<_fetch_a_single_frame,Obtener un único fotograma>> y utiliza su `frame`. Calcula el acimut y la elevación de cada punto a partir de sus coordenadas cartesianas `xyz`.
+
+[source,python]
+----
+include::example$point_cloud_angles.py[]
+----
+
+[[_plot_the_frame]]
+== Representar el fotograma
+
+Este ejemplo continúa los dos anteriores y utiliza sus `frame`, `np`, `azimuth` y `elevation`. Representa la elevación frente al acimut de los puntos entre 20° y 30° de acimut y por encima de 5° de elevación, coloreados según su recuento de fotones.
+Necesita https://matplotlib.org/[Matplotlib]:
+
+[,console]
+----
+pip install matplotlib
+----
+
+[source,python]
+----
+include::example$point_cloud_plot.py[]
+----
+
+.La parte representada del fotograma de la nube de puntos
+image::guides:point-cloud-plot.png["Diagrama de dispersión de la elevación, de 0,09 a 0,34 rad, frente al acimut, de 0,35 a 0,52 rad: los puntos se sitúan sobre las líneas de escaneo del sensor, con huecos donde no vio nada",840,680]

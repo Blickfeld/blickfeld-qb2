@@ -1,0 +1,95 @@
+= Ein oder mehrere Sensoren
+:page-lang: de
+:page-translation: ai
+
+Bevor Sie etwas montieren, entscheiden Sie, wie viele Sensoren der Standort benötigt und wie sie zusammenarbeiten.
+
+[[_when_one_sensor_is_enough]]
+== Wann ein Sensor ausreicht
+
+Ein Sensor reicht aus, wenn:
+
+* Der zu überwachende Bereich in das Sichtfeld des Sensors passt.
+* Nichts innerhalb des Bereichs einen Teil davon vor dem Sensor verdeckt, es also keine toten Winkel gibt.
+
+[[_when_to_plan_several_sensors]]
+== Wann mehrere Sensoren einzuplanen sind
+
+Planen Sie einen zweiten Sensor oder mehr ein, wenn einer der folgenden Punkte zutrifft:
+
+* Der Bereich ist zu groß oder hat Ecken, um die ein Sensor nicht herumsehen kann.
+* Der Bereich ist weit vom Sensor entfernt. Der Punktabstand wächst mit der Entfernung, sodass kleine Objekte weniger Punkte zurückliefern und zwischen zwei Scanlinien fallen können. Ein zweiter Sensor von der gegenüberliegenden Seite sieht sie aus geringerer Entfernung.
+* Die Montagepositionen sind schwierig. Ein hoch montierter Sensor deckt einen großen Bereich ab, sieht entfernte Teile aber mit großem Punktabstand. Ein niedrig montierter Sensor übersieht Objekte in seiner Nähe, unterhalb seiner Mindestreichweite oder hinter Objekten vor ihm.
+* Wände, Säulen, geparkte Fahrzeuge oder andere Objekte werfen Schatten in den Bereich. Ein Sensor aus einem anderen Winkel sieht in sie hinein.
+
+.Zwei gegenüberliegende Sensoren decken gegenseitig ihre Schatten ab
+image::operation:multi-sensor-shadows.svg["Draufsicht auf zwei Sensoren an gegenüberliegenden Wänden mit einer Säule dazwischen: Der Schatten jedes Sensors hinter der Säule liegt im Sichtfeld des anderen",480]
+
+[[_several_sensors_work_as_a_swarm]]
+== Mehrere Sensoren arbeiten als Schwarm
+
+[.not-volume]
+Mit mehr als einem Sensor im Aufbau schalten Sie *Swarm* in der xref:setup:sensor-setup.adoc#_add_another_sensor[Sensoreinrichtung] ein.
+Die Sensoren arbeiten dann als ein System mit einem Leader: Jeder Sensor verarbeitet seine eigene Punktwolke, und der Leader führt die Ergebnisse zusammen.
+
+[.not-volume]
+.Ein Schwarm: Jeder Sensor erkennt in seiner eigenen Punktwolke, der Leader führt die Ergebnisse zusammen
+image::operation:multi-sensor-swarm.svg["Zwei Follower senden den Vordergrund und die Objekte ihrer eigenen Punktwolken an den Leader, der eine eigene Punktwolke hat, sie alle zusammenführt und verfolgt, die Zonen auswertet und die Ereignisse und Alarme meldet; der Leader sendet seine Einstellungen an die Follower",480]
+
+[.not-volume]
+[[_how_a_swarm_works]]
+=== Wie ein Schwarm funktioniert
+
+Der Leader ist der Sensor, auf dem Sie in der Sensoreinrichtung die anderen Sensoren hinzufügen und *Swarm* einschalten.
+Die anderen Sensoren werden zu seinen Followern.
+
+* Der Leader verteilt seine Einstellungen an alle Follower: das Scanmuster, die Erkennungseinstellungen, die Ausschlusszonen und die Sicherheitszonen mit Sabotagealarm.
+* Jeder Sensor erkennt den Vordergrund und die Objekte in seiner eigenen Punktwolke. Der Leader führt die Vordergrundpunkte und die Objektlisten aller Sensoren zusammen, verfolgt die Objekte über das kombinierte Sichtfeld und wertet die Zonen aus.
+* Ereignisse, Zonenzustände und Alarme kommen vom Leader.
+* Mit *NTP* synchronisiert sich jeder Sensor des Schwarms mit den Zeitservern, die auf dem Leader eingetragen sind. Ist dort keiner eingetragen, verwendet jeder Sensor die Zeitserver, die sein DHCP-Server bekannt gibt. Mit *Manuell* stellt der Leader den Followern seine eigene Zeit bereit, für Netzwerke ohne Zeitserver. Siehe xref:time_synchronization.adoc[].
+
+Ein Schwarm benötigt:
+
+* Ein Netzwerk mit geringer Latenz und hoher Bandbreite zwischen allen Sensoren.
+* Dieselbe Firmware auf allen Sensoren. Andernfalls meldet der Leader eine Firmware-Abweichung, und Objektverfolgung und Zonenalarme funktionieren nicht wie vorgesehen.
+* Ein xref:setup:scan-pattern.adoc[Scanmuster] vom Typ Gleichmäßig.
+
+[.not-volume]
+[[_zones_in_a_swarm]]
+=== Zonen in einem Schwarm
+
+Sie zeichnen die Zonen einmal auf dem Leader in der kombinierten Szene.
+Objektbasierte Sicherheitszonen und Richtungszonen verfolgen ein Objekt aus dem Sichtfeld eines Sensors in das des nächsten.
+
+[.only-security]
+[[_tampering_in_a_swarm]]
+=== Sabotage in einem Schwarm
+
+In einem Schwarm löst eine Sicherheitszone nur dann einen Sabotagealarm aus, wenn die Sicht jedes Sensors, der die Zone sieht, versperrt ist. Solange ein Sensor die Zone noch sieht, arbeitet sie weiter.
+
+Die Mindestabdeckung wird in der xref:setup:zones.adoc#_output_linked_zones_and_tampering[Sicherheitszone] eingestellt.
+
+[[_when_a_sensor_drops_out]]
+=== Wenn ein Sensor ausfällt
+
+Standardmäßig fällt ein Aufbau aus mehreren Sensoren aus, wenn einer von ihnen nicht verfügbar ist.
+*Ausfälle zulassen* in der Sensoreinrichtung hält ihn mit den verbleibenden Sensoren in Betrieb.
+Sobald der Aufbau funktioniert, exportieren Sie die Konfiguration jedes Sensors, damit ein ersetzter Sensor wieder eingerichtet werden kann, siehe xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Konfiguration exportieren und importieren].
+
+[.not-volume]
+Kameras werden neben den Sensoren konfiguriert und verwenden die Ausgabe der Objektverfolgung des Leaders, können aber nicht Teil des Schwarms sein: Sie nehmen nicht an der Synchronisation oder der Fusion teil.
+
+[[_plan_the_overlap]]
+== Überlappung planen
+
+Mehrere Sensoren werden in der xref:setup:sensor-setup.adoc[Sensoreinrichtung] zu einer Szene kombiniert: Jeder wird am Boden ausgerichtet, und die Registrierung gleicht sie dann anhand der Teile der Szene ab, die beide sehen.
+Planen Sie die Montagepositionen so, dass sich die Punktwolken benachbarter Sensoren überlappen.
+Sensoren, deren Punktwolken sich nicht überlappen, können nicht registriert werden. Ihre Punktwolken bleiben dort, wo Sie sie manuell platzieren, messen Sie ihre Positionen vor Ort daher genau ein.
+
+Eine leere Szene mit glatten, ebenen Flächen bietet der Registrierung wenig Anhaltspunkte. Planen Sie einen Zeitpunkt ein, zu dem die Szene leer ist und Sie einige Referenzobjekte in den Bereichen platzieren können, die die Sensoren gemeinsam sehen.
+
+[[_plan_the_mounting_positions]]
+== Montagepositionen planen
+
+Zeichnen Sie einen Lageplan mit Position, Höhe und Ausrichtung jedes Sensors, bevor Sie sie montieren.
+Um die Ausrichtung vor Ort zu prüfen, platzieren Sie ein Referenzobjekt wie eine Kiste oder eine Person an einer aus dem Plan berechneten Position und passen Sie die Neigung des Sensors an, bis die dem Sensor zugewandte Seite des Objekts vollständig sichtbar ist.

@@ -1,0 +1,160 @@
+= Benutzerkonten verwalten
+:page-lang: de
+:page-translation: ai
+
+Geben Sie jeder Person, die mit dem Sensor arbeitet, ein eigenes Konto mit dem Zugriff, den sie benötigt.
+Nur Konten mit der Zugriffsstufe `ADMIN` können die Ansicht *Benutzerverwaltung* öffnen.
+Legen Sie mindestens zwei Administratorkonten an: Geht das Passwort des einen verloren, kann das andere es zurücksetzen. Kann sich kein Administrator mehr anmelden, nutzen Sie auf der Anmeldeseite xref:operation:authentication.adoc#_forgot_password[Passwort vergessen?].
+Jede Person pflegt ihr eigenes Konto und ihre xref:authentication.adoc[Anwendungsschlüssel].
+
+[[_open_the_user_management]]
+== Benutzerverwaltung öffnen
+
+. Melden Sie sich mit einem Konto mit der Zugriffsstufe `ADMIN` an.
+. Klicken Sie am unteren Rand der Seitenleiste auf den Schraubenschlüssel neben Ihrem Benutzernamen, *Benutzerverwaltung*.
++
+Der Schraubenschlüssel wird nur angezeigt, solange die Seitenleiste ausgeklappt ist.
+
+Die Ansicht hat zwei Spalten:
+
+* Links die Liste der Konten, darüber ein Feld *Suchen* und die Schaltfläche image:ROOT:icons/plus.svg[Plus,16], darunter die Schaltflächen *Löschen* und *Sperren*. Ihr eigenes Konto ist mit image:ROOT:icons/lock.svg[Schloss,16] markiert.
+* Rechts das ausgewählte Konto unter *Benutzer bearbeiten* oder ein neues Konto unter *Benutzer anlegen*.
+
+.Die Ansicht Benutzerverwaltung
+image::ROOT:webgui/user-management.png["Ansicht Benutzerverwaltung mit der Schaltfläche Hilfe, der Kontenliste admin, installer, operator und viewer links, dem Feld Suchen, der Plus-Schaltfläche und den Schaltflächen Löschen und Sperren, und rechts der Aufforderung Bitte wählen Sie links einen Benutzer aus ODER Klicken Sie auf Plus, um einen neuen Benutzer anzulegen",800]
+
+[[_create]]
+== Konto anlegen
+
+. Klicken Sie auf image:ROOT:icons/plus.svg[Plus,16] über der Liste.
++
+*Benutzer anlegen* öffnet sich rechts.
+. Geben Sie im Feld *Benutzername* den Namen ein. Er benötigt mindestens 3 Zeichen, darf von keinem anderen Konto verwendet werden und darf Buchstaben, Ziffern, `.`, `_` und `-` enthalten.
+. Schalten Sie *Administrator* ein, um dem Konto die Zugriffsstufe `ADMIN` zu geben. Lassen Sie es für `AUTHORIZED` ausgeschaltet.
+. Schalten Sie *Nur Lesezugriff* für ein Konto ein, das nur ansehen und die Konfiguration nicht ändern darf.
+. Klicken Sie auf *Übernehmen*.
++
+Das Konto erscheint in der Liste mit dem Abzeichen *Aktivierung ausstehend* und öffnet sich rechts.
+Ein gelbes Feld unter *Passwort* zeigt das Aktivierungspasswort.
+. Klicken Sie auf die Kopierschaltfläche neben dem Aktivierungspasswort und geben Sie es zusammen mit dem Benutzernamen auf sicherem Weg an die Person weiter.
++
+Das Aktivierungspasswort wird nur einmal angezeigt. Geht es verloren, setzen Sie das Passwort zurück; ein neues Aktivierungspasswort ersetzt das alte.
+
+[[_activate_the_account]]
+=== Konto aktivieren
+
+Die Person, die das Konto erhält, aktiviert es bei der ersten Anmeldung:
+
+. Geben Sie auf der Anmeldeseite unter *Benutzername* den Benutzernamen und dazu das Aktivierungspasswort ein und klicken Sie auf *Anmelden*.
+. Die Seite zeigt *Bitte wählen Sie ein neues Passwort, um Ihr Konto zu aktivieren.* Geben Sie ein neues Passwort in *Neues Passwort* und erneut in *Passwort wiederholen* ein. Es benötigt mindestens 8 Zeichen und darf nicht zu einfach sein.
+. Klicken Sie auf *Aktivieren*.
+
+Das Konto ist aktiv, und das Abzeichen verschwindet aus der Liste.
+
+[[_modify]]
+== Zugriff eines Kontos ändern
+
+. Klicken Sie in der Liste auf das Konto.
++
+*Benutzer bearbeiten* zeigt seine Einstellungen.
+. Schalten Sie *Administrator* und *Nur Lesezugriff* nach Bedarf um.
+. Klicken Sie auf *Übernehmen*.
++
+*Zurücksetzen* daneben verwirft noch nicht übernommene Änderungen.
+
+.Ein in der Liste ausgewähltes Konto
+image::ROOT:webgui/user-management-update-user.png["Bereich Benutzer bearbeiten für das Konto viewer mit Benutzername, den Schaltern Administrator aus und Nur Lesezugriff ein, den Schaltflächen Löschen, Zurücksetzen und Übernehmen, den Feldern Status Aktiv und Fehlgeschlagene Anmeldeversuche 0 und den Zeilen Passwort mit einer Schaltfläche Zurücksetzen und Identität wechseln mit einer Schaltfläche Identität wechseln",500]
+
+Unter den Schaltflächen zeigt *Status* den Status des Kontos und *Fehlgeschlagene Anmeldeversuche*, wie oft jemand versucht hat, sich mit einem falschen Passwort anzumelden.
+Nach fünf fehlgeschlagenen Versuchen lehnt der Sensor weitere Anmeldungen mit dem Konto für fünf Minuten ab. Das Konto wird dadurch nicht gesperrt.
+
+Der Benutzername kann hier nicht geändert werden. Jede Person ändert ihren eigenen Benutzernamen in der Ansicht *Benutzerkonto*.
+
+[[block_reset]]
+== Konto sperren oder zurücksetzen
+
+Ein Konto befindet sich in einem von drei Zuständen:
+
+Aktiv:: Das Konto kann sich anmelden. Kein Abzeichen in der Liste.
+Wartet auf Aktivierung:: Das Konto wurde gerade angelegt oder sein Passwort wurde zurückgesetzt. Es meldet sich mit dem Aktivierungspasswort an und muss ein neues Passwort wählen. Abzeichen *Aktivierung ausstehend*.
+Gesperrt:: Weder das Konto noch seine Anwendungsschlüssel können sich anmelden. Abzeichen *Gesperrt*.
+
+.Zustandsabzeichen in der Kontenliste
+image::account-states.svg["Kontenliste mit admin ohne Abzeichen, blickfeld mit dem Abzeichen Activation pending und test mit dem Abzeichen Blocked",420]
+
+.Wie sich der Zustand eines Kontos ändert
+image::account-state-flow.svg["Create führt zu WAITING FOR ACTIVATION, Login zu ACTIVE, Block zu BLOCKED, und Reset führt aus jedem Zustand zurück zu WAITING FOR ACTIVATION",480]
+
+Sperren und Zurücksetzen behalten alles andere des Kontos bei: seine Zugriffsstufe, seinen Lesezugriff und seine Anwendungsschlüssel.
+
+[[_block]]
+=== Konten sperren
+
+Sperren Sie ein Konto, um seinen Zugriff vorübergehend zu unterbinden, zum Beispiel während eine Person abwesend ist.
+
+. Markieren Sie in der Liste das Kontrollkästchen links neben jedem zu sperrenden Konto.
+. Klicken Sie auf *Sperren* unter der Liste.
+
+Die Konten zeigen das Abzeichen *Gesperrt*.
+Es gibt keine eigene Aktion zum Entsperren: Um ein Konto zu entsperren, setzen Sie sein Passwort zurück.
+
+[[_reset]]
+=== Passwort zurücksetzen
+
+. Klicken Sie in der Liste auf das Konto.
+. Klicken Sie unter *Passwort* auf *Zurücksetzen*.
++
+Ein gelbes Feld zeigt ein neues Aktivierungspasswort.
+. Klicken Sie auf die Kopierschaltfläche und geben Sie das Aktivierungspasswort auf sicherem Weg an die Person weiter.
++
+Es wird nur einmal angezeigt.
+
+Das Konto wartet auf Aktivierung.
+Die Person meldet sich mit dem Aktivierungspasswort an und wählt ein neues Passwort.
+
+Ihr eigenes Konto hat hier keine Zeile *Passwort*. Ändern Sie Ihr eigenes Passwort in der Ansicht *Benutzerkonto*.
+
+[[_delete]]
+== Konten löschen
+
+Das Löschen eines Kontos entfernt es mit allen seinen Anwendungsschlüsseln, und Programme, die sich mit diesen Schlüsseln anmelden, verlieren ihren Zugriff.
+
+So löschen Sie ein Konto:
+
+. Klicken Sie in der Liste auf das Konto.
+. Klicken Sie unter *Benutzer bearbeiten* auf *Löschen*.
+
+WARNING: Das Konto wird sofort und ohne Rückfrage gelöscht. Das kann nicht rückgängig gemacht werden.
+
+So löschen Sie mehrere Konten:
+
+. Markieren Sie das Kontrollkästchen links neben jedem zu löschenden Konto.
+. Halten Sie *Löschen* unter der Liste gedrückt, bis die Konten gelöscht sind.
++
+Ein kurzer Klick zeigt nur den Hinweis *Gedrückt halten, um das Löschen zu bestätigen*.
+
+Sie können Ihr eigenes Konto nicht löschen.
+
+[[_impersonate]]
+== WebGUI als anderer Benutzer sehen
+
+Der Identitätswechsel zeigt die WebGUI so, wie ein anderes Konto sie sieht.
+
+. Klicken Sie in der Liste auf das Konto.
+. Klicken Sie auf *Identität wechseln*.
++
+Die WebGUI wechselt zu diesem Konto und öffnet dessen Ansicht *Benutzerkonto*.
+Das Konto in der Seitenleiste hat einen blauen Rahmen und zeigt den Namen des übernommenen Kontos.
+*Benutzerverwaltung* ist während des Identitätswechsels nicht verfügbar.
+. Um zu Ihrem eigenen Konto zurückzukehren, klicken Sie auf image:ROOT:icons/x-circle.svg[Kreuz im Kreis,16] neben dem Namen in der Seitenleiste, *Identitätswechsel beenden*.
++
+Die WebGUI kehrt zur Ansicht *Benutzerverwaltung* zurück.
+
+[CAUTION]
+====
+Während des Identitätswechsels handeln Sie als dieses Konto.
+Alles, was Sie ändern, wird für dieses Konto geändert, einschließlich seines Benutzernamens, seines Passworts und seiner Anwendungsschlüssel.
+====
+
+*Identität wechseln* ist für ein Konto, das auf Aktivierung wartet, ausgegraut, mit dem Hinweis *Das Konto muss zuerst aktiviert werden*.
+Sie können keinen Identitätswechsel zu Ihrem eigenen Konto durchführen.

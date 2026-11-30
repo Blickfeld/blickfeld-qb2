@@ -1,0 +1,116 @@
+[[user-authentication]]
+= ONVIF-Zugangsdaten
+:page-lang: de
+:page-translation: ai
+
+Ein VMS oder ein Videoplayer meldet sich mit zwei Werten am Sensor an: einem Benutzernamen und einem Anwendungsschlüssel als Passwort.
+Der Benutzername ist der Name eines Benutzerkontos des Sensors oder der Name eines ONVIF-Benutzers, den ein VMS auf diesem Konto angelegt hat.
+Der Schlüssel benötigt die Option *ONVIF/RTSP-Zugriff*; ein Schlüssel ohne sie funktioniert nicht für ONVIF.
+
+Am schnellsten geht es mit *Einrichten* auf der Karte *ONVIF* der *Konfigurationsübersicht*, das den Schlüssel anlegt und beide Werte anzeigt, siehe xref:onvif/quick_setup.adoc[].
+Auf einem Gerät ohne Administrator legt die xref:operation:authentication.adoc#_set_up_the_device[Einrichtung] sie standardmäßig ebenfalls an und zeigt sie einmal an: einen Anwendungsschlüssel des Administratorkontos mit der Zugriffsstufe `AUTHORIZED`, der mit dem Namen dieses Kontos als Benutzername verwendet wird, zum Beispiel `admin`.
+
+[[_how_the_sensor_checks_the_credentials]]
+== Wie der Sensor die Zugangsdaten prüft
+
+* ONVIF und RTSP verwenden die Benutzerkonten des Sensors. Verwalten Sie die Konten in der WebGUI, siehe xref:working_principles:user-management.adoc[].
+* Jedes Konto hat höchstens einen eigenen ONVIF-Schlüssel, den das VMS mit dem Kontonamen als Benutzernamen verwendet.
+* Darüber hinaus kann ein VMS mit Administratorrechten ONVIF-Benutzer anlegen, jeweils mit eigenem Benutzernamen und Passwort, siehe <<_onvif_users>>.
+* Der Sensor weist jede ONVIF-Anfrage, die Zugangsdaten erfordert, ab, bis mindestens ein aktives Konto einen Schlüssel mit *ONVIF/RTSP-Zugriff* hat. Der Schlüssel eines deaktivierten Kontos wird nicht akzeptiert.
+* Das VMS sendet die Zugangsdaten per HTTP-Digest-Authentifizierung oder als WS-Security UsernameToken mit Passwort-Digest, je nachdem, was es unterstützt. HTTP-Basic-Authentifizierung und ein Klartextpasswort im UsernameToken werden nicht akzeptiert.
+* Ein falsches Passwort sperrt das Konto in der WebGUI nicht. Der Sensor beantwortet jeden weiteren Fehlversuch für denselben Benutzernamen etwas später, bis zu zwei Sekunden.
+
+[[_user_levels]]
+== Was ein VMS tun darf
+
+Der Sensor folgt der Standard-Zugriffsrichtlinie von ONVIF.
+Die Zugriffsstufe und der Nur-Lese-Zugriff des Schlüssels bestimmen die ONVIF-Benutzerstufe, mit der das VMS arbeitet, nie mehr, als sein Konto erlaubt:
+
+[cols="2,2,4",options="header"]
+|===
+| Schlüssel | ONVIF-Benutzerstufe | Erlaubt
+| `ADMIN` | _Administrator_ | Alles, einschließlich Einstellen der Uhrzeit, des Netzwerks und der ONVIF-Erkennung, Neustart, Zurücksetzen auf Werkseinstellungen und Verwalten der ONVIF-Benutzer.
+| `AUTHORIZED` | _Operator_ | Der Videostream, die Ereignisse und die Medieneinstellungen, etwa Auflösung und Kodierung. Nicht die Uhrzeit, das Netzwerk, ein Neustart, die Werkseinstellungen oder die ONVIF-Benutzer.
+| `AUTHORIZED` oder `ADMIN`, nur lesend | _User_ | Der Videostream und die Ereignisse sowie das Lesen der Geräteinformationen und der Einstellungen, ohne sie zu ändern.
+|===
+
+Das VMS erhält *Not authorized* für eine Operation, die seine Stufe nicht erlaubt.
+Geben Sie einem VMS nur dann einen `ADMIN`-Schlüssel, wenn es den Sensor verwaltet, zum Beispiel seine Uhrzeit oder sein Netzwerk, oder wenn es einen solchen zum Hinzufügen des Geräts benötigt.
+
+[CAUTION]
+====
+Das harte Zurücksetzen auf Werkseinstellungen von ONVIF wirkt wie *Alles löschen* in der WebGUI: Es löscht die Netzwerkeinstellungen und die Benutzerkonten mit ihren Anwendungsschlüsseln, siehe xref:maintenance:maintenance.adoc[].
+Das weiche Zurücksetzen auf Werkseinstellungen von ONVIF wirkt wie *Einstellungen zurücksetzen*: Es setzt die übrige Konfiguration auf die Werkseinstellungen zurück und behält die Netzwerkeinstellungen und die Benutzerkonten.
+Ein VMS mit einem `ADMIN`-Schlüssel kann beides tun. Der Sensor startet danach neu.
+====
+
+[[_create_the_key_on_your_account_page]]
+== Schlüssel auf Ihrer Kontoseite anlegen
+
+. Klicken Sie in der Seitenleiste unten auf Ihren Kontonamen, um Ihre Kontoseite zu öffnen.
+. Füllen Sie im Bereich *Anwendungsschlüssel* unter *Anwendungsschlüssel erstellen* Folgendes aus:
++
+[cols="1,3",options="header"]
+|===
+| Feld | Wert
+
+| *Zweck*
+| Eine Beschreibung, zum Beispiel der Name des VMS.
+
+| *Zugriffsstufe*
+| *AUTHORIZED*, oder *ADMIN* für ein VMS, das den Sensor verwalten muss, siehe <<_user_levels>>. *ADMIN* wird nur einem Konto mit der Zugriffsstufe `ADMIN` angeboten.
+
+| *Nur Lesezugriff*
+| Ein für ein VMS, das keine Einstellung ändern darf.
+
+| *ONVIF/RTSP-Zugriff*
+| Ein.
+|===
++
+.Ein Anwendungsschlüssel mit *ONVIF/RTSP-Zugriff* für ein VMS
+image::operation:onvif/generic/authentication/create_onvif_key.png["Formular Create application key mit Purpose VMS, Access Level AUTHORIZED, Read only aus, ONVIF / RTSP access ein und der Schaltfläche Generate",420]
+. Klicken Sie auf *Erstellen*.
+. Kopieren Sie das Geheimnis mit der Kopierschaltfläche. Das Geheimnis wird nur einmal angezeigt.
+
+Geben Sie im VMS oder im Videoplayer Ihren Kontonamen als Benutzernamen und das Geheimnis als Passwort ein.
+Der Schlüssel erscheint in der Liste des Bereichs mit der Kennzeichnung *ONVIF*.
+
+.Der neue Schlüssel in der Liste der Anwendungsschlüssel
+image::operation:onvif/generic/authentication/onvif_key.png["Anwendungsschlüssel VMS mit der Kennzeichnung ONVIF und Access level AUTHORIZED, mit einer Löschschaltfläche",420]
+
+Wenn Sie den Schlüssel löschen, verliert jedes VMS und jeder Videoplayer, der sich damit anmeldet, den Zugang.
+
+Mehr über Anwendungsschlüssel und Zugriffsstufen: xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssel].
+
+[[_onvif_users]]
+== ONVIF-Benutzer
+
+Manche VMS legen über ONVIF eigene Benutzer auf dem Sensor an, zum Beispiel einen pro Bediener.
+Der Sensor speichert jeden ONVIF-Benutzer als Anwendungsschlüssel mit *ONVIF/RTSP-Zugriff* auf dem Konto, mit dessen ONVIF-Schlüssel sich das VMS angemeldet hat.
+Die ONVIF-Benutzerstufe, die das VMS wählt, bestimmt die Zugriffsstufe dieses Schlüssels:
+
+[cols="1,2",options="header"]
+|===
+| ONVIF-Benutzerstufe | Anwendungsschlüssel
+| _Administrator_ | `ADMIN`
+| _Operator_ | `AUTHORIZED`
+| _User_ | `AUTHORIZED`, nur lesend
+|===
+
+* Nur ein VMS, dessen Schlüssel die Stufe _Administrator_ hat, also ein `ADMIN`-Schlüssel ohne Nur-Lese-Zugriff, kann ONVIF-Benutzer auflisten, anlegen, ändern und löschen. Es sieht und verwaltet die ONVIF-Benutzer aller Konten, nicht nur die seines eigenen.
+* Ein ONVIF-Benutzer erhält höchstens den Zugriff des Kontos, auf dem er angelegt wird: keine höhere Zugriffsstufe als das Konto und auf einem Konto mit Nur-Lese-Zugriff nur Nur-Lese-Zugriff.
+* Der Benutzername eines ONVIF-Benutzers muss sich von jedem Kontonamen und von jedem anderen ONVIF-Benutzer unterscheiden.
+* Der Sensor verwaltet höchstens 32 Benutzer, die ONVIF-Schlüssel der Konten eingeschlossen. Ein Passwort hat höchstens 64 Zeichen.
+* Der ONVIF-Schlüssel eines Kontos erscheint dem VMS als Benutzer mit dem Namen des Kontos. Das VMS kann ihn nicht ändern oder löschen; tun Sie dies auf der Kontoseite.
+
+In der WebGUI erscheint ein ONVIF-Benutzer in der Liste der Anwendungsschlüssel des Kontos, mit der Kennzeichnung *ONVIF* und der Zeile *ONVIF-Benutzer:*, gefolgt von seinem Benutzernamen.
+Wenn Sie ihn dort löschen, wird der ONVIF-Benutzer entfernt.
+
+.Ein ONVIF-Benutzer, den ein VMS angelegt hat, in der Liste der Anwendungsschlüssel
+image::operation:onvif/generic/authentication/onvif_user.png["Anwendungsschlüssel ONVIF user mit der Kennzeichnung ONVIF, Access level AUTHORIZED und der Zeile ONVIF user: vms-operator, mit einer Löschschaltfläche",420]
+
+[[_troubleshooting]]
+== Fehlerbehebung
+
+*ONVIF/RTSP-Zugriff* lässt sich nicht einschalten::
+Der Schalter benötigt die Zugriffsstufe `AUTHORIZED` oder `ADMIN`, und ein Konto hat nur einen eigenen ONVIF-Schlüssel. Wenn das Konto bereits einen hat, löschen Sie ihn zuerst oder verwenden Sie den vorhandenen Schlüssel.

@@ -1,0 +1,145 @@
+= Actualizar el firmware
+:page-lang: es
+:page-translation: ai
+
+[CAUTION]
+====
+Mantenga estables la alimentación y la conexión de red del dispositivo Qb hasta que la actualización haya finalizado y el dispositivo se haya reiniciado.
+Una actualización de firmware interrumpida pone el dispositivo en xref:recovery.adoc[modo de recuperación].
+====
+
+Blickfeld publica cada versión de firmware en la https://github.com/Blickfeld/blickfeld-qb2/releases[página de versiones de GitHub].
+La página *Sistema > Firmware* instala una versión desde internet o desde un paquete subido.
+La actualización conserva la configuración del dispositivo. Antes de una actualización mayor, xref:maintenance.adoc#_export_and_import_the_configuration[exporte la configuración].
+Los scripts actualizan muchos dispositivos con la xref:guides:system_firmware_update.adoc[API de actualización de firmware].
+
+La página *Firmware* está disponible para las cuentas con acceso de escritura. Las cuentas de solo lectura no la ven.
+
+[[_check_the_installed_firmware]]
+== Comprobar el firmware instalado
+
+. En la barra lateral, haga clic en *Sistema* > *Firmware*.
+. Lea la etiqueta del firmware debajo del nombre del producto, por ejemplo `Firmware: LOA v3.1.8`.
++
+Si hay una versión más reciente disponible, la tarjeta muestra una insignia con el tipo de actualización: `Actualización mayor disponible`, `Actualización menor disponible` o `Parche disponible`.
+
+[.only-qb2]
+.Página Firmware de un Qb2
+image::ROOT:webgui/firmware-update-options.png["Página Firmware con la imagen del Qb2, el nombre de producto Qb2 con el firmware instalado, el interruptor Instalar actualizaciones automáticamente, la fila Obtener e instalar con la última versión y su botón, y la fila Actualización manual con el botón Subir",800]
+
+[.only-security]
+.Página Firmware de un QbProtect
+image::ROOT:webgui/firmware-update-options-security.png["Página Firmware con la imagen del QbProtect, el nombre de producto QbProtect con el firmware instalado, el interruptor Instalar actualizaciones automáticamente, la fila Obtener e instalar con la última versión y su botón, y la fila Actualización manual con el botón Subir",800]
+
+[.only-volume]
+.Página Firmware de un QbVolume
+image::ROOT:webgui/firmware-update-options-volume.png["Página Firmware con la imagen del QbVolume, el nombre de producto QbVolume con el firmware instalado, el interruptor Instalar actualizaciones automáticamente, la fila Obtener e instalar con la última versión y su botón, y la fila Actualización manual con el botón Subir",800]
+
+[.only-basic]
+.Página Firmware de un QbBasic
+image::ROOT:webgui/firmware-update-options-basic.png["Página Firmware con la imagen del QbBasic, el nombre de producto QbBasic con el firmware instalado, el interruptor Instalar actualizaciones automáticamente, la fila Obtener e instalar con la última versión y su botón, y la fila Actualización manual con el botón Subir",800]
+
+[[_update_from_the_internet]]
+== Actualizar desde internet
+
+Utilice esta vía cuando el propio dispositivo Qb pueda acceder a internet, no solo su ordenador.
+El dispositivo descarga el paquete desde GitHub por HTTPS; el cortafuegos debe permitirlo.
+
+. Abra *Sistema > Firmware*.
+. Compruebe la versión en la fila *Obtener e instalar*, por ejemplo `Obtener e instalar v3.1.8`. Es la versión de parche más reciente de la versión más reciente.
+. Haga clic en *Actualizar al firmware más reciente*.
++
+Si el dispositivo ya ejecuta esta versión o una más reciente, el botón indica en su lugar *Reinstalar el firmware más reciente*.
+. Espere mientras el diálogo *Instalación en curso* muestra el progreso.
+. Cuando el diálogo muestre *Instalación completada.*, el dispositivo se reinicia. La WebGUI se recarga por sí sola al cabo de dos minutos.
+. Compruebe la etiqueta del firmware. Inicie sesión primero si la WebGUI se lo solicita.
+
+[[_update_with_a_bundle_file]]
+== Actualizar con un archivo de paquete
+
+Utilice esta vía cuando el dispositivo Qb no tenga acceso a internet.
+Necesita un ordenador que pueda acceder tanto a internet como al dispositivo.
+
+. Abra la https://github.com/Blickfeld/blickfeld-qb2/releases[página de versiones de GitHub] y elija la versión.
+. En *Assets*, descargue el paquete que corresponda al firmware que ejecuta actualmente el dispositivo. Los paquetes son archivos con la extensión `.raucb`.
++
+[cols="2,3",options="header"]
+|===
+| Firmware instalado | Paquete que debe descargar
+
+| v2.17.8 o más reciente
+| `qb-family-bundle-v<version>.raucb`
+
+| anterior a v2.17.8, actualización a una versión 3.x
+| `qb-bundle-legacy-v<version>.raucb`
+
+| anterior a v2.17.8, actualización a 2.17
+| `qb2-bundle-v<version>.raucb`
+|===
++
+Un dispositivo con v2.17.8 o más reciente rechaza un `qb2-bundle` o un `qb-bundle-legacy`.
+Elija la `<version>` más alta de la versión, por ejemplo `qb-family-bundle-v3.0.9.raucb`.
+. En la WebGUI, abra *Sistema > Firmware*.
+. En la fila *Actualización manual*, haga clic en *Subir* y seleccione el archivo de paquete.
++
+Una barra en la parte inferior de la fila muestra el progreso de la subida. El dispositivo comprueba el paquete después de la subida.
++
+.Subida de un paquete en curso
+image::ROOT:webgui/firmware-upload-progress.png["Filas Obtener e instalar y Actualización manual con sus botones, y la barra de progreso amarilla aproximadamente a mitad de la parte inferior de Actualización manual",800]
+. Aparece una tarjeta *Firmware* con la etiqueta del firmware subido. Compruebe la etiqueta y haga clic en *Instalar*.
++
+.El paquete subido, listo para instalar
+image::ROOT:webgui/firmware-uploaded-bundle.png["Debajo de las filas Obtener e instalar y Actualización manual con los botones atenuados, la tarjeta Firmware con la versión del paquete subido y los botones Cancelar e Instalar",800]
++
+Haga clic en *Cancelar* en su lugar si no desea instalarlo. El dispositivo conserva el paquete subido hasta que se reinicia, por lo que la tarjeta vuelve a aparecer al recargar la página.
+. Espere mientras el diálogo *Instalación en curso* muestra el progreso.
+. Cuando el diálogo muestre *Instalación completada.*, el dispositivo se reinicia. La WebGUI se recarga por sí sola al cabo de dos minutos.
+. Compruebe la etiqueta del firmware. Inicie sesión primero si la WebGUI se lo solicita.
+
+[[_install_a_specific_release]]
+== Instalar una versión concreta
+
+La lista *Versiones* muestra las versiones de la https://github.com/Blickfeld/blickfeld-qb2/releases[página de versiones], de la más reciente a la más antigua.
+El ordenador en el que se ejecuta el navegador carga esta lista desde GitHub (`api.github.com`), por lo que la lista, las versiones y las notas de la versión solo aparecen cuando ese ordenador tiene acceso a internet.
+La instalación en sí es una descarga realizada por el dispositivo, como en una actualización desde internet.
+
+. Abra *Sistema > Firmware* y desplácese hacia abajo hasta *Versiones*.
+. Haga clic en una versión, por ejemplo `LOA v3.1`, para leer sus notas de la versión. Vuelva a hacer clic en ella para cerrarlas.
++
+.Notas de una versión, desplegadas en la lista Versiones
+image::ROOT:webgui/firmware-release-notes.png["Lista Versiones con la versión LOA v3.1 desplegada, que muestra el botón Instalar v3.1.8 y las notas de la versión con el título Highlights y los puntos ONVIF camera integration y Occupancy zone events in alarm history",800]
+. Mantenga pulsado *Instalar <version>* durante tres segundos, hasta que el progreso del botón se complete.
++
+Un clic breve no tiene ningún efecto. La información emergente indica *Mantenga pulsado para instalar*.
+. Espere a los diálogos *Instalación en curso* e *Instalación completada.* como se ha descrito anteriormente.
+
+Una versión solo tiene un botón *Instalar* si el dispositivo puede instalarla.
+Las versiones por debajo del límite de degradación del firmware instalado y las versiones sin `qb-family-bundle` no lo tienen.
+
+.Lista Versiones: solo v3.1 se puede instalar, las versiones más antiguas no
+image::ROOT:webgui/firmware-releases-list.png["Lista Versiones con la entrada LOA v3.1 con el botón Instalar v3.1.8, y AMINA v3.0, MIRIAM v2.17, SILVIO v2.16 y CLEO v2.15 sin botón de instalación",800]
+
+[[_downgrade_limits]]
+== Límites de degradación
+
+Cada firmware define la versión más antigua a la que se puede degradar.
+El dispositivo rechaza un paquete inferior a esta versión, tanto si lo sube como si lo instala desde la lista *Versiones*.
+
+* Tras una actualización a 3.0, puede degradar a v2.17.8 o más reciente, no más allá.
+* Tras una actualización a 2.17, no puede degradar a una versión anterior.
+
+La sección "Antes de actualizar" de cada versión en xref:releases:whats-new.adoc[] enumera sus límites y cambios incompatibles.
+
+[[_troubleshooting]]
+== Solución de problemas
+
+El dispositivo ejecuta un firmware más reciente que la versión más reciente::
++
+El soporte de Blickfeld ha instalado una versión preliminar. En ese caso, la fila indica, por ejemplo, `Obtener e instalar v3.0.9` con el botón *Reinstalar el firmware más reciente*, que instala ese firmware más antiguo.
++
+WARNING: No haga clic en él a menos que desee volver a esa versión.
+
+El navegador se cerró durante la instalación::
++
+La instalación se ejecuta en el dispositivo y no necesita el navegador.
+Vuelva a abrir *Sistema > Firmware*: mientras la instalación está en curso, la WebGUI muestra el diálogo *Instalación en curso* con el progreso actual.

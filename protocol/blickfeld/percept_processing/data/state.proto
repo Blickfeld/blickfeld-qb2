@@ -119,6 +119,12 @@ message State {
   // of it. Across a swarm this expresses how well a sensor is placed for the zone, and only the
   // well-placed sensors decide whether it is tampered.
   float coverage_observed_area = 14 [(.blickfeld.base.unit) = "m^2"];
+  // Area of the zone the observed area is a part of: its sides which face the sensor whose
+  // measurement decides the coverage, counted on the grid cells `coverage_observed_area` is counted
+  // on, so it is never smaller. The observed area is the part of it the sensor's beams touch with a
+  // background behind it; the rest lies in front of the sky, behind something or outside the field
+  // of view. Zero for a zone which contains the sensor.
+  float coverage_zone_area = 15 [(.blickfeld.base.unit) = "m^2"];
   reserved 1, 2, 3, 4, 6;
 }
 

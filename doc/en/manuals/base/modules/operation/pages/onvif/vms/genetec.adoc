@@ -1,0 +1,99 @@
+= Genetec Security Center
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+Add the sensor to Genetec Security Center over ONVIF and raise alarms in Security Desk when a security zone is intruded or the sensor is covered or moved.
+You need the username and the password from the xref:onvif/quick_setup.adoc[ONVIF setup] of the sensor.
+
+[NOTE]
+====
+The steps were tested with:
+
+* Genetec Security Desk 5.13.3.0 (build 3132.18)
+* Genetec Config Tool 5.13.3.0 (build 3132.18)
+* Genetec Security Center Drivers 13.3.0
+====
+
+[[add-device]]
+== Add the sensor
+
+. Start Config Tool and sign in.
+. Go to *Tasks* > *Administration* > *Video* > *Roles and units*.
+. Right-click the *Archiver*, click *Add an entity* and select *Video unit*.
++
+.Adding a video unit
+image::operation:onvif/vms/genetec/add/video_unit.png["Config Tool with the context menu of the Archiver, Add an entity and Video unit",800]
+. Under *Manufacturer*, select *ONVIF*. Under *Product type*, select *All*.
+. Enter the hostname or the IP address of the sensor and the ONVIF username and password.
+. Set the HTTP port to `80` and click *Add and close*.
++
+.The settings of the video unit
+image::operation:onvif/vms/genetec/add/video_unit_onvif.png["Manual add dialog of Config Tool with manufacturer ONVIF, the IP address, HTTP port 80 and the credentials",800]
+. Give the device a name such as `QbProtect` and click *Apply*.
+. Check the device information on the *Identity* tab and the live preview.
++
+.The device information of the sensor
+image::operation:onvif/vms/genetec/add/video_unit_added.png["Identity tab of the video unit in Config Tool with manufacturer Blickfeld GmbH and product type QbProtect",800]
++
+.The live preview of the sensor
+image::operation:onvif/vms/genetec/add/video_unit_live_preview.png["Identity tab of the camera QbProtect in Config Tool with the live preview of the point cloud",800]
+. Start Genetec Security Desk and sign in.
+. Go to *Tasks* > *Operation* > *Monitoring*.
+. Double-click the sensor to watch the video of the point cloud.
++
+.The video of the sensor in Security Desk
+image::operation:onvif/vms/genetec/add/video_unit_rtsp.png["Monitoring task in Security Desk with the live video of the sensor",800]
+
+== Use the events
+
+In this example, one security zone called `Security Zone 1` is configured in the WebGUI.
+
+.The Viewer of the WebGUI and the monitoring of Security Desk with one security zone
+image::operation:onvif/vms/genetec/events/events_webgui.png["The Viewer of the WebGUI with Security Zone 1 next to the video of the sensor in Security Desk",800]
+
+[NOTE]
+====
+Genetec Security Center only uses the xref:onvif/events.adoc[events] of the standard ONVIF namespaces: `ObjectsInside` for the intrusion of a zone and `GlobalSceneChange` for the sensor being covered or moved. Tampering of a single security zone has no topic in these namespaces and cannot raise an alarm in Genetec Security Center.
+====
+
+[[configure-alarms]]
+=== Configure the alarms
+
+. If Config Tool is not open, start it and sign in.
+. Go to *Tasks* > *Administration* > *Alarms*.
+. Click *Alarm* to create an alarm for the intrusion and name it. The screenshots use the name `Security Zone 1 - Intruded`.
++
+.The alarm for the intrusion of one zone
+image::operation:onvif/vms/genetec/events/alarms_intrusion.png["Identity of the alarm Security Zone 1 - Intruded in Config Tool",800]
+. Click *Alarm* to create an alarm for the sensor being covered or moved and name it. The screenshots use the name `Security Zones - Tampered`.
++
+.The alarm for the sensor being covered or moved
+image::operation:onvif/vms/genetec/events/alarms_tampering.png["Identity of the alarm Security Zones - Tampered in Config Tool with the recipient Admin and the action Play a sound",800]
+. Assign a recipient to each alarm, for example `Admin`.
+. Select the action of each alarm, for example *Play a sound*, and click *Apply*.
+
+[[configure-events]]
+=== Configure the event handling
+
+[IMPORTANT]
+====
+Genetec Security Center identifies a security zone by its name, which you enter by hand in the event-to-action relationship. Enter it exactly as the WebGUI shows it, including spaces. After you rename a zone, change its name in the relationship as well.
+====
+
+. If Config Tool is not open, start it and sign in.
+. Go to *Tasks* > *Administration* > *Video* and select the sensor.
+. On the *Identity* tab, go to *Relationships* > *Actions* and click the plus sign to create an event-to-action relationship.
+. Select `RuleEngine/FieldDetector/ObjectsInside` and enter `Security Zone 1` as the source of the intrusion. Under *Action*, select *Trigger an alarm*; under *Alarm*, select the intrusion alarm. Click *Save*.
++
+.The event-to-action relationship for the intrusion of one zone
+image::operation:onvif/vms/genetec/events/relationship_intrusion.png["Event-to-action dialog in Config Tool with RuleEngine/FieldDetector/ObjectsInside, Security Zone 1, Trigger an alarm and Security Zone 1 - Intruded",800]
+. Select `VideoSource/GlobalSceneChange/AnalyticsService` as the event for the sensor being covered or moved. Under *Action*, select *Trigger an alarm*; under *Alarm*, select the tampering alarm. Click *Save*.
++
+.The event-to-action relationship for the sensor being covered or moved
+image::operation:onvif/vms/genetec/events/relationship_tampering.png["Event-to-action dialog in Config Tool with VideoSource/GlobalSceneChange/AnalyticsService, Trigger an alarm and Security Zones - Tampered",800]
+
+An intrusion in `Security Zone 1` now raises the intrusion alarm in the alarm monitor of Security Desk, and covering or moving the sensor raises the tampering alarm.
+
+.The intrusion and tampering alarms in the alarm monitor
+image::operation:onvif/vms/genetec/events/alarm_raised.png["Alarm monitoring in Security Desk with the alarms Security Zones - Tampered and Security Zone 1 - Intruded and the video of the sensor",800]

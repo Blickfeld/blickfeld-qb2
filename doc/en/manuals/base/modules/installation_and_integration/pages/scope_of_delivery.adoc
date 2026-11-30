@@ -1,0 +1,59 @@
+= Scope of delivery
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+== What is in the box
+
+* The [.only-security]##QbProtect##[.only-volume]##QbVolume##[.only-qb2]##Qb2##[.only-basic]##QbBasic## in the ordered variant, with protective caps on its ports.
+
+//-
+[.not-security]
+* The WiFi antenna.
+
+//-
+* The xref:ROOT:attachment$qb2_quick_start_manual_and_safety_information.pdf[Quick Start Manual and Safety Information], which includes the compliance information.
+
+The shipping box carries a label with the serial number of the sensor and a QR code that holds the serial number and the initial password. Both are also printed on the label at the bottom of the housing.
+Note them before you mount the sensor, see xref:operation:authentication.adoc#_factory_credentials[Factory credentials].
+
+[[_what_you_order_separately]]
+== What you can order separately from Blickfeld
+
+[cols="1,3",options="header"]
+|===
+| Accessory | Description
+
+| Ethernet cable
+| Lengths of 3 m, 7 m and 10 m. M12 X-coded connector on the sensor side, RJ45 on the other side, Cat. 6a, UV-resistant, halogen-free, with a PUR jacket.
+
+| Pan-tilt mounting bracket
+| Holds the sensor on a wall or a pole and lets you turn and tilt it for the alignment.
+
+| Weather protection roof
+| Add-on for outdoor installations, assembled together with the pan-tilt mounting bracket.
+
+| [.only-security]#Dual sensor mount#
+| Holds two sensors on one pole, one looking forward and one backward along a fence, see xref:mounting.adoc#_dual_sensor_mount[Dual sensor mount].
+|===
+
+Contact sales@blickfeld.com for accessories and mounting solutions.
+
+== Check the delivery
+
+. Check the box for damage from transport before you open it.
+. Check that the parts listed above are in the box.
+. Note the serial number from the box label, to tell the sensors apart on site.
+. Check the housing and the window for damage. Do not operate a sensor that is visibly damaged.
+
+If something is missing or damaged, contact xref:service_and_maintenance:customer_service.adoc[Blickfeld Support] with the serial number from the box label: support@blickfeld.com.
+
+== Handle and store the sensor
+
+* Keep the sensor in its original packaging until you mount it, and store it there in a dry place.
+* Do not drop the sensor. Strong shocks and vibration can permanently damage its optics.
+* Keep the protective caps on every port that has nothing connected.
+* Avoid touching the window with your fingers.
+* If the window carries a protective film, remove it before you put the sensor into operation.
+* For transport, use the original packaging, label the box as fragile and choose a reliable carrier with insurance.
+* Keep the Quick Start Manual with the sensor.

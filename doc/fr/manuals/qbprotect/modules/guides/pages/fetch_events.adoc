@@ -1,0 +1,63 @@
+= Diffuser les événements et les alarmes
+:page-lang: fr
+:page-translation: ai
+:imagesdir: ../assets/images
+
+Le service `Event` de `blickfeld_qb2.percept_processing.services` interroge et diffuse les événements des zones.
+Un événement d'intrusion d'une zone de sécurité contient l'identifiant de la zone, les horodatages du début et de la fin de l'intrusion ainsi que les propriétés des objets intrus.
+
+[.only-traffic]
+Une zone de voie de circulation signale chaque véhicule sous forme d'événement, voir xref:manual-qb2:guides:stream_vehicles.adoc[].
+
+Les exemples utilisent la xref:developer:client_libraries/python.adoc[bibliothèque Python] et se connectent avec une xref:working_principles:authentication.adoc#_application_key[clé d'application]. Remplacez `qb2-xxxxxxxxx` par le nom d'hôte ou l'adresse IP de votre capteur et `application-key-for-qb2-xxxxxxxxx` par le secret de votre clé.
+
+[[_stream_alarms]]
+== Diffuser les alarmes de toutes les zones de sécurité
+
+include::shared:partial$security/api-events-example.adoc[]
+
+Les exemples ci-dessous présentent le service `Event` étape par étape.
+
+[[_stream_events]]
+== Diffuser les événements
+
+Cet exemple affiche chaque événement.
+
+[source,python]
+----
+include::example$events_stream.py[]
+----
+
+Sortie lorsqu'une personne entre dans une zone, les deux premiers événements, un champ par ligne et les longues listes coupées par `...` :
+
+[,console]
+----
+include::example$events_stream.out[]
+----
+
+[[_handle_zone_intrusion_details]]
+== Traiter les détails d'intrusion dans une zone
+
+Cet exemple affiche l'UUID de la zone et la position de chaque objet lorsqu'une intrusion commence :
+
+[source,python]
+----
+include::example$events_intrusion_details.py[]
+----
+
+Sortie :
+
+[,console]
+----
+include::example$events_intrusion_details.out[]
+----
+
+[[_save_events_to_a_file]]
+== Enregistrer les événements dans un fichier
+
+Cet exemple écrit chaque événement sous forme d'une ligne JSON dans le fichier `events.log`, dès son arrivée, jusqu'à ce que vous appuyiez sur kbd:[Ctrl+C].
+
+[source,python]
+----
+include::example$events_to_file.py[]
+----

@@ -111,7 +111,7 @@ message Network {
     // [NOTE]
     // If the password is not set and the SSID did not change, the existing password is used.
     // This mechanism is applied as the password is never returned via the GetConfig API.
-    optional string password = 2 [(.blickfeld.base.validate) = {
+    optional string password = 2 [(.blickfeld.base.secret) = true, (.blickfeld.base.validate) = {
       optional: true
     }];
   }
@@ -157,7 +157,7 @@ message Network {
     // Selected key management
     optional .blickfeld.system.config.Network.Authentication.KeyManagement key_management = 1;
     // Password in plain text corresponding the the account identity or username
-    optional string password = 2;
+    optional string password = 2 [(.blickfeld.base.secret) = true];
     // Selected preferred EAP method
     optional .blickfeld.system.config.Network.Authentication.EapMethod eap_method = 3;
     // The account identity or username
@@ -178,11 +178,11 @@ message Network {
     // The client-key
     //  
     // Client key for the configured client certificate.
-    optional .blickfeld.secure.config.PrivateKey client_key = 8;
+    optional .blickfeld.secure.config.PrivateKey client_key = 8 [(.blickfeld.base.secret) = true];
     // The client-key password
     //  
     // Password to use the configured client key (if encrypted).
-    optional string client_key_password = 9;
+    optional string client_key_password = 9 [(.blickfeld.base.secret) = true];
     // phase2-auth (advanced configuration)
     optional string phase2_auth = 10;
   }
@@ -201,12 +201,12 @@ message Network {
     optional: true
   }];
   // *
-  // (WIP - attention, no fallbacks!) This settings enables automatic "Link-local" network configuration mode. In this scenario,
-  // device itself selects and assigns IP addresses from a particular range. For IPv4: from 169.254.0.0 through 169.254.255.255. The IPv6
-  // link-local prefix is FE80::/10 and is used to create a link-local IPv6 address on an interface.
+  // This settings enables automatic "Link-local" network configuration mode. In this scenario, device itself selects and assigns IP
+  // addresses from a particular range. For IPv4: from 169.254.0.0 through 169.254.255.255, only while no address is obtained via DHCP
+  // or DHCP is disabled. The IPv6 link-local prefix is FE80::/10 and is used to create a link-local IPv6 address on an interface.
   //  
   // The IPv6 link-local address is also assigned whenever a static IPv6 configuration is set, as IPv6 requires it on the interface.
-  optional bool link_local = 4 [default = false];
+  optional bool link_local = 4 [default = true];
   // If the field is set, the device switches from the Ethernet to the WiFi interface.
   optional .blickfeld.system.config.Network.Wireless wireless = 5 [(.blickfeld.base.validate) = {
     optional: true
@@ -220,5 +220,9 @@ message Network {
   // This setting enables DHCPv6 for the IPv6 network configuration separately from the "dhcp" setting, which then only applies to IPv4.
   // If unset, DHCPv6 follows the "dhcp" setting.
   optional bool dhcp6 = 7;
+  // *
+  // This setting controls whether IPv6 addresses and routes are also taken from router advertisements, independently of "dhcp6".
+  // If unset, router advertisements are accepted.
+  optional bool accept_router_advertisements = 8 [default = true];
 }
 

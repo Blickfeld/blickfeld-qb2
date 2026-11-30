@@ -1,0 +1,77 @@
+= Python
+:page-lang: fr
+:page-translation: ai
+
+Le paquet Python `blickfeld_qb2` est disponible précompilé sur https://pypi.org/project/blickfeld-qb2/[PyPI].
+Il renvoie les nuages de points sous forme de tableaux NumPy sans copier les données, suffisamment rapides pour la diffusion et le traitement en direct.
+
+[[_install_the_library]]
+== Installer la bibliothèque
+
+[,console]
+----
+pip install -U blickfeld_qb2
+----
+
+.Importer la bibliothèque
+[source,python]
+----
+import blickfeld_qb2
+----
+
+[[_connecting_to_qb2]]
+== Se connecter au capteur
+
+Le `Channel` ouvre une connexion gRPC chiffrée vers le nom d'hôte ou l'adresse IP du capteur. La `TokenFactory` s'authentifie avec une clé d'application.
+
+.Un canal chiffré et authentifié vers le capteur
+[source,python]
+----
+include::example$connect.py[]
+----
+
+[NOTE]
+====
+Créez d'abord une xref:working_principles:authentication.adoc#_application_key[clé d'application].
+Dans l'exemple, remplacez `application-key-for-qb2-xxxxxxxxx` par son secret, et `qb2-xxxxxxxxx` par le nom d'hôte ou l'adresse IP de votre capteur.
+
+Si la clé d'application n'est pas valide, le premier appel d'API sur le canal échoue avec le https://grpc.github.io/grpc/core/md_doc_statuscodes.html[code d'état gRPC 5, `NOT_FOUND`].
+====
+
+NOTE: Transmettez aussi le `serial_number` du capteur pour vérifier que le canal se connecte bien à ce capteur précis. Sans lui, le canal vérifie seulement qu'il se connecte à un appareil Blickfeld.
+
+[[_send_a_request]]
+== Envoyer une requête
+
+Cet exemple lit la version du micrologiciel avec `get_status()` du service `Firmware` de `blickfeld_qb2.system.services`.
+
+[source,python]
+----
+include::example$firmware_version.py[]
+----
+
+Chaque réponse est un objet contenant des objets imbriqués, tels que définis dans la xref:protocol:index.adoc[référence de l'API]. Un même canal traite un nombre quelconque de requêtes. Sortie, un champ par ligne :
+
+[,console]
+----
+include::example$firmware_version.out[]
+----
+
+La version d'un firmware publié affiche aussi `is_release=True`.
+
+[[_send_requests_asynchronously]]
+== Envoyer des requêtes de manière asynchrone
+
+La variante asynchrone de chaque méthode porte le préfixe `async_` :
+
+[source,python]
+----
+include::example$firmware_version_async.py[]
+----
+
+Sortie, un champ par ligne :
+
+[,console]
+----
+include::example$firmware_version_async.out[]
+----

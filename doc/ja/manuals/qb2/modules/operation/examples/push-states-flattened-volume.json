@@ -1,0 +1,16 @@
+{
+  "states.timestamp": "1794520505777349630",
+  "states.states.95f3e3e5-8994-4dac-b09d-ca50fb3293b7.volume.volume": 178.75827,
+  "states.states.95f3e3e5-8994-4dac-b09d-ca50fb3293b7.volume.coverage": 0.60813266,
+  "states.states.95f3e3e5-8994-4dac-b09d-ca50fb3293b7.generatorName": "Bunker 1",
+  "states.states.95f3e3e5-8994-4dac-b09d-ca50fb3293b7.coverage": 0.0,
+  "states.states.95f3e3e5-8994-4dac-b09d-ca50fb3293b7.coverageObservedArea": 0.0,
+  "states.states.95f3e3e5-8994-4dac-b09d-ca50fb3293b7.coverageZoneArea": 0.0,
+  "states.states.a1e33c96-57fd-42e2-b675-bf5d70359d9a.volume.volume": 150.1266,
+  "states.states.a1e33c96-57fd-42e2-b675-bf5d70359d9a.volume.coverage": 0.6665636,
+  "states.states.a1e33c96-57fd-42e2-b675-bf5d70359d9a.generatorName": "Bunker 2",
+  "states.states.a1e33c96-57fd-42e2-b675-bf5d70359d9a.coverage": 0.0,
+  "states.states.a1e33c96-57fd-42e2-b675-bf5d70359d9a.coverageObservedArea": 0.0,
+  "states.states.a1e33c96-57fd-42e2-b675-bf5d70359d9a.coverageZoneArea": 0.0,
+  "states.injected": false
+}

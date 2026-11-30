@@ -1,0 +1,200 @@
+= Configuración de red
+:page-lang: es
+:page-translation: ai
+
+De fábrica, un dispositivo Qb obtiene su dirección de un servidor DHCP y es accesible con el nombre de host `qb2-ABC123XYZ`, donde `ABC123XYZ` es el número de serie impreso en su etiqueta.
+El dispositivo admite IPv4 e IPv6 y sirve la WebGUI, ONVIF y el flujo RTSP en ambos. En un navegador, ponga una dirección IPv6 entre corchetes, por ejemplo `https://[fd00::42]/`.
+
+La configuración de red se modifica en la WebGUI en *Configuración* > *Configuración de red*, en el panel *Red* de la izquierda. El panel de la derecha es xref:time_synchronization.adoc[*Sincronización horaria*].
+
+WARNING: Un ajuste de red incorrecto puede hacer que el dispositivo deje de ser accesible. Valide cada cambio antes de aplicarlo.
+
+[.not-security]
+.El panel Red
+image::ROOT:webgui/network-setup-panel.png["Panel Red con Nombre del dispositivo, los interruptores Dirección IP automática (DHCP) y Dirección de enlace local activados, Ajustes de IPv4, Ajustes de IPv6 y Red inalámbrica desactivados, y los botones Validar y Validar y aplicar",500]
+
+[.only-security]
+.El panel Red
+image::ROOT:webgui/network-setup-without-wireless.png["Panel Red con Nombre del dispositivo, Dirección IP automática (DHCP), Dirección de enlace local, Ajustes de IPv4, Ajustes de IPv6 y los botones Validar y Validar y aplicar",500]
+
+[[_change_the_network_settings]]
+== Cambiar la configuración de red
+
+. En la barra lateral, haga clic en *Configuración* > *Configuración de red*.
+. Cambie los ajustes en el panel *Red*.
+. Haga clic en *Validar*.
++
+El dispositivo prueba los nuevos ajustes durante un momento.
+Si obtiene una dirección, una barra sobre los botones muestra *Dirección IP recibida:* con la dirección, *Validar* pasa a *Validado* y *Validar y aplicar* pasa a *Aplicar*.
+Si la validación falla, la WebGUI muestra el error y el segundo botón pasa a un *Aplicar de todos modos* rojo.
++
+.Tras una validación correcta
+image::ROOT:webgui/network-setup-validated.png["Parte inferior del panel Red con la barra Dirección IP recibida: 192.168.1.42/16 encima de los botones Validado y Aplicar",500]
+. Haga clic en *Aplicar* para guardar los ajustes.
+
+*Validar y aplicar* realiza ambos pasos con un solo clic: valida los ajustes y solo los aplica si la validación tiene éxito.
+
+Los ajustes aplicados se guardan en el dispositivo y permanecen activos después de un reinicio.
+Si los nuevos ajustes dan al dispositivo otra dirección u otro nombre de host, el navegador pierde la conexión. Vuelva a abrir la WebGUI en la nueva dirección.
+
+Cualquier cambio en el panel descarta el resultado de una validación anterior.
+Los botones permanecen desactivados mientras un campo contenga un valor no válido, por ejemplo una dirección IP con un formato incorrecto.
+
+[NOTE]
+====
+La validación solo puede comprobar una parte de los ajustes.
+Con DHCP comprueba que el dispositivo recibe una dirección IPv4.
+
+[.only-security]
+Una dirección IP estática no puede validarse. Compruébela antes de aplicarla.
+
+[.not-security]
+Una dirección IP estática solo puede validarse junto con una conexión WiFi. A través de Ethernet, compruébela antes de aplicarla.
+====
+
+[[_device_name]]
+== Nombre del dispositivo
+
+*Nombre del dispositivo* es el nombre de host del dispositivo en la red.
+Haga clic en el nombre para editarlo.
+Si el campo está vacío, el dispositivo utiliza `qb2-` seguido de su número de serie.
+
+El nombre puede contener letras, dígitos, puntos, guiones y guiones bajos.
+
+Después de aplicar un nuevo nombre, el dispositivo es accesible con el nuevo nombre, por ejemplo `+https://<new name>.local/+`, si su red lo resuelve.
+El dispositivo comunica su nombre de host al servidor DHCP y lo anuncia mediante mDNS. Que un ordenador pueda resolverlo depende del DNS o mDNS de la red y de su sistema operativo. Si no puede, abra la WebGUI con la dirección IP que ha asignado el servidor DHCP, por ejemplo `https://192.168.1.42/`.
+
+[[_network_modes]]
+== Modos de red
+
+El dispositivo obtiene su dirección de una de tres formas. Cada una tiene su propio interruptor en el panel *Red*.
+
+[cols="1,1,2",options="header"]
+|===
+| Modo | Interruptor | Cuándo utilizarlo
+
+| DHCP
+| *Dirección IP automática (DHCP)*
+| La red tiene un servidor DHCP. Activado de forma predeterminada.
+
+| Dirección estática
+| *Ajustes de IPv4*, *Ajustes de IPv6*
+| La red no tiene servidor DHCP o el dispositivo necesita una dirección fija.
+
+| Dirección de enlace local
+| *Dirección de enlace local*
+| Un ordenador está conectado directamente al dispositivo, sin servidor DHCP. Activado de forma predeterminada.
+|===
+
+[[_dhcp]]
+=== DHCP
+
+*Dirección IP automática (DHCP)* obtiene una dirección IPv4 o IPv6 del servidor DHCP de la red.
+El dispositivo también toma direcciones IPv6 de los anuncios de router de la red.
+
+.Pase el puntero sobre el signo de interrogación para ver qué hace un ajuste
+image::ROOT:webgui/network-setup-dhcp-tooltip.png[Información emergente del ajuste Dirección IP automática (DHCP),500]
+
+[[_static_address]]
+=== Dirección estática
+
+En una red sin servidor DHCP, ajuste una dirección estática en *Ajustes de IPv4* o *Ajustes de IPv6*.
+
+Active *Ajustes de IPv4* o *Ajustes de IPv6* para mostrar sus campos:
+
+[cols="1,2,2",options="header"]
+|===
+| Ajuste | IPv4 | IPv6
+
+| *Dirección IPv4*, *Dirección IPv6*
+| La dirección estática, por ejemplo `192.168.1.42`.
+| La dirección estática incluida la longitud de prefijo, por ejemplo `fd00::42/64`.
+
+| *Máscara de red*
+| La longitud de prefijo de la subred, un número de `0` a `32`. Para la máscara de subred `255.255.255.0`, introduzca `24`.
+| Forma parte de la dirección.
+
+| *Puerta de enlace*
+| La dirección del router, por ejemplo `192.168.1.1`.
+| La dirección del router.
+
+| *Servidor DNS*
+| La dirección de un servidor DNS.
+| La dirección de un servidor DNS.
+|===
+
+.Ajustes de IPv4 activados
+image::ROOT:webgui/network-setup-ipv4.png["Ajustes de IPv4 activados con Dirección IPv4 192.168.1.42, Máscara de red 24, Puerta de enlace 192.168.1.1 y Servidor DNS 192.168.1.1",500]
+
+Al desactivar *Ajustes de IPv4* o *Ajustes de IPv6* se borran sus campos.
+
+DHCP y una dirección estática pueden estar activados al mismo tiempo. En ese caso, el dispositivo utiliza la dirección estática si no obtiene ninguna dirección del servidor DHCP.
+
+La WebGUI ajusta una dirección y un servidor DNS por versión de IP y no tiene campos para la autenticación de red 802.1X. La API acepta listas de direcciones y servidores DNS, ajusta 802.1X en el campo `authentication` de xref:protocol:blickfeld/system/config/network.adoc[], activa o desactiva DHCPv6 por separado del DHCP de IPv4 (`dhcp6`) e impide que el dispositivo tome direcciones de los anuncios de router (`accept_router_advertisements`); consulte la xref:guides:system_network_configuration.adoc[guía de red].
+Aplicar el panel *Red* sustituye toda la configuración de red: los ajustes para los que no tiene campo vuelven a sus valores predeterminados.
+
+[[_link_local_address]]
+=== Dirección de enlace local
+
+*Dirección de enlace local* permite que el dispositivo elija por sí mismo una dirección del rango reservado de enlace local: `169.254.0.0/16` para IPv4 y `fe80::/10` para IPv6.
+El dispositivo solo utiliza su dirección IPv4 de enlace local mientras no recibe ninguna dirección de un servidor DHCP o DHCP está desactivado.
+
+Una dirección IPv6 estática siempre lleva consigo una dirección IPv6 de enlace local, aunque *Dirección de enlace local* esté desactivada.
+
+[[_wireless]]
+[.not-security]
+== Conexión inalámbrica
+
+El sensor puede conectarse a una red WiFi con la antena suministrada con él, consulte xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_ports_of_the_sensor[Puertos del sensor].
+
+Cuando el dispositivo utiliza WiFi, la configuración de red solo se aplica a la conexión WiFi. La interfaz Ethernet conserva entonces solo la dirección IP de respaldo, y el cable Ethernet sirve principalmente para alimentar el dispositivo.
+
+El chip WiFi está desactivado de forma predeterminada.
+Para conectarse a través de WiFi:
+
+. Active *Red inalámbrica*.
+. Si el panel muestra *Para habilitar la conectividad inalámbrica, deben activarse el chip y el controlador inalámbricos.*, haga clic en *Activar y reiniciar*.
++
+.Red inalámbrica activada mientras el chip WiFi está desactivado
+image::ROOT:webgui/network-setup-wireless-enable.png["Red inalámbrica activada, con Para habilitar la conectividad inalámbrica, deben activarse el chip y el controlador inalámbricos. y debajo el botón Activar y reiniciar",500]
++
+El dispositivo se reinicia. La WebGUI muestra *Aplicando los cambios y reiniciando el dispositivo* y se recarga en cuanto el dispositivo vuelve a estar disponible, lo que puede tardar unos minutos.
+. De vuelta en *Configuración* > *Configuración de red*, vuelva a activar *Red inalámbrica* si está desactivada.
+. Introduzca el *SSID* de su red WiFi y su *Contraseña*. El botón image:ROOT:icons/password-eye.svg[Ojo,16] muestra la contraseña.
+. Haga clic en *Validar*. Aplique los ajustes solo cuando el dispositivo haya recibido una dirección IP; de lo contrario, perderá la conexión.
+. Haga clic en *Aplicar*.
+
+Para volver a desactivar el chip WiFi, desactive *Red inalámbrica*, aplique los ajustes y haga clic en *Desactivar y reiniciar* junto a *El chip y el controlador inalámbricos están activados, pero no hay ninguna configuración inalámbrica activa.*
+
+[[_fall_back_ip_address]]
+== Dirección IP de respaldo
+
+Todos los dispositivos Qb responden también en `192.168.26.26` en la subred `255.255.255.0` (`/24`) de su interfaz Ethernet, independientemente de sus demás ajustes.
+Utilícela para corregir los ajustes cuando no se pueda acceder al dispositivo de otra forma.
+No la utilice durante el funcionamiento: todos los dispositivos tienen la misma dirección de respaldo, por lo que varios dispositivos en una misma red entran en conflicto.
+
+. Conecte su ordenador directamente al puerto Ethernet del dispositivo o al mismo switch.
+. Asigne a su ordenador la dirección estática `192.168.26.25` con la máscara de subred `255.255.255.0`.
+. En su navegador, abra `https://192.168.26.26/` e inicie sesión.
+. Corrija los ajustes en *Configuración* > *Configuración de red*.
+
+[[_troubleshooting]]
+== Solución de problemas
+
+*Validar* falla aunque los ajustes son correctos::
+Con DHCP, el servidor DHCP tiene que asignar una dirección; compruébelo. Si está seguro de los ajustes, *Aplicar de todos modos* los guarda sin una validación correcta.
+
+*Sistema* en *Sistema* > *Diagnóstico* advierte *Network connectivity might be limited.*::
+El enlace funciona por debajo de 1 Gbit/s, o el dispositivo no ha aplicado sus ajustes de red en 60 s, normalmente porque DHCP está activado y ningún servidor DHCP responde. Compruebe el cable, el puerto del switch y el servidor DHCP, o desactive DHCP y configure una dirección estática. El informe de diagnóstico indica la causa.
+
+[.not-security]
+*Validar* falla con WiFi::
+El punto de acceso tiene que aceptar las credenciales. Una validación fallida no indica si las credenciales son incorrectas o si el servidor DHCP no ha respondido. Compruebe el punto de acceso y el servidor DHCP.
+
+[.not-security]
+El campo *Contraseña* de la red WiFi está vacío al abrir la vista::
+El dispositivo nunca devuelve a la WebGUI una contraseña WiFi almacenada. Si deja el campo vacío y mantiene el *SSID*, el dispositivo conserva la contraseña almacenada.
+
+[.not-security]
+No se encuentra mi red WiFi::
+La banda de 5 GHz está desactivada en el sensor. Conéctelo a una red de 2,4 GHz.

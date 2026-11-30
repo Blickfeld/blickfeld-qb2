@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+import "blickfeld/base/data/health.proto";
+import "blickfeld/base/options.proto";
+package blickfeld.hemispherical.data;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_AUTHORIZED
+};
+
+// Health of the hemispherical capture
+message Health {
+  // Status flags, each naming a phase of normal operation in which the module is BUSY
+  message StatusFlags {
+    // The stage is searched, the laser warms up or the first hemispherical point cloud is captured. Causes
+    // STATE_BUSY.
+    bool starting = 1;
+    // The firmware of the rotation stage is updated to the version shipped with this firmware. Causes STATE_BUSY.
+    bool updating_stage_firmware = 2;
+  }
+  // Error flags, each naming one condition that makes the module not OK
+  message ErrorFlags {
+    // The rotation stage answers neither mDNS nor requests. Causes STATE_FAILED while it is searched again. Check
+    // its power supply and its ethernet cable.
+    bool stage_unreachable = 1;
+    // The motor driver of the rotation stage reports an alarm. Causes STATE_FAILED, the motor is released.
+    bool stage_alarm = 2;
+    // Homing of the rotation stage failed. Causes STATE_FAILED, the motor is released.
+    bool stage_homing_failed = 3;
+    // Frames could not be fetched from core processing. Causes STATE_FAILED. Check the health of core processing.
+    bool point_cloud_fetch_failed = 4;
+    // A request to the hardware service failed: starting the QbVolume or reading the health of its laser. Causes
+    // STATE_FAILED. Check the health of the laser and of the hardware service.
+    bool hardware_request_failed = 5;
+  }
+  // Rotation stage
+  message Stage {
+    // Serial number of the stage
+    string serial_number = 1;
+    // Firmware version of the stage
+    string firmware_version = 2;
+    // IPv4 address of the stage
+    string address = 3;
+    // State of the stage. Not set while no capture is requested.
+    .blickfeld.base.data.Health.State state = 4;
+    // Position currently captured, counted from 1
+    uint32 position = 5;
+    // Number of positions of a capture
+    uint32 position_count = 6;
+    // Duration of the last complete capture
+    float last_capture_duration = 7 [(.blickfeld.base.unit) = "s"];
+  }
+  // High-level state of the module
+  .blickfeld.base.data.Health.State state = 1;
+  // Reason for the state. Only set if the state is not STATE_OK.
+  string state_reason = 2;
+  // Rotation stage
+  .blickfeld.hemispherical.data.Health.Stage stage = 3;
+  // Error flags which name the conditions behind the state
+  .blickfeld.hemispherical.data.Health.ErrorFlags error_flags = 4;
+  // Status flags which name the phase behind a BUSY state
+  .blickfeld.hemispherical.data.Health.StatusFlags status_flags = 5;
+}
+

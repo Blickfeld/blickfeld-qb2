@@ -1,0 +1,61 @@
+version: '2.4'
+codename: LENA
+date: '2024-11-18'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.4
+intro: The alarm history records alarms on the sensor so that you can replay them in the WebGUI.
+highlights:
+- title: On-device alarm history
+  text: ''
+  image: https://github.com/user-attachments/assets/68340577-8922-47f7-b3fa-74aa27622c0c
+  application: security
+  summary: The sensor records zone states and object streams, and you replay them in the WebGUI viewer to inspect an alarm.
+  see:
+  - security:event-history.adoc
+  - protocol:blickfeld/percept_processing/services/history.adoc
+- title: ONVIF health service
+  text: ''
+  image:
+  application: security
+  summary: A health service for the ONVIF interface reports the number of active VMS clients, the subscription topics they are served and how many events were raised.
+  see:
+  - operation:onvif/index.adoc
+  - operation:onvif/events.adoc
+- title: Cone-shaped volume zones
+  text: ''
+  image:
+  application: volume
+  summary: A cone-shaped volume zone can have a cylinder height, so that it measures bunkers with a cylindrical bottom and a cone-shaped top.
+  see:
+  - setup:zones.adoc#_set_a_volume_zone
+- title: Operating system upgrade
+  text: ''
+  image:
+  application: platform
+  summary: The operating system is upgraded, which improves performance and security.
+  see: []
+breaking: []
+fixes:
+- The sensor reconnects to the Blickfeld Services more reliably (2.4.9).
+- text: The visualization API can rotate the RTSP video stream clockwise (2.4.10).
+  application: security
+- The memory footprint is stable (2.4.11).
+- text: The video and RTSP stream no longer fails permanently (2.4.11).
+  application: security
+- text: Processing no longer fails during a motion replay (2.4.11).
+  application: security
+- text: A memory leak in the processing pipeline and in user flows is fixed (2.4.12).
+  qbbasic: false
+gallery:
+- caption: Quick inspect alarms
+  image: https://github.com/user-attachments/assets/68340577-8922-47f7-b3fa-74aa27622c0c
+- caption: Motion replay of alarm
+  image: https://github.com/user-attachments/assets/7315a97f-206e-4a4c-b5f2-c92d8d92f9dc
+sections:
+- title: Patch Release v2.4.9
+  text: '* Bugfix: Improve reconnection behavior to Blickfeld Services'
+- title: Patch Release v2.4.10
+  text: '* Video: Add visualization API which allows clockwise rotations of the RTSP stream'
+- title: Patch Release v2.4.11
+  text: "* Stabilize memory footprint\n* Bugfix: Fix permanent failure of video / RTSP stream\n* Bugfix: Fix processing failure during motion replay"
+- title: Patch Release v2.4.12
+  text: '* Bugfix: Fix memory leak issue of the processing pipeline and user flows'

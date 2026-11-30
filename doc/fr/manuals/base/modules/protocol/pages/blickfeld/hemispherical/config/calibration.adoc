@@ -1,0 +1,18 @@
+[#_blickfeld_hemispherical_config_Calibration]
+= Calibration
+
+Mount rotation of the QbVolume on the rotation stage, calibrated in the field. An axis which is not set takes the 
+design rotation of the mount, x 45 deg and y 90 deg.
+
+.Available fields in blickfeld.hemispherical.config.Calibration
+|===
+| Field | Type | Default | Unit
+
+.2+| *mount_rotation_x* | optional float| - | deg 
+3+| Rotation of the QbVolume about the x axis of the stage.
+
+.2+| *mount_rotation_y* | optional float| - | deg 
+3+| Rotation of the QbVolume about the y axis of the stage.
+
+|===
+

@@ -1,0 +1,89 @@
+= HxGN dC3
+:page-lang: ja
+:page-translation: ai
+
+ONVIFを介してセンサーをHexagon HxGN dC3に追加し、センサーが動かされたときにHxGN dC3 Video Clientでアラームを作動させます。
+センサーのxref:onvif/quick_setup.adoc[ONVIFセットアップ]で得たユーザー名とパスワードが必要です。
+
+[NOTE]
+====
+この手順は次の環境でテストされています。
+
+* HxGN dC3 Server 9.0.1.216
+* HxGN dC3 Video Client 9.0
+====
+
+[[add-device]]
+== センサーを追加する
+
+[IMPORTANT]
+====
+HxGN dC3は、センサーの追加時にセキュリティゾーンのイベントトピックを読み込みます。先にWebGUIですべてのセキュリティゾーンを作成してください。後からゾーンを追加した場合は、センサーを再度追加するか、**Configuration Mode** > *Encoder/camera* > *General* で *Query Device* をクリックしてください。
+====
+
+. HxGN dC3 Video Clientを起動し、アクティブなHxGN dC3 Serverに接続します。
+. *Configuration Mode* タブで *Create camera* をクリックし、デバイスに `QbProtect` などの名前を付けます。
+. *Manufacturer* を *Onvif* に、**Type** を *ONVIF Smart Driver* に設定します。
+. *Use authorization* をオンにします。ホストフィールドにセンサーのホスト名またはIPアドレスを入力し、ONVIFのユーザー名とパスワードを入力します。
++
+.カメラの作成
+image::operation:onvif/vms/hexagon/add/add.png["名前QbProtect、メーカーOnvif、タイプONVIF Smart Driver、センサーの認証情報とホストを入力したCreate cameraダイアログ",800]
+. *Validate settings before device creation* をオフにし、**OK** をクリックしてから *Apply* をクリックします。
+. *Encoder/camera* > *General* でデバイス情報を確認します。デバイスは *Cameras* にも表示されます。
++
+.センサーのデバイス情報
+image::operation:onvif/vms/hexagon/add/add_general.png["一般的なデバイス情報とQuery DeviceボタンがあるQbProtectのカメラ設定",800]
+. *Surveillance Mode* タブにポイントクラウドの映像が表示されます。
++
+.HxGN dC3でのセンサーの映像
+image::operation:onvif/vms/hexagon/add/add_result.png["センサーのライブ映像を表示しているHxGN dC3 Video ClientのSurveillance Mode",800]
+
+[[_use_the_events]]
+== イベントを使用する
+
+この例では、センサーのxref:onvif/events.adoc[イベント] `TamperingMoved` がアラームを作動させます。
+
+[[configure-events]]
+=== イベント処理を設定する
+
+. HxGN dC3 Video Clientが開いていない場合は、起動してアクティブなHxGN dC3 Serverに接続します。
+. *Configuration Mode* タブで、右側のペインの *Cameras* をクリックし、センサーをクリックします。
++
+.カメラのONVIFイベント
+image::operation:onvif/vms/hexagon/events/event_configure.png["イベントTamperingMovedEventがONVIFイベントTamperingMovedに割り当てられたQbProtectのカメラのモーション検知",800]
+. 左側のペインで *Camera side functions* > *Motion detection* に移動します。
+. *ONVIF events* 列で `TamperingMoved` を選択し、イベントに名前を付けます（例：``TamperingMovedEvent``）。**Apply** と *Save* をクリックします。
+. *Configuration Mode* タブで、**Company** ペインの *Cameras* を選択し、カメラ `QbProtect` をクリックします。**General** > *Encoder/camera* > *General* に移動し、**Query Device** をクリックします。
+
+[[configure-alarms]]
+=== アラームのルールチェーンを設定する
+
+. *Configuration Mode* タブで *Create Alarm* をクリックし、アラームに名前を付けて（例：``TamperingMovedAlarm``）、**OK** をクリックします。
+. アラーム設定の *General* で *Activated* をオンにし、**Validity** とアラームの色を選択します。
++
+.アラームの一般設定
+image::operation:onvif/vms/hexagon/events/alarm_general.png["Activatedがオン、名前、有効期間Always、色が設定されたアラーム設定",800]
+. *Start* > *Events that trigger the alarm* に移動し、**Edit** をクリックします。**Company** > `QbProtect` で `TamperingMovedEvent` をオンにします。
++
+.アラームの開始
+image::operation:onvif/vms/hexagon/events/alarm_start.png["HxGN dC3 Video ClientのアラームTamperingMovedAlarmの設定",800]
+. *End* に移動します。アラームを終了する条件を追加し（この例では空のまま）、**Maximum server alarm duration** を設定します（この例では2秒）。
++
+.アラームの終了
+image::operation:onvif/vms/hexagon/events/alarm_end.png["最大サーバーアラーム継続時間が2秒のアラームの終了設定",800]
+. *Visualization* に移動し、**Alarm camera** と *Alarm view* をオンにします。
++
+.アラームの表示
+image::operation:onvif/vms/hexagon/events/alarm_visualization.png["QbProtectに対してAlarm cameraとAlarm viewがオンになったアラームの表示設定",800]
+. *Persons involved* に移動し、アラームを適用するユーザーの *Profiles* をオンにします（この例では ``administrator``）。
++
+.アラームのプロファイル
+image::operation:onvif/vms/hexagon/events/alarm_persons.png["administratorのプロファイルがオンになったアラームのPersons involved設定",800]
+. *Server* に移動します。**Actions at start of alarm** と *Actions at end of alarm* を追加し（この例ではそれぞれ `AlarmWatchDog` となし）、**Pre-alarm duration for camera recordings** を設定します（この例では0秒）。**Apply** と *Save* をクリックします。
++
+.アラームのアクション
+image::operation:onvif/vms/hexagon/events/alarm_server.png["アラーム開始時のアクションとしてAlarmWatchDogが設定されたアラームのServer設定",800]
+. *Surveillance Mode* タブに移動します。センサーが動かされると、イベント `TamperingMoved` がHxGN dC3 Video Clientでアラームを作動させます。
++
+.センサーを動かすとHxGN dC3 Video Clientでアラームが作動する
+image::operation:onvif/vms/hexagon/events/alarm_result.png["センサーの映像と、アラームリストのアラームTamperingMovedAlarmを表示しているSurveillance Mode",800]

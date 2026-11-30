@@ -5,7 +5,7 @@ import "blickfeld/diagnostics/config/self_test.proto";
 package blickfeld.diagnostics.data;
 
 option (.blickfeld.base.access_control_file) = {
-  level: LEVEL_ADMIN
+  level: LEVEL_AUTHORIZED
 };
 
 // Report which contains the results of the selected self tests.

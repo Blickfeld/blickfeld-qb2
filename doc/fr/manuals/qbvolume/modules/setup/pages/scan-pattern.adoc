@@ -1,0 +1,245 @@
+= Choisir un motif de balayage
+:page-lang: fr
+:page-translation: ai
+
+Le motif de balayage définit le champ de vision, la fréquence d'images, l'énergie de chaque impulsion laser et l'endroit où les lignes de balayage sont les plus denses.
+Plus il y a d'images par seconde, moins il y a de lignes de balayage par image : une faible fréquence d'images donne un nuage de points dense, une fréquence élevée un nuage grossier.
+
+Le capteur enregistre un nombre quelconque de motifs de balayage nommés dans *Configuration* > *Motif de balayage* et en exécute un, le motif de balayage actif.
+
+[IMPORTANT.not-basic.not-volume]
+====
+Changer le motif de balayage actif modifie chaque rayon laser émis par le capteur, de sorte que l'arrière-plan ne correspond plus.
+Maintenez la scène vide après un changement et consultez xref:background.adoc[].
+====
+
+[[_which_pattern_to_choose]]
+== Choisir selon l'application
+
+[.not-basic.not-security]
+Les motifs ci-dessous sont des recommandations, pas des préréglages de la WebGUI. Créez celui de votre application comme décrit sous <<_create_a_custom_pattern>>.
+
+[.only-security]
+[[_security_choose_by_use_case]]
+=== Sécurité : choisir selon le cas d'usage
+
+Le motif dont chaque cas d'usage a besoin, d'une clôture à un espace intérieur, et la manière de monter le capteur pour celui-ci sont décrits dans xref:manual-qbprotect:security:plan-site.adoc#_choose_the_scan_pattern[Planifier une installation de sécurité].
+
+[.only-volume]
+[[_volume_the_standard_high_density_pattern]]
+=== Volume : le motif standard haute densité
+
+Un volume est mesuré à des intervalles allant de quelques secondes à quelques heures ; une faible fréquence d'images est donc acceptable.
+
+* *Uniforme*, champ de vision complet, *Fovéation* désactivée.
+* Une faible *Fréquence d'images cible*.
+* L'*Énergie laser* dont l'application a besoin : la distance jusqu'au matériau et sa couleur plus ou moins sombre en décident, voir <<_fine_tune>>.
+
+[.only-traffic]
+[[_traffic_high_frame_rate_with_a_dense_band_along_the_road]]
+=== Trafic : fréquence d'images élevée avec une bande dense le long de la route
+
+La vitesse est mesurée à partir du déplacement entre les images ; le trafic nécessite donc de nombreuses images par seconde. Une bande dense le long de la route maintient suffisamment de points sur les véhicules éloignés.
+
+* *Uniforme* avec une *Fréquence d'images cible* élevée.
+* *Fovéation* activée. La bande dense est la ligne centrale de faible élévation du motif. En montage vertical au-dessus ou à côté de la voie, alignez-la sur le centre de la voie ; en montage horizontal au-dessus de deux voies, inclinez le capteur vers le bas afin qu'elle traverse la route. Voir xref:manual-qb2:traffic:plan-site.adoc#_choose_the_mounting[Choisir le montage].
+* *Mode d'image* *Montée*, qui déforme les véhicules rapides de manière plus homogène.
+
+[.only-traffic]
+.Trois manières de monter le capteur pour le trafic
+image::shared:explainers/traffic-mounting.svg["Dessin animé des trois montages : vertical au-dessus de la voie, vertical sur le côté, horizontal au-dessus de deux voies avec une inclinaison vers le bas",720]
+
+[.only-qb2]
+[[_people_counting_the_full_field_of_view]]
+=== Comptage de personnes : l'ensemble du champ de vision
+
+Le comptage de personnes nécessite que l'ensemble du passage soit couvert de manière homogène.
+
+* *Uniforme*, champ de vision complet, *Fovéation* désactivée.
+* En intérieur et à courte portée, *Énergie laser* *Faible*.
+
+Montez le capteur au-dessus du passage, voir xref:manual-qb2:people:plan-site.adoc[Planifier le comptage de personnes].
+
+[.only-basic]
+[[_your_own_software_the_pattern_it_needs]]
+=== Votre propre logiciel : le motif dont il a besoin
+
+Le QbBasic n'exécute aucune perception propre ; le motif dépend donc de ce que votre logiciel fait du nuage de points. Partez du cas le plus proche du vôtre, créez le motif comme indiqué sous <<_create_a_custom_pattern>> et ajustez-le finement comme indiqué ci-dessous.
+
+[.only-basic]
+[cols="1,2",options="header"]
+|===
+| Votre logiciel a besoin de | Motif
+
+| L'ensemble de la scène, de manière homogène, par exemple pour cartographier ou mesurer une pièce ou une cour
+| *Uniforme*, champ de vision complet, *Fovéation* désactivée. Une faible *Fréquence d'images cible* pour un nuage de points dense.
+
+| Une région plus petite en détail, par exemple un convoyeur ou une porte
+| *Uniforme* avec un champ de vision *Vertical* plus petit : les mêmes lignes de balayage sont alors plus rapprochées.
+
+| Une longue portée dans une direction, par exemple le long d'une route ou d'une voie ferrée
+| *Uniforme* avec *Fovéation* activée : une bande dense au centre du champ de vision porte plus loin.
+
+| Des objets en mouvement, par exemple pour suivre des véhicules ou des personnes
+| Une *Fréquence d'images cible* plus élevée et le *Mode d'image* *Montée*, qui déforme les objets rapides de manière plus homogène. Le prix à payer est un nombre réduit de lignes de balayage par image.
+|===
+
+[.only-basic]
+Votre logiciel récupère le nuage de points par les xref:developer:client_libraries/index.adoc[bibliothèques clientes] ; xref:guides:core_processing_point_cloud.adoc[] montre comment, et xref:guides:system_scan_pattern.adoc[] définit le motif de balayage depuis votre logiciel.
+
+[[_fine_tune]]
+== Ajuster finement
+
+Adaptez le motif à la taille de l'espace sur votre site à l'aide de l'énergie laser et de la fréquence d'images cible.
+
+[cols="1,4",options="header"]
+|===
+| Paramètre | Effet
+
+| Énergie laser
+a| L'énergie de chaque impulsion laser, le mode d'impulsion dans l'API (voir xref:protocol:blickfeld/eye_safety/data/pulse_mode.adoc[]).
+
+* *Faible* : le nuage de points le plus dense, suffisant pour les courtes distances.
+* *Moyenne* : un compromis entre portée et densité de points.
+* *Élevée* : la plus longue portée et la meilleure détection des cibles sombres. L'espacement horizontal entre les points augmente avec l'énergie laser.
+
+| Fréquence d'images cible
+| Images par seconde. Moins d'images donnent un nuage de points plus dense ; davantage d'images suivent mieux les objets rapides. La densité dépend aussi de l'énergie laser : avec *Faible*, une fréquence d'images plus élevée donne encore un nuage de points dense ; avec *Élevée*, la fréquence d'images doit être plus basse pour atteindre la même densité.
+|===
+
+Pour un petit espace à courtes distances, *Faible* et la fréquence d'images telle quelle suffisent. Pour un grand espace avec des objets éloignés, augmentez l'énergie laser et abaissez la fréquence d'images.
+
+Vérifiez le résultat dans le xref:introduction:viewer.adoc[Visualiseur] : un objet à l'extrémité éloignée de l'espace doit encore renvoyer suffisamment de points [.not-volume.not-basic]##pour être suivi comme un seul objet##[.only-volume]##pour que la carte de volume nécessite peu de complétion##[.only-basic]##pour votre logiciel##.
+
+[[_find_the_active_pattern]]
+== Trouver le motif actif
+
+. Dans la barre latérale, cliquez sur *Configuration* > *Motif de balayage*.
+. La carte sous *Motif de balayage actif* indique le nom du motif que le capteur exécute, son *Champ de vision* et sa *Fréquence d'images*.
++
+*Aucun motif actif* signifie que le capteur exécute un motif qui ne fait pas partie des motifs enregistrés. Son champ de vision et sa fréquence d'images sont tout de même affichés.
+. Sous *Motifs de balayage disponibles*, retrouvez chaque motif enregistré avec son *Champ de vision*, sa *Fréquence d'images* et ses *Lignes de balayage*. Le motif actif est encadré.
+. Cliquez sur un motif pour charger ses paramètres dans le formulaire à droite.
+
+.Le motif actif et les motifs enregistrés
+image::ROOT:webgui/scan-pattern-list.png["Carte Motif de balayage actif Dashboard avec Champ de vision 90° x 50° et Fréquence d'images 4.05 Hz, au-dessus de la liste Motifs de balayage disponibles avec champ de recherche, bouton plus, Dashboard encadré comme motif actif et Indoor, chacun avec son bouton de copie",540]
+
+[[_create_a_custom_pattern]]
+== Créer un motif personnalisé
+
+. Effectuez l'une des opérations suivantes :
+* Pour partir de zéro, cliquez sur image:ROOT:icons/plus.svg[Plus,16] à côté de *Motifs de balayage disponibles*. Le formulaire affiche des valeurs par défaut et un nom vide.
+* Pour partir d'un motif existant, cliquez sur image:ROOT:icons/copy.svg[Copier,16] sur son entrée dans la liste. Le formulaire affiche une copie nommée `Copie de <name>`.
+. Cliquez sur le champ du nom en haut du formulaire et saisissez un nom.
++
+*Un motif de balayage portant le même nom existe déjà* apparaît sous le champ si le nom est déjà pris. Choisissez-en un autre ; un motif ne peut pas être enregistré sous un nom déjà utilisé.
+. Choisissez les paramètres, voir ci-dessous.
+. Cliquez sur *Enregistrer sous* pour enregistrer le motif, ou sur *Enregistrer et appliquer* pour l'enregistrer et en faire immédiatement le motif actif.
+
+[[_choose_the_settings]]
+== Choisir les paramètres
+
+Le formulaire propose deux manières de décrire un motif, sélectionnées avec *Type de motif* :
+
+[cols="1,4",options="header"]
+|===
+| Type | Effet
+
+| [[help-scan-pattern-uniform]]*Uniforme*
+| Le capteur calcule le nuage de points le plus homogène qu'il peut produire à partir du champ de vision vertical, de la fréquence d'images cible et de l'énergie laser. Utilisez ce type, sauf si vous devez définir vous-même le nombre de lignes de balayage.
+
+| [[help-scan-pattern-classic]]*Classique*
+a| Vous définissez directement le nombre de lignes de balayage et l'espacement horizontal. La fréquence d'images en découle.
+
+WARNING: *Classique* est obsolète. Il est destiné aux utilisateurs avancés qui doivent définir eux-mêmes les lignes de balayage ; utilisez sinon *Uniforme*.
+|===
+
+.Paramètres d'un motif Uniforme avec Paramètres avancés activé
+image::ROOT:webgui/scan-pattern-settings.png["Formulaire de motif de balayage avec le nom Test pattern, le bouton de suppression grisé, Type de motif Uniforme, Fréquence d'images cible 2 Hz sur un curseur de 0.8 à 7.8 Hz, Énergie laser Moyenne, Paramètres avancés avec Champ de vision 90° par 50°, Mode d'image Montée et Fovéation, et les boutons Enregistrer sous et Enregistrer et appliquer",420]
+
+[[_uniform]]
+=== Uniforme
+
+[cols="1,4",options="header"]
+|===
+| Paramètre | Effet
+
+| [[help-scan-pattern-target-frame-rate]]*Fréquence d'images cible*
+| Images par seconde, en Hz. Le capteur indique la plage possible avec les autres paramètres, et le curseur s'y adapte chaque fois que vous modifiez l'énergie laser, le champ de vision vertical, le mode d'image ou la fovéation. La fréquence d'images cible sert également à synchroniser les nuages de points de plusieurs capteurs dans un essaim.
+
+| [[help-scan-pattern-laser-energy]]*Énergie laser*
+| Énergie de chaque impulsion laser : *Faible*, *Moyenne* ou *Élevée*, voir <<_fine_tune>>.
+|===
+
+[[_classic]]
+=== Classique
+
+Sous *Résolution* :
+
+[cols="1,4",options="header"]
+|===
+| Paramètre | Effet
+
+| [[help-scan-pattern-scanlines-up]]*Lignes de balayage en montée*
+| Lignes de balayage mesurées pendant la montée du miroir vertical. Davantage de lignes de balayage donnent un nuage de points plus dense verticalement.
+
+| [[help-scan-pattern-scanlines-down]]*Lignes de balayage en descente*
+| Lignes de balayage mesurées pendant la descente du miroir. Affiché uniquement avec le mode d'image *Montée et descente*.
+
+| [[help-scan-pattern-horizontal-spacing]]*Espacement horizontal*
+| Angle entre deux points d'une ligne de balayage : *0.25 °*, *0.5 °* ou *0.75 °*. Une valeur plus faible donne un nuage de points plus dense.
+|===
+
+[[_advanced_settings]]
+=== Paramètres avancés
+
+Activez *Paramètres avancés* pour accéder aux champs suivants. Le désactiver à nouveau ne fait que les masquer ; leurs valeurs sont toujours enregistrées avec le motif.
+
+[cols="1,4",options="header"]
+|===
+| Paramètre | Effet
+
+| [[help-scan-pattern-field-of-view]]*Champ de vision*
+| *Horizontal* (de 60° à 90°) et *Vertical* (jusqu'à 50°). Le champ de vision vertical est celui du centre de l'image. Il se réduit légèrement vers les bords gauche et droit, car le motif de balayage a une forme d'œil.
+
+| [[help-scan-pattern-frame-mode]]*Mode d'image*
+| La manière dont une image est composée. *Montée* : le laser ne tire que pendant la montée du miroir, de sorte que les objets rapides sont déformés de manière plus homogène ; le passage au type *Uniforme* sélectionne ce mode. *Montée et descente* : le laser tire dans les deux phases et une image les combine ; recommandé uniquement pour les fréquences d'images élevées ou les scènes sans objets rapides.
+
+| [[help-scan-pattern-foveation]]*Fovéation*
+| Uniquement pour les motifs Uniforme. Lorsque cette option est activée, le nuage de points comporte une bande horizontale plus dense. *Fraction fovéale* est la part du champ de vision vertical qui est plus dense, par exemple `0.2` pour 20 %. *Facteur de densité fovéale* indique à quel point la bande est plus dense que le reste ; `2` double la densité.
+|===
+
+[[_save_and_apply]]
+== Enregistrer et appliquer
+
+Les boutons en bas du formulaire agissent sur le motif du formulaire :
+
+[cols="1,4",options="header"]
+|===
+| Bouton | Effet
+
+| *Enregistrer*
+| Enregistre les modifications sur le capteur sans les activer. Affiche *Enregistrer sous* pour un motif qui n'est pas encore enregistré. Il est grisé tant que vous n'avez rien modifié.
+
+| *Appliquer*
+| Fait du motif sélectionné le motif de balayage actif. Lorsque le formulaire contient des modifications non enregistrées, le bouton indique *Enregistrer et appliquer* et les enregistre d'abord.
+|===
+
+Si vous renommez un motif enregistré et l'enregistrez, le motif est enregistré sous le nouveau nom et l'ancienne entrée est supprimée.
+
+Pour supprimer un motif enregistré, sélectionnez-le et cliquez sur le bouton rouge image:ROOT:icons/delete.svg[Corbeille,16] à côté du champ du nom.
+
+WARNING: Le motif est supprimé immédiatement, sans confirmation.
+
+Quitter la vue alors que le formulaire contient des modifications non enregistrées déclenche d'abord une question : cliquez sur *OK* pour les abandonner, ou sur *Annuler* pour rester.
+
+Pour savoir comment les miroirs constituent une image, voir xref:working_principles:scan_pattern.adoc[].
+
+[[_troubleshooting]]
+== Dépannage
+
+Le formulaire est grisé et ne réagit pas::
+Le motif est protégé. Le survol du formulaire affiche *Ce formulaire n'est pas modifiable ; vous pouvez en créer une copie modifiable*. Cliquez sur image:ROOT:icons/copy.svg[Copier,16] sur son entrée et modifiez la copie.
+
+*Enregistrer* reste grisé::
+Rien n'a changé, le nom est déjà utilisé, ou une valeur est hors plage. Dans ce dernier cas, le survol du bouton affiche *Veuillez corriger les saisies non valides du formulaire* ; vérifiez les champs marqués en rouge.

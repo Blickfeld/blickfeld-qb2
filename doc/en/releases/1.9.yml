@@ -1,0 +1,56 @@
+version: '1.9'
+codename: LORENA
+date: '2023-10-17'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.9
+intro: The volume map becomes visible in the WebGUI, and you can choose your own NTP servers.
+highlights:
+- title: Volume map in the WebGUI
+  text: ''
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/b7bc5a9f-e02b-4294-b2d6-60914fc1e31e
+  application: volume
+  summary: The WebGUI visualizes the volume map, and an API service provides it to your own applications.
+  see:
+  - protocol:blickfeld/percept_processing/services/volume_map.adoc
+  - volume:how-it-works.adoc
+- title: Time synchronization service
+  text: ''
+  image:
+  application: platform
+  summary: The Time Synchronization service lets you use your own NTP servers and reports the health of the time synchronization.
+  see:
+  - protocol:blickfeld/system/services/time_synchronization.adoc
+  - protocol:blickfeld/system/config/time_synchronization.adoc
+- title: Voxel-filtered point cloud and faster percept
+  text: ''
+  image:
+  application: platform
+  qbbasic: false
+  summary: An optimized point cloud stream with a voxel filter improves performance and data quality, and the percept pipeline runs considerably faster.
+  see:
+  - working_principles:percept/index.adoc
+- title: Point cloud colored by height
+  text: ''
+  image:
+  application: platform
+  summary: The WebGUI viewer can color the point cloud by height.
+  see:
+  - introduction:viewer.adoc
+gallery:
+- caption: Example for Volume Map Visualization
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/b7bc5a9f-e02b-4294-b2d6-60914fc1e31e
+sections:
+- title: Breaking Changes
+  text: "* The Percept StateList API has been refactored to the States API. Please ensure that the API clients are reviewed and updated accordingly.\n* The MQTT output format has been updated due to the refactored Percept States API. It is required that the push configuration is revisited to align with the new format."
+- title: Patch Release v1.9.3
+  text: "* Bugfix for Blickfeld Flow: Method & FQDN of blickfeld-qb2-method were overridden even though they had non-default values. Multiple nodes in a series always executed the gRPC method of the first node.\n* Bugfix for core processing client health: IP address was not properly forwarded for non-WebGUI clients"
+breaking:
+- text: The Percept StateList API is replaced by the States API. Review and update your API clients.
+  qbbasic: false
+- text: The MQTT output format follows the new States API. Revisit your push configuration so that it matches the new format.
+  qbbasic: false
+fixes:
+- Devices no longer become unresponsive with the error "Point Cloud stream not active" (1.9.0).
+- Several issues in the WebGUI are fixed (1.9.0).
+- text: Blickfeld Flow keeps the method and FQDN set on a blickfeld-qb2-method node, so several nodes in a series each run their own gRPC method (1.9.3).
+  qbbasic: false
+- The core processing client health reports the IP address of clients other than the WebGUI (1.9.3).

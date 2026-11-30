@@ -11,6 +11,13 @@ option (.blickfeld.base.access_control_file) = {
   level: LEVEL_AUTHORIZED
 };
 
+// Conditions that make a push not OK
+message ErrorFlags {
+  // The connection to the MQTT broker failed or was lost. Causes STATE_WARNING; the push reconnects every 5 seconds.
+  // Check the server address, port and credentials of the destination and that the broker is reachable from the device.
+  bool broker_connection_failed = 1;
+}
+
 // state of a push
 message Status {
   // Connection status of the push
@@ -42,5 +49,7 @@ message Status {
   .blickfeld.base.data.Health.State state = 5;
   // Reason for the given state. Needs to be set if state is not STATE_OK.
   string state_reason = 6;
+  // Conditions of this push that cause its state
+  .blickfeld.push.data.ErrorFlags error_flags = 7;
 }
 

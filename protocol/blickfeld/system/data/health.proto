@@ -27,6 +27,8 @@ message Health {
       float jitter = 5 [(.blickfeld.base.unit) = "s"];
       // Precision of the NTP time synchronization
       float precision = 6 [(.blickfeld.base.unit) = "s"];
+      // NTP servers advertised by DHCP on the active link
+      repeated string dhcp_servers = 7;
     }
     // Status message representing the manual time configuration status
     message Manual {
@@ -51,6 +53,33 @@ message Health {
       .blickfeld.system.data.Health.TimeSynchronization.Manual manual = 6;
     }
   }
+  // Fine grained status flags
+  message StatusFlags {
+    // The system time is being synchronized with an NTP server during the synchronization grace period.
+    // Causes STATE_BUSY of the module unless an error flag is set. Clears on its own once synchronized.
+    bool time_synchronization_in_progress = 1;
+    // The fallback NTP server is used although other servers are configured.
+    // Check that the configured NTP servers are reachable from the device.
+    bool fallback_time_server_used = 2;
+    // No default gateway is configured. The device might have no internet connectivity and might be unreachable
+    // from other subnets. Configure a gateway if the device must be reachable from other subnets.
+    bool default_gateway_missing = 3;
+  }
+  // Conditions which make the module not OK. Each one causes STATE_WARNING of the module.
+  message ErrorFlags {
+    // Manual time is configured to be served to other devices, but the local NTP server is not running.
+    // Time synchronization is STATE_FAILED. Re-apply the time synchronization configuration or restart the device.
+    bool time_server_not_running = 1;
+    // The time synchronization state cannot be read from the system.
+    // Time synchronization is STATE_FAILED. Restart the device if it persists.
+    bool time_synchronization_state_unavailable = 2;
+    // The system time is still not synchronized with an NTP server after the synchronization grace period.
+    // Time synchronization is STATE_FAILED. Check that the configured NTP servers are reachable from the device.
+    bool time_not_synchronized = 3;
+    // The Ethernet link speed is lower than the recommended 1 GBit/s.
+    // Network is STATE_WARNING. Check the network cabling and the switch port.
+    bool link_speed_low = 4;
+  }
   // High-level state of module
   .blickfeld.base.data.Health.State state = 1;
   // Reason for given state. Is not set if state is STATE_OK.
@@ -59,5 +88,9 @@ message Health {
   .blickfeld.system.data.Health.TimeSynchronization time_synchronization = 3;
   // Network status
   .blickfeld.system.data.NetworkStatus network = 4;
+  // Conditions which are present
+  .blickfeld.system.data.Health.ErrorFlags error_flags = 5;
+  // Status flags
+  .blickfeld.system.data.Health.StatusFlags status_flags = 6;
 }
 

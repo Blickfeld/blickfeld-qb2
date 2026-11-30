@@ -1,0 +1,147 @@
+= Set up from the Configuration Dashboard
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The *Configuration Dashboard* sums up the setup of the sensor on cards, in the order you set it up, and shows at a glance whether each step is done.
+Some cards also carry the main action of their step.
+
+[IMPORTANT]
+====
+The controls on the cards act on the sensor right away.
+Selecting another scan pattern under *Active* switches the scan pattern of the sensor.
+====
+
+== Open the Configuration Dashboard
+
+. In the sidebar, click *Configuration*.
++
+The *Configuration Dashboard* opens, and the *Configuration* group of the sidebar shows its views.
+
+[.not-volume.not-basic]
+.The *Configuration Dashboard*
+image::ROOT:webgui/webgui-configuration-dashboard.png["Configuration Dashboard of a sensor that is partly set up, with Help and the columns Setup with the cards Scan Pattern, its ring green, the Target frame rate slider at 4 and the Laser energy Medium, and Sensor Setup, not configured, Detection with Zones, none configured, Motion Detection and Object Tracking, and Output with ONVIF and Flow, neither configured",800]
+
+[.only-volume]
+.The *Configuration Dashboard* of a sensor that is set up
+image::ROOT:webgui/webgui-tour-configuration-volume.png["Configuration Dashboard with the columns Setup with the cards Scan Pattern, its frame rate and laser energy, and Sensor Setup with the height of the sensor, Detection with Zones and one volume zone, and Output with Flow, each card with a green ring",800]
+
+[.only-basic]
+.The *Configuration Dashboard* with its one card
+image::ROOT:webgui/webgui-tour-configuration-basic.png["Configuration Dashboard with the column Setup and the Scan Pattern card, which has no scan pattern configured and offers the Target frame rate slider and the Laser energy Low, Medium and High",800]
+
+== Use a card
+
+Every card works the same way:
+
+* Click the card title with image:ROOT:icons/material-arrow-outward.svg[Arrow,16], for example *Scan Pattern*, to open the configuration view behind it.
+* Click image:ROOT:icons/material-book-5.svg[Book,16] in the top right corner to open the matching page of this documentation.
+* The ring under the icon of the card shows its state: green when the step is done, pulsing yellow while the card is working, red on an error.
+* If something is wrong, the card shows the error in a red row at the bottom. The button image:ROOT:icons/wrench.svg[Wrench,16] in that row, *Reconfigure*, runs the action of the card again.
+
+[.not-basic]
+The cards are arranged in the columns *SETUP*, *DETECTION* and *OUTPUT*.
+
+== Check and switch the scan pattern
+
+When the sensor has stored scan patterns, the card shows:
+
+[cols="1,4",options="header"]
+|===
+| Field | What it shows
+
+| *Active*
+| The scan pattern the sensor runs. Choose another stored pattern in the list to switch to it immediately. The list stays empty while the sensor runs a pattern that is not stored under a name.
+
+| *Current frame rate*
+| The frame rate the sensor reaches with the active pattern, in Hz.
+|===
+
+.The Scan Pattern card
+image::ROOT:webgui/configuration-card-scan-pattern.png["Scan Pattern card with its ring green, Active Dashboard and Current frame rate 4.00 Hz",330]
+
+When the sensor has no stored scan pattern, the card reads *No scan pattern configured. Adjust the frame rate and desired laser energy using the input below.* and offers two controls:
+
+[cols="1,4",options="header"]
+|===
+| Control | What it does
+
+| *Target frame rate*
+| Frames per second. A low frame rate gives a dense point cloud, a high frame rate a coarse one. The range of the slider follows from the laser energy.
+
+| *Laser energy*
+| *Low*, *Medium* or *High*, see xref:scan-pattern.adoc#_fine_tune[Fine-tune].
+|===
+
+Each change stores a Uniform pattern with the full field of view under the name `Dashboard` and makes it the active pattern.
+The card keeps offering the two controls until you store a pattern of your own in *Configuration* > *Scan Pattern*.
+
+[NOTE.only-security]
+====
+The card does not store the Fence pattern. Create it once in *Configuration* > *Scan Pattern* with the settings in xref:manual-qbprotect:security:plan-site.adoc#_choose_the_scan_pattern[Plan a security installation].
+====
+
+[.not-basic]
+== Check the sensor setup
+
+[cols="1,4",options="header"]
+|===
+| Line | What it shows
+
+| *Height*
+| The mounting height of the sensor above the ground, in m.
+
+| *Covered*
+| *Covered* in red when the sensor measures too few points, for example because something covers its window. Otherwise *Not covered*.
+
+| *Moved*
+| *Moved* in red when the orientation of the sensor differs from the reference recorded with the sensor setup. Otherwise *Not moved*. [.only-volume]#A QbVolume Hemispherical never reports *Moved*.#
+|===
+
+.The Sensor Setup card
+image::ROOT:webgui/configuration-card-sensor-setup.png["Sensor Setup card reading Sensor setup is not configured with the Setup button, Covered: Not covered and Moved: Not moved",330]
+
+As long as the sensor is not aligned, the card reads *Sensor setup is not configured*.
+*Setup* aligns the sensor to the ground with the strategy *Auto*, stores the result and records the current orientation as the reference for *Moved*.
+To check the result and set the position, use xref:sensor-setup.adoc#_align_a_sensor_to_the_ground[Sensor Setup].
+
+[.not-basic]
+== Count the zones
+
+The *Zones* card counts the configured zones by type: [.not-volume]##*Security*,## [.not-security]##*Volume*,## *Occupancy* and *Exclusion*.
+
+Without zones, the card reads *No zones configured.* Its *Create* button opens *Zone Management*.
+
+[.not-volume.not-basic]
+== Reset the background and watch the tracking
+
+The *DETECTION* column also holds these cards:
+
+[cols="1,4",options="header"]
+|===
+| Card | What it does
+
+| *Motion Detection*
+| image:ROOT:icons/refresh.svg[Circular arrows,16] next to *Reset background* rebuilds the xref:background.adoc[background model] from scratch. Click it only while the scene is empty.
+
+| *Object Tracking*
+| *Objects* counts the objects tracked at the moment. See xref:operation:object_tracking/index.adoc[].
+|===
+
+[.not-basic]
+== Set up the output
+
+The *OUTPUT* column leads to the interfaces that send the results to your systems.
+
+[.not-volume.not-basic]
+*ONVIF*:: Shows whether the ONVIF interface for video management systems is set up. *Setup* creates the credentials for the VMS. See xref:manual-qbprotect:operation:onvif/quick_setup.adoc[].
+
+//-
+[.not-basic]
+*Flow*:: Opens the Blickfeld Flow editor. As long as the sensor has no flow of its own, the card reads *No custom flows are configured*. *Setup* then stores an example flow that streams the zone states into the *Debug messages* of the editor, and opens the editor. See xref:operation:blickfeld_flow.adoc[].
+
+[.not-basic]
+== Troubleshooting
+
+A card is missing::
+The license of the sensor does not include it. *System* > *Maintenance* shows the active license.

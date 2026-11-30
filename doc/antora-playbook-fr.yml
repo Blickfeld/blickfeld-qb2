@@ -1,0 +1,53 @@
+antora:
+  extensions:
+  - ./fr/manuals/unindexed-pages.js
+  - languages:
+    - en
+    - fr
+    require: '@antora/lunr-extension'
+asciidoc:
+  attributes:
+    caution-caption: Attention
+    example-caption: Exemple
+    figure-caption: Figure
+    important-caption: Important
+    lang: fr
+    note-caption: Remarque
+    stem: '@'
+    table-caption: Tableau
+    tip-caption: Astuce
+    warning-caption: Avertissement
+  extensions:
+  - ./fr/manuals/product-roles.js
+content:
+  sources:
+  - branches: []
+    start_paths:
+    - doc/fr/manuals/qb2
+    - doc/fr/manuals/qbbasic
+    - doc/fr/manuals/qbprotect
+    - doc/fr/manuals/qbvolume
+    - doc/fr/manuals/start
+    tags:
+    - v*
+    - '!v*.*.*'
+    - '!v1.*'
+    - '!v2.*'
+    - '!v3.0'
+    - '!v3.1'
+    url: ./..
+output:
+  clean: false
+  dir: ./../public/fr
+site:
+  keys:
+    dir: ltr
+    lang: fr
+    languages: en:English,de:Deutsch,fr:Français,es:Español,ja:日本語
+  start_page: manuals::index.adoc
+  title: Qb Series documentation
+ui:
+  bundle:
+    snapshot: true
+    url: /ci-helper/ui-bundle.zip
+  supplemental_files: ./ui

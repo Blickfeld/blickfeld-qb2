@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="review-login-version" content="2"><title>Documentation review: GitLab login</title></head>
+<body>
+<p id="status">Logging in to GitLab ...</p>
+<script>
+// The redirect of the GitLab login of the review layer, see README.md: exchanges the code for a token
+// that the tab keeps for its session, and returns to the page the login started from. A preview on
+// another origin, such as a development workspace, starts the login here (?start) and gets the token
+// back in the fragment of its address, so GitLab needs this one redirect URI only.
+(function () {
+  var status = document.getElementById('status')
+  var params = new URLSearchParams(location.search)
+
+  function allowed (address) {
+    try {
+      var url = new URL(address)
+      return url.protocol === 'https:' && (url.origin === location.origin || /\.coder\.muc\.blickfeld\.com$/.test(url.hostname))
+    } catch (error) {
+      return false
+    }
+  }
+
+  function base64url (bytes) {
+    return btoa(String.fromCharCode.apply(null, new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  }
+
+  if (params.has('start')) {
+    var back = params.get('back') || ''
+    if (!allowed(back) || !params.get('gitlab') || !params.get('client_id')) {
+      status.textContent = 'This login does not return to ' + back + '.'
+      return
+    }
+    var verifier = base64url(crypto.getRandomValues(new Uint8Array(48)))
+    var nonce = base64url(crypto.getRandomValues(new Uint8Array(16)))
+    var redirect = location.origin + location.pathname
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)).then(function (digest) {
+      sessionStorage.setItem('doc-review-login', JSON.stringify({
+        verifier: verifier, state: nonce, back: back, gitlab: params.get('gitlab'), clientId: params.get('client_id'), redirect: redirect,
+      }))
+      location.replace(params.get('gitlab') + '/oauth/authorize?' + new URLSearchParams({
+        client_id: params.get('client_id'),
+        redirect_uri: redirect,
+        response_type: 'code',
+        scope: 'api',
+        state: nonce,
+        code_challenge: base64url(digest),
+        code_challenge_method: 'S256',
+      }))
+    })
+    return
+  }
+
+  var login = JSON.parse(sessionStorage.getItem('doc-review-login') || 'null')
+  if (!login || params.get('state') !== login.state || !params.get('code')) {
+    status.textContent = 'The login did not start from a page of this tab, or GitLab refused it: ' + (params.get('error_description') || 'no code') + '.'
+    return
+  }
+  sessionStorage.removeItem('doc-review-login')
+  fetch(login.gitlab + '/oauth/token', {
+    method: 'POST',
+    body: new URLSearchParams({
+      client_id: login.clientId,
+      code: params.get('code'),
+      grant_type: 'authorization_code',
+      redirect_uri: login.redirect,
+      code_verifier: login.verifier,
+    }),
+  }).then(function (response) {
+    if (!response.ok) throw new Error('GitLab answered ' + response.status)
+    return response.json()
+  }).then(function (answer) {
+    var stored = JSON.stringify({
+      token: answer.access_token,
+      expires: Date.now() + (answer.expires_in || 7200) * 1000 - 60000,
+    })
+    var back = new URL(login.back)
+    if (back.origin === location.origin) {
+      sessionStorage.setItem('doc-review-token', stored)
+      location.replace(login.back)
+    } else if (allowed(login.back)) {
+      back.hash = 'doc-review-token=' + encodeURIComponent(stored)
+      location.replace(back.href)
+    } else {
+      throw new Error('it does not return to ' + login.back)
+    }
+  }).catch(function (error) {
+    status.textContent = 'The login failed: ' + error.message
+  })
+})()
+</script>
+</body></html>

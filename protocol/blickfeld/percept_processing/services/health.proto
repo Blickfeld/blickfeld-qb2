@@ -25,12 +25,14 @@ message HealthGetResponse {
 
 // An RPC service to request information about the state of the pipeline and of
 // the module.
+//  
+// Deprecated: use blickfeld.percept_pipeline.services.Health, which serves the same health.
 service Health {
   option (.blickfeld.base.access_control_service) = {
     level: LEVEL_AUTHORIZED
   };
   option (.blickfeld.base.protocol_maturity_service) = {
-    level: LEVEL_EXPERIMENTAL
+    level: LEVEL_DEPRECATED
   };
   // A method to get a stream of health messages, containing information about
   // the state of the pipeline

@@ -1,0 +1,151 @@
+= Service: Recovery
+
+CAUTION: This API is not yet officially released nor maintained.
+
+Recovery of a device whose admin password is lost, without logging in. 
+ 
+There are two ways, each taken on one Recover stream: 
+ 
+ Support recovery: Blickfeld support turns the recovery code into a support token, with which the stream sets a 
+  new password for an admin account. The configuration is kept. 
+  Not available once AccessControl/ProhibitSupportAccess was called. 
+ Factory reset recovery: the device is tapped three times to prove physical access, after which the factory reset 
+  is confirmed on the same stream. A token handed out after the taps downloads the diagnostics report before. 
+  Not available while disabled with AccessControl/SetFactoryResetRecovery.
+
+.Available methods
+|===
+| Method | Request | Response
+
+| *xref:#GetOptions[]* | https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]| xref:blickfeld/secure/services/recovery.adoc#_blickfeld_secure_services_RecoveryGetOptionsResponse[RecoveryGetOptionsResponse]
+| *xref:#Recover[]* | xref:blickfeld/secure/services/recovery.adoc#_blickfeld_secure_services_RecoveryRecoverRequest[RecoveryRecoverRequest]Stream | xref:blickfeld/secure/services/recovery.adoc#_blickfeld_secure_services_RecoveryRecoverResponse[RecoveryRecoverResponse]Stream 
+|===
+[#GetOptions]
+== GetOptions
+
+Get the recovery options of the device.
+
+[#_blickfeld_secure_services_RecoveryGetOptionsResponse]
+=== Response
+
+Response with the recovery options of the device
+
+.Available fields in blickfeld.secure.services.RecoveryGetOptionsResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *support_recovery_available* | bool| - | - 
+3+| Whether an admin account can be recovered by Blickfeld support.
+
+.2+| *recovery_code* | string| - | - 
+3+| Code to hand to Blickfeld support: `<serial>.<session nonce>.<checksum>`. 
+Empty if support recovery is not available.
+
+.2+| *factory_reset_recovery_available* | bool| - | - 
+3+| Whether a factory reset recovery can be requested.
+
+|===
+
+[#Recover]
+== Recover
+
+Recover the device step by step. 
+ 
+The first request is `support` or `start_factory_reset`. A support recovery answers STATE_ADMIN_RECOVERED and 
+ends. A factory reset recovery answers on every change of its state, and takes `confirm_factory_reset` once the 
+device has been tapped. Closing the stream before cancels it. 
+ 
+A factory reset recovery that waits for the device to be tapped is replaced by a new one. Starting one fails with 
+`FAILED_PRECONDITION` while the device of another has been tapped already.
+
+[#_blickfeld_secure_services_RecoveryRecoverRequest]
+=== Request Stream
+
+A step of a recovery
+
+.Available fields in blickfeld.secure.services.RecoveryRecoverRequest
+|===
+| Field | Type | Default | Unit
+
+.2+| *support* | xref:blickfeld/secure/services/recovery.adoc#_blickfeld_secure_services_RecoveryRecoverRequest_Support[Support] | - | - 
+3+| support recovery
+
+.2+| *start_factory_reset* | xref:blickfeld/secure/services/recovery.adoc#_blickfeld_secure_services_RecoveryRecoverRequest_StartFactoryReset[StartFactoryReset] | - | - 
+3+| start of a factory reset recovery
+
+.2+| *confirm_factory_reset* | xref:blickfeld/secure/services/recovery.adoc#_blickfeld_secure_services_RecoveryRecoverRequest_ConfirmFactoryReset[ConfirmFactoryReset] | - | - 
+3+| confirmation of the factory reset recovery started on this stream
+
+|===
+
+[#_blickfeld_secure_services_RecoveryRecoverRequest_Support]
+==== Support
+
+Set a new password for an admin account
+
+.Available fields in blickfeld.secure.services.RecoveryRecoverRequest.Support
+|===
+| Field | Type | Default | Unit
+
+.2+| *token* | string| - | - 
+3+| Support token issued by Blickfeld support for the recovery code. A support recovery ends the session it was 
+issued in, so it recovers once.
+
+.2+| *name* | optional string| - | - 
+3+| Name of the admin account to recover, `admin` if empty.
+
+.2+| *new_password* | string| - | - 
+3+| the new password
+
+|===
+
+[#_blickfeld_secure_services_RecoveryRecoverRequest_StartFactoryReset]
+==== Start Factory Reset
+
+Request a factory reset recovery
+
+[#_blickfeld_secure_services_RecoveryRecoverRequest_ConfirmFactoryReset]
+==== Confirm Factory Reset
+
+Reset the device, once it has been tapped
+
+[#_blickfeld_secure_services_RecoveryRecoverResponse]
+=== Response Stream
+
+State of a recovery
+
+.Available fields in blickfeld.secure.services.RecoveryRecoverResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *state* | xref:blickfeld/secure/services/recovery.adoc#_blickfeld_secure_services_RecoveryRecoverResponse_State[State] | - | - 
+3+| current state
+
+.2+| *time_left* | uint32| - | s 
+3+| time left for the factory reset recovery to reach STATE_CONFIRMED when this message was sent, unset once it ended
+
+.2+| *token* | string| - | - 
+3+| Token for Diagnostics Report/Generate, nothing else. 
+Set from STATE_PHYSICALLY_CONFIRMED until the factory reset recovery ends.
+
+|===
+
+[#_blickfeld_secure_services_RecoveryRecoverResponse_State]
+==== State
+
+States of a recovery
+
+.Available values for blickfeld.secure.services.RecoveryRecoverResponse.State enum
+[cols='25h,5,~']
+|===
+| Name | Value | Description
+
+| STATE_UNSPECIFIED ^| 0 | not set
+| STATE_REQUESTED ^| 1 | waiting for the device to be tapped three times
+| STATE_PHYSICALLY_CONFIRMED ^| 2 | waiting for confirm_factory_reset
+| STATE_CONFIRMED ^| 3 | the factory reset has been started, the device reboots
+| STATE_EXPIRED ^| 4 | the deadline passed
+| STATE_CANCELLED ^| 5 | cancelled, or replaced by a newer request
+| STATE_ADMIN_RECOVERED ^| 6 | the admin account has a new password
+|===
+

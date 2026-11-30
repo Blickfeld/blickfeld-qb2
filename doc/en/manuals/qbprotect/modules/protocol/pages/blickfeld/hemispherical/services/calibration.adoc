@@ -1,0 +1,93 @@
+= Service: Calibration
+
+NOTE: This API is officially released and maintained.
+
+The calibration service calibrates the mount rotation of the QbVolume on the rotation stage in the field. 
+The calibration survives a factory reset.
+
+.Available methods
+|===
+| Method | Request | Response
+
+| *xref:#Get[]* | https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]| xref:blickfeld/hemispherical/services/calibration.adoc#_blickfeld_hemispherical_services_CalibrationGetResponse[CalibrationGetResponse]
+| *xref:#Set[]* | xref:blickfeld/hemispherical/services/calibration.adoc#_blickfeld_hemispherical_services_CalibrationSetRequest[CalibrationSetRequest]| https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]
+| *xref:#StreamPositions[]* | xref:blickfeld/hemispherical/services/calibration.adoc#_blickfeld_hemispherical_services_CalibrationStreamPositionsRequest[CalibrationStreamPositionsRequest]| xref:blickfeld/hemispherical/services/calibration.adoc#_blickfeld_hemispherical_services_CalibrationStreamPositionsResponse[CalibrationStreamPositionsResponse]Stream 
+|===
+[#Get]
+== Get
+
+Returns the calibration in use
+
+[#_blickfeld_hemispherical_services_CalibrationGetResponse]
+=== Response
+
+Response with the calibration
+
+.Available fields in blickfeld.hemispherical.services.CalibrationGetResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *calibration* | xref:blickfeld/hemispherical/config/calibration.adoc[config.Calibration] | - | - 
+3+| Calibration the capture runs with
+
+|===
+
+[#Set]
+== Set
+
+Sets the calibration, replacing the one set before: an axis which is not set takes the design rotation of the 
+mount. The running capture is restarted with it.
+
+[#_blickfeld_hemispherical_services_CalibrationSetRequest]
+=== Request
+
+Request to set the calibration
+
+.Available fields in blickfeld.hemispherical.services.CalibrationSetRequest
+|===
+| Field | Type | Default | Unit
+
+.2+| *calibration* | xref:blickfeld/hemispherical/config/calibration.adoc[config.Calibration] | - | - 
+3+| Calibration
+
+|===
+
+[#StreamPositions]
+== StreamPositions
+
+Returns the frames of one capture, one per position of the stage, in the frame of the QbVolume. A frame is 
+rotated into the frame of the stage by Rz(-angle) * Rx(mount_rotation_x) * Ry(-mount_rotation_y), so a client can 
+aggregate them with another calibration without capturing again. A capture which is restarted, as by Set, starts 
+again from position 1.
+
+[#_blickfeld_hemispherical_services_CalibrationStreamPositionsRequest]
+=== Request
+
+Request to stream the frames of one capture
+
+[#_blickfeld_hemispherical_services_CalibrationStreamPositionsResponse]
+=== Response Stream
+
+Frame of one position of the stage
+
+.Available fields in blickfeld.hemispherical.services.CalibrationStreamPositionsResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *position* | uint32| - | - 
+3+| Position of the frame in the capture, from 1
+
+.2+| *position_count* | uint32| - | - 
+3+| Number of positions of the capture
+
+.2+| *angle* | float| - | deg 
+3+| Angle of the stage
+
+.2+| *frame* | xref:blickfeld/core_processing/data/frame.adoc[core_processing.data.Frame] | - | - 
+3+| Frame in the frame of the QbVolume, downsampled with the voxel size of the capture
+
+.2+| *calibration* | xref:blickfeld/hemispherical/config/calibration.adoc[config.Calibration] | - | - 
+3+| Calibration the capture runs with
+
+|===
+

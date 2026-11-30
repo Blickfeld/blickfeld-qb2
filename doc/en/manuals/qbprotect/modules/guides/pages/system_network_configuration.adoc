@@ -1,0 +1,55 @@
+= Configure the network
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+Read and change the network configuration over the API. In the WebGUI, see xref:operation:firmware_networking.adoc[].
+The examples use the xref:developer:client_libraries/python.adoc[Python library] and sign in with an xref:working_principles:authentication.adoc#_application_key[application key]. Replace `qb2-xxxxxxxxx` with the hostname or IP address of your sensor and `application-key-for-qb2-xxxxxxxxx` with the secret of your key.
+
+== Get the network configuration
+
+The method xref:protocol:blickfeld/system/services/network.adoc#GetConfig[GetConfig] returns the network configuration set on the sensor.
+
+[source,python]
+----
+include::example$network_get_config.py[]
+----
+
+Output:
+
+[,console]
+----
+include::example$network_get_config.out[]
+----
+
+A sensor on which no network configuration was set returns an empty configuration and uses DHCP and link-local addressing.
+The method xref:protocol:blickfeld/system/services/network.adoc#GetStatus[GetStatus] returns the configuration in use, with the addresses, in `active_config`.
+
+== Set a static network configuration
+
+In a network without a DHCP server, set the IPv4 address by hand. The example sets two addresses, the gateway and two DNS servers.
+
+[WARNING]
+====
+After the change, the sensor is only reachable under the new address. If you cannot reach it any more, connect over the xref:operation:firmware_networking.adoc#_fall_back_ip_address[fallback IP address] `192.168.26.26`.
+====
+
+[source,python]
+----
+include::example$network_static.py[]
+----
+
+[.not-security]
+== Set a wireless configuration
+
+This example connects the sensor to a WiFi network. It tries the configuration with `validate` first and applies it only when the sensor got an address in the WiFi network.
+
+[WARNING]
+====
+`validate` applies the configuration for a moment, up to about a minute, and then returns to the current one. Meanwhile, the sensor leaves its current network and is not reachable under its current address.
+====
+
+[source,python]
+----
+include::example$network_wireless.py[]
+----

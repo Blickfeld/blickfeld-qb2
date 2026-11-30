@@ -1,7 +1,7 @@
 syntax = "proto3";
 
-import "blickfeld/base/options.proto";
 import "blickfeld/base/data/health.proto";
+import "blickfeld/base/options.proto";
 import "blickfeld/laser/data/mode.proto";
 package blickfeld.laser.data;
 
@@ -9,6 +9,7 @@ option (.blickfeld.base.access_control_file) = {
   level: LEVEL_AUTHORIZED
 };
 
+// Health of the laser module
 message Health {
   // High-level state of module
   .blickfeld.base.data.Health.State state = 1;

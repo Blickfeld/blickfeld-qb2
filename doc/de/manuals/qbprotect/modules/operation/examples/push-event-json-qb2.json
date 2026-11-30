@@ -1,0 +1,51 @@
+{
+  "id": "116145263-0",
+  "event": {
+    "timestamp": "1794519229449791417",
+    "trafficVehicleDetected": {
+      "zoneUuid": "692360bf-37cb-4cce-ab4a-45cf7b9a3c26",
+      "vehicle": {
+        "timestamp": "1794519209324831580",
+        "position": {
+          "x": -1.7069136,
+          "y": -0.85767704
+        },
+        "dimensions": {
+          "x": 0.44942713,
+          "y": 1.7069765,
+          "z": 1.7137458
+        },
+        "velocity": 2.044188,
+        "pointCloud": {
+          "binary": {
+            "length": 43,
+            "cartesian": "IJz1v3Dz7zsF3QU/DzDtvxYPRL4SL+E+V53kv7mQ... (cut for the example: 648 more characters)",
+            "photonCount": "0wWyCQsBvQFQANEFOQLtAWcC4QHsAbkERAF1EaAA... (cut for the example: 76 more characters)",
+            "directionId": "EQsAAA8LAAAKCwAAMgkAAGgGAABmBgAADAsAAB4K... (cut for the example: 192 more characters)",
+            "timestamp": "AEmLAgAAAABY94oCAAAAAEgsigIAAAAA0NAbAgAA... (cut for the example: 420 more characters)",
+            "ambientPhotonCount": "",
+            "metadata": ""
+          },
+          "id": "0",
+          "timestamp": "0"
+        },
+        "modelClassification": {
+          "predictedClass": {
+            "tlsVehicle": "TLS_VEHICLE_MOTORBIKE"
+          },
+          "confidenceScore": 0.9839229
+        },
+        "leftZone": true,
+        "rainFilterUsed": false
+      },
+      "id": "1120",
+      "disqualification": {
+        "fog": false,
+        "rain": false
+      }
+    },
+    "injected": false,
+    "endNotObserved": false
+  },
+  "endOfBatch": true
+}

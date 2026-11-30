@@ -1,0 +1,54 @@
+= Wie QbVolume das Volumen misst
+:page-lang: de
+:page-translation: ai
+
+QbVolume misst das Volumen von Schüttgut, etwa Sand, Kies, Futtermittel oder Abfall, anhand der Oberfläche, die die Sensoren sehen.
+
+Der Sensor misst nicht in jedem Frame. In einem festen Intervall nimmt er eine Punktwolke auf und berechnet daraus das Volumen jeder Volumenzone:
+
+. *Punktwolke.* Der Sensor erfasst eine Punktwolke. Mehrere Sensoren führen ihre zu einer zusammen.
+. *Zuschnitt.* Jede Zone behält nur die Punkte in ihrem Quader oder Kegel.
+. *Volumenkarte.* Jede Kachel auf der Grundfläche der Zone erhält die Höhe der Punkte darüber.
+. *Berechnung der Volumenlücken.* Kacheln, die das Material vor dem Sensor verdeckt, werden aus ihren Nachbarn interpoliert oder mit dem Schüttwinkel des Materials extrapoliert.
+. *Ergebnis.* Das Zonenvolumen in m³ und die Abdeckung: wie viel der Zone gemessen statt geschätzt wurde.
+
+.Die Volumenkarte: gemessene Kacheln und die verdeckte Seite, mit dem Schüttwinkel aufgefüllt
+image::shared:explainers/volume-map.svg[Animierter Querschnitt einer Materialhalde und ihrer Volumenkarte,480]
+
+[[_applications]]
+== Anwendungen
+
+QbVolume misst Material, das an einem festen Ort gelagert wird und für den Sensor von oben sichtbar ist.
+
+Halden in einer Halle oder auf einem Freilager:: Das Volumen jeder Halde aus Schüttgut.
+Bunker und Boxen:: Das Volumen des Materials in jedem Bunker oder jeder Box.
+Silos und runde Halden:: Das Volumen des Materials in einem runden Silo oder einer runden Halde auf einem senkrechten Sockel.
+Große Lagerflächen:: Das Volumen jeder Zone auf einer Fläche, die für einen Sensor zu groß ist, aus den zusammengeführten Punktwolken mehrerer Sensoren.
+Lagerflächen mit Radladern und Lkw:: Das Volumen des Bestands, ohne die Fahrzeuge, die ihn beladen oder entladen.
+Lkw-Beladung:: Das Volumen der Ladung eines Lkw, der in einer Ladebucht stillsteht.
+Bestand und Mindestbestand:: Das Volumen jeder Zone, weitergegeben an ein Materialwirtschafts- oder ERP-System.
+// TODO verify: truck load measurement with volume zones (zone placement on varying trucks, interval vs. dwell time, whether Blickfeld uses another solution for trucks driving through).
+
+[[_measurement_interval]]
+== Messintervall
+
+Standardmäßig misst der Sensor alle 10 Sekunden, anhand einer einzelnen Punktwolke.
+*Triggermodus* stellt ein längeres Intervall ein, bis zu mehreren Tagen, siehe xref:setup:sensor-setup.adoc#_process_at_an_interval[In einem Intervall verarbeiten].
+
+[[_the_volume_map]]
+== Die Volumenkarte
+
+Die Grundfläche der Zone wird in quadratische Kacheln unterteilt. Die Kantenlänge einer Kachel ist die *Auflösung* der Volumenkarte, standardmäßig 0,2 m.
+Die Höhe jeder Kachel ist die mittlere Höhe der Punkte darüber.
+Eine kleinere Auflösung folgt der Oberfläche genauer; eine größere ergibt eine gröbere Oberfläche.
+
+.Volumenkarten zweier Bunker in quaderförmigen Zonen, von oben gesehen, nach Höhe eingefärbt
+image::ROOT:webgui/volume-how-top.png["Draufsicht auf zwei quaderförmige Volumenzonen nebeneinander, Bunker 1 und Bunker 2, mit Volumenkarten, eingefärbt von Blau vorne über Grün und Gelb bis Orange und Rot zur Rückwand hin",420]
+
+[[_volume_and_coverage]]
+== Volumen und Abdeckung
+
+Eine geringe Abdeckung bedeutet, dass ein großer Teil des Ergebnisses geschätzt ist.
+Eine *Mindestabdeckung* an der Zone verhindert, dass solche Messungen gemeldet werden, zum Beispiel während ein Radlader vor der Halde steht.
+Eine verknüpfte Belegungszone bewirkt dasselbe, solange sich ein Fahrzeug in einem bestimmten Bereich befindet.
+Beides ist in xref:setup:zones.adoc#_suppress_disturbed_measurements[Gestörte Messungen unterdrücken] beschrieben.

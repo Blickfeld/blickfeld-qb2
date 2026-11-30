@@ -1,0 +1,232 @@
+= Choose a scan pattern
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The scan pattern sets the field of view, the frame rate, the energy of each laser pulse and where the scanlines are densest.
+The more frames per second, the fewer scanlines fit into each frame: a low frame rate gives a dense point cloud, a high frame rate a coarse one.
+
+The sensor stores any number of named scan patterns in *Configuration* > *Scan Pattern* and runs one of them, the active scan pattern.
+
+[IMPORTANT.not-basic.not-volume]
+====
+Changing the active scan pattern changes every laser ray the sensor casts, so the background no longer matches.
+Keep the scene empty after a change and see xref:background.adoc[].
+====
+
+[[_which_pattern_to_choose]]
+== Choose by application
+
+[.not-basic.not-security]
+The patterns below are recommendations, not presets of the WebGUI. Create the one for your application as described under <<_create_a_custom_pattern>>.
+
+[.only-security]
+=== Security: choose by use case
+
+Which pattern each use case needs, from a fence to an indoor area, and how to mount the sensor for it, is in xref:manual-qbprotect:security:plan-site.adoc#_choose_the_scan_pattern[Plan a security installation].
+
+[.only-volume]
+=== Volume: the standard high-density pattern
+
+A volume is measured at an interval of seconds to hours, so a low frame rate is tolerable.
+
+* *Uniform*, full field of view, *Foveation* off.
+* A low *Target frame rate*.
+* The *Laser energy* the application needs: the distance to the material and how dark it is decide it, see <<_fine_tune>>.
+
+[.only-traffic]
+=== Traffic: high frame rate with a dense band along the road
+
+Speed is measured from the movement between frames, so traffic needs many frames per second. A dense band along the road keeps enough points on distant vehicles.
+
+* *Uniform* with a high *Target frame rate*.
+* *Foveation* on. The dense band is the low-elevation centre line of the pattern. Mounted vertically above or beside the lane, align it with the centre of the lane; mounted horizontally over two lanes, tilt the sensor down so that it lies across the road. See xref:manual-qb2:traffic:plan-site.adoc#_choose_the_mounting[Choose the mounting].
+* *Frame mode* *Up*, which deforms fast vehicles more evenly.
+
+[.only-traffic]
+.Three ways to mount the sensor for traffic
+image::shared:explainers/traffic-mounting.svg["Animated drawing of the three mountings: vertical above the lane, vertical from the side, horizontal over two lanes with a down tilt",720]
+
+[.only-qb2]
+=== People counting: the full field of view
+
+People counting needs the whole passage covered evenly.
+
+* *Uniform*, full field of view, *Foveation* off.
+* Indoors and at short range, *Laser energy* *Low*.
+
+Mount the sensor above the passage, see xref:manual-qb2:people:plan-site.adoc[Plan people counting].
+
+[.only-basic]
+=== Your own software: the pattern it needs
+
+The QbBasic runs no perception of its own, so the pattern follows what your software does with the point cloud. Start from the case closest to yours, create the pattern as under <<_create_a_custom_pattern>> and fine-tune it as below.
+
+[.only-basic]
+[cols="1,2",options="header"]
+|===
+| Your software needs | Pattern
+
+| The whole scene, evenly, for example to map or measure a room or a yard
+| *Uniform*, full field of view, *Foveation* off. A low *Target frame rate* for a dense point cloud.
+
+| A smaller region in detail, for example a conveyor or a doorway
+| *Uniform* with a smaller *Vertical* field of view: the same scanlines then lie closer together.
+
+| Long range in one direction, for example along a road or a track
+| *Uniform* with *Foveation* on: a dense band in the middle of the field of view reaches further.
+
+| Moving objects, for example to track vehicles or people
+| A higher *Target frame rate*, and *Frame mode* *Up*, which deforms fast objects more evenly. Fewer scanlines per frame are the price.
+|===
+
+[.only-basic]
+Your software fetches the point cloud through the xref:developer:client_libraries/index.adoc[client libraries]; xref:guides:core_processing_point_cloud.adoc[] shows how, and xref:guides:system_scan_pattern.adoc[] sets the scan pattern from your software.
+
+== Fine-tune
+
+Adapt the pattern to the size of the area at your site with the laser energy and the target frame rate.
+
+[cols="1,4",options="header"]
+|===
+| Setting | What it does
+
+| Laser energy
+a| The energy of each laser pulse, the pulse mode in the API (see xref:protocol:blickfeld/eye_safety/data/pulse_mode.adoc[]).
+
+* *Low*: the densest point cloud, enough for short distances.
+* *Medium*: a trade-off between range and point density.
+* *High*: the longest range and the best detection of dark targets. The horizontal spacing between points grows with the laser energy.
+
+| Target frame rate
+| Frames per second. Fewer frames give a denser point cloud; more frames follow fast objects better. The density also depends on the laser energy: with *Low*, a higher frame rate still gives a dense point cloud; with *High*, the frame rate has to be lower to reach the same density.
+|===
+
+For a small area at short distances, *Low* and the frame rate as it is are enough. For a large area with objects far away, raise the laser energy and lower the frame rate.
+
+Check the result in the xref:introduction:viewer.adoc[Viewer]: an object at the far end of the area should still return enough points [.not-volume.not-basic]##to be tracked as one object##[.only-volume]##for the volume map to need little filling in##[.only-basic]##for your software##.
+
+== Find the active pattern
+
+. In the sidebar, click *Configuration* > *Scan Pattern*.
+. The card under *Active scan pattern* shows the name of the pattern the sensor runs, its *Field of View* and its *Frame Rate*.
++
+*No active pattern* means the sensor runs a pattern that is not one of the stored ones. Its field of view and frame rate are still shown.
+. Below *Available scan patterns*, find every stored pattern with its *Field of View*, *Frame Rate* and *Scanlines*. The active one is framed.
+. Click a pattern to load its settings into the form on the right.
+
+.The active pattern and the stored patterns
+image::ROOT:webgui/scan-pattern-list.png["Active scan pattern card Dashboard with Field of View 90° x 50° and Frame Rate 4.05 Hz, above the list of available scan patterns with search field, plus button, Dashboard framed as the active one and Indoor, each with its copy button",540]
+
+== Create a custom pattern
+
+. Do one of the following:
+* To start from scratch, click image:ROOT:icons/plus.svg[Plus,16] next to *Available scan patterns*. The form shows default values and an empty name.
+* To start from an existing pattern, click image:ROOT:icons/copy.svg[Copy,16] on its entry in the list. The form shows a copy named `Copy of <name>`.
+. Click the name field at the top of the form and enter a name.
++
+*Scan pattern with same name already exists* appears under the field if the name is taken. Choose another one; a pattern cannot be saved under a name that is in use.
+. Choose the settings, see below.
+. Click *Save as new* to store the pattern, or *Save & Apply* to store it and make it the active pattern immediately.
+
+== Choose the settings
+
+The form offers two ways to describe a pattern, selected with *Scan Pattern Type*:
+
+[cols="1,4",options="header"]
+|===
+| Type | What it does
+
+| [[help-scan-pattern-uniform]]*Uniform*
+| The sensor computes the most homogeneous point cloud it can produce from the vertical field of view, the target frame rate and the laser energy. Use it unless you need to set the scanline count yourself.
+
+| [[help-scan-pattern-classic]]*Classic*
+a| You set the number of scanlines and the horizontal spacing directly. The frame rate follows from them.
+
+WARNING: *Classic* is deprecated. It is meant for advanced users who need to set the scanlines themselves; use *Uniform* otherwise.
+|===
+
+.Settings of a Uniform pattern with Advanced settings switched on
+image::ROOT:webgui/scan-pattern-settings.png["Scan pattern form with the name Test pattern, the greyed-out delete button, Scan Pattern Type Uniform, Target frame rate 2 Hz on a slider from 0.8 to 7.8 Hz, Laser energy Medium, Advanced settings with Field of View 90° by 50°, Frame mode Up and Foveation, and the buttons Save as new and Save & Apply",420]
+
+=== Uniform
+
+[cols="1,4",options="header"]
+|===
+| Setting | What it does
+
+| [[help-scan-pattern-target-frame-rate]]*Target frame rate*
+| Frames per second, in Hz. The sensor reports which range is possible with the other settings, and the slider adapts to it whenever you change laser energy, vertical field of view, frame mode or foveation. The target frame rate is also used to synchronize the point clouds of several sensors in a swarm.
+
+| [[help-scan-pattern-laser-energy]]*Laser energy*
+| Energy of each laser pulse: *Low*, *Medium* or *High*, see <<_fine_tune>>.
+|===
+
+=== Classic
+
+Under *Resolution*:
+
+[cols="1,4",options="header"]
+|===
+| Setting | What it does
+
+| [[help-scan-pattern-scanlines-up]]*Scanlines up*
+| Scanlines measured while the vertical mirror ramps up. More scanlines give a denser point cloud vertically.
+
+| [[help-scan-pattern-scanlines-down]]*Scanlines down*
+| Scanlines measured while the mirror ramps down. Only shown with the frame mode *Up & Down*.
+
+| [[help-scan-pattern-horizontal-spacing]]*Horizontal Spacing*
+| Angle between two points on a scanline: *0.25 °*, *0.5 °* or *0.75 °*. A lower value gives a denser point cloud.
+|===
+
+=== Advanced settings
+
+Switch on *Advanced settings* to reach the following fields. Switching it off again only hides them; the values in them are still saved with the pattern.
+
+[cols="1,4",options="header"]
+|===
+| Setting | What it does
+
+| [[help-scan-pattern-field-of-view]]*Field of View*
+| *Horizontal* (60° to 90°) and *Vertical* (up to 50°). The vertical field of view is the one in the middle of the frame. It shrinks slightly towards the left and right edges, because the scan pattern is eye-shaped.
+
+| [[help-scan-pattern-frame-mode]]*Frame mode*
+| How a frame is composed. *Up*: the laser fires only while the mirror ramps up, so fast objects are deformed more uniformly; switching the type to *Uniform* selects this mode. *Up & Down*: the laser fires in both phases and a frame combines them; recommended only for high frame rates or scenes without fast objects.
+
+| [[help-scan-pattern-foveation]]*Foveation*
+| Only for Uniform patterns. When switched on, the point cloud has a denser horizontal band. *Foveation fraction* is the share of the vertical field of view that is denser, for example `0.2` for 20 %. *Foveation density factor* is how much denser the band is than the rest; `2` doubles the density.
+|===
+
+== Save and apply
+
+The buttons at the bottom of the form act on the pattern in the form:
+
+[cols="1,4",options="header"]
+|===
+| Button | What it does
+
+| *Save*
+| Stores the changes on the sensor without activating them. Shows *Save as new* for a pattern that is not stored yet. It is greyed out until you change something.
+
+| *Apply*
+| Makes the selected pattern the active scan pattern. When the form holds unsaved changes, the button reads *Save & Apply* and stores them first.
+|===
+
+If you rename a stored pattern and save it, the pattern is stored under the new name and the old entry is removed.
+
+To delete a stored pattern, select it and click the red image:ROOT:icons/delete.svg[Bin,16] next to the name field.
+
+WARNING: The pattern is deleted immediately, without a confirmation.
+
+Leaving the view while the form holds unsaved changes asks first: click *Okay* to discard them, or *Cancel* to stay.
+
+For how the mirrors build up a frame, see xref:working_principles:scan_pattern.adoc[].
+
+== Troubleshooting
+
+The form is greyed out and does not react::
+The pattern is protected. Hovering over the form shows *This form cannot be edited, you can create a copy which can be edited*. Click image:ROOT:icons/copy.svg[Copy,16] on its entry and edit the copy.
+
+*Save* stays greyed out::
+Nothing has changed, the name is already in use, or a value is out of range. In the last case, hovering over the button shows *Please re-check the form for invalid input*; check the fields marked in red.

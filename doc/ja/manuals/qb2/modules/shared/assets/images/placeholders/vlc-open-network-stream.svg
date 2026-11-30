@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 455" width="640" height="455" data-i18n="true"
+     role="img" aria-label="画像準備中：VLCの［メディアを開く］ダイアログの［ネットワーク］タブに、センサーのRTSP URLを入力した状態">
+  <title>プレースホルダー</title>
+  <desc>
+    画像準備中：VLCの［メディアを開く］ダイアログの［ネットワーク］タブに、センサーのRTSP URLを入力した状態
+  </desc>
+
+  <rect x="4" y="4" width="632" height="447" rx="10" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-width="2" stroke-dasharray="10 7" opacity=".7"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".55"><rect x="300.0" y="183.5" width="40" height="30" rx="4"/><path d="M304.0 209.5 L315.0 197.5 L323.0 204.5 L329.0 199.5 L336.0 209.5"/><circle cx="329.0" cy="191.5" r="3"/></g>
+  <text font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="currentColor" x="320" y="241.5" text-anchor="middle">画像準備中：VLCの［メディアを開く］ダイアログの［ネットワーク］タブに、</text>
+  <text font-family="system-ui, sans-serif" font-size="15" font-weight="500" fill="currentColor" x="320" y="263.5" text-anchor="middle">センサーのRTSP URLを入力した状態</text>
+</svg>

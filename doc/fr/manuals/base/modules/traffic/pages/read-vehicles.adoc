@@ -1,0 +1,181 @@
+= Lire les données des véhicules
+:page-lang: fr
+:page-translation: ai
+
+Chaque voie de circulation signale deux types de données :
+
+[cols="1,4",options="header"]
+|===
+| Données | Contenu
+
+| État
+| Les véhicules qui se trouvent actuellement sur la voie, avec leur position, leur taille, leur vitesse, leur classe et leurs points. Il est mis à jour à chaque image.
+
+| Événement
+| Un événement pour chaque véhicule lorsqu'il quitte la voie, avec sa classe finale, sa vitesse, sa taille et les points collectés lors de son passage.
+|===
+
+La WebGUI affiche les deux dans le *Visualiseur* : l'état sous forme de véhicules qui se déplacent sur les voies, les événements dans l'*Historique des événements*.
+La manière dont le capteur suit les véhicules est expliquée dans xref:how-it-works.adoc[].
+
+[[_watch_the_vehicles_in_the_viewer]]
+== Observer les véhicules dans le Visualiseur
+
+. Dans la barre latérale, cliquez sur image:ROOT:icons/material-visibility.svg[Œil,16] *Visualiseur*.
++
+Chaque véhicule présent sur une voie est dessiné sous forme de nuage de points bleu. Les points d'un véhicule sont collectés pendant qu'il traverse la voie ; les véhicules longs se complètent donc à mesure qu'ils se rapprochent.
+. Appuyez sur kbd:[B] pour dessiner une boîte autour de chaque véhicule. Appuyez à nouveau pour masquer les boîtes.
+. Pour une vue en plan de toutes les voies, cliquez sur le bouton *Visualiseur* en haut à droite de la scène, puis sur *Caméra* > *Dessus*, voir xref:introduction:viewer.adoc#_change_the_view[Modifier l'affichage].
+
+.Un véhicule sur une voie de circulation, avec sa boîte
+image::ROOT:webgui/traffic-viewer-vehicles.png[Visualiseur en 3D avec une longue zone de voie de circulation jaune et un véhicule dessiné sous forme de nuage de points bleu à l'intérieur d'une boîte bleue,640]
+
+Un véhicule disparaît de l'image dès qu'il quitte sa voie. Il apparaît alors dans l'historique des événements.
+
+[[_read_the_event_history]]
+== Lire l'historique des événements
+
+L'*Historique des événements* à droite du Visualiseur liste une entrée pour chaque véhicule qui a quitté une voie, la plus récente en premier.
+Il est affiché lorsque *Historique des événements* est activé dans les paramètres de détection, voir xref:setup:background.adoc#_further_settings_in_the_same_panel[Autres paramètres].
+
+.Historique des événements avec plusieurs véhicules
+image::ROOT:webgui/traffic-event-history.png["Historique des événements avec des entrées pour un camion, deux voitures, une camionnette, une autre voiture et une moto, chacune avec l'heure, la vitesse, la longueur et la hauteur",380]
+
+Chaque entrée affiche :
+
+[cols="1,4",options="header"]
+|===
+| Champ | Ce qu'il affiche
+
+| Titre
+| La classe du véhicule, par exemple *Voiture* ou *Semi-remorque*. Voir xref:how-it-works.adoc#_classification[Classification].
+
+| Heure
+| Le moment où le véhicule a quitté la voie. Survolez-la pour afficher la date et le fuseau horaire.
+
+| Vitesse
+| La vitesse en km/h. Un éclair à la place du compteur de vitesse, avec l'infobulle *Vitesse, supérieure à la vitesse attendue sur la voie*, signale un véhicule qui dépasse de plus de 3 % environ la *Vitesse attendue* de sa voie.
+
+| Longueur
+| La longueur du véhicule en m, à côté d'une règle.
+
+| Hauteur
+| La hauteur du véhicule au-dessus du sol en m, à côté d'une flèche vers le haut et vers le bas.
+
+| Pluie, brouillard
+| Affichés lorsque les conditions météorologiques ont perturbé la mesure. *Pluie* signifie que le filtre de pluie a supprimé des points de ce véhicule.
+|===
+
+L'entrée n'indique pas la voie. Pour voir la voie, affichez le véhicule dans le nuage de points.
+
+La lecture, l'épinglage, le chargement d'entrées plus anciennes et l'export fonctionnent de la même manière pour tous les événements et sont décrits dans xref:security:event-history.adoc[].
+
+[[_show_a_vehicle_in_the_point_cloud]]
+=== Afficher un véhicule dans le nuage de points
+
+. Placez la souris sur une entrée.
++
+Le Visualiseur affiche le véhicule au moment où il a quitté la voie : à la fin de sa voie, avec tous les points collectés lors de son passage.
+. Cliquez sur l'entrée pour l'épingler. Cliquez à nouveau dessus, ou sur image:ROOT:icons/cross.svg[Croix,16] dans la barre de lecture, pour revenir à la vue en direct.
+
+.Un véhicule épinglé : le Visualiseur l'affiche au moment où il a quitté la voie
+image::ROOT:webgui/traffic-viewer-pinned.png["Visualiseur avec l'entrée d'une voiture mise en surbrillance dans l'historique des événements, la voiture dessinée sous forme de nuage de points bleu dans une boîte bleue à l'extrémité proche de la zone de voie de circulation jaune, et la barre de lecture sous la scène",900]
+
+[[_replay_a_vehicle]]
+=== Rejouer un véhicule
+
+. Cliquez sur l'entrée pour l'épingler.
+. Cliquez sur image:ROOT:icons/material-play-arrow.svg[Lecture,16] dans la barre de lecture sous la scène, ou appuyez sur kbd:[Space].
++
+Le Visualiseur rejoue les 10 secondes précédant et suivant la sortie du véhicule de la voie : le véhicule traverse la voie tel qu'il a été enregistré.
+. Cliquez sur image:ROOT:icons/cross.svg[Croix,16] dans la barre de lecture pour arrêter.
+
+La barre de lecture est décrite plus en détail dans xref:security:event-history.adoc#_replay_an_event[Rejouer un événement].
+
+Utilisez la relecture pour vérifier une classe, une vitesse ou une longueur douteuse.
+
+[[_count_vehicles]]
+== Compter les véhicules
+
+Comptez les événements, et non les véhicules de l'état.
+Un véhicule figure dans l'état pour chaque image qu'il passe sur la voie, mais il déclenche exactement un événement, lorsqu'il la quitte.
+
+* Pour compter par voie, comptez les événements selon leur `zone_uuid`, la voie dont ils proviennent.
+* Pour compter par classe, comptez-les selon la classe du véhicule.
+* Pour compter sur une période, comptez-les selon leur heure.
+
+L'historique des événements sert à vérifier des véhicules isolés, et non à compter. Comptez avec l'une des méthodes ci-dessous.
+
+[[_get_the_data_into_your_system]]
+== Transmettre les données à votre système
+
+[cols="1,3,2",options="header"]
+|===
+| Moyen | Ce qu'il fait | Comment
+
+| Push par MQTT
+| Le capteur envoie de lui-même chaque événement à un broker MQTT.
+| Choisissez la source `EVENT`, voir xref:operation:push.adoc[].
+
+| API Python
+| Un court script diffuse chaque véhicule qui quitte une voie.
+| Voir xref:guides:stream_vehicles.adoc[].
+
+| Blickfeld Flow
+| Un flow sur le capteur transmet les événements par MQTT, REST, Websocket ou Kafka, par exemple à un système de gestion du trafic.
+| Voir xref:operation:blickfeld_flow.adoc[].
+|===
+
+Dans les données, la vitesse est indiquée en m/s et les tailles en m.
+Les positions sont indiquées dans le système de coordonnées de la voie, et non dans celui du capteur, et la position le long de la voie est celle de l'avant du véhicule.
+Les messages sont définis dans la référence de l'API : l'xref:protocol:blickfeld/percept_processing/data/event.adoc#_blickfeld_percept_processing_data_Event_Traffic[événement de trafic], l'xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_TrafficLane[état de la voie de circulation] et le xref:protocol:blickfeld/percept_processing/data/vehicle.adoc[véhicule].
+
+[[_troubleshooting]]
+== Dépannage
+
+Vérifiez d'abord un véhicule douteux à l'aide de son entrée dans l'historique des événements : affichez-le dans le nuage de points et rejouez-le.
+
+[cols="2,2,3,3",options="header"]
+|===
+| Symptôme | Cause | Ce qu'il faut vérifier | Ce qu'il faut modifier
+
+| Les comptages sont trop élevés
+| Ce sont les véhicules des états qui sont comptés. Un véhicule figure dans l'état de chaque image qu'il passe sur la voie.
+| Si votre système compte les états ou les événements.
+| Comptez les événements, voir <<_count_vehicles>>.
+
+| Les comptages sont trop élevés sur des voies voisines
+| Les zones de voies voisines se chevauchent.
+| Les zones vues d'en haut, avec *Caméra* > *Dessus* sous le bouton *Visualiseur* en haut à droite de la scène.
+| Rendez chaque zone aussi large que sa voie, sans chevauchement, voir xref:plan-site.adoc#_lay_out_one_zone_per_lane[Disposer une zone par voie].
+
+| Aucun véhicule n'est signalé
+| Le capteur n'exécute pas le traitement du trafic, car une zone de volume est activée. Ou bien les véhicules traversent la zone dans le mauvais sens, ou la zone est trop petite pour que les véhicules y tiennent.
+| La *Liste des zones*, la direction de la zone et sa hauteur dans la vue 3D.
+| Désactivez la zone de volume. Faites pivoter la zone de 180° autour de *z* si les véhicules roulent dans l'autre sens, et faites-la reposer sur le sol, plus haute que le véhicule le plus haut. Voir xref:set-up-lanes.adoc#_place_the_zone_along_the_lane[Placer la zone le long de la voie].
+
+| Des véhicules isolés manquent
+| La zone s'étend plus loin que ce que voit le capteur ; le véhicule disparaît donc avant de quitter la zone. Un véhicule sur une voie proche du capteur peut aussi en masquer un sur une voie plus éloignée.
+| L'endroit où le champ de vision se termine sur la route, comparé à l'extrémité de la zone proche du capteur, et si des véhicules sur la voie proche masquent la voie éloignée.
+| Faites terminer la zone là où se termine le champ de vision. Montez le capteur au-dessus des voies pour éviter les véhicules masqués, voir xref:plan-site.adoc#_choose_the_mounting[Choisir le montage].
+
+| Les véhicules sont signalés trop courts
+| L'extrémité de la zone proche du capteur se situe avant la fin du champ de vision ; les véhicules quittent donc la zone avant que le capteur ne les ait vus entièrement.
+| L'extrémité de la zone portant l'étiquette, comparée à l'endroit où se termine le champ de vision.
+| Rapprochez cette extrémité du capteur, voir xref:set-up-lanes.adoc#_place_the_zone_along_the_lane[Placer la zone le long de la voie].
+
+| Les véhicules sont dans la mauvaise classe
+| Le véhicule a été signalé trop court, le filtre de pluie a supprimé certains de ses points, ou le modèle de classification n'était pas sûr de lui, ce qui donne *Autre*.
+| La longueur de l'entrée et une mention *Pluie*.
+| Corrigez l'extrémité de la zone comme pour les véhicules signalés trop courts. Voir xref:how-it-works.adoc#_classification[Classification].
+
+| Chaque entrée affiche un éclair
+| La *Vitesse attendue* de la voie est inférieure à la vitesse de la circulation, ou est encore à 0 km/h.
+| La *Vitesse attendue* sous *Suivi* dans les paramètres de la voie.
+| Réglez-la sur la vitesse habituelle sur la voie, voir xref:set-up-lanes.adoc#_set_the_expected_velocity[Régler la vitesse attendue].
+
+| La vitesse est inexacte
+| Le véhicule a été vu dans trop peu d'images pour estimer sa vitesse : la circulation est rapide et la zone est courte, ou la fréquence d'images est faible.
+| La longueur de la zone et la *Fréquence d'images cible* du motif de balayage actif.
+| Rendez la zone aussi longue que le champ de vision le permet, et utilisez la fréquence d'images élevée du motif de balayage pour le trafic, voir xref:setup:scan-pattern.adoc[].
+|===

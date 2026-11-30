@@ -1,0 +1,123 @@
+= Datum und Uhrzeit
+:page-lang: de
+:page-translation: ai
+
+Der Sensor versieht alles, was er erzeugt, mit seiner Systemzeit, von den Frames der Punktwolke bis zu den Daten, die er an andere Systeme sendet[.not-basic]##, einschließlich Objekten, Zonenzuständen und Ereignissen##.
+
+Der Sensor hat weder eine interne Batterie noch eine eigene Referenzuhr.
+Er bezieht seine Zeit über NTP von einem Zeitserver, der Standardeinstellung und empfohlenen Methode, oder Sie stellen sie manuell ein.
+
+Sie stellen Datum und Uhrzeit in der WebGUI unter *Konfiguration* > *Netzwerkeinrichtung* im Bereich *Zeitsynchronisation* auf der rechten Seite ein.
+Jede Auswahl dort ändert den Sensor sofort; es gibt keine Schaltfläche zum Übernehmen.
+Über die API wird die Zeitsynchronisation in xref:protocol:blickfeld/system/config/time_synchronization.adoc[] und xref:protocol:blickfeld/system/services/time_synchronization.adoc[] eingestellt.
+
+.Die Einstellungen des Bereichs *Zeitsynchronisation*
+image::ROOT:webgui/time-synchronization-settings.png["Bereich Zeitsynchronisation mit der Schaltfläche Hilfe, der Zeitzone Etc/UTC und ihrer Schaltfläche mit dem Häkchen, ausgewählter Methode NTP, dem Feld Zeitserver mit der Plus-Schaltfläche und dem konfigurierten Zeitserver time3.google.com",500]
+
+[[_select_the_time_zone]]
+== Zeitzone auswählen
+
+. Klicken Sie in der Seitenleiste auf *Konfiguration* > *Netzwerkeinrichtung*.
+. Wählen Sie in der Liste *Zeitzone* die Zeitzone des Standorts aus, zum Beispiel `Europe/Berlin`. Die Standardeinstellung ist `Etc/UTC`.
++
+Die Schaltfläche image:ROOT:icons/check.svg[Häkchen,16] neben der Liste übernimmt die ausgewählte Zeitzone erneut.
+
+Die WebGUI zeigt alle Zeiten in der Zeitzone des Sensors an, zum Beispiel in der Statusleiste der Ansicht.
+
+[[_synchronize_with_a_time_server_ntp]]
+== Mit einem Zeitserver synchronisieren (NTP)
+
+Ist *Methode* auf *NTP* gesetzt, stellt der Sensor seine Uhr nach einem Zeitserver im Netzwerk und hält sie mit ihm im Gleichlauf.
+
+. Stellen Sie sicher, dass *Methode* auf *NTP* gesetzt ist (gelb hervorgehoben).
+. Geben Sie den Hostnamen oder die IP-Adresse Ihres Zeitservers in das Feld *Neuen Zeitserver hinzufügen* ein.
+. Klicken Sie auf image:ROOT:icons/plus.svg[Plus,16].
++
+Der Server wird zu *Konfigurierte Zeitserver* hinzugefügt, und der Sensor verwendet ihn ab sofort.
+. Wiederholen Sie dies für weitere Zeitserver.
+
+So arbeiten Sie mit der Serverliste:
+
+* Klicken Sie auf image:ROOT:icons/cross.svg[Kreuz,16] neben einem Server, um ihn zu entfernen.
+* Ziehen Sie einen Server nach oben oder unten, um die Reihenfolge zu ändern.
+* Der Server, den der Sensor gerade verwendet, hat einen grünen Rahmen. Bewegen Sie den Mauszeiger darüber, um seine IP-Adresse und seinen Hostnamen zu sehen.
+
+Wenn Sie keinen Server hinzufügen, verwendet der Sensor die Zeitserver, die der DHCP- oder DHCPv6-Server des Netzwerks bekannt gibt.
+Die Liste zeigt dann den Server, den der Sensor standardmäßig verwendet, sofern er einen meldet. Bewegen Sie den Mauszeiger darüber, um den Tooltip *Standard-Zeitserver* zu sehen.
+Sobald Sie einen Server hinzufügen, ignoriert der Sensor die bekannt gegebenen Server, es sei denn, die API (`from_dhcp`) oder ein VMS über ONVIF schaltet sie ein. Die API meldet die bekannt gegebenen Server im Zustand der Zeitsynchronisation (`dhcp_servers`).
+
+[[_set_the_time_by_hand]]
+== Zeit manuell einstellen
+
+Verwenden Sie *Manuell* nur, wo kein Zeitserver verfügbar ist, zum Beispiel in einem kleinen, isolierten Testaufbau.
+
+. Klicken Sie auf *Manuell*.
++
+Der Sensor übernimmt sofort die aktuelle Zeit Ihres Computers.
+. Um eine andere Zeit einzustellen, geben Sie sie in das Feld *Referenzzeitstempel* ein und klicken Sie auf image:ROOT:icons/check.svg[Häkchen,16] daneben.
++
+image::ROOT:webgui/time-synchronization-manual.png["Bereich Zeitsynchronisation mit der Schaltfläche Hilfe, der Zeitzone Etc/UTC, ausgewählter Methode Manuell, dem Feld Referenzzeitstempel mit seiner Schaltfläche mit dem Häkchen und den Kacheln Zeitstempel und Zeitzone",500]
+
+[CAUTION]
+====
+Eine manuell eingestellte Zeit muss nach jeder Unterbrechung der Stromversorgung und in regelmäßigen Abständen erneut eingestellt werden.
+====
+
+[.not-basic]
+In einem Schwarm, der *Manuell* verwendet, stellt der Schwarm-Leader seine Zeit den anderen Sensoren des Schwarms bereit.
+Auf dem Leader zeigt der Status die Kachel *Schwarm-Zeitserver* mit *Aktiv* und der Anzahl der Clients, die sich mit ihm synchronisieren.
+
+[[_read_the_status]]
+== Status ablesen
+
+Unter den Einstellungen zeigt der Bereich den aktuellen Zustand der Zeitsynchronisation.
+Die Werte werden laufend aktualisiert.
+
+.Der Status der Zeitsynchronisation
+image::ROOT:webgui/time-synchronization-status.png["Statuskacheln Zeitstempel, Aktiver Server time3.google.com, Synchronisiert Ja, Offset, Verzögerung und Jitter in Millisekunden und Zeitzone Etc/UTC",500]
+
+[cols="1,3,1",options="header"]
+|===
+| Kachel | Was sie zeigt | Angezeigt bei
+
+| *Zeitstempel*
+| Die aktuelle Zeit des Sensors in seiner Zeitzone. Bewegen Sie den Mauszeiger über image:ROOT:icons/info.svg[Info,16], um das vollständige Datum und die Uhrzeit zu sehen.
+| Beiden Methoden
+
+| *Aktiver Server*
+| Der Zeitserver, mit dem sich der Sensor gerade synchronisiert.
+| *NTP*
+
+| *Synchronisiert*
+| `True`, wenn die Uhr des Sensors mit dem Zeitserver synchronisiert ist, `False`, wenn nicht.
+| *NTP*
+
+| *Offset*
+| Die Abweichung zwischen der Uhr des Sensors und dem Zeitserver in Millisekunden.
+| *NTP*
+
+| *Verzögerung*
+| Die Zeit von der Anfrage des Sensors bis zum Eintreffen der Antwort des Zeitservers in Millisekunden.
+| *NTP*
+
+| *Jitter*
+| Wie stark die gemessene Abweichung zwischen mehreren Vergleichen mit dem Zeitserver schwankt, in Millisekunden.
+| *NTP*
+
+| *Zeitzone*
+| Die Zeitzone, die der Sensor verwendet.
+| Beiden Methoden
+|===
+
+[[_troubleshooting]]
+== Fehlerbehebung
+
+*Synchronisiert* bleibt `False`::
+Der Sensor erreicht keinen Zeitserver. Prüfen Sie, ob die Serveradresse richtig ist, ob der Sensor ein Gateway und einen DNS-Server hat, wenn der Server außerhalb des lokalen Netzwerks liegt (siehe xref:firmware_networking.adoc[]), und ob keine Firewall NTP blockiert.
+
+Alle konfigurierten Zeitserver sind verschwunden, nachdem ich auf *NTP* geklickt habe::
+Ein Klick auf *NTP* setzt die Methode auf NTP mit einer leeren Liste von Zeitservern, auch wenn NTP bereits ausgewählt war. Fügen Sie Ihre Zeitserver erneut hinzu.
+
+[.not-basic]
+Die Einstellungen sind ausgegraut und der Bereich meldet *Vom Schwarm-Leader verwaltet*::
+Der Sensor ist ein Follower in einem Schwarm. Der Schwarm-Leader verwaltet seine Zeitsynchronisation; ändern Sie die Einstellungen auf dem Leader.

@@ -1,0 +1,75 @@
+= セキュリティ強化
+:page-lang: ja
+:page-translation: ai
+
+セキュリティ要件の高い現場では、デバイスをデフォルトよりもさらに厳しく制限できます。これらの設定は、アクセスレベル``ADMIN``のアカウントでAPIを使って行います。
+
+[[_network_ports]]
+== ネットワークポート
+
+どのポートが応答するかは、デバイスのファイアウォールが決めます。その設定は、xref:protocol:blickfeld/secure/services/firewall.adoc[Firewallサービス]で読み書きします。``Get``は``AUTHORIZED``で利用でき、``Set``には``ADMIN``が必要です。``Set``は設定全体を置き換え、すぐに有効になります。そのため、``Get``で読み出し、変更してから書き戻してください。
+
+[cols="2,3,3",options="header"]
+|===
+| ポート | 用途 | 閉じる方法
+
+| TCP 443
+| HTTPS：WebGUI、WebGUIのWebSocketを介したAPI[.only-security]##、ONVIF、HTTPSでトンネリングされたビデオストリーム##。
+| 常に開いています。
+
+| TCP 55551
+| TLSを使用したgRPCによるAPI。クライアントライブラリが使用します。
+| 常に開いています。
+
+| UDP 5353[.only-security]##、UDP 3702##
+| ローカルネットワーク内のディスカバリー：ホスト名``qb2-ABC123XYZ.local``のためのmDNS[.only-security]##、ONVIFのためのWS-Discovery##。
+| 常に開いています。
+
+| TCP 80、TCP 50051
+| HTTPと、暗号化なしのgRPCによるAPI。どちらもサインインを受け付けません。
+| ``disable_insecure_network_ports``。以後、``+http://+``を開くクライアントやTLSなしで接続するクライアントには応答がありません。xref:developer:client_libraries/cpp.adoc#_connect_to_qb2[pass:[C++]クライアントライブラリ]にはシリアル番号を渡してください。渡さない場合、ライブラリはポート50051でシリアル番号を読み取ります。
+
+| [.only-security]#TCPおよびUDP 554#
+| RTSPビデオストリーム。HTTPSでトンネリングされたストリームは引き続き利用できます。xref:operation:onvif/rtsp.adoc[]を参照してください。
+| ``disable_rtsp_port``または``disable_insecure_network_ports``。``rtsp_port``で10500～10599のポートに移動できます。
+
+| [.not-basic]#TCP 10000～10099#
+| TCPポートで待ち受けるBlickfeld Flowのノード（サインインも暗号化もなし）。
+| xref:protocol:blickfeld/secure/services/firewall.adoc[Firewallサービス]の``flow_port_forwardings``に登録されていない限り閉じています。登録はそれぞれ1つのIPv4ネットワークに対してのみ行います。そのネットワークは、クライアントが許す限り狭くしてください。
+|===
+
+その他のポートはすべて閉じています。
+
+[[_recovery_of_a_lost_administrator_password]]
+== 管理者パスワードを紛失した場合の復旧
+
+サインインできる管理者がいなくなった場合、**サインイン**ページの**パスワードをお忘れですか？**から、デバイスに再びアクセスする2つの方法を利用できます。xref:operation:authentication.adoc#_forgot_password[パスワードを忘れた場合]を参照してください。どちらの方法も無効にできます。
+
+[cols="2,3,3",options="header"]
+|===
+| 方法 | 無効にする設定 | 残る方法
+
+| **デバイスをリセット**：デバイスの所にいる人がデバイスをタップして消去します。
+| xref:protocol:blickfeld/secure/services/access_control.adoc#SetFactoryResetRecovery[AccessControlの``SetFactoryResetRecovery``]で``enabled``を``false``に設定します。この設定は工場出荷時設定へのリセット後も保持され、再び有効にできます。
+| **Blickfeldサポートで復旧**（これも禁止されていない場合）。
+
+| **Blickfeldサポートで復旧**：Blickfeldサポートが新しいパスワード用のトークンを発行します。
+| xref:protocol:blickfeld/secure/services/access_control.adoc#ProhibitSupportAccess[AccessControlの``ProhibitSupportAccess``]。Blickfeldサポートによるトークンベースのアクセスをすべて恒久的に禁止します。工場出荷時設定へのリセットでも元に戻りません。
+| **デバイスをリセット**（これも無効にされていない場合）。
+|===
+
+xref:protocol:blickfeld/secure/services/access_control.adoc#Get[AccessControlの``Get``]は、両方の設定を``disable_factory_reset_recovery``と``disable_support_access``として返します。
+
+[WARNING]
+====
+サポートアクセスを禁止すると、Blickfeldサポートは紛失した管理者パスワードをリモートで復旧できなくなります。残るのは、デバイスを消去する**デバイスをリセット**だけです。
+両方の方法を無効にすると、ページには**このデバイスでは復旧が無効になっています。**と表示されます。その状態で管理者パスワードを紛失したデバイスは、Blickfeldで完全に消去するしかありません。
+管理者アカウントは2つ以上用意しておいてください。xref:working_principles:user-management.adoc[]を参照してください。
+====
+
+[[_further_settings]]
+== その他の設定
+
+* Blickfeld Servicesを介したBlickfeldサポートのリモートアクセスは、**システム** > **メンテナンス**で無効にします。xref:maintenance:maintenance.adoc#_disable_blickfeld_services[Blickfeld Servicesを無効にする]を参照してください。
+* 人とプログラムのそれぞれに、十分な範囲で最も低いアクセスレベルを持つ専用のアカウントまたはアプリケーションキーを用意してください。xref:working_principles:user-management.adoc[]とxref:working_principles:authentication.adoc#_application_key[アプリケーションキー]を参照してください。
+* セットアップのセンサーは、独自の認証局の証明書を使用できます。xref:protocol:blickfeld/secure/services/device_credentials.adoc#Set[DeviceCredentials.Set]を参照してください。

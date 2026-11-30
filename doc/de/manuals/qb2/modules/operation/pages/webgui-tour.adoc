@@ -1,0 +1,316 @@
+= Rundgang durch die WebGUI
+:page-lang: de
+:page-translation: ai
+
+Die WebGUI ist die Weboberfläche des Sensors. Alles, was Sie in diesem Handbuch einrichten und prüfen, erledigen Sie dort.
+Im Folgenden erscheint jede Ansicht der WebGUI einmal, mit einem Link zu der Seite, die sie erklärt.
+
+[[_the_window]]
+== Das Fenster
+
+[.only-qb2]
+.Die WebGUI nach der Anmeldung
+image::ROOT:webgui/webgui-tour-dashboard.png["WebGUI-Fenster mit der Seitenleiste links (Dashboard, Ansicht, Konfiguration, System und Dokumentation, der Verbindungszustand, das Konto, die Sprachschaltfläche und der Modusumschalter), dem Dashboard mit dem Bild des Qb2 und Blickfeld Qb2 rechts und der Statusleiste unten",800]
+
+[.only-security]
+.Die WebGUI nach der Anmeldung
+image::ROOT:webgui/webgui-tour-dashboard-security.png["WebGUI-Fenster mit der Seitenleiste links (Dashboard, Ansicht, Konfiguration, System und Dokumentation, der Verbindungszustand, das Konto, die Sprachschaltfläche und der Modusumschalter), dem Dashboard mit dem Bild des QbProtect und Blickfeld QbProtect rechts und der Statusleiste unten",800]
+
+[.only-volume]
+.Die WebGUI nach der Anmeldung
+image::ROOT:webgui/webgui-tour-dashboard-volume.png["WebGUI-Fenster mit der Seitenleiste links (Dashboard, Ansicht, Konfiguration, System und Dokumentation, der Verbindungszustand, das Konto, die Sprachschaltfläche und der Modusumschalter), dem Dashboard mit dem Bild des QbVolume und Blickfeld QbVolume rechts und der Statusleiste unten",800]
+
+[.only-basic]
+.Die WebGUI nach der Anmeldung
+image::ROOT:webgui/webgui-tour-dashboard-basic.png["WebGUI-Fenster mit der Seitenleiste links (Dashboard, Ansicht, Konfiguration, System und Dokumentation, der Verbindungszustand, das Konto, die Sprachschaltfläche und der Modusumschalter), dem Dashboard mit dem Bild des QbBasic und Blickfeld QbBasic rechts und der Statusleiste unten",800]
+
+Die *Seitenleiste* links führt zu jeder Ansicht. Ein Klick auf eine Gruppe, etwa *Konfiguration* oder *System*, blendet ihre Einträge ein oder aus.
+Der *Hauptbereich* rechts zeigt die Ansicht, die Sie geöffnet haben.
+
+In Fenstern, die schmaler als 1024 Pixel sind, zeigt die WebGUI statt der Seitenleiste eine Leiste oben an. Die Schaltfläche mit den drei Strichen öffnet das Menü.
+
+Ein Konto mit nur Lesezugriff sieht *Konfiguration*, *Firmware* und *Wartung* nicht. Bitten Sie einen Administrator um Schreibzugriff.
+
+[.not-volume.not-basic]
+Auf einem Follower in einem Schwarm sind *Sensoreinrichtung*, *Zonenverwaltung* und *Scanmuster* ausgegraut, und der Tooltip des Eintrags lautet zum Beispiel *Zonenverwaltung wird vom Schwarm-Leader verwaltet*. Ändern Sie diese Einstellungen auf dem Leader.
+
+[[_the_views]]
+== Die Ansichten
+
+Die Ansichten folgen der Reihenfolge der Seitenleiste. *Dokumentation*, der letzte Eintrag, öffnet dieses Handbuch in einem neuen Browser-Tab.
+
+[[_dashboard]]
+=== Dashboard
+
+Die Startseite mit dem Namen und dem Bild des Produkts, in der Abbildung oben zu sehen. Sie öffnet sich nach der Anmeldung.
+
+[[_viewer]]
+=== Ansicht
+
+Die Live-Punktwolke in 3D, mit den Zonen und den erkannten Objekten. Die Seitenleiste klappt auf ihre Symbole ein, um der Szene Platz zu machen.
+Siehe xref:introduction:viewer.adoc[].
+
+[.only-security]
+.Die *Ansicht*
+image::ROOT:webgui/webgui-tour-viewer-security.png["Ansicht mit eingeklappter Seitenleiste, der Statusleiste oben, der Punktwolke eines Zaunverlaufs in 3D mit den Zonen Pre-Alarm, Main Alarm und Overclimb Alarm und einer erkannten Person in der Voralarmzone, der Minikarte und der Ereignishistorie mit den Eindringen rechts",800]
+
+[.only-volume]
+.Die *Ansicht*
+image::ROOT:webgui/webgui-tour-viewer-volume.png["Ansicht mit eingeklappter Seitenleiste, der Statusleiste oben und der Punktwolke zweier Bunker von oben, ihre Volumenzonen nach der Höhe des Materials eingefärbt",800]
+
+[.only-qb2]
+.Die *Ansicht*
+image::ROOT:webgui/webgui-tour-viewer.png["Ansicht mit eingeklappter Seitenleiste, der Statusleiste oben, der Fahrspur einer Straße schräg von oben mit einem erkannten Auto darin, seinem Quader und seiner Beschriftung, und der Ereignishistorie mit Fahrzeugen, ihrer Geschwindigkeit, Länge und Höhe rechts",800]
+
+[.only-basic]
+.Die *Ansicht*
+image::ROOT:webgui/webgui-tour-viewer-basic.png["Ansicht mit eingeklappter Seitenleiste, der Statusleiste oben mit QbBasic, der Punktwolke, die der Sensor sieht, von oben auf dem Bodenraster, ohne Zonen oder Objekte, und der Leiste unten mit Störung: OK",800]
+
+[[_configuration]]
+=== Konfiguration
+
+*Konfiguration* öffnet die *Konfigurationsübersicht*. Ihre Karten fassen den Aufbau zusammen und führen zu den Ansichten, in denen Sie ihn ändern. Die Einträge unter *Konfiguration* in der Seitenleiste öffnen diese Ansichten direkt.
+Siehe xref:setup:configuration-dashboard.adoc[].
+
+[.not-volume.not-basic]
+.Die *Konfigurationsübersicht*
+image::ROOT:webgui/webgui-tour-configuration.png["Konfigurationsübersicht mit den Spalten Einrichtung, Erkennung und Ausgabe und den Karten Scanmuster, Sensoreinrichtung, Zonen, Bewegungserkennung, Objektverfolgung, ONVIF und Flow",800]
+
+[.only-volume]
+.Die *Konfigurationsübersicht*
+image::ROOT:webgui/webgui-tour-configuration-volume.png["Konfigurationsübersicht mit den Spalten Einrichtung, Erkennung und Ausgabe und den Karten Scanmuster mit seiner Bildrate und Laserenergie, Sensoreinrichtung mit der Höhe des Sensors, Zonen mit einer Volumenzone und Flow, jede mit einem grünen Ring als eingerichtet",800]
+
+[.only-basic]
+.Die *Konfigurationsübersicht*
+image::ROOT:webgui/webgui-tour-configuration-basic.png["Konfigurationsübersicht mit der Spalte Einrichtung und der Karte Scanmuster",800]
+
+[.not-basic]
+[[_sensor_setup]]
+=== Sensoreinrichtung
+
+Richtet die Punktwolke am Bodenraster aus, fügt weitere Sensoren hinzu und registriert sie, platziert die Szene auf einer Karte. Sie zeigt eine Momentaufnahme der Punktwolke, nicht die Live-Punktwolke.
+Siehe xref:setup:sensor-setup.adoc[].
+
+[.not-basic.only-security]
+.*Sensoreinrichtung*
+image::ROOT:webgui/webgui-tour-sensor-setup-security.png["Sensoreinrichtung eines Schwarms mit den beiden Sensoren qb2-ABC123XYZ und qb2-DEF456UVW in der Liste links, einer Momentaufnahme einer Straße von oben in der Mitte, ihr Boden weiß auf dem Raster und die Bäume in den Farben der Sensoren, und der Position, Ausrichtung und Verbindung des Sensors qb2-ABC123XYZ rechts",800]
+
+[.not-basic.only-volume]
+.*Sensoreinrichtung*
+image::ROOT:webgui/webgui-tour-sensor-setup-volume.png["Sensoreinrichtung mit der Liste der Datenquellen links, einer Momentaufnahme der Punktwolke zweier Bunker von oben mit den Pfeilen zum Verschieben des Sensors in der Mitte und der Position, Ausrichtung und Verbindung des Sensors rechts",800]
+
+[.not-basic.not-security.not-volume]
+.*Sensoreinrichtung*
+image::ROOT:webgui/webgui-tour-sensor-setup.png["Sensoreinrichtung mit der Liste der Datenquellen links, einer Momentaufnahme der ganzen Punktwolke einer Straße von oben, die Straße entlang des Rasters, mit den Pfeilen zum Verschieben des Sensors darunter in der Mitte und der Position, Ausrichtung und Verbindung des Sensors qb2-ABC123XYZ rechts",800]
+
+[.not-basic]
+[[_zone_management]]
+=== Zonenverwaltung
+
+Legt die Zonen über der Live-Punktwolke an und bearbeitet sie.
+Siehe xref:setup:zones.adoc[].
+
+[.not-basic.only-security]
+.*Zonenverwaltung*
+image::ROOT:webgui/webgui-tour-zone-management-security.png["Zonenverwaltung mit den Schaltflächen zum Anlegen einer Zone, der Zonenliste mit Pre-Alarm, Main Alarm, Overclimb Alarm und Exclusion Zone 1 und Erkennung links und der Live-Punktwolke eines Zaunverlaufs mit den Zonen rechts",800]
+
+[.not-basic.only-volume]
+.*Zonenverwaltung*
+image::ROOT:webgui/webgui-tour-zone-management-volume.png["Zonenverwaltung mit den Schaltflächen zum Anlegen einer Zone und der Zonenliste mit Bunker 1 und Bunker 2 links und der Live-Punktwolke der beiden Bunker mit ihren Volumenzonen und Volumen rechts",800]
+
+[.not-basic.not-security.not-volume]
+.*Zonenverwaltung*
+image::ROOT:webgui/webgui-tour-zone-management.png["Zonenverwaltung mit den Schaltflächen zum Anlegen einer Zone, der Zonenliste mit Traffic Lane 1 und den deaktivierten Zonen haltebereich und anmeldebereich und Erkennung links und rechts der Live-Punktwolke einer Straße schräg von hinter dem Sensor, mit der Zone Traffic Lane 1 und einem Auto darin",800]
+
+[[_scan_pattern]]
+=== Scanmuster
+
+Das aktive und die gespeicherten Scanmuster. Legt neue an.
+Siehe xref:setup:scan-pattern.adoc[].
+
+[.not-basic]
+.*Scanmuster*
+image::ROOT:webgui/webgui-tour-scan-pattern.png["Scanmuster mit dem aktiven Scanmuster Dashboard und der Liste der verfügbaren Scanmuster, Dashboard und dem ausgewählten Indoor, links und den Einstellungen von Indoor rechts: Name, Typ, Ziel-Bildrate, Laserenergie und erweiterte Einstellungen",800]
+
+[.only-basic]
+.*Scanmuster*
+image::ROOT:webgui/webgui-tour-scan-pattern-basic.png["Scanmuster mit dem aktiven Scanmuster Dashboard und der Liste der verfügbaren Scanmuster, Dashboard und dem ausgewählten Indoor, links und den Einstellungen von Indoor rechts: Name, Typ, Ziel-Bildrate, Laserenergie und erweiterte Einstellungen; unter Konfiguration listet die Seitenleiste Scanmuster und Netzwerkeinrichtung",800]
+
+[[_network_setup]]
+=== Netzwerkeinrichtung
+
+Der Bereich *Netzwerk* links enthält den Gerätenamen und die IP-Einstellungen, siehe xref:firmware_networking.adoc[].
+Der Bereich *Zeitsynchronisation* rechts enthält die Zeitzone und die Zeitserver, siehe xref:time_synchronization.adoc[].
+
+[.not-security.not-basic]
+.*Netzwerkeinrichtung*
+image::ROOT:webgui/webgui-tour-network-setup.png["Netzwerkeinrichtung mit dem Bereich Netzwerk links (Gerätename, DHCP, Link-Local-Adresse, IPv4-, IPv6- und WLAN-Einstellungen) und dem Bereich Zeitsynchronisation rechts (Zeitzone, Methode, Zeitserver und die Statuskacheln)",800]
+
+[.only-security]
+.*Netzwerkeinrichtung*
+image::ROOT:webgui/webgui-tour-network-setup-security.png["Netzwerkeinrichtung mit dem Bereich Netzwerk links (Gerätename, DHCP, Link-Local-Adresse, IPv4- und IPv6-Einstellungen) und dem Bereich Zeitsynchronisation rechts (Zeitzone, Methode, Zeitserver und die Statuskacheln)",800]
+
+[.only-basic]
+.*Netzwerkeinrichtung*
+image::ROOT:webgui/webgui-tour-network-setup-basic.png["Netzwerkeinrichtung mit dem Bereich Netzwerk links (Gerätename, DHCP, Link-Local-Adresse, IPv4-, IPv6- und WLAN-Einstellungen) und dem Bereich Zeitsynchronisation rechts (Zeitzone, Methode, Zeitserver und die Statuskacheln); unter Konfiguration listet die Seitenleiste Scanmuster und Netzwerkeinrichtung",800]
+
+[.not-basic]
+[[_push]]
+=== Push
+
+Sendet den Zustand, die Zonenzustände, die Objekte oder die Ereignisse ohne Programmierung an einen MQTT-Broker.
+Siehe xref:push.adoc[].
+
+[.not-basic]
+.*Push*
+image::ROOT:webgui/webgui-tour-push.png["Push mit der Konfiguration Zone states in der Liste links, im Zustand PUSHING mit ihren Nachrichten und ihrer Datenrate, und ihren Einstellungen rechts: Quelle STATES, Kodierung JSON, Ziel Mqtt, der Broker mqtt.example.com auf Port 1883 ohne Authentifizierung und das Topic blickfeld/zone-states",800]
+
+[.not-basic]
+[[_flow]]
+=== Flow
+
+Blickfeld Flow, ein Low-Code-Editor auf Basis von Node-RED, der Ihre eigenen Regeln auf dem Sensor ausführt. Die Seitenleiste klappt auf ihre Symbole ein, um dem Editor Platz zu machen.
+Siehe xref:blickfeld_flow.adoc[].
+
+[.only-qb2]
+.*Flow*
+image::ROOT:webgui/webgui-tour-flow.png["Blickfeld Flow mit der Liste der Flows und der Node-Palette links, dem bereitgestellten Flow Zone alarms in der Mitte, der die Zonenzustände in einen function-, einen filter- und einen verbundenen mqtt out-Node sowie in einen debug-Node streamt, und den Informationen zum Flow und den Debug-Nachrichten mit den Zonenzuständen rechts",800]
+
+[.not-qb2.not-basic.not-volume]
+.*Flow*
+image::ROOT:webgui/webgui-tour-flow-security.png["Blickfeld Flow mit der Liste der Flows und der Node-Palette links, dem bereitgestellten Flow Zone alarms in der Mitte, der die Zonenzustände in einen function-, einen filter- und einen verbundenen mqtt out-Node sowie in einen debug-Node streamt, und den Informationen zum Flow und den Debug-Nachrichten mit den Zonenzuständen rechts",800]
+
+[.only-volume]
+.*Flow*
+image::ROOT:webgui/webgui-tour-flow-volume.png["Blickfeld Flow mit der Liste der Flows und der Node-Palette links, dem bereitgestellten Flow Zone alarms in der Mitte, der die Zonenzustände in einen function-, einen filter- und einen verbundenen mqtt out-Node sowie in einen debug-Node streamt, und den Informationen zum Flow und den Zonenzuständen der beiden Bunker in den Debug-Nachrichten rechts",800]
+
+[[_firmware]]
+=== Firmware
+
+*System* > *Firmware* zeigt die installierte Firmware, installiert Updates und listet die Versionshinweise auf.
+Siehe xref:maintenance:firmware.adoc[].
+
+[.only-qb2]
+.*Firmware*
+image::ROOT:webgui/webgui-tour-firmware.png["Firmware mit dem Bild des Qb2, dem Namen Qb2 und der installierten Firmware HENNING v3.2.4, dem Schalter Update automatisch installieren, Abrufen & installieren mit Neueste Firmware neu installieren, Manuelles Update mit Hochladen und der Liste der Versionen",800]
+
+[.only-security]
+.*Firmware*
+image::ROOT:webgui/webgui-tour-firmware-security.png["Firmware mit dem Bild des QbProtect, dem Namen QbProtect und der installierten Firmware HENNING v3.2.4, dem Schalter Update automatisch installieren, Abrufen & installieren mit Neueste Firmware neu installieren, Manuelles Update mit Hochladen und der Liste der Versionen",800]
+
+[.only-volume]
+.*Firmware*
+image::ROOT:webgui/webgui-tour-firmware-volume.png["Firmware mit dem Bild des QbVolume, dem Namen QbVolume und der installierten Firmware HENNING v3.2.4, dem Schalter Update automatisch installieren, Abrufen & installieren mit Neueste Firmware neu installieren, Manuelles Update mit Hochladen und der Liste der Versionen",800]
+
+[.only-basic]
+.*Firmware*
+image::ROOT:webgui/webgui-tour-firmware-basic.png["Firmware mit dem Bild des QbBasic, dem Namen QbBasic und der installierten Firmware HENNING v3.2.4, dem Schalter Update automatisch installieren, Abrufen & installieren mit Neueste Firmware neu installieren, Manuelles Update mit Hochladen und der Liste der Versionen",800]
+
+[[_diagnostics]]
+=== Diagnose
+
+*System* > *Diagnose* zeigt den Zustand jedes Teils des Sensors und seine Vorfälle und lädt den Diagnosebericht für den Blickfeld-Support herunter.
+Siehe xref:maintenance:diagnostics.adoc[].
+
+[.not-basic]
+.*Diagnose*
+image::ROOT:webgui/webgui-tour-diagnostics.png["Diagnose mit den Schaltflächen Diagnosebericht und Selbsttest ausführen, Aktive Vorfälle mit Alle Komponenten sind in Ordnung, der Schaltfläche Vorfallprotokoll und den Kästen Dieses Gerät, Sensor und Verarbeitung",800]
+
+[.only-basic]
+.*Diagnose*
+image::ROOT:webgui/webgui-tour-diagnostics-basic.png["Diagnose mit den Schaltflächen Diagnosebericht und Selbsttest ausführen, Aktive Vorfälle mit Alle Komponenten sind in Ordnung, der Schaltfläche Vorfallprotokoll und den Kästen Dieses Gerät und Sensor",800]
+
+[[_maintenance]]
+=== Wartung
+
+*System* > *Wartung* enthält Neustart, Werkseinstellungen, Lizenz, Fernzugriff für den Blickfeld-Support sowie Export und Import der Konfiguration.
+Siehe xref:maintenance:maintenance.adoc[].
+
+[.only-qb2]
+.*Wartung*
+image::ROOT:webgui/webgui-tour-maintenance.png["Wartung mit den Zeilen Neustart, Werkseinstellungen, Lizenz mit der aktiven Lizenz Qb2, Blickfeld Services und Export & Import",800]
+
+[.only-security]
+.*Wartung*
+image::ROOT:webgui/webgui-tour-maintenance-security.png["Wartung mit den Zeilen Neustart, Werkseinstellungen, Lizenz mit der aktiven Lizenz QbProtect, Blickfeld Services und Export & Import",800]
+
+[.only-volume]
+.*Wartung*
+image::ROOT:webgui/webgui-tour-maintenance-volume.png["Wartung mit den Zeilen Neustart, Werkseinstellungen, Lizenz mit der aktiven Lizenz QbVolume, aktivierten Blickfeld Services mit dem Hinweis auf den ausgehenden HTTPS-Zugang, den sie benötigen, und Export & Import",800]
+
+[.only-basic]
+.*Wartung*
+image::ROOT:webgui/webgui-tour-maintenance-basic.png["Wartung mit den Zeilen Neustart, Werkseinstellungen, Lizenz mit der aktiven Lizenz QbBasic, Blickfeld Services und Export & Import",800]
+
+[[_user_account]]
+=== Benutzerkonto
+
+Ihr Passwort, Ihr Benutzername und Ihre Anwendungsschlüssel. Klicken Sie unten in der Seitenleiste auf Ihren Benutzernamen, um es zu öffnen.
+Siehe xref:working_principles:authentication.adoc[].
+
+[.not-basic.not-volume]
+.*Benutzerkonto*
+image::ROOT:webgui/webgui-tour-user-account.png["Benutzerkonto mit dem Bereich Profil (Benutzername, Zugriffsstufe, Kontostatus, Passwort aktualisieren) links und dem Bereich Anwendungsschlüssel rechts",800]
+
+[.not-qb2.not-security]
+.*Benutzerkonto*
+image::ROOT:webgui/webgui-tour-user-account-volume.png["Benutzerkonto mit dem Bereich Profil (Benutzername, Zugriffsstufe, Kontostatus, Passwort aktualisieren) links und dem Bereich Anwendungsschlüssel rechts",800]
+
+[[_user_management]]
+=== Benutzerverwaltung
+
+Hier legt ein Administrator die Konten anderer Personen an und verwaltet sie. Der Schraubenschlüssel neben Ihrem Benutzernamen öffnet sie.
+Siehe xref:working_principles:user-management.adoc[].
+
+.*Benutzerverwaltung*
+image::ROOT:webgui/webgui-tour-user-management.png["Benutzerverwaltung mit der Liste der Konten links und der Aufforderung rechts, einen Benutzer auszuwählen oder einen neuen anzulegen",800]
+
+[[_your_account]]
+== Ihr Konto
+
+Unten in der Seitenleiste steht das Konto, mit dem Sie angemeldet sind:
+
+* Klicken Sie auf Ihren Benutzernamen, um xref:working_principles:authentication.adoc[*Benutzerkonto*] zu öffnen: Ihr Passwort, Ihren Benutzernamen und Ihre Anwendungsschlüssel.
+* Die Schaltfläche image:ROOT:icons/wrench.svg[Schraubenschlüssel,16] daneben öffnet die xref:working_principles:user-management.adoc[*Benutzerverwaltung*], in der ein Administrator die Konten anderer Personen anlegt und verwaltet.
+* Die Schaltfläche image:ROOT:icons/logout.svg[Tür mit Pfeil,16] meldet Sie ab.
+
+.Das Konto in der Seitenleiste eines Administrators
+image::ROOT:webgui/user-account-indicator.png["Konto in der Seitenleiste mit dem Benutzernamen admin, einer Schaltfläche mit Schraubenschlüssel und einer Schaltfläche zum Abmelden",290]
+
+[[_keyboard_shortcuts]]
+== Tastenkürzel
+
+Die Ansicht und die Zonenverwaltung lassen sich mit der Tastatur bedienen, zum Beispiel kbd:[M] für die Minikarte und kbd:[G] für das Bodenraster. Alle Tasten stehen unter xref:introduction:viewer.adoc#_keyboard_shortcuts[Tastenkürzel].
+
+[[_help_and_documentation]]
+== Hilfe und Dokumentation
+
+* image:ROOT:icons/question-mark-circle.svg[Fragezeichen,16] *Hilfe* in der Kopfzeile einer Ansicht öffnet die Seite dieses Handbuchs, die die Ansicht erklärt, in einem neuen Tab.
+* image:ROOT:icons/question-mark-circle.svg[Fragezeichen,16] neben einer Einstellung zeigt, was die Einstellung bewirkt. Ein Klick darauf öffnet ihre Beschreibung in einem neuen Tab.
+* *Dokumentation* in der Seitenleiste öffnet dieses Handbuch in einem neuen Browser-Tab. Es ist auf dem Sensor gespeichert und funktioniert daher auch ohne Internetzugang.
+
+[[_the_bottom_of_the_window]]
+== Der untere Rand des Fensters
+
+.Verbindungsanzeige, Konto, Sprachschaltfläche, Umschalter für hellen und dunklen Modus, Schaltfläche zum Einklappen und Statusleiste
+image::ROOT:webgui/webgui-sidebar-footer.png["Unterer Rand der Seitenleiste mit Verbunden, dem Konto admin mit den Schaltflächen Schraubenschlüssel und Abmelden, Blickfeld GmbH, der Sprachschaltfläche, dem Modusumschalter, der Schaltfläche zum Einklappen und der Statusleiste mit der Firmware HENNING v3.2.5 und der Seriennummer",800]
+
+[cols="1,3",options="header"]
+|===
+| Element | Was es zeigt oder bewirkt
+
+| Verbindungsanzeige
+| *Verbunden*, solange die WebGUI Live-Daten empfängt. *Verbindet* oder *Verbindet erneut*, während sie die Verbindung aufbaut, zum Beispiel nach einem Neustart; sie versucht es selbstständig erneut. *Keine Verbindung*, wenn die Verbindung nicht hergestellt werden konnte: Prüfen Sie das Netzwerk und laden Sie die Seite neu. Antwortet der Sensor nicht mehr, siehe xref:maintenance:troubleshooting.adoc[].
+
+| Sprache
+| image:ROOT:icons/material-translate.svg[Übersetzen,16] neben *Blickfeld GmbH* wählt die Sprache der WebGUI: Englisch, Deutsch, Französisch, Spanisch oder Japanisch. Französisch, Spanisch und Japanisch sind als *KI-übersetzt* gekennzeichnet.
+
+| Heller und dunkler Modus
+| Der Schalter mit image:ROOT:icons/sun.svg[Sonne,16]. Der Browser merkt sich die Auswahl; auf dem Sensor ändert sie nichts.
+
+| Schaltfläche zum Einklappen
+| Die gelbe Schaltfläche image:ROOT:icons/chevron-double-left.svg[Doppelpfeil,16] verkleinert die Seitenleiste auf ihre Symbole und vergrößert sie wieder. Die *Ansicht* klappt sie selbstständig ein[.not-basic]##, ebenso *Flow*##.
+
+| Statusleiste
+| Die graue Leiste unten in der Mitte zeigt die installierte Firmware (*Firmware:*) und die Seriennummer (*S/N:*). Halten Sie beides bereit, wenn Sie sich an den xref:service_and_maintenance:customer_service.adoc[] wenden.
+|===

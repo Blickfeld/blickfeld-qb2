@@ -10,7 +10,7 @@ option (.blickfeld.base.access_control_file) = {
 // Private device key which is deployed on the Qb2 device and used for TLS authentification by Daedalus Proxy
 message PrivateKey {
   // Key bytes as binary
-  bytes binary = 1 [(.blickfeld.base.validate) = {
+  bytes binary = 1 [(.blickfeld.base.secret) = true, (.blickfeld.base.validate) = {
     bytes {
       maximum: 4096
     }

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Qb Series documentation</title>
+<script>
+var available = ["en", "de", "fr", "es", "ja"];
+var stored = localStorage.getItem("doc-lang");
+var browser = (navigator.languages || [navigator.language]).map(function (l) { return l.slice(0, 2); });
+var lang = [stored].concat(browser).filter(function (l) { return available.indexOf(l) >= 0; })[0] || "en";
+location.replace(lang + "/index.html");
+</script></head>
+<body><ul><li><a href="en/index.html">English</a></li><li><a href="de/index.html">Deutsch</a></li><li><a href="fr/index.html">Français</a></li><li><a href="es/index.html">Español</a></li><li><a href="ja/index.html">日本語</a></li></ul></body></html>

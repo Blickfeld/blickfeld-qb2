@@ -1,0 +1,73 @@
+= Security hardening
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+A device at a site with high security requirements can be locked down further than its defaults. These settings are made with the API by an account with the access level `ADMIN`.
+
+== Network ports
+
+The firewall of the device decides which ports answer. Read and write its configuration with the xref:protocol:blickfeld/secure/services/firewall.adoc[Firewall service]: `Get` is open to `AUTHORIZED`, `Set` needs `ADMIN`. `Set` replaces the whole configuration and takes effect immediately, so read it with `Get`, change it and write it back.
+
+[cols="2,3,3",options="header"]
+|===
+| Port | Used for | How to close it
+
+| TCP 443
+| HTTPS: the WebGUI, the API over the WebSocket of the WebGUI[.only-security]##, ONVIF and the video stream tunnelled over HTTPS##.
+| Always open.
+
+| TCP 55551
+| The API over gRPC with TLS, which the client libraries use.
+| Always open.
+
+| UDP 5353[.only-security]##, UDP 3702##
+| Discovery in the local network: mDNS for the host name `qb2-ABC123XYZ.local`[.only-security]##, WS-Discovery for ONVIF##.
+| Always open.
+
+| TCP 80, TCP 50051
+| HTTP and the API over gRPC without encryption. Neither accepts a sign-in.
+| `disable_insecure_network_ports`. A client that opens `http://` or connects without TLS then gets no answer. Pass the serial number to the xref:developer:client_libraries/cpp.adoc#_connect_to_qb2[pass:[C++] client library], which otherwise reads it over port 50051.
+
+| [.only-security]#TCP and UDP 554#
+| The RTSP video stream. The stream tunnelled over HTTPS stays available, see xref:operation:onvif/rtsp.adoc[].
+| `disable_rtsp_port`, or `disable_insecure_network_ports`. `rtsp_port` moves it to a port from 10500 to 10599.
+
+| [.not-basic]#TCP 10000 to 10099#
+| Nodes of Blickfeld Flow that listen on a TCP port, without sign-in and without encryption.
+| Closed unless listed in `flow_port_forwardings` of the xref:protocol:blickfeld/secure/services/firewall.adoc[Firewall service], each for one IPv4 network only. Keep that network as narrow as the clients allow.
+|===
+
+Every other port is closed.
+
+== Recovery of a lost administrator password
+
+When no administrator can sign in any more, *Forgot password?* on the *Sign in* page offers two ways back into the device, see xref:operation:authentication.adoc#_forgot_password[Forgot password]. Each can be switched off.
+
+[cols="2,3,3",options="header"]
+|===
+| Way | What switches it off | What stays
+
+| *Reset device*: someone at the device taps it and erases it.
+| xref:protocol:blickfeld/secure/services/access_control.adoc#SetFactoryResetRecovery[AccessControl `SetFactoryResetRecovery`] with `enabled` set to `false`. The setting survives a factory reset and can be switched on again.
+| *Recover with Blickfeld Support*, unless it is prohibited as well.
+
+| *Recover with Blickfeld Support*: Blickfeld Support issues a token for a new password.
+| xref:protocol:blickfeld/secure/services/access_control.adoc#ProhibitSupportAccess[AccessControl `ProhibitSupportAccess`]. It prohibits every token-based access of Blickfeld Support, permanently: a factory reset does not undo it.
+| *Reset device*, unless it is switched off as well.
+|===
+
+xref:protocol:blickfeld/secure/services/access_control.adoc#Get[AccessControl `Get`] returns both settings, as `disable_factory_reset_recovery` and `disable_support_access`.
+
+[WARNING]
+====
+With support access prohibited, Blickfeld Support can no longer recover a lost administrator password remotely: only *Reset device* remains, which erases the device.
+With both ways switched off, the page reads *Recovery is disabled on this device.* A device whose administrator password is then lost can only be erased completely at Blickfeld.
+Keep at least two administrator accounts, see xref:working_principles:user-management.adoc[].
+====
+
+== Further settings
+
+* Remote access of Blickfeld Support through Blickfeld Services is switched off under *System* > *Maintenance*, see xref:maintenance:maintenance.adoc#_disable_blickfeld_services[Disable Blickfeld Services].
+* Give every person and every program an account or an application key of its own, with the lowest access level that is enough, see xref:working_principles:user-management.adoc[] and xref:working_principles:authentication.adoc#_application_key[Application keys].
+* The sensors of a setup can use certificates of your own certificate authority, see xref:protocol:blickfeld/secure/services/device_credentials.adoc#Set[DeviceCredentials.Set].

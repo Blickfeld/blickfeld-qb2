@@ -1,0 +1,41 @@
+= QbProtect
+:page-lang: ja
+:page-translation: ai
+:page-pagination: next
+
+image::qbprotect.png[QbProtect,210,float=right]
+
+QbProtectは、外周、建物の外壁、ゲート、物体、室内を保護します。3Dポイントクラウドをデバイス上で処理してアラームを生成します。動いているすべてのオブジェクトを検出し、そのサイズと軌跡を測定し、人がセキュリティゾーンに侵入するとアラームを作動させます。アラームは、ポイントクラウドのRTSPビデオストリームとともに、ONVIF経由でビデオ管理システム（VMS）に送信されます。本マニュアルは、QbProtect Sと、セキュリティ用途で使用するQb2にも適用されます。
+
+本マニュアルでは、QbProtectの開梱から最初のアラームまで、さらに日常の運用までを説明します。
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:security:plan-site.adoc[設置する]*
+
+設置場所を計画し、取り付け方法とスキャンパターンを選択し、センサーを取り付けて接続します。
+
+a|
+*xref:setup:configuration-dashboard.adoc[セットアップする]*
+
+スキャンパターンを選択し、センサーをアライメントし、ビューアでポイントクラウドを確認し、背景を学習させ、セキュリティゾーンを描きます。
+
+a|
+*xref:operation:onvif/index.adoc[接続する]*
+
+アラームとビデオをONVIF経由でお客様のVMSに送信するか、MQTT、Blickfeld FlowまたはAPIで他のシステムに送信します。
+
+a|
+*xref:security:event-history.adoc[運用する]*
+
+イベントを確認し、アラームを理解し、実際の侵入と誤報を見分けます。
+|===
+
+センサーを初めてお使いですか？xref:security:how-it-works.adoc[]では、すべてのアラームの背後にある処理を説明しています。xref:operation:motion_detection/index.adoc[]とxref:operation:object_tracking/index.adoc[]では、その詳細を説明しています。シーンをセットアップする前にお読みください。
+最近の変更点はxref:releases:whats-new.adoc[]に記載されています。
+
+[IMPORTANT]
+====
+これらのページは、各製品に同梱されているxref:attachment$qb2_quick_start_manual_and_safety_information.pdf[クイックスタートマニュアル]を補足するものです。その安全情報は常に適用され、本ドキュメントよりも優先されます。
+====

@@ -1,0 +1,93 @@
+= ポイントクラウドの取得
+:page-lang: ja
+:page-translation: ai
+:imagesdir: ../assets/images
+
+これらの例は xref:developer:client_libraries/python.adoc[Pythonライブラリ]を使用し、xref:working_principles:authentication.adoc#_application_key[アプリケーションキー]でサインインします。``qb2-xxxxxxxxx`` をお使いのセンサーのホスト名またはIPアドレスに、``application-key-for-qb2-xxxxxxxxx`` をキーのシークレットに置き換えてください。
+
+[[_fetching_point_cloud_frames_from_qb2]]
+== ポイントクラウドフレームの取得
+
+``blickfeld_qb2.core_processing.services`` のgRPC `PointCloud` サービスがフレームを返します。
+
+[[_fetch_a_single_frame]]
+=== 単一フレームの取得
+
+メソッド `get` は、1つのフレームを返します。
+
+[source,python]
+----
+include::example$point_cloud_get.py[]
+----
+
+出力：
+
+[,console]
+----
+include::example$point_cloud_get.out[]
+----
+
+[[_stream_frames_continuously]]
+=== フレームの連続ストリーミング
+
+メソッド `stream` は、フレームを次々に返します。この例では3フレームの後に停止します。
+
+[source,python]
+----
+include::example$point_cloud_stream.py[]
+----
+
+出力：
+
+[,console]
+----
+include::example$point_cloud_stream.out[]
+----
+
+[.only-volume]
+[[_on_a_qbvolume_hemispherical]]
+=== QbVolume Hemisphericalの場合
+
+xref:manual-qbvolume:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical]では、`PointCloud` サービスは回転ステージの半球状のポイントクラウドを、ステージの座標系で、撮影ごとに1フレーム返します。
+撮影は、クライアントがポイントクラウドを待っているかストリーミングしている間だけ実行されます。
+
+* `get` は最後の撮影をすぐに返します。保持されている撮影がない場合は、次の撮影を待ちます。
+* `stream` は、各撮影が完了するたびにそれを返します。
+* メタデータ `cache-control` は、受け入れる撮影を変更します。`no-cache` は新しい撮影を要求し、`max-age=<seconds>` は指定した秒数以内の保持されている撮影を受け入れます。`max-age` を指定すると、`stream` は保持されている撮影から開始します。
+* メタデータ `blickfeld-proxy-skip-routes: hemispherical` は、Qb2自体のフレームを返します。
+
+新しい撮影では、ステージを原点に戻し、レーザーのウォームアップを待ってから、すべての位置を回転するため、1分以上かかります。呼び出しには十分に長いタイムアウトを指定してください。
+
+[source,python]
+----
+frame = service.get(metadata={"cache-control": "no-cache"}, timeout=300).frame
+----
+
+[[_read_the_points_of_a_frame]]
+== フレームのポイントの読み取り
+
+この例は<<_fetch_a_single_frame,単一フレームの取得>>の例の続きで、その `frame` を使用します。各ポイントの直交座標 `xyz` から方位角と仰角を計算します。
+
+[source,python]
+----
+include::example$point_cloud_angles.py[]
+----
+
+[[_plot_the_frame]]
+== フレームのプロット
+
+この例は上記2つの例の続きで、その `frame`、`np`、`azimuth`、`elevation` を使用します。方位角20°から30°の間かつ仰角5°以上のポイントを、方位角に対する仰角としてプロットし、フォトン数で色分けします。
+https://matplotlib.org/[Matplotlib]が必要です。
+
+[,console]
+----
+pip install matplotlib
+----
+
+[source,python]
+----
+include::example$point_cloud_plot.py[]
+----
+
+.プロットしたポイントクラウドフレームの一部
+image::guides:point-cloud-plot.png["方位角0.35～0.52 radに対する仰角0.09～0.34 radの散布図。ポイントはセンサーのスキャンライン上に並び、センサーが何も捉えなかった箇所には隙間があります",840,680]

@@ -1,0 +1,182 @@
+= ONVIFイベント
+:page-lang: ja
+:page-translation: ai
+
+センサーはビデオに加えて、検出した内容をONVIFイベントとして通知します。対象は、セキュリティゾーンごとおよびシーン全体の侵入、センサーおよび個々のセキュリティゾーンのタンパリング、動体、そしてセンサーの健康状態です。
+VMSはイベントを購読し、そのルールによってイベントをアラーム、録画、またはメッセージに変換します。
+
+センサーのタンパリングとは、センサーが覆われたり動かされたりしたことを意味します。セキュリティゾーンのタンパリングとは、センサーがゾーンを評価するのに十分な範囲を見通せないことを意味します。どちらもxref:security:understand-alarm.adoc[]で説明しています。
+
+[[_how_the_vms_receives_events]]
+== VMSによるイベントの受信方法
+
+[[events-table]]
+.センサーのONVIFイベントメカニズム
+[cols="1,1,1,3",options="header"]
+|===
+| メカニズム | サポート | プロトコル | 動作
+
+| Pull-Point
+| あり
+| SOAP over HTTP
+| VMSがサブスクリプションを作成し、センサーからイベントを取得します。
+
+| Base Notification
+| あり
+| SOAP over HTTP
+| VMSが購読し、センサーがVMSにイベントを送信します。
+
+| Replay
+| なし
+| SOAP over HTTP
+| 双方向。
+
+| RTSP Metadata
+| なし
+| RTSP/RTP
+|
+|===
+
+Pull-Pointサブスクリプションは、短時間の中断があっても維持されます。VMSが5分以内に再接続すると、受信できなかったイベントを受信します。
+VMSは、購読するイベントをトピックおよびメッセージの内容でフィルタリングできます。
+
+VMSが購読すると、センサーはまず、そのサブスクリプションのすべてのトピックの現在の状態を報告します。
+
+[[_event_topics]]
+== イベントトピック
+
+各イベントは、イベントが継続している間（例えばゾーンに侵入されている間）trueになるONVIFトピックです。
+センサーは、標準の``ONVIF``名前空間と``Blickfeld``名前空間でイベントを提供します。両方に存在するイベントは、両方のトピックで発行されます。
+
+シーン全体のイベントは``Static``です。これらはすべてのセンサーに存在します。
+個々のセキュリティゾーンのイベントは``Dynamic``です。センサーは、WebGUIで設定されたセキュリティゾーンごとにこれらを作成します。
+
+[[events-list]]
+.センサーのONVIFイベント
+[%header,cols="1,6,1"]
+|===
+|提供形態 |トピックと説明 | 名前空間
+
+| Static
+a|
+[,console]
+----
+tns1:VideoSource/MotionAlarm
+----
+観測シーン内の動体。
+.3+.^|ONVIF
+
+| Dynamic
+a|
+[,console]
+----
+tns1:RuleEngine/FieldDetector/ObjectsInside
+----
+セキュリティゾーンへの侵入。セキュリティゾーンの名前がイベントの``Rule``になります。
+
+*別名でも提供：*`tns1:Blickfeld/IntrusionZone\{Name}`
+
+| Static
+a|
+[,console]
+----
+tns1:VideoSource/GlobalSceneChange/AnalyticsService
+----
+センサーが覆われた、または動かされました。個々のセキュリティゾーンのタンパリングには``ONVIF``名前空間のトピックがなく、``Blickfeld``名前空間の``TamperingZone\{Name}``としてのみ提供されます。
+
+*別名でも提供：*`tns1:Blickfeld/Tampering`
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/Intrusion
+----
+いずれかのセキュリティゾーンへの侵入。VMSが個別のトピックを購読していないゾーンも含みます。
+.8+.^|Blickfeld
+
+| Dynamic
+a|
+[,console]
+----
+tns1:Blickfeld/IntrusionZone{Name}
+----
+セキュリティゾーンへの侵入。\{Name}は、スペースと特殊文字を除いたゾーン名です。「Gate One」という名前のゾーンでは、トピックは``IntrusionZoneGateOne``になります。
+
+*別名でも提供：*`tns1:RuleEngine/FieldDetector/ObjectsInside`
+
+| Dynamic
+a|
+[,console]
+----
+tns1:Blickfeld/TamperingZone{Name}
+----
+セキュリティゾーンのタンパリング。センサーがゾーンを評価するのに十分な範囲を見通せない状態です。\{Name}は``IntrusionZone``と同様に作成されます。このイベントには``ONVIF``名前空間に対応するトピックがありません。
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/HealthFailure
+----
+センサーに1つ以上の障害があります。原因は**システム** > **診断**に表示されます。
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/HealthWarning
+----
+センサーに1つ以上の警告があります。原因は**システム** > **診断**に表示されます。
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/TamperingCovered
+----
+センサーのウィンドウが覆われました。
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/TamperingMoved
+----
+センサーが動かされた、または回転されました。
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/Tampering
+----
+センサーが覆われた、または動かされました。
+
+*別名でも提供：*`tns1:VideoSource/GlobalSceneChange/AnalyticsService`
+|===
+
+[IMPORTANT]
+====
+VMSは、センサーが追加された時点で動的トピックを読み込みます。センサーをVMSに追加する前に、WebGUIでセキュリティゾーンを作成してください。ゾーンを作成または名前変更した後は、VMSが新しいトピックを認識できるよう、センサーをVMSに再度追加してください。
+====
+
+[[_troubleshooting]]
+== トラブルシューティング
+
+ゾーンのトピックがゾーン名と異なって見える::
+トピックでは、スペースと、英字、数字、``_``、``-``以外のすべての文字が省略されます。「Gate 1 (north)」という名前のゾーンでは``IntrusionZoneGate1north``になります。
+
+[[legacy-topics]]センサーがファームウェア2.9以前でONVIF用にセットアップされており、異なるトピックを提供する::
++
+--
+ファームウェア2.9以前でONVIFがセットアップされたセンサーは、既存のVMS設定が引き続き機能するよう、ファームウェアの更新後もその当時のイベントトピックを提供し続けます。これらのトピックは今後拡張されません。これらのトピックでは、``Blickfeld``トピックに``tnsblickfeld:``というプレフィックスが付き、ゾーンのトピックは``IntrusionZone\{Name}``と``TamperingZone\{Name}``ではなく、``ZoneIntrusion\{Name}``と``ZoneTampering\{Name}``になります。``ONVIF``トピックの``tns1:RuleEngine/FieldDetector/ObjectsInside``と``tns1:VideoSource/GlobalSceneChange/AnalyticsService``は、どちらのセットでも同じです。
+現在のトピックに切り替えるには、次の手順を実行します。
+
+. ONVIFユーザーを含むすべてのユーザーアカウントから、**ONVIF / RTSPアクセス**付きのすべてのアプリケーションキーを削除します。xref:onvif/authentication.adoc[]を参照してください。
+. センサーを再起動します。xref:maintenance:maintenance.adoc[]を参照してください。
+. ONVIFを再度セットアップし（xref:onvif/quick_setup.adoc[]を参照）、センサーをVMSに再度追加します。
+
+以降、センサーは現在のトピックを提供します。
+xref:maintenance:maintenance.adoc#_reset_to_the_factory_state[設定をリセット]による工場出荷時設定へのリセットでは、センサーのトピックセットは保持されます。**すべて消去**では、現在のトピックに切り替わります。
+--

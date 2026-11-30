@@ -1,0 +1,5 @@
+= 車両のストリーミング
+:page-lang: ja
+:page-translation: ai
+
+include::shared:partial$traffic/api-example.adoc[]

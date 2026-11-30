@@ -1,0 +1,96 @@
+= Scanmuster
+:page-lang: de
+:page-translation: ai
+:imagesdir: ../assets/images
+:stem: latexmath
+
+Das Scanmuster ist der Weg, den der Laserstrahl während eines Frames durch das Sichtfeld nimmt.
+Zwei Spiegel des Sensors erzeugen diesen Weg. Je mehr Scanlinien ein Frame hat, desto niedriger ist die Bildrate.
+Wie Sie in der WebGUI ein Scanmuster wählen oder erstellen, lesen Sie in xref:setup:scan-pattern.adoc[].
+
+Das Qb-Gerät ist ein scannender LiDAR. Anders als ein Flash-LiDAR erfasst es nicht das gesamte Sichtfeld auf einmal: Es misst eine Richtung nach der anderen, wobei jede Messung einen oder wenige Punkte erzeugt, und deckt das Sichtfeld innerhalb der Dauer eines Frames ab.
+Zwei MEMS-Spiegel lenken den Laserstrahl ab, siehe xref:operating_principle.adoc[]. Die Winkel beider Spiegel bestimmen die Richtung der Messung, und eine Laufzeitmessung bestimmt die Entfernung zum Objekt in dieser Richtung.
+Beide Spiegel schwingen mit ihrer Eigenfrequenz, und ihre relative Phase bestimmt den Weg des Strahls. Der Weg bei maximaler Amplitude beider Spiegel umreißt das Sichtfeld.
+
+[[_simplified_mathematical_description_of_the_blickfeld_scanner]]
+== Vereinfachte mathematische Beschreibung des Blickfeld-Scanners
+
+Die beiden Spiegel schwingen mit derselben Frequenz. Sie sind identisch und unterscheiden sich nur in ihrer Ausrichtung (einer vertikal, einer horizontal), ihrer relativen Phase und ihrer Amplitude.
+Gemeinsam zeichnen sie eine Lissajous-Figur mit einem Frequenzverhältnis von stem:[1:1], einem Phasenversatz von einer Viertelperiode und einem variablen Amplitudenverhältnis.
+
+[[_horizontal_mirror]]
+=== Horizontaler Spiegel
+
+Beide Spiegel schwingen mit der Eigenfrequenz stem:[f] und erzeugen ein Scanmuster mit der Framedauer stem:[T]. Die Framedauer ist stets ein ganzzahliges Vielfaches von stem:[1/f].
+Der horizontale Spiegel schwingt in einer kontinuierlichen sinusförmigen Bewegung. Der resultierende horizontale Winkel stem:[\theta_H] ist:
+
+[stem]
+++++
+\theta_H(t) = \theta_{H,max} / 2 \times \cos(2\pi f t)
+++++
+
+stem:[\theta_{H,max}] ist das horizontale Sichtfeld, das innerhalb der physikalischen Grenzen des horizontalen Spiegels frei gewählt werden kann.
+
+Der Graph des horizontalen Spiegels in Abbildung <<MIRROR_MOVEMENT>> zeigt den horizontalen Winkel stem:[\theta_H] für einen Beispielframe mit einem horizontalen Sichtfeld stem:[\theta_{H,max}=80^{\circ}] und 40 Scanlinien, also 20 Perioden des Spiegels und einer Framedauer von stem:[T=20/f].
+
+[[_vertical_mirror]]
+=== Vertikaler Spiegel
+
+Der vertikale Spiegel läuft dem horizontalen Spiegel um eine Viertelperiode nach, was den Kosinus in einen Sinus verwandelt, und seine Amplitude folgt der Rampenfunktion stem:[r(t)].
+Der vertikale Winkel ist:
+
+[stem]
+++++
+\theta_V(t) = r(t) \times \theta_{V,max} / 2 \times \sin(2 \pi f t)
+++++
+
+Auch das vertikale Sichtfeld stem:[\theta_{V,max}] kann innerhalb der physikalischen Grenzen des vertikalen Spiegels frei gewählt werden.
+
+[[_ramp_function]]
+=== Rampenfunktion
+
+Die Rampenfunktion besteht aus zwei Abschnitten. Während des ersten Teils des Frames steigt sie streng monoton von 0 auf 1, während des restlichen Frames fällt sie streng monoton von 1 auf 0.
+Die beiden Phasen heißen Aufwärtsrampe und Abwärtsrampe.
+Eine Beispielfunktion aus zwei linearen Abschnitten ist:
+
+[stem]
+++++
+r(t) = 4/3 t / T      \ \text{for} \ t \in [ 0; 3/4 T ]
+++++
+[stem]
+++++
+r(t) = 4 - 4t / T     \ \text{for} \ t \in ] 3/4 T; T ]
+++++
+
+Diese linearen Funktionen sind nur ein Beispiel. Rampenfunktionen mit anderen Steigungen oder nichtlineare Rampenfunktionen verleihen den Scanlinien eine andere Dichte über das Sichtfeld. Die maximale Steigung ist durch die Eigenschaften des Spiegels begrenzt.
+Der Abstand der Scanlinien wird daher durch die Rampenfunktion stem:[r(t)] gesteuert.
+
+Der Graph des vertikalen Spiegels in Abbildung <<MIRROR_MOVEMENT>> zeigt den vertikalen Winkel stem:[\theta_V] für denselben Beispielframe mit einem vertikalen Sichtfeld stem:[\theta_{V,max}=30^{\circ}] und der obigen Rampenfunktion.
+
+.Bewegung des horizontalen und des vertikalen Spiegels
+[[MIRROR_MOVEMENT]]
+image::working_principles:scan-pattern-mirror-movement.svg["Diagramm des Azimutwinkels des horizontalen Spiegels und des Elevationswinkels des vertikalen Spiegels über einen Frame, mit markiertem Framebeginn, Ende der Aufwärtsrampe und Frameende"]
+
+[[_scanlines]]
+=== Scanlinien
+
+Eine Scanlinie ist eine halbe Periode des horizontalen Spiegels: ein Durchlauf des Laserstrahls von links nach rechts oder von rechts nach links.
+
+Die Anzahl der Scanlinien pro Frame stem:[N] ist:
+
+[stem]
+++++
+N = 2 T f
+++++
+
+Eine Änderung der Anzahl der Scanlinien pro Frame ändert die Framedauer stem:[T] proportional. Die Bildrate ist stem:[1/T] und damit umgekehrt proportional zur Anzahl der Scanlinien pro Frame.
+In der WebGUI ergibt eine niedrigere *Zielbildrate* daher mehr Scanlinien und eine dichtere Punktwolke, siehe xref:setup:scan-pattern.adoc#_fine_tune[Feinabstimmung].
+
+Der horizontale Spiegel beginnt links und bewegt sich nach rechts. Der vertikale Spiegel beginnt bei null und bewegt sich nach unten.
+Wie Abbildung <<LASER_MOVEMENT>> zeigt, ist Scanlinie 0 nahezu eine Gerade durch die Mitte, von links nach rechts. Scanlinie 1 liegt darüber und verläuft von rechts nach links. Scanlinie 2 liegt unter Scanlinie 0 und verläuft von links nach rechts. Scanlinie 3 liegt über Scanlinie 1 und verläuft von rechts nach links, und so weiter.
+
+Da der vertikale Spiegel immer dann null durchläuft, wenn der horizontale Spiegel umkehrt, wird das vertikale Sichtfeld zum linken und rechten Rand hin schmaler. Das verleiht dem Scanmuster seine Augenform.
+
+.Bewegung des Laserstrahls
+[[LASER_MOVEMENT]]
+image::working_principles:scan-pattern-buildup.svg["Zehn Scanlinien, nummeriert von 0 bis 9, vom Framebeginn nach außen: 0 durch die Mitte, die ungeraden Nummern oben von rechts nach links, die geraden Nummern unten von links nach rechts"]

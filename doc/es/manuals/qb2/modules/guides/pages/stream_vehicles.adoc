@@ -1,0 +1,5 @@
+= Transmitir vehículos
+:page-lang: es
+:page-translation: ai
+
+include::shared:partial$traffic/api-example.adoc[]

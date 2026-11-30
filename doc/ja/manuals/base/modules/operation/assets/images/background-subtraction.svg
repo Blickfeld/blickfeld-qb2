@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" data-i18n="true"
+     role="img" aria-label="未加工のポイントクラウド、背景モデル、前景ポイントクラウドを点のグリッドで示した図。背景モデルに一致するポイントは除去され、前景ポイントだけが残ります。">
+  <title>背景差分</title>
+  <desc>
+    8×8の点からなる3つのグリッド。左は未加工のポイントクラウドで、灰色と緑色の背景ポイントと、その手前でBの文字を形作る黄色のポイントがあります。中央は背景差分ステップの枠内にある背景モデルで、同じグリッドに灰色と緑色の背景ポイントだけがあります。右は前景ポイントクラウドで、Bの文字の黄色のポイントだけが残り、その他の位置は空です。
+  </desc>
+
+  <defs><marker id="bs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+  <circle cx="30" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="50" cy="70" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="70" cy="70" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="90" cy="70" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="110" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="130" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="150" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="170" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="30" cy="90" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="50" cy="90" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="70" cy="90" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="90" cy="90" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="110" cy="90" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="130" cy="90" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="150" cy="90" r="8" fill="#64CDBF"/>
+  <circle cx="170" cy="90" r="8" fill="#64CDBF"/>
+  <circle cx="30" cy="110" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="50" cy="110" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="70" cy="110" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="90" cy="110" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="110" cy="110" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="130" cy="110" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="150" cy="110" r="8" fill="#64CDBF"/>
+  <circle cx="170" cy="110" r="8" fill="#64CDBF"/>
+  <circle cx="30" cy="130" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="50" cy="130" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="70" cy="130" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="90" cy="130" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="110" cy="130" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="130" cy="130" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="150" cy="130" r="8" fill="#64CDBF"/>
+  <circle cx="170" cy="130" r="8" fill="#64CDBF"/>
+  <circle cx="30" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="50" cy="150" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="70" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="90" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="110" cy="150" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="130" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="150" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="170" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="30" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="50" cy="170" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="70" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="90" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="110" cy="170" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="130" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="150" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="170" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="30" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="50" cy="190" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="70" cy="190" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="90" cy="190" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="110" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="130" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="150" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="170" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="30" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="50" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="70" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="90" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="110" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="130" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="150" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="170" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="100" y="250" text-anchor="middle">未加工のポイントクラウド</text>
+  <rect x="262" y="20" width="196" height="256" rx="12" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="1.6"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="currentColor" x="360" y="46" text-anchor="middle">背景差分</text>
+  <circle cx="290" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="310" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="330" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="350" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="370" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="390" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="410" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="430" cy="70" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="290" cy="90" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="310" cy="90" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="330" cy="90" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="350" cy="90" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="370" cy="90" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="390" cy="90" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="410" cy="90" r="8" fill="#64CDBF"/>
+  <circle cx="430" cy="90" r="8" fill="#64CDBF"/>
+  <circle cx="290" cy="110" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="310" cy="110" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="330" cy="110" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="350" cy="110" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="370" cy="110" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="390" cy="110" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="410" cy="110" r="8" fill="#64CDBF"/>
+  <circle cx="430" cy="110" r="8" fill="#64CDBF"/>
+  <circle cx="290" cy="130" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="310" cy="130" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="330" cy="130" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="350" cy="130" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="370" cy="130" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="390" cy="130" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="410" cy="130" r="8" fill="#64CDBF"/>
+  <circle cx="430" cy="130" r="8" fill="#64CDBF"/>
+  <circle cx="290" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="310" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="330" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="350" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="370" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="390" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="410" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="430" cy="150" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="290" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="310" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="330" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="350" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="370" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="390" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="410" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="430" cy="170" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="290" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="310" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="330" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="350" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="370" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="390" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="410" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="430" cy="190" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="290" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="310" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="330" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="350" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="370" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="390" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="410" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <circle cx="430" cy="210" r="8" fill="currentColor" fill-opacity=".45"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="360" y="250" text-anchor="middle">背景モデル</text>
+  <circle cx="550" cy="70" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="570" cy="70" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="590" cy="70" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="610" cy="70" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="630" cy="70" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="650" cy="70" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="670" cy="70" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="690" cy="70" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="550" cy="90" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="570" cy="90" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="590" cy="90" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="610" cy="90" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="630" cy="90" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="650" cy="90" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="670" cy="90" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="690" cy="90" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="550" cy="110" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="570" cy="110" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="590" cy="110" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="610" cy="110" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="630" cy="110" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="650" cy="110" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="670" cy="110" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="690" cy="110" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="550" cy="130" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="570" cy="130" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="590" cy="130" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="610" cy="130" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="630" cy="130" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="650" cy="130" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="670" cy="130" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="690" cy="130" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="550" cy="150" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="570" cy="150" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="590" cy="150" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="610" cy="150" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="630" cy="150" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="650" cy="150" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="670" cy="150" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="690" cy="150" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="550" cy="170" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="570" cy="170" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="590" cy="170" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="610" cy="170" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="630" cy="170" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="650" cy="170" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="670" cy="170" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="690" cy="170" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="550" cy="190" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="570" cy="190" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="590" cy="190" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="610" cy="190" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="630" cy="190" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="650" cy="190" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="670" cy="190" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="690" cy="190" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="550" cy="210" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="570" cy="210" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="590" cy="210" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="610" cy="210" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="630" cy="210" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="650" cy="210" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="670" cy="210" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <circle cx="690" cy="210" r="7" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="620" y="250" text-anchor="middle">前景ポイントクラウド</text>
+  <path d="M196 140 H256" stroke="currentColor" stroke-width="2" marker-end="url(#bs-a)"/>
+  <path d="M464 140 H540" stroke="currentColor" stroke-width="2" marker-end="url(#bs-a)"/>
+</svg>

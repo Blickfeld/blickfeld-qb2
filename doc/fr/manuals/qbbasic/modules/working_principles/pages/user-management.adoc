@@ -1,0 +1,160 @@
+= Gérer les comptes utilisateur
+:page-lang: fr
+:page-translation: ai
+
+Attribuez à chaque personne qui travaille avec le capteur son propre compte, avec l'accès dont elle a besoin.
+Seuls les comptes disposant du niveau d'accès `ADMIN` peuvent ouvrir la vue *Gestion des utilisateurs*.
+Créez au moins deux comptes administrateur : si le mot de passe de l'un est perdu, l'autre peut le réinitialiser. Si plus aucun administrateur ne peut se connecter, utilisez xref:operation:authentication.adoc#_forgot_password[Mot de passe oublié ?] sur la page de connexion.
+Chaque personne gère son propre compte et ses xref:authentication.adoc[clés d'application].
+
+[[_open_the_user_management]]
+== Ouvrir la gestion des utilisateurs
+
+. Connectez-vous avec un compte disposant du niveau d'accès `ADMIN`.
+. En bas de la barre latérale, cliquez sur la clé à côté de votre nom d'utilisateur, *Gestion des utilisateurs*.
++
+La clé n'est affichée que lorsque la barre latérale est dépliée.
+
+La vue comporte deux colonnes :
+
+* À gauche, la liste des comptes, avec un champ *Rechercher* et le bouton image:ROOT:icons/plus.svg[Plus,16] au-dessus, et les boutons *Supprimer* et *Bloquer* en dessous. Votre propre compte est marqué de image:ROOT:icons/lock.svg[Cadenas,16].
+* À droite, le compte sélectionné sous *Modifier l'utilisateur*, ou un nouveau compte sous *Créer un utilisateur*.
+
+.La vue Gestion des utilisateurs
+image::ROOT:webgui/user-management.png["Vue Gestion des utilisateurs avec le bouton Aide, la liste des comptes admin, installer, operator et viewer à gauche, le champ Rechercher, le bouton plus et les boutons Supprimer et Bloquer, et à droite l'invite Veuillez sélectionner un utilisateur à gauche OU Cliquez sur plus pour créer un nouvel utilisateur",800]
+
+[[_create]]
+== Créer un compte
+
+. Cliquez sur image:ROOT:icons/plus.svg[Plus,16] au-dessus de la liste.
++
+*Créer un utilisateur* s'ouvre à droite.
+. Saisissez le *Nom d'utilisateur*. Il doit comporter au moins 3 caractères, ne doit pas être utilisé par un autre compte et peut contenir des lettres, des chiffres, `.`, `_` et `-`.
+. Activez *Administrateur* pour attribuer au compte le niveau d'accès `ADMIN`. Laissez-le désactivé pour `AUTHORIZED`.
+. Activez *Accès en lecture seule* pour un compte qui doit uniquement consulter, sans modifier la configuration.
+. Cliquez sur *Appliquer*.
++
+Le compte apparaît dans la liste avec le badge *En attente d'activation* et s'ouvre à droite.
+Un encadré jaune sous *Mot de passe* affiche le mot de passe d'activation.
+. Cliquez sur le bouton de copie à côté du mot de passe d'activation et transmettez-le à la personne de manière sécurisée, avec le nom d'utilisateur.
++
+Le mot de passe d'activation n'est affiché qu'une seule fois. S'il est perdu, réinitialisez le mot de passe ; un nouveau mot de passe d'activation remplace l'ancien.
+
+[[_activate_the_account]]
+=== Activer le compte
+
+La personne qui reçoit le compte l'active lors de sa première connexion :
+
+. Saisissez le *Nom d'utilisateur* et le mot de passe d'activation sur la page de connexion et cliquez sur *Se connecter*.
+. La page indique *Veuillez choisir un nouveau mot de passe pour activer votre compte.* Saisissez un nouveau mot de passe dans *Nouveau mot de passe* puis à nouveau dans *Confirmer le nouveau mot de passe*. Il doit comporter au moins 8 caractères et ne doit pas être trop simple.
+. Cliquez sur *Activer*.
+
+Le compte est actif et le badge disparaît de la liste.
+
+[[_modify]]
+== Modifier l'accès d'un compte
+
+. Cliquez sur le compte dans la liste.
++
+*Modifier l'utilisateur* affiche ses paramètres.
+. Activez ou désactivez *Administrateur* et *Accès en lecture seule* selon les besoins.
+. Cliquez sur *Appliquer*.
++
+*Réinitialiser* à côté abandonne les modifications que vous n'avez pas encore appliquées.
+
+.Un compte sélectionné dans la liste
+image::ROOT:webgui/user-management-update-user.png["Panneau Modifier l'utilisateur pour le compte viewer avec Nom d'utilisateur, les commutateurs Administrateur désactivé et Accès en lecture seule activé, les boutons Supprimer, Réinitialiser et Appliquer, les champs État Actif et Échecs de connexion 0, et les lignes Mot de passe avec un bouton Réinitialiser et Emprunt d'identité avec un bouton Emprunter l'identité",500]
+
+Sous les boutons, *État* indique l'état du compte et *Échecs de connexion* le nombre de fois où quelqu'un a tenté de se connecter avec un mot de passe erroné.
+Après cinq tentatives infructueuses, le capteur refuse toute nouvelle connexion du compte pendant cinq minutes. Le compte n'est pas bloqué pour autant.
+
+Le nom d'utilisateur ne peut pas être modifié ici. Chaque personne modifie son propre nom d'utilisateur dans la vue *Compte utilisateur*.
+
+[[block_reset]]
+== Bloquer ou réinitialiser un compte
+
+Un compte se trouve dans l'un des trois états suivants :
+
+Actif:: Le compte peut se connecter. Aucun badge dans la liste.
+En attente d'activation:: Le compte vient d'être créé ou son mot de passe a été réinitialisé. Il se connecte avec le mot de passe d'activation et doit choisir un nouveau mot de passe. Badge *En attente d'activation*.
+Bloqué:: Ni le compte ni ses clés d'application ne peuvent se connecter. Badge *Bloqué*.
+
+.Badges d'état dans la liste des comptes
+image::account-states.svg["Liste des comptes avec admin sans badge, blickfeld avec le badge Activation pending et test avec le badge Blocked",420]
+
+.Évolution de l'état d'un compte
+image::account-state-flow.svg["Create mène à WAITING FOR ACTIVATION, Login à ACTIVE, Block à BLOCKED, et Reset ramène de chaque état à WAITING FOR ACTIVATION",480]
+
+Le blocage et la réinitialisation conservent tout le reste du compte : son niveau d'accès, son accès en lecture seule et ses clés d'application.
+
+[[_block]]
+=== Bloquer des comptes
+
+Bloquez un compte pour suspendre son accès pendant un certain temps, par exemple pendant l'absence d'une personne.
+
+. Dans la liste, cochez la case à gauche de chaque compte à bloquer.
+. Cliquez sur *Bloquer* sous la liste.
+
+Les comptes affichent le badge *Bloqué*.
+Il n'existe pas d'action de déblocage distincte : pour débloquer un compte, réinitialisez son mot de passe.
+
+[[_reset]]
+=== Réinitialiser un mot de passe
+
+. Cliquez sur le compte dans la liste.
+. Sous *Mot de passe*, cliquez sur *Réinitialiser*.
++
+Un encadré jaune affiche un nouveau mot de passe d'activation.
+. Cliquez sur le bouton de copie et transmettez le mot de passe d'activation à la personne de manière sécurisée.
++
+Il n'est affiché qu'une seule fois.
+
+Le compte est en attente d'activation.
+La personne se connecte avec le mot de passe d'activation et choisit un nouveau mot de passe.
+
+Votre propre compte n'a pas de ligne *Mot de passe* ici. Modifiez votre propre mot de passe dans la vue *Compte utilisateur*.
+
+[[_delete]]
+== Supprimer des comptes
+
+La suppression d'un compte le retire avec toutes ses clés d'application, et les programmes qui se connectent avec ces clés perdent leur accès.
+
+Pour supprimer un compte :
+
+. Cliquez sur le compte dans la liste.
+. Cliquez sur *Supprimer* sous *Modifier l'utilisateur*.
+
+WARNING: Le compte est supprimé immédiatement, sans confirmation. Cette opération est irréversible.
+
+Pour supprimer plusieurs comptes :
+
+. Cochez la case à gauche de chaque compte à supprimer.
+. Maintenez *Supprimer* enfoncé sous la liste jusqu'à ce que les comptes soient supprimés.
++
+Un clic bref affiche uniquement l'indication *Maintenez appuyé pour confirmer la suppression*.
+
+Vous ne pouvez pas supprimer votre propre compte.
+
+[[_impersonate]]
+== Voir la WebGUI en tant qu'autre utilisateur
+
+L'emprunt d'identité montre la WebGUI telle qu'un autre compte la voit.
+
+. Cliquez sur le compte dans la liste.
+. Cliquez sur *Emprunter l'identité*.
++
+La WebGUI bascule sur ce compte et ouvre sa vue *Compte utilisateur*.
+Le compte dans la barre latérale a un cadre bleu et affiche le nom du compte dont vous empruntez l'identité.
+*Gestion des utilisateurs* n'est pas disponible pendant l'emprunt d'identité.
+. Pour revenir à votre propre compte, cliquez sur image:ROOT:icons/x-circle.svg[Croix dans un cercle,16] à côté du nom dans la barre latérale, *Quitter l'emprunt d'identité*.
++
+La WebGUI revient à la vue *Gestion des utilisateurs*.
+
+[CAUTION]
+====
+Pendant l'emprunt d'identité, vous agissez en tant que ce compte.
+Tout ce que vous modifiez l'est pour ce compte, y compris son nom d'utilisateur, son mot de passe et ses clés d'application.
+====
+
+*Emprunter l'identité* est grisé pour un compte en attente d'activation, avec l'indication *Le compte doit d'abord être activé*.
+Vous ne pouvez pas emprunter l'identité de votre propre compte.

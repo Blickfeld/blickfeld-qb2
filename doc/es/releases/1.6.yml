@@ -1,0 +1,47 @@
+version: '1.6'
+codename: LEONIE
+date: '2023-07-11'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.6.3
+intro: Ranging improves at close range, and percept can run on snapshots to save bandwidth and computing power.
+highlights:
+- title: Better close-range ranging
+  text: ''
+  image:
+  application: platform
+  summary: Ranging is considerably more precise at close range and shows less noise.
+  see:
+  - working_principles:operating_principle.adoc
+- title: Percept snapshots
+  text: ''
+  image:
+  application: platform
+  qbbasic: false
+  summary: Percept can run on snapshots at a reduced trigger rate. This lowers the bandwidth and computing requirements, so more sensors can be combined.
+  see:
+  - working_principles:percept/index.adoc
+- title: Mirror health test
+  text: ''
+  image:
+  application: platform
+  summary: A health test checks the mirror of the sensor.
+  see:
+  - protocol:blickfeld/diagnostics/services/self_test.adoc
+  - protocol:blickfeld/beam_deflection_control/services/health.adoc
+- title: C++ client library
+  text: ''
+  image:
+  application: platform
+  summary: A C++ client library is available for integrating Qb devices into your applications.
+  see:
+  - developer:client_libraries/cpp.adoc
+gallery: []
+sections:
+- title: Patch Release v1.6.3
+  text: "* Bugfix: Improved trigger set synchronization. A SetScanPattern call is now allowed before the hardware start.\n* Bugfix: Slow clients were not back-pressured correctly, thus the device endpoint was reset after some time with slow clients. A \"Core Processing\" failure can occur with too slow clients (either bad networking or too less computing power). To improve the user experience, the upcoming release v1.7 will handle slow clients more gracefully and only show a warning.\n* Bugfix: WebGUI error handling for modified zones has been improved. A popup now indicates when a zone modification has not been saved."
+breaking: []
+fixes:
+- Various bugs are fixed and performance is improved (1.6.0).
+- A SetScanPattern call is allowed before the hardware starts, and trigger sets are better synchronized (1.6.3).
+- Slow clients are back-pressured correctly, so the device endpoint is no longer reset after some time (1.6.3).
+- text: The WebGUI shows a popup when a zone modification has not been saved (1.6.3).
+  qbbasic: false

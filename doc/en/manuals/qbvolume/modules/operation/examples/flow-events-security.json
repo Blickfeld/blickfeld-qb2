@@ -1,0 +1,115 @@
+{
+  "id": "122187602-1",
+  "event": {
+    "timestamp": "1794520261920335766",
+    "securityZoneIntrusionStarted": {
+      "zoneUuid": "6dde4732-d2d2-4981-bee6-6864d7669a75",
+      "state": {
+        "generatorName": "Pre-Alarm",
+        "objectBasedSecurity": {
+          "alarm": true,
+          "objects": {
+            "33": {
+              "pose": {
+                "position": {
+                  "x": -1.2360198497772217,
+                  "y": 7.185153961181641,
+                  "z": 1.0974624156951904
+                }
+              },
+              "shape": {
+                "pose": {
+                  "position": {
+                    "x": -1.2197115421295166,
+                    "y": 7.104532241821289,
+                    "z": 1.0974624156951904
+                  }
+                },
+                "box": {
+                  "dimensions": {
+                    "x": 0.32164937257766724,
+                    "y": 0.3377991318702698,
+                    "z": 1.2932387590408325
+                  }
+                }
+              },
+              "properties": {
+                "numPoints": 220,
+                "averageIntensity": 3884,
+                "medianReflectivity": 4146,
+                "boundingBox2dSurface": 0.43685492873191833,
+                "trackLength": 5.475871562957764,
+                "size": "OBJECT_SIZE_MEDIUM"
+              },
+              "pointCloud": {
+                "binary": {
+                  "length": 220,
+                  "cartesian": "H32Sv2m04UANBJ4/HKuVvy4a5EAuJMs/1deqv1yO... (cut for the example: 3480 more characters)",
+                  "photonCount": "BRUWFJYS0xRvEt8J3hQZCLMVphUcEHgJQhK+FYsJ... (cut for the example: 548 more characters)",
+                  "directionId": "iQEAADIAAABQCgAAPwcAALgDAAA8BwAA/gEAAIoI... (cut for the example: 1136 more characters)"
+                }
+              },
+              "timestamp": "1794520253920335766",
+              "lifetime": "8000000000",
+              "path": [
+                {
+                  "position": {
+                    "x": -4.121706008911133,
+                    "y": 1.7800681591033936,
+                    "z": 0.4839831292629242
+                  }
+                },
+                {
+                  "position": {
+                    "x": -3.488027572631836,
+                    "y": 3.0714902877807617,
+                    "z": 1.079064130783081
+                  }
+                },
+                {
+                  "position": {
+                    "x": -2.86340594291687,
+                    "y": 4.3938727378845215,
+                    "z": 1.0780154466629028
+                  }
+                },
+                "(cut for the example: 3 more elements)"
+              ],
+              "visibleToSensors": [
+                "ABC123XYZ"
+              ],
+              "intruding": {
+                "state": true,
+                "sinceTimestamp": "1794520253920335766"
+              },
+              "intruder": {
+                "state": true,
+                "sinceTimestamp": "1794520253920335766"
+              },
+              "velocity": {
+                "x": 0.3014988899230957,
+                "y": 0.27406570315361023
+              },
+              "inZoneUuids": [
+                "6dde4732-d2d2-4981-bee6-6864d7669a75"
+              ]
+            }
+          },
+          "intrusion": {
+            "state": true,
+            "sinceTimestamp": "1794520261920335766"
+          },
+          "intrusionConfidence": 1,
+          "tampering": {
+            "sinceTimestamp": "1794520252420335766",
+            "sinceDuration": "9500000000"
+          }
+        },
+        "coverage": 1,
+        "coverageObservedArea": 24.43000030517578
+      },
+      "disqualification": {}
+    }
+  },
+  "endOfBatch": true
+}

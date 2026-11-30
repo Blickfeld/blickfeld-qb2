@@ -22,8 +22,56 @@ message LicenseSetRequest {
 
 // Response containing licensed product variant and metadata
 message LicenseGetResponse {
+  // Activation of a QbOS installation: locked until an activation file issued for its fingerprint is applied
+  message Activation {
+    // Whether the installation is activated on this machine
+    enum State {
+      // Not reported
+      STATE_UNSPECIFIED = 0;
+      // Waiting for an activation file
+      STATE_LOCKED = 1;
+      // Activated on this machine
+      STATE_ACTIVATED = 2;
+    }
+    // Whether the installation is activated on this machine
+    .blickfeld.secure.services.LicenseGetResponse.Activation.State state = 1;
+    // Identifies this installation on this machine; an activation file is issued for it
+    string fingerprint = 2;
+  }
   // The configured license
   .blickfeld.secure.data.License license = 1;
+  // Unset on a device that is not a QbOS installation
+  .blickfeld.secure.services.LicenseGetResponse.Activation activation = 2;
+}
+
+// Activation file to apply
+message LicenseActivateRequest {
+  // Serialized blickfeld.secure.data.Activation.File
+  bytes file = 1 [(.blickfeld.base.validate) = {
+    bytes {
+      maximum: 65536
+    }
+  }];
+  // Password of the administrator account set up with the activation
+  string admin_password = 2 [(.blickfeld.base.validate) = {
+    string {
+      minimum: 1
+      maximum: 100
+    }
+  }];
+  // Name of the administrator account created with admin_password, `admin` if empty
+  string admin_username = 3 [(.blickfeld.base.validate) = {
+    string {
+      pattern: "^([a-zA-Z0-9\\._-]{1,100})?$"
+    }
+  }];
+}
+
+// Result of an activation
+message LicenseActivateResponse {
+  // Access token of the administrator account created with admin_password, for a setup to continue signed in
+  // after the reboot
+  string token = 1;
 }
 
 // License service to assign a product variant and metadata to a Qb2.
@@ -40,7 +88,7 @@ service License {
   option (.blickfeld.base.protocol_maturity_service) = {
     level: LEVEL_MAINTAINED
   };
-  // Get configured license
+  // Get configured license, and the activation of a QbOS installation
   rpc Get(.google.protobuf.Empty) returns (.blickfeld.secure.services.LicenseGetResponse) {
     option (.blickfeld.base.access_control_method) = {
       read_only: true
@@ -50,6 +98,13 @@ service License {
   rpc Set(.blickfeld.secure.services.LicenseSetRequest) returns (.google.protobuf.Empty) {
     option (.blickfeld.base.access_control_method) = {
       level: LEVEL_ADMIN
+    };
+  }
+  // Activate a locked QbOS installation with an activation file issued for its fingerprint. The file carries
+  // serial number, device credentials, license and the keys of the installation. The device reboots afterwards.
+  rpc Activate(.blickfeld.secure.services.LicenseActivateRequest) returns (.blickfeld.secure.services.LicenseActivateResponse) {
+    option (.blickfeld.base.protocol_maturity_method) = {
+      level: LEVEL_EXPERIMENTAL
     };
   }
 }

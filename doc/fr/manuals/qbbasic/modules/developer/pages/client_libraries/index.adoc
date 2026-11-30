@@ -1,0 +1,29 @@
+= Bibliothèques clientes
+:page-lang: fr
+:page-translation: ai
+
+Par défaut, les bibliothèques clientes chiffrent la connexion et l'authentifient par une clé d'application.
+Elles sont légères et donnent accès à l'ensemble de l'xref:protocol:index.adoc[], avec des méthodes générées à partir des définitions Protobuf du capteur.
+
+[cols="1,2,4",options="header"]
+|===
+| Langage | Bibliothèque | À utiliser pour
+
+| xref::./python.adoc[]
+| https://pypi.org/project/blickfeld-qb2/[blickfeld_qb2]
+| Le prototypage rapide, l'évaluation de données, la diffusion et le traitement en direct de nuages de points, et les outils de maintenance.
+
+| xref::./cpp.adoc[]
+| https://github.com/Blickfeld/blickfeld-qb2/tree/main/cpp[Bibliothèque cliente C++ CMake]
+| Les applications clientes en C++, et la diffusion et le traitement en temps réel et à haute performance de nuages de points issus de plusieurs capteurs.
+
+| ROS 2
+| https://github.com/Blickfeld/blickfeld_qb2_ros2_driver[Pilote ROS 2 Qb2]
+| L'intégration dans des réseaux de traitement ROS 2.
+
+| https://grpc.io/docs/languages/[Autres langages]
+| https://github.com/Blickfeld/blickfeld-qb2/tree/main/protocol[Protocole Protobuf]
+| Les fichiers gRPC Protobuf bruts sur https://github.com/Blickfeld/blickfeld-qb2[GitHub], que vous compilez pour votre plateforme.
+Vous ajoutez ensuite vous-même les fonctions de sécurité, comme TLS et l'authentification, et décodez les données binaires dans les types de votre plateforme.
+|===
+

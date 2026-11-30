@@ -1,0 +1,93 @@
+= Récupérer le nuage de points
+:page-lang: fr
+:page-translation: ai
+:imagesdir: ../assets/images
+
+Les exemples utilisent la xref:developer:client_libraries/python.adoc[bibliothèque Python] et se connectent avec une xref:working_principles:authentication.adoc#_application_key[clé d'application]. Remplacez `qb2-xxxxxxxxx` par le nom d'hôte ou l'adresse IP de votre capteur et `application-key-for-qb2-xxxxxxxxx` par le secret de votre clé.
+
+[[_fetching_point_cloud_frames_from_qb2]]
+== Récupérer des images du nuage de points
+
+Le service gRPC `PointCloud` de `blickfeld_qb2.core_processing.services` renvoie des images.
+
+[[_fetch_a_single_frame]]
+=== Récupérer une image unique
+
+La méthode `get` renvoie une image.
+
+[source,python]
+----
+include::example$point_cloud_get.py[]
+----
+
+Sortie :
+
+[,console]
+----
+include::example$point_cloud_get.out[]
+----
+
+[[_stream_frames_continuously]]
+=== Diffuser des images en continu
+
+La méthode `stream` renvoie les images l'une après l'autre. L'exemple s'arrête après trois images.
+
+[source,python]
+----
+include::example$point_cloud_stream.py[]
+----
+
+Sortie :
+
+[,console]
+----
+include::example$point_cloud_stream.out[]
+----
+
+[.only-volume]
+[[_on_a_qbvolume_hemispherical]]
+=== Sur un QbVolume Hemispherical
+
+Sur un xref:manual-qbvolume:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical], le service `PointCloud` renvoie le nuage de points hémisphérique de la platine rotative, dans le système de coordonnées de la platine, une image par acquisition.
+Une acquisition n'a lieu que tant qu'un client attend ou diffuse le nuage de points.
+
+* `get` renvoie immédiatement la dernière acquisition. Sans acquisition conservée, il attend la suivante.
+* `stream` renvoie chaque acquisition dès qu'elle est terminée.
+* La métadonnée `cache-control` modifie l'acquisition acceptée : `no-cache` demande une nouvelle acquisition, `max-age=<seconds>` accepte une acquisition conservée datant au plus de cette durée. Avec `max-age`, `stream` commence par l'acquisition conservée.
+* La métadonnée `blickfeld-proxy-skip-routes: hemispherical` renvoie les images du Qb2 lui-même.
+
+Une nouvelle acquisition ramène la platine en position de référence, attend que le laser chauffe et parcourt toutes les positions, ce qui prend une minute ou plus. Accordez à l'appel un délai d'expiration suffisant :
+
+[source,python]
+----
+frame = service.get(metadata={"cache-control": "no-cache"}, timeout=300).frame
+----
+
+[[_read_the_points_of_a_frame]]
+== Lire les points d'une image
+
+Cet exemple poursuit celui de <<_fetch_a_single_frame,Récupérer une image unique>> et utilise sa `frame`. Il calcule l'azimut et l'élévation de chaque point à partir de ses coordonnées cartésiennes `xyz`.
+
+[source,python]
+----
+include::example$point_cloud_angles.py[]
+----
+
+[[_plot_the_frame]]
+== Tracer l'image
+
+Cet exemple poursuit les deux précédents et utilise leurs `frame`, `np`, `azimuth` et `elevation`. Il trace l'élévation en fonction de l'azimut des points situés entre 20° et 30° d'azimut et au-dessus de 5° d'élévation, colorés selon leur nombre de photons.
+Il nécessite https://matplotlib.org/[Matplotlib] :
+
+[,console]
+----
+pip install matplotlib
+----
+
+[source,python]
+----
+include::example$point_cloud_plot.py[]
+----
+
+.La partie tracée de l'image du nuage de points
+image::guides:point-cloud-plot.png["Diagramme de dispersion de l'élévation de 0,09 à 0,34 rad en fonction de l'azimut de 0,35 à 0,52 rad : les points se trouvent sur les lignes de balayage du capteur, avec des trous là où il n'a rien vu",840,680]

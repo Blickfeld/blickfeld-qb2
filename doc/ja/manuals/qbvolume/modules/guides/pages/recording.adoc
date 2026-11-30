@@ -1,0 +1,87 @@
+= ポイントクラウドの記録
+:page-lang: ja
+:page-translation: ai
+:imagesdir: ../assets/images
+
+プログラムから記録を開始する場合[.not-basic]##や、xref:introduction:viewer.adoc#_record_the_point_cloud[WebGUIの**ビューア**]を利用できない場合##は、APIでポイントクラウドを記録します。
+この例は xref:developer:client_libraries/python.adoc[Pythonライブラリ]を使用し、xref:working_principles:authentication.adoc#_application_key[アプリケーションキー]でサインインします。``qb2-xxxxxxxxx`` をお使いのセンサーのホスト名またはIPアドレスに、``application-key-for-qb2-xxxxxxxxx`` をキーのシークレットに置き換えてください。
+
+[[_create_a_recording]]
+== 記録の作成
+
+``Record``サービスのxref:protocol:blickfeld/toolkit/services/record.adoc#Stream[Stream]メソッドは、記録のメタデータとポイントクラウドファイルをストリーミングします。
+この例では、kbd:[Ctrl+C]を押すまで、実行したディレクトリ内のzipアーカイブにそれらを書き込みます。
+
+
+[source,python]
+----
+include::example$recording.py[]
+----
+
+
+[[_recording_archive_structure]]
+== 記録アーカイブの構造
+
+[source, subs="+macros,+callouts"]
+----
+|-📁 recording/		                      # Archive containing the recorded data
+| |-📁 states/			                  # Output of the xref:protocol:blickfeld/percept_processing/services/states.adoc#Stream[states stream]
+|   |-states_timestamp-1.json		      # xref:protocol:blickfeld/percept_processing/data/states.adoc[States] captured at timestamp 1
+|   |-states_timestamp-2.json
+|   |- ...
+|
+| |-📁 objects/			                  # Output of the xref:protocol:blickfeld/percept_processing/services/objects.adoc#Stream[objects stream]
+|   |-objects_timestamp-1.json		      # Tracked xref:protocol:blickfeld/percept_processing/data/objects.adoc[Objects] at timestamp 1
+|   |-objects_timestamp-2.json
+|   |- ...
+|
+| |-📁 raw/			                      # Point clouds in xref:protocol:blickfeld/core_processing/data/frame.adoc[Frame] format
+|   |-frame_timestamp-1.pb		          # Frame at timestamp 1
+|   |-frame_timestamp-2.pb
+|   |- ...
+|
+| |-📁 metadata/                          # Configurations saved as .json
+|   |-toolkitRecordStreamRequest.json     # RecordStreamRequest that was sent to start the recording
+|   |-systemScanPattern.json              # The xref:protocol:blickfeld/system/data/scan_pattern.adoc[ScanPattern] of the sensor
+|   |-systemFirmware.json                 # The xref:protocol:blickfeld/system/data/firmware.adoc[Firmware] running on the sensor
+|   |-perceptPipelineReferenceFrame.json  # The background point cloud as a Frame
+|   |-perceptPipelinePerception.json      # The xref:protocol:blickfeld/percept_pipeline/config/perception.adoc[Perception] settings of the sensor
+|   |-perceptPipelineZones.json           # The configured zones as a list of xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc[ZoneAlgorithm], only when zones are configured
+|   |-perceptPipelineBackgroundModel.pb   # The state of the dynamic background model, 10 to 20 MB, only with xref:manual-qbprotect:operation:motion_detection/dynamic.adoc[dynamic motion detection]
+|   |-perceptPipelineDataSource.json      # The configured xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[DataSource]
+|   |-hardwareIdentification.json         # The product xref:protocol:blickfeld/hardware/config/identification.adoc[Identification]
+|   |-coreProcessingAcceleration.json     # The measured xref:protocol:blickfeld/core_processing/data/acceleration.adoc[Acceleration]
+|
+| |-frame_frame-id-1.vtu                  # Point cloud at frame-id-1 as .vtu <1>
+| |-frame_frame-id-1.pcd                  # Point cloud at frame-id-1 as .pcd <2>
+| |-frame_frame-id-2.vtu
+| |-frame_frame-id-2.pcd
+| |- ...
+----
+<1> https://docs.vtk.org/en/latest/vtk_file_formats/vtkxml_file_format.html#unstructuredgrid[VTK Unstructured Grid]形式。
+<2> https://pcl.readthedocs.io/projects/tutorials/en/master/pcd_file_format.html#pcd-file-format[Point Cloud Data]形式。
+
+スウォームのリーダーでは、リーダー自身を含むスウォーム内の各センサーの``raw/``ディレクトリと``metadata/``ディレクトリが``sensors/<serial-number>/``の下に保存されます。ルートには``states/``ディレクトリと``objects/``ディレクトリ、``.vtu``ファイルと``.pcd``ファイル、および``metadata/toolkitRecordStreamRequest.json``が置かれます。
+
+スウォームの外で別のQb2のポイントクラウドを処理するセンサーは、そのQb2のポイントクラウドと、そのスキャンパターン、ファームウェア、識別情報、加速度を記録します。処理の設定は、記録するセンサーのものです。
+
+``RecordStreamRequest``の以下のフィールドでデータ量を減らせます。
+
+[cols="1,3",options="header"]
+|===
+| フィールド | 効果
+
+| `disable_states`
+| ``states/``ディレクトリを省きます。
+
+| `disable_objects`
+| ``objects/``ディレクトリを省きます。
+
+| `disable_vtu_and_pcd`
+| ``.vtu``ファイルと``.pcd``ファイルを省きます。
+
+| `point_cloud_type`
+| 記録するxref:protocol:blickfeld/percept_pipeline/data/point_cloud_type.adoc[PointCloudType]を選択します。たとえば、フレーム全体や前景のみです。
+|===
+
+タイプにかかわらず、記録されたポイントクラウドのフレームは常に``raw/``ディレクトリに保存されます。

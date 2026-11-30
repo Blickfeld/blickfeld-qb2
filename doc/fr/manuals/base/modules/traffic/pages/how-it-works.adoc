@@ -1,0 +1,137 @@
+= Comment les voies de circulation suivent les véhicules
+:page-lang: fr
+:page-translation: ai
+
+Un Qb2 doté de zones de voie de circulation détecte chaque véhicule qui traverse la voie, mesure sa vitesse et sa taille, et le classe.
+
+Chaque voie nécessite une *zone de voie de circulation*, et chaque image passe par la même chaîne :
+
+. La *détection de mouvement* sépare les points en mouvement de la route.
+. La *détection* regroupe les points à l'intérieur de la zone en clusters.
+. Le *suivi* suit chaque véhicule à travers la zone, image par image, et estime sa vitesse.
+. *Correction de mouvement et agrégation.* Un véhicule rapide est déformé, car il se déplace pendant qu'il est balayé ; sa vitesse étant connue, la déformation est corrigée. Les points de chaque détection sont ensuite combinés, de sorte que même les véhicules longs sont complets lorsqu'ils quittent la zone.
+. La *classification* attribue une classe à chaque véhicule.
+. *Événement.* Lorsqu'un véhicule quitte la zone, un événement le signale avec sa classe, sa vitesse, ses dimensions et son nuage de points.
+
+.Un véhicule passe sur la voie et est signalé lorsqu'il la quitte
+image::shared:explainers/traffic-lane.svg[Vue en plan animée d'une zone de voie de circulation,480]
+
+IMPORTANT: La zone de voie de circulation ne peut pas être combinée avec des zones de sécurité ou de volume sur un même capteur.
+
+[[_applications]]
+== Applications
+
+Une voie de circulation convient au trafic fluide sur les routes, les autoroutes et les approches de carrefours, là où les véhicules roulent vers le capteur. Elle n'est pas prévue pour les véhicules en stationnement.
+
+Comptage de véhicules:: Un événement pour chaque véhicule qui quitte la voie, compté par voie, par classe ou par période.
+Mesure de vitesse:: La vitesse de chaque véhicule ; les véhicules plus rapides que la vitesse attendue de la voie sont signalés.
+Classification des véhicules:: La classe de chaque véhicule selon la classification 8+1 de la norme allemande TLS 2012.
+Mesure des dimensions des véhicules:: La longueur, la largeur et la hauteur de chaque véhicule.
+Carrefours:: Les véhicules de chaque voie d'approche, comptés et classés.
+
+[[_processing_chain]]
+== Chaîne de traitement
+
+[[_input]]
+=== Entrée
+
+La zone travaille sur le nuage de points du premier plan : les points que la xref:operation:motion_detection/index.adoc[détection de mouvement] a séparés de l'arrière-plan, à l'intérieur de la boîte de la zone, exprimés dans les axes de la zone.
+La chaussée, les glissières et les autres parties statiques de la scène font partie de l'arrière-plan et n'atteignent pas la zone.
+À l'intérieur de la zone, les points du premier plan sont regroupés en objets, comme décrit dans xref:operation:object_tracking/detection.adoc[].
+Le suivi, la correction de mouvement, l'agrégation et la classification sont effectués par la zone elle-même.
+
+[[_tracking]]
+=== Suivi
+
+Pour chaque image, la zone effectue les étapes suivantes :
+
+. Scinder les clusters qui contiennent plus d'un véhicule. Un vélo qui roule à côté d'une voiture, ou deux vélos qui se suivent de près, peuvent se retrouver dans un même cluster ; chacun d'eux reçoit sa propre piste.
+. Prédire la position suivante de chaque véhicule déjà suivi.
+. Combiner les clusters détectés qui appartiennent au même véhicule. Un camion et sa remorque, par exemple, peuvent apparaître sous la forme de deux clusters.
+. Associer les véhicules suivis aux véhicules détectés.
+. Mettre à jour la position et la vitesse de chaque véhicule, corriger sa déformation en appliquant la correction de mouvement et ajouter ses points au nuage de points agrégé.
+. Démarrer une nouvelle piste pour chaque véhicule vu pour la première fois. Aucune piste n'est démarrée dans les 2 derniers mètres de la zone.
+. Supprimer les pistes des véhicules qui ont quitté la zone.
+. Envoyer l'état actuel de la voie, ainsi qu'un événement pour chaque véhicule sorti.
+
+La *Vitesse attendue* de la zone est la vitesse supposée d'un véhicule au début de sa piste.
+Ensuite, la vitesse est estimée à partir des positions du véhicule dans les images suivantes : d'abord à partir du déplacement de son avant.
+Lorsque l'avant approche de la fin de la zone et la quitte, la vitesse est moyennée sur le déplacement de l'arrière du véhicule, la partie qui se trouve encore dans la zone, au cours des dernières images.
+Réglez la *Vitesse attendue* sur la vitesse habituelle à laquelle les véhicules circulent dans la voie, voir xref:set-up-lanes.adoc[].
+
+Un filtre de pluie supprime les retours de pluie derrière un véhicule, qui sinon le rallongeraient. Il peut raccourcir des véhicules ; il est actif, sauf si l'API le désactive dans chaque zone de voie de circulation.
+
+[[_motion_correction]]
+=== Correction de mouvement
+
+Un LiDAR à balayage ne capture pas tous les points d'une image au même instant.
+Un véhicule en mouvement se déplace pendant qu'il est balayé ; ses points sont donc étirés dans le sens de la marche.
+Grâce à la vitesse estimée du véhicule, chaque point est ramené à l'endroit où il se trouvait à un instant commun, et le véhicule retrouve sa forme réelle.
+
+[cols="a,a",frame=none,grid=none]
+|===
+| .Véhicule déformé par le mouvement
+image::operation:motion-distortion.svg[Nuage de points d'un véhicule étiré dans le sens de la marche]
+| .Véhicule après correction de mouvement
+image::operation:motion-correction.svg[Nuage de points d'un véhicule après correction de mouvement]
+|===
+
+[[_aggregation]]
+=== Agrégation
+
+À mesure qu'un véhicule traverse la zone et se rapproche du capteur, de plus en plus de parties de celui-ci deviennent visibles.
+Pour les véhicules longs, comme les camions, les bus ou les voitures avec remorque, toutes les parties ne sont pas visibles en même temps.
+Comme la position du véhicule est connue dans chaque image, les détections de toutes les images sont combinées en un seul nuage de points dense.
+La longueur, la largeur et la hauteur sont mesurées sur ce nuage de points agrégé.
+
+[[_classification]]
+=== Classification
+
+Chaque véhicule se voit attribuer une classe de la xref:protocol:blickfeld/percept_pipeline/config/object_class.adoc#_blickfeld_percept_pipeline_config_ObjectClass_TlsVehicle[classification des véhicules 8+1] de la norme allemande TLS 2012.
+
+[cols="1,1",options="header"]
+|===
+| Classe | Nom TLS
+
+| Moto | Krad
+| Voiture | Pkw
+| Voiture avec remorque | PkwA
+| Camionnette | Lfw
+| Camion | Lkw
+| Camion avec remorque | LkwA
+| Semi-remorque | Sattel-Kfz
+| Bus | Bus
+| Autre | nk Kfz
+|===
+
+La classification n'a pas de classe propre pour les vélos : un vélo est signalé comme une moto.
+
+Le modèle de classification, une machine à vecteurs de support (SVM), attribue la classe à partir de caractéristiques du véhicule, comme son volume, son intensité et la répartition de ses points.
+Le capteur utilise le modèle de trafic par défaut installé avec le micrologiciel. Un modèle configuré via l'API le remplace.
+Lorsque le modèle n'est pas suffisamment sûr d'un véhicule, ou que le véhicule ne correspond à aucune des huit classes, celui-ci est classé comme Autre.
+Voir xref:operation:object_tracking/classification.adoc[].
+
+[[_output]]
+=== Sortie
+
+[cols="1,3,1",options="header"]
+|===
+| Sortie | Contenu | Moment
+
+| État
+| Les véhicules se trouvant actuellement dans la zone, chacun avec sa position, ses dimensions, sa vitesse, son nuage de points et sa classe.
+| À chaque image
+
+| Événement
+| Un événement pour chaque véhicule qui quitte la zone, avec l'UUID de la zone, l'identifiant du véhicule et sa position, ses dimensions, sa vitesse, son nuage de points agrégé et sa classe.
+| Lorsque le véhicule quitte la zone
+|===
+
+Les positions des véhicules sont indiquées dans le système de coordonnées local de leur zone, et non dans le système de coordonnées du capteur, et la coordonnée y d'un véhicule correspond à son avant, et non à son centre.
+Dans l'API, la sortie d'une voie de circulation est xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_TrafficLane[State.TrafficLane] et xref:protocol:blickfeld/percept_processing/data/event.adoc#_blickfeld_percept_processing_data_Event_Traffic[Event.Traffic].
+
+Dans le Visualiseur, les véhicules suivis sont dessinés sous forme de boîtes bleues à l'intérieur des voies, et l'historique des événements liste chaque véhicule sorti avec sa classe, sa vitesse, sa longueur et sa hauteur.
+Une vitesse supérieure à la vitesse attendue de la voie est signalée.
+
+.Une voie de circulation avec un véhicule suivi, et les événements de véhicules dans l'historique des événements
+image::ROOT:webgui/traffic-how-3d.png["Vue en perspective d'une zone de voie de circulation avec un véhicule suivi dessiné sous forme de boîte bleue, à côté de l'historique des événements avec un camion, des voitures, une camionnette et une moto à différentes vitesses",800]

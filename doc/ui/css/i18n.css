@@ -1,0 +1,187 @@
+.language-menu {
+  gap: 0.4rem;
+}
+
+.language-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.language-menu select {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.15rem 0.3rem;
+  border-radius: 4px;
+}
+
+.translation-notice {
+  margin: 1rem 0 1.5rem;
+  padding: 0.6rem 0.9rem;
+  border-inline-start: 4px solid #e0a800;
+  background: #fff8e1;
+  font-size: 0.9rem;
+}
+
+.version-notice {
+  margin: 1rem 0 1.5rem;
+  padding: 0.6rem 0.9rem;
+  border-inline-start: 4px solid #ef6c00;
+  background: #fff3e0;
+  font-size: 0.9rem;
+}
+
+.translation-notice.is-reviewed {
+  border-inline-start-color: #2e7d32;
+  background: #edf7ee;
+}
+
+.translation-notice.is-fallback {
+  border-inline-start-color: #6c757d;
+  background: #f1f3f5;
+}
+
+.doc .vertical-filter {
+  font-size: 0.8rem;
+  color: #5c6266;
+  margin-top: 0.25rem;
+}
+
+.doc table.cards {
+  border-collapse: separate;
+  border-spacing: 0.75rem;
+  margin-inline: -0.75rem;
+}
+
+.doc table.cards > tbody > tr > td {
+  vertical-align: top;
+  background: #fafafa;
+  border: 1px solid #e1e1e1;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.doc table.cards > tbody > tr > td:hover {
+  border-color: #ffdf63;
+}
+
+.doc .vertical-filter .is-active,
+.doc .vertical-filter a {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  margin-inline-start: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid #cdd2d5;
+}
+
+.doc .vertical-filter .is-active {
+  background: #ffdf63;
+  border-color: #ffdf63;
+  color: #33383a;
+  font-weight: 600;
+}
+
+
+[dir="rtl"] .nav-list {
+  margin: 0 0.75rem 0 0;
+}
+
+[dir="rtl"] .nav-item-toggle {
+  margin-left: 0;
+  margin-right: -1.35em;
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .nav-item.is-active > .nav-item-toggle {
+  transform: rotate(90deg);
+}
+
+[dir="rtl"] .navbar-brand .navbar-item:first-child {
+  padding-inline: 1rem;
+}
+
+@media screen and (max-width: 768px) {
+  .doc table.cards,
+  .doc table.cards > tbody,
+  .doc table.cards > tbody > tr,
+  .doc table.cards > tbody > tr > td {
+    display: block;
+    width: auto;
+    margin-inline: 0;
+  }
+
+  .doc table.cards > colgroup {
+    display: none;
+  }
+
+  .doc table.cards > tbody > tr > td + td {
+    margin-top: 0.75rem;
+  }
+}
+
+
+
+/* The manual of a product shows the parts of shared pages for its application only. */
+body[data-app="security"] .only-volume,
+body[data-app="security"] .only-traffic,
+body[data-app="security"] .only-qb2,
+body[data-app="security"] .only-basic,
+body[data-app="security"] .not-security,
+body[data-app="volume"] .only-security,
+body[data-app="volume"] .only-traffic,
+body[data-app="volume"] .only-qb2,
+body[data-app="volume"] .only-basic,
+body[data-app="volume"] .not-volume,
+body[data-app="qb2"] .only-security,
+body[data-app="qb2"] .only-volume,
+body[data-app="qb2"] .only-basic,
+body[data-app="qb2"] .not-qb2,
+body[data-app="basic"] .only-security,
+body[data-app="basic"] .only-volume,
+body[data-app="basic"] .only-traffic,
+body[data-app="basic"] .only-qb2,
+body[data-app="basic"] .not-basic {
+  display: none;
+}
+
+/* Embedded in a WebGUI help panel: the article only. */
+html.embed .header,
+html.embed .nav-container,
+html.embed .toolbar,
+html.embed .toc.sidebar,
+html.embed .footer,
+html.embed .pagination,
+html.embed .toc.embedded {
+  display: none !important;
+}
+
+html.embed body {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+html.embed .body {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+html.embed .doc {
+  margin: 0;
+  max-width: none;
+  padding: 0.5rem 1.25rem 2rem;
+}
+
+[dir="rtl"] code,
+[dir="rtl"] pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* A link to an anchor scrolls its target below the fixed navbar and the sticky toolbar, also when the
+   browser repeats the jump once the page has loaded */
+.doc [id] {
+  scroll-margin-top: calc(3.5rem + 2.5rem + 0.5rem);
+}
+
+.embed .doc [id] {
+  scroll-margin-top: 0.5rem;
+}

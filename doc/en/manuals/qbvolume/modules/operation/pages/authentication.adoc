@@ -1,0 +1,220 @@
+= First login
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+A new device has no user account, and all it offers is its setup. The first person who opens the WebGUI creates the administrator account there. The WebGUI and every other interface, such as the API, can only be used after signing in with an account.
+
+[[_initial_login]]
+== Initial login
+
+Connect the device to power and to the network first, see xref:installation_and_integration:power_and_network_ethernet_interface.adoc[].
+The device is reachable under the hostname `qb2-` followed by its serial number from the <<_factory_credentials,label>>.
+
+. In your browser, open `https://qb2-ABC123XYZ.local/`, with the serial number of your device.
+. The browser warns that the connection is not private, for example with `NET::ERR_CERT_AUTHORITY_INVALID`. Continue to the page.
++
+[#_accept_the_certificate%collapsible]
+.Why the browser warns, and how to continue in Chrome
+====
+The device only accepts HTTPS on port 443, with a certificate bound to its serial number and signed by the certificate authority of Blickfeld GmbH.
+Browsers do not know this authority and warn; the connection is encrypted all the same.
+
+. The browser shows `NET::ERR_CERT_AUTHORITY_INVALID`.
++
+image::ROOT:webgui/browser-certificate-warning.png["Chrome page Your connection is not private for qb2-ABC123XYZ.local with NET::ERR_CERT_AUTHORITY_INVALID and the buttons Advanced and Back to safety",600]
+. Click *Advanced*.
++
+image::ROOT:webgui/browser-certificate-proceed.png["The same Chrome page after clicking Advanced, with the link Proceed to qb2-ABC123XYZ.local (unsafe) at the bottom",600]
+. Click *Proceed to qb2-ABC123XYZ.local (unsafe)*.
+
+Other browsers show a similar warning with their own way to continue to the page.
+====
+. The WebGUI opens *Set up the device*, as on every device without an administrator account, for example after a factory reset.
+
+A new password needs at least 8 characters and must not be too easy to guess. A red frame and a message such as *Password is too weak.* tell you to choose another one.
+
+Set up the device before you connect it to a network that other people use.
+
+[[_set_up_the_device]]
+=== Set up the device
+
+On the page *Set up the device*, you create the administrator account.
+Before that, you prove that you have the device at hand: you tap it, or you enter the initial password from its label.
+
+. Click *Start*.
++
+.The start page of the setup
+image::ROOT:webgui/setup-start.png["Set up the device page with the first of three progress dots, the language button, the text This device has no administrator yet. Create the account that manages the device and its users. and the Start button",400]
+. The page reads *Prove that you have the device at hand*. Choose one of the two proofs.
++
+.The choice of the proof
+image::ROOT:webgui/setup-proof.png["Set up the device page with the title Prove that you have the device at hand and the two choices Tap the device, Touch the top of the device three times, and Password on the label, Enter the initial password printed on the label of the device",400]
++
+.Tap the device
+[%collapsible]
+====
+Click *Start*, then touch the top of the device gently with a fingertip, three times in an even rhythm, within the 3 minutes the page counts down. Once the device has recognized the taps, the page shows *Taps recognized* and leaves 10 minutes for the next steps.
+
+.The device waits for the taps
+image::ROOT:webgui/setup-taps-waiting.png["Set up the device page Tap the device with a drawing of the device and three taps in the same rhythm, the text Touch the top of the device gently with a fingertip, three times in an even rhythm, and 2:55 left",400]
+====
++
+.Password on the label
+[%collapsible]
+====
+Enter the initial password from the <<_factory_credentials,label>> under *Initial password* and click *Next*.
+
+.The initial password from the label
+image::ROOT:webgui/setup-label.png["Set up the device page Password on the label with the field Initial password filled in and the Next button",400]
+====
+. Under *Username*, keep `admin` or enter another name of 1 to 100 letters, digits, `.`, `_` and `-`.
++
+.The account form
+image::ROOT:webgui/setup-account-empty.png["Set up the device page with the Username admin, the empty fields New Password and Confirm new password, the greyed-out Set up button and the link Back",400]
+. Enter the password under *New Password* and repeat it under *Confirm new password*.
++
+.The account form filled in
+image::ROOT:webgui/setup-account-filled.png["Set up the device page with the Username admin, both password fields filled, the green frame of a strong enough password around New Password and the Set up button enabled",400]
++
+[.only-security]
+Leave *Create ONVIF credentials for a video management system* ticked to create the ONVIF credentials for your VMS.
++
+[.only-security]
+.The account form with the ONVIF tick
+image::ROOT:webgui/setup-account-onvif.png["Set up the device page with the Username admin, both password fields filled, the ticked box Create ONVIF credentials for a video management system. They are shown once the device is set up. and the Set up button",400]
+. Click *Set up*.
+
+The page reads *The device is set up. You are signed in as* followed by the name.
+
+.The device is set up
+image::ROOT:webgui/setup-done.png["Set up the device page with all three progress dots, the green bar The device is set up. You are signed in as admin. and the Continue button",400]
+
+[.only-security]
+With the ONVIF tick, it also shows the ONVIF *Username* and *Password* with copy buttons. The username is the name of the administrator account, and the password is an xref:onvif/authentication.adoc[application key] of that account. The password is shown only once; enter both in your VMS.
+
+[.only-security]
+.The device is set up, with the ONVIF credentials
+image::ROOT:webgui/setup-done-onvif.png["Set up the device page with the green bar The device is set up. You are signed in as admin., the ONVIF credentials Username admin and Password with copy buttons, the note that they are not shown again, and the Continue button",400]
+
+Click *Continue* to open the dashboard.
+
+[.only-security]
+.The dashboard after the setup
+image::ROOT:webgui/webgui-tour-dashboard-security.png["WebGUI with the sidebar, the account admin and the Dashboard with the product image Blickfeld QbProtect",800]
+
+[.only-volume]
+.The dashboard after the setup
+image::ROOT:webgui/webgui-tour-dashboard-volume.png["WebGUI with the sidebar, the account admin and the Dashboard with the product image Blickfeld QbVolume",800]
+
+[.only-basic]
+.The dashboard after the setup
+image::ROOT:webgui/webgui-tour-dashboard-basic.png["WebGUI with the sidebar, the account admin and the Dashboard with the product image Blickfeld QbBasic",800]
+
+[.only-qb2]
+.The dashboard after the setup
+image::ROOT:webgui/webgui-tour-dashboard.png["WebGUI with the sidebar, the account admin and the Dashboard with the product image Blickfeld Qb2",800]
+
+The next time you open the WebGUI, it shows the *Sign in* page.
+As long as the only account is named `admin`, it asks for the *Password* only. Otherwise it also asks for the *Username*.
+The language picker below image:ROOT:icons/question-mark-circle.svg[Question mark,16] sets the language of the WebGUI.
+
+.The Sign in page of a device with several accounts
+image::ROOT:webgui/login-sign-in.png["Sign in page with the Blickfeld logo, the question mark to this guide, the language picker English, the fields Username and Password, the switch Remember me? and the Sign in button",320]
+
+[[_factory_credentials]]
+== Factory credentials
+
+Each Qb device has its own credentials. They are printed on the label at the bottom of the housing.
+
+.Device label with the serial number (S/N) and the initial password (PW)
+image::operation:device-label.png["Device label with the Blickfeld and Qb2 logos, a QR code, the type, the serial number S/N ABC123XYZ, the two MAC addresses, the initial password PW password1234, the certification marks and the laser warnings",600]
+
+S/N:: The serial number, in this example `ABC123XYZ`. It is part of the hostname of the device.
+PW:: The initial password, in this example `password1234`. The setup takes it as proof that you have the device at hand, and *Tap the device* works as well.
+
+Note both before you mount the device, as the label is hard to reach afterwards.
+
+[[_forgot_password]]
+== Forgot password
+
+When the password of an administrator is lost and no other administrator can reset it, click *Forgot password?* on the *Sign in* page.
+The page *Forgot password* offers the ways this device allows. Both can be switched off, see xref:guides:security_hardening.adoc[].
+
+.The Forgot password page with both ways
+image::ROOT:webgui/forgot-password.png["Forgot password page with the choices Reset device, Confirm physical access by tapping the device, and Recover with Blickfeld Support, and the link Back to sign in",400]
+
+=== Reset device
+
+[WARNING]
+====
+This erases every account, setting and configuration on the device, its network settings included.
+====
+
+. Click *Reset device*, then *Start*.
++
+.Reset device before the start
+image::ROOT:webgui/forgot-password-reset-device.png["Reset device page with the yellow warning that every account, setting and configuration is erased, the steps Tap the device three times, Download the diagnostics report and Erase and restart, and the Start button",400]
+. Within the 3 minutes the page counts down, touch the top of the device gently with a fingertip, three times in an even rhythm.
++
+.The page waits for the taps
+image::ROOT:webgui/forgot-password-reset-taps.png["Reset device page with a drawing of three taps in the same rhythm on the device, the instruction to touch the top of the device, 2:55 left, the Cancel button and the pending steps Download the diagnostics report and Erase and restart",400]
++
+The page shows *Taps recognized*. The next steps have to be done within 10 minutes.
+. Click *Download diagnostics report*. It keeps a copy of what is on the device for Blickfeld Support.
++
+If the download fails, try again, or click *continue without it*.
+. Press and hold *Erase and restart*.
+
+The device restarts in about three minutes with the network settings it was delivered with: it takes an address from DHCP and also has the address `192.168.26.26`.
+If the page was opened at that address, it leads to *Set up the device*. Otherwise, open the device at its new address.
+
+Until *Erase and restart*, *Cancel*, closing the page or running out of time stops the reset without changing anything.
+
+=== Recover with Blickfeld Support
+
+The configuration of the device is kept.
+
+. Click *Recover with Blickfeld Support*.
+. Copy the recovery code with the copy button and send it to xref:service_and_maintenance:customer_service.adoc[Blickfeld Support].
++
+.The recovery code and the Token field
+image::ROOT:webgui/forgot-password-recovery-code.png["Recover with Blickfeld Support page with the recovery code abc123xyz.q7Hn2kWx9Lp3Rt5V.4f1e, its copy button, the note Valid for up to 24 hours, unless the device restarts before, and the empty Token field",400]
++
+The code is valid for up to 24 hours, unless the device restarts before.
+. Paste the token that Blickfeld Support sends back under *Token*.
++
+The page reads *Token accepted*.
+. Under *Admin account*, select the account to recover.
+. Enter the new password under *New Password* and *Confirm new password*, then click *Set new password*.
++
+.Token accepted and the new password entered
+image::ROOT:webgui/forgot-password-recovery-token.png["Recover with Blickfeld Support page with an example token under Token, Token accepted, Admin account admin, both password fields filled and the Set new password button",400]
+. When the page reads *The password of* followed by the account *has been set.*, click *Sign in*.
++
+.The password has been set
+image::ROOT:webgui/forgot-password-recovered.png["Green bar The password of admin has been set. with the Sign in button",400]
+
+[[_advanced]]
+== Troubleshooting
+
+The label is missing or cannot be read::
+The serial number is also on the label of the shipping box. The QR code on that label holds the serial number and the initial password as plain text, separated by a colon.
++
+.Content of the QR code: serial number and initial password
+image::operation:qr-code-content.svg["Decoded QR code reading ABC123XYZ:password1234",400]
++
+Many camera apps only act on links or contacts in a QR code. Use an app that shows plain text.
+If neither label is available, set the device up by tapping it.
+
+The hostname `qb2-ABC123XYZ.local` cannot be resolved::
+Open the device by the IP address the DHCP server gave it, for example `https://192.168.1.42/`, and continue with the certificate warning. Without a DHCP server, use the xref:firmware_networking.adoc#_fall_back_ip_address[fallback IP address].
+
+The page says `Exceeded maximum number of login attempts - Please retry in` a number of seconds::
+After five wrong passwords the device refuses further attempts for up to five minutes. Wait for the time shown, then sign in with the right password.
+
+The page says *The taps could not be detected.*::
+The device did not recognize three taps in time. Try again. Tapping may not work in every environment; if the taps keep failing, use *Recover with Blickfeld Support*.
+
+The token is refused::
+*This token is for another device.* or *This token is for an earlier recovery code. Send the current one to Blickfeld support.*: the recovery code has changed, after a restart or at the latest after 24 hours. Send the current one.

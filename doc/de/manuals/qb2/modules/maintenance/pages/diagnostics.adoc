@@ -1,0 +1,206 @@
+= Zustand prüfen
+:page-lang: de
+:page-translation: ai
+
+Die Seite *System > Diagnose* zeigt, ob jeder Teil des Qb-Geräts funktioniert, und falls nicht, warum.
+[.not-basic]#Auf dem Leader eines Schwarms zeigt sie jedes Gerät des Schwarms.#
+Sie stellt außerdem den Diagnosebericht und das Selbsttestergebnis für den Blickfeld-Support bereit.
+Skripte und Überwachungssysteme lesen den Zustand über die xref:guides:diagnostics_health.adoc[Zustands-API].
+
+[[_read_the_health_overview]]
+== Zustandsübersicht lesen
+
+Klicken Sie in der Seitenleiste auf *System* > *Diagnose*. Die Seite zeigt drei Bereiche: *Aktive Vorfälle*, den Abhängigkeitsgraphen und die Details.
+
+[.not-basic]
+.Ein Vorfall: Die Punktrate des Sensors ist zu niedrig, etwa wenn das Gerät abgedeckt ist
+image::ROOT:webgui/diagnostics-incident-overview.png["Diagnose mit den Schaltflächen Diagnosebericht und Selbsttest ausführen, der Schaltfläche Vorfallprotokoll mit der Zahl 1, unter Aktive Vorfälle die Zeile Punktwolke seit 8:03:24 AM (1 min 12 s) mit dem Grund The device could be covered as the point rate is too low und Details, und der Graph mit den Kästen Dieses Gerät, Sensor mit der Kennzeichnung Ursache und einem Warnsymbol sowie Verarbeitung",800]
+
+[.only-basic]
+.Ein Vorfall: Die Punktrate des Sensors ist zu niedrig, etwa wenn das Gerät abgedeckt ist
+image::ROOT:webgui/diagnostics-incident-overview-basic.png["Diagnose mit den Schaltflächen Diagnosebericht und Selbsttest ausführen, der Schaltfläche Vorfallprotokoll mit der Zahl 1, unter Aktive Vorfälle die Zeile Punktwolke seit 8:03:24 AM (1 min 12 s) mit dem Grund The device could be covered as the point rate is too low und Details, und der Graph mit den Kästen Dieses Gerät und Sensor mit der Kennzeichnung Ursache und einem Warnsymbol",800]
+
+[[_active_incidents]]
+=== Aktive Vorfälle
+
+Ein Vorfall ist eine Komponente, die ausfällt oder eine Warnung hat, und zwar nicht wegen einer anderen Komponente: Sie ist die Ursache.
+Komponenten, die ihretwegen nicht in Ordnung sind, werden nicht als eigene Vorfälle aufgeführt; die Zeile lautet zum Beispiel *Betrifft 2 weitere Komponenten*.
+
+Jede Zeile zeigt die Komponente, [.not-basic]##das Gerät, auf dem sie sich befindet, ##seit wann sie nicht in Ordnung ist und ihren Grund oder ihre Bedingung mit einer Erklärung.
+Ein bestätigter Vorfall ist mit *bestätigt* markiert, mit seinem Kommentar, und wird nach den anderen aufgeführt.
+Der Bereich listet fünf Vorfälle auf; klicken Sie zum Beispiel auf *3 weitere anzeigen*, um den Rest zu sehen.
+Ohne Vorfall lautet er *Alle Komponenten sind in Ordnung*[.not-basic]##, in einem Schwarm zum Beispiel *Alle Komponenten von 3 Geräten sind in Ordnung*##.
+
+Ein Selbsttest ist ein Vorfall, solange er läuft: Er stoppt die Module des Geräts und startet sie neu.
+[.not-basic]#Auf dem Leader eines Schwarms ist ein Follower, der nicht antwortet, ein Vorfall.#
+
+[[_dependency_graph]]
+=== Abhängigkeitsgraph
+
+[.not-basic]
+Der Graph hat eine Zeile pro Gerät, mit den Spalten *Gerät*, *Sensor*, *Verarbeitung* und *Integrationen*.
+
+[.only-basic]
+Der Graph zeigt zwei Kästen: *Dieses Gerät* und *Sensor*.
+
+Eine Linie verbindet einen Kasten mit den Kästen, von denen er abhängt; sie ist rot, wenn der Ausfall über sie weitergegeben wird.
+Jeder Kasten zeigt sein Statussymbol und, solange er in Ordnung ist, seine Hauptkennzahl, zum Beispiel die Punktrate des Sensors. Andernfalls nennt er die ausgefallenen Teile.
+
+[cols="1,3",options="header"]
+|===
+| Kasten | Module
+
+| [.only-basic]#*Dieses Gerät*#
+| *System*, *Secure*, *Rechenmodul*
+
+| [.not-basic]#*Dieses Gerät* oder der Hostname eines Followers#
+| *System*, *Secure*, *Rechenmodul*
+
+| [.not-volume]#*Sensor*#
+| *Laser*, *Detektor*, *Horizontaler Spiegel*, *Vertikaler Spiegel*, *Punktwolke*
+
+| [.only-volume]#*Sensor*#
+| *Laser*, *Detektor*, *Horizontaler Spiegel*, *Vertikaler Spiegel*, *Punktwolke* und auf einem QbVolume Hemispherical *Drehtisch*
+
+| [.not-basic]#*Verarbeitung*#
+| Die Erkennungspipeline. In einem Schwarm hat jeder Follower seinen eigenen Kasten, und der Kasten des Leaders, *Fusion und Zonen*, führt sie zusammen.
+
+| [.only-volume]#*Push*#
+| Die Integration des Geräts oder, in einem Schwarm, des Leaders. Der Kasten wird angezeigt, sobald Push einen Client hat oder ein Problem meldet.
+
+| [.not-volume.not-basic]#*Push*, *ONVIF-Ereignisse*, *RTSP-Video*#
+| Die Integrationen des Geräts oder, in einem Schwarm, des Leaders. Ein Kasten wird angezeigt, sobald die Integration einen Client hat oder ein Problem meldet; *ONVIF-Ereignisse* und *RTSP-Video* auch, wenn ein Anwendungsschlüssel mit HTTP-Zugriff existiert.
+|===
+
+Eine Kennzeichnung an einem Kasten markiert die *Ursache* eines Vorfalls oder einen Kasten, der davon *betroffen* ist[.not-basic]##, den *Leader* eines Schwarms oder einen Follower, der *nicht erreichbar* ist##.
+
+[[_states]]
+=== Status
+
+[cols="1,1,3",options="header"]
+|===
+| Symbol | Status | Bedeutung
+
+| image:state-ok.svg[OK,24]
+| *OK*
+| Der Eintrag funktioniert.
+
+| image:state-warning.svg[Warnung,24]
+| *Warnung*
+| Der Eintrag funktioniert mit einer Einschränkung. Lesen Sie den Grund.
+
+| image:state-failed.svg[Fehlgeschlagen,24]
+| *Fehlgeschlagen*
+| Der Eintrag funktioniert nicht. Lesen Sie den Grund.
+
+| image:state-busy.svg[Beschäftigt,24]
+| *Beschäftigt*
+| Der Eintrag startet, stoppt oder ändert seinen Zustand. Starten und Stoppen ist kein Vorfall.
+
+| image:state-unknown.svg[Zustand wird abgerufen,24]
+| Noch keiner
+| Die WebGUI ruft den Zustand noch ab. Der Tooltip lautet *Zustand wird abgerufen*.
+|===
+
+[[_look_at_the_details_of_a_box]]
+== Details eines Kastens ansehen
+
+Klicken Sie auf einen Kasten. Der Detailbereich unter dem Graphen listet seine Module auf, jedes mit seinem Statussymbol, seit wann es nicht in Ordnung ist, seinem Grund und seinen Kennzahlen.
+Ein ignoriertes Modul ist mit *ignoriert* markiert und zählt in seinem Kasten als in Ordnung.
+
+.Details des Kastens Sensor während des obigen Vorfalls
+image::ROOT:webgui/diagnostics-box-details.png["Detailbereich Sensor mit den Modulen Laser, Detektor, Horizontaler Spiegel und Vertikaler Spiegel mit grünen Häkchen und ihren Kennzahlen sowie Punktwolke mit einem Warnsymbol, dem Grund The device could be covered as the point rate is too low und ihrer Punktrate, ihren Clients und ihrer Datenrate",800]
+
+[[_look_into_an_incident]]
+== Einen Vorfall untersuchen
+
+. Klicken Sie in *Aktive Vorfälle* auf den Vorfall, oder klicken Sie im Vorfallprotokoll darauf.
++
+.Ein geöffneter Vorfall mit seiner Ursache und den Zuständen der beteiligten Komponenten
+image::ROOT:webgui/diagnostics-incident.png["Vorfall Punktwolke mit einer Warnung seit 08:03:24 AM, dem Grund The device could be covered as the point rate is too low und der Bedingung Punktrate zu niedrig, dem Feld Kommentar und den Schaltflächen Bestätigen, Diese Bedingung ignorieren und Export; darunter Was ist passiert mit Punktwolke, markiert als Grundursache, und Zustand der beteiligten Komponenten mit dem Balken der Punktwolke über die Zeit, der gestrichelten Linie des Vorfallbeginns und den aufgezeichneten Änderungen",800]
+. Lesen Sie die Bereiche:
++
+* Die Kopfzeile: die Komponente, seit wann sie nicht in Ordnung ist und wie lange es andauert, wie oft der Vorfall wiederkam, sein Grund und seine Bedingungen. Bewegen Sie den Mauszeiger über eine Bedingung, um ihre Erklärung zu lesen.
+* *Was ist passiert*: die Ursache, markiert mit *Grundursache*, und darunter jede davon betroffene Komponente.
+* *Zustand der beteiligten Komponenten*: der Zustand jeder Komponente über die Zeit. Eine gestrichelte Linie markiert den Beginn des Vorfalls, eine gepunktete Linie sein Ende. *Aufgezeichnete Änderungen* listet jede Zustandsänderung mit ihrer Uhrzeit und ihren Bedingungen auf.
+* *Kennzahlen der beteiligten Komponenten*: zum Beispiel Punktrate, Temperaturen und CPU-Last, mindestens der letzten 24 Stunden, ein Wert pro 30 Minuten.
+. Um eine Aufzeichnung für den Blickfeld-Support aufzubewahren, klicken Sie auf *Export*. Der Browser speichert `incident-<serial number>-<component>-<date and time>.zip`.
+. Klicken Sie auf *Alle Vorfälle*, um zurückzukehren.
+
+Ein Vorfall endet, wenn seine Komponente eine Minute lang nicht mehr die Ursache ist. Ist sie innerhalb dieser Minute wieder die Ursache, läuft der Vorfall weiter.
+
+[[_acknowledge_an_incident]]
+=== Einen Vorfall bestätigen
+
+. Öffnen Sie den Vorfall.
+. Optional: Geben Sie einen *Kommentar* ein.
+. Klicken Sie auf *Bestätigen*.
+
+Der Vorfall bleibt aufgeführt, markiert mit *bestätigt*.
+
+[[_ignore_a_known_condition]]
+=== Bekannte Bedingung ignorieren
+
+Eine beabsichtigte Bedingung, zum Beispiel eine Netzwerkverbindung mit 100 Mbit/s, lässt sich ignorieren.
+Ein ignoriertes Modul behält seinen Zustand, ändert aber weder den Zustand des Geräts, noch verursacht es einen Vorfall.
+Ein schlechterer Zustand oder eine andere Bedingung wird nicht ignoriert.
+
+. Öffnen Sie den Vorfall.
+. Klicken Sie auf *Diese Bedingung ignorieren*.
++
+.Die Bedingung eines Vorfalls ignorieren
+image::ROOT:webgui/diagnostics-ignore-condition.png["Kopfzeile des Vorfalls Punktwolke mit dem Text Punktwolke ab jetzt bis Warnung ignorieren, solange es nur diese Bedingungen meldet, dem ausgewählten Kontrollkästchen Punktrate zu niedrig mit seiner Erklärung, der Notiz Protective cover during construction work und den Schaltflächen Ignorieren und Abbrechen",800]
+. Wählen Sie die zu ignorierenden Bedingungen aus. Das Modul wird bis zu dem Zustand ignoriert, den der Vorfall hat.
+. Optional: Geben Sie ein, warum sie ignoriert werden.
+. Klicken Sie auf *Ignorieren*.
+
+Die Regel gilt auf dem Gerät des Moduls; der Leader eines Schwarms übernimmt, was seine Follower ignorieren.
+Eine Ursache, die kein Modul ist, etwa *Hardware-Dienst*, *Verbindung* oder *Selbsttest*, lässt sich nicht ignorieren.
+Die ignorierten Bedingungen jedes Geräts stehen im Vorfallprotokoll unter *Ignorierte Bedingungen*; klicken Sie auf *Nicht mehr ignorieren*, um eine zu entfernen.
+
+.Eine ignorierte Bedingung im Vorfallprotokoll
+image::ROOT:webgui/diagnostics-ignored-conditions.png["Bereich Ignorierte Bedingungen mit Punktwolke bis Warnung, der Bedingung Punktrate zu niedrig mit ihrer Erklärung, der Notiz Protective cover during construction work und der Schaltfläche Nicht mehr ignorieren",800]
+
+[[_read_the_incident_log]]
+== Vorfallprotokoll lesen
+
+Das Gerät speichert jeden Vorfall 90 Tage lang, höchstens 1000; der Leader eines Schwarms speichert die des Schwarms.
+
+. Klicken Sie in *Aktive Vorfälle* auf *Vorfallprotokoll*. Eine Zahl auf der Schaltfläche zählt die nicht bestätigten Vorfälle.
+. Lesen Sie die Vorfälle der letzten 7 Tage, die neuesten zuerst. Ein Vorfall, der noch nicht beendet ist, ist mit *läuft noch* markiert.
++
+.Der neueste Vorfall im Vorfallprotokoll
+image::ROOT:webgui/diagnostics-incident-log.png["Vorfallprotokoll der letzten 7 Tage mit den Schaltflächen Alle bestätigen (1) und Export und dem Vorfall Punktwolke vom 12. Nov., 08:03:24 AM, seit 1 min 12 s aktiv und mit läuft noch markiert, mit seiner Bedingung Punktrate zu niedrig, Details und der Schaltfläche Bestätigen",800]
+. Klicken Sie neben einem Vorfall auf *Bestätigen* oder auf *Alle bestätigen*.
+. Um das Protokoll an den Blickfeld-Support zu senden, klicken Sie auf *Export*. Der Browser speichert `incidents-<serial number>-<date and time>.json`.
+. Klicken Sie auf *Aktive Vorfälle*, um zurückzukehren.
+
+[[_download_a_diagnostics_report]]
+== Diagnosebericht herunterladen
+
+Der Diagnosebericht enthält den Zustand aller Module, die Vorfälle, den Zustandsverlauf, die Gerätekonfiguration sowie die System- und Anwendungsprotokolle des aktuellen und des vorherigen Starts.
+Er wird auf dem Gerät verschlüsselt, und nur Blickfeld kann ihn öffnen. Für eine eigene Kopie der Konfiguration verwenden Sie *Export* unter *System* > *Wartung*.
+
+. Öffnen Sie *System > Diagnose*.
+. Klicken Sie neben dem Seitentitel auf *Diagnosebericht*.
+. Warten Sie einige Sekunden, bis der Browser die Datei speichert, die `report-<serial number>-<date and time>.tar.gz` heißt.
++
+[.not-basic]
+Auf dem Leader eines Schwarms heißt die Datei `report-swarm-<serial number>-<date and time>.tar` und enthält den Bericht jedes Geräts. Ein Gerät, das seinen Bericht nicht geliefert hat, wird in der Datei in `errors.txt` genannt.
+. Senden Sie die Datei zusammen mit einer Beschreibung des Problems an den xref:service_and_maintenance:customer_service.adoc[Blickfeld-Support].
+
+Erstellen Sie den Bericht, während das Problem besteht, oder so bald wie möglich nach seinem Auftreten.
+
+[[_run_the_self_test]]
+== Selbsttest ausführen
+
+Der Selbsttest prüft zum Beispiel die Verbindung zu Laser, Detektor und Spiegeln und ob der Sensor eine gültige Punktwolke liefert.
+Die Punktwolke kann während des Tests unterbrochen werden.
+
+. Öffnen Sie *System > Diagnose*.
+. Klicken Sie neben dem Seitentitel auf *Selbsttest ausführen*.
+. Warten Sie, bis der Browser das Ergebnis speichert. Die Datei heißt `self_test-<serial number>-<date and time>.json`[.not-basic]##, auf dem Leader eines Schwarms `self_test-swarm-<serial number>-<date and time>.json` mit dem Ergebnis jedes Geräts##.
+. Lesen Sie das Ergebnis an der Schaltfläche ab:
++
+* image:ROOT:icons/check.svg[Häkchen,16]: Alle Tests wurden bestanden.
+* Ein Fehler mit der Meldung `Der Selbsttest war nicht erfolgreich. Bitte senden Sie den JSON-Bericht an den Blickfeld-Support.`: Senden Sie die JSON-Datei zusammen mit einem Diagnosebericht an den Blickfeld-Support.

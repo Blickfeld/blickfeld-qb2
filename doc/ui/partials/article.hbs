@@ -1,0 +1,9 @@
+<article class="doc"{{#unless (or (eq page.attributes.translation 'ai') (eq page.attributes.translation 'human'))}} lang="en" dir="ltr"{{/unless}}>
+{{#with page.title}}
+<h1 class="page">{{{this}}}</h1>
+{{/with}}
+{{> version-notice}}
+{{> translation-notice}}
+{{{page.contents}}}
+{{> pagination}}
+</article>

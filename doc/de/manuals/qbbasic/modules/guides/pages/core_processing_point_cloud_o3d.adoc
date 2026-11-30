@@ -1,0 +1,37 @@
+= Punktwolken mit Open3D
+:page-lang: de
+:page-translation: ai
+:imagesdir: ../assets/images
+
+Zeigen Sie eine Punktwolke des Sensors in https://www.open3d.org/[Open3D] an.
+Die Beispiele verwenden die xref:developer:client_libraries/python.adoc[Python-Bibliothek] und melden sich mit einem xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssel] an. Ersetzen Sie `qb2-xxxxxxxxx` durch den Hostnamen oder die IP-Adresse Ihres Sensors und `application-key-for-qb2-xxxxxxxxx` durch das Geheimnis Ihres Schlüssels.
+
+Installieren Sie zuerst Open3D:
+
+[,console]
+----
+pip install open3d
+----
+
+Rufen Sie einen Punktwolken-Frame ab:
+
+[source,python]
+----
+include::example$point_cloud_get.py[]
+----
+
+Nehmen Sie die kartesischen Koordinaten und die Intensität jedes Punkts dieses `frame`. Die Intensität wird zu einem Grauwert von 0 bis 1:
+
+[source,python]
+----
+include::example$open3d_points.py[]
+----
+
+Speichern Sie die Punktwolke `pcd` in einer Datei und zeigen Sie sie an:
+
+[source,python]
+----
+include::example$open3d_show.py[]
+----
+
+Drehen Sie die Ansicht im Fenster mit der Maus. Die Parameter `front`, `lookat`, `up` und `zoom` von `draw_geometries` legen die Kamera fest, bevor sich das Fenster öffnet.

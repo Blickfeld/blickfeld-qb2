@@ -1,0 +1,83 @@
+= Detección de movimiento estática
+:page-lang: es
+:page-translation: ai
+:stem: latexmath
+
+La detección de movimiento estática compara cada fotograma con un modelo fijo de la escena vacía, que se aprende una vez y se conserva hasta que usted lo restablece.
+
+[[_application]]
+== Aplicación
+
+Utilice la detección de movimiento estática para escenas interiores fijas y claramente definidas.
+Todo cambio en la escena sigue siendo primer plano.
+
+[[_parameters]]
+== Parámetros
+
+En la WebGUI, los ajustes se encuentran en *Sustracción de fondo* dentro de xref:setup:background.adoc#_choose_static_or_dynamic_motion_detection[*Ajustes de detección*], con el *Tipo* *Estática*.
+Para la API, consulte xref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc#_blickfeld_percept_pipeline_config_BackgroundSubtraction_Static[Static].
+
+[cols="2,5,1,2",options="header"]
+|===
+| Ajuste | Qué hace | Valor predeterminado | Rango
+
+| *Fotogramas de inicialización*
+| El número de fotogramas utilizados para crear el modelo de fondo. Más fotogramas dan un modelo de la escena más preciso. En la API: `num_initialization_frames`.
+| 10
+| 1 a 30
+
+| *Distancia mínima*
+| La distancia que debe tener un punto respecto al modelo de fondo para ser primer plano. Una distancia menor hace más sensible la detección de movimiento estática y puede causar ruido o detecciones falsas. En la API: `min_distance`.
+| 0,15 m
+| 0,05 a 0,5 m
+|===
+
+[[_limitations]]
+== Limitaciones
+
+[cols="1,3",options="header"]
+|===
+| Situación | Qué ocurre
+
+| El sensor se desplaza o gira
+| Toda la escena se notifica como primer plano. Restablezca el fondo después de mover el sensor intencionadamente.
+
+| Cambios permanentes en la escena
+| Un objeto colocado en la escena sigue siendo primer plano hasta que se restablece el fondo.
+
+| Objetos retirados
+| Cuando se retira un objeto estático que forma parte del modelo, el área que había detrás se notifica como primer plano. Esto notifica un objeto que no está hasta que se restablece el fondo.
+
+| El xref:setup:scan-pattern.adoc[patrón de escaneo] activo es más denso que aquel con el que se aprendió el modelo
+| Aparecen artefactos de primer plano en la escena. Aprenda el modelo con un patrón al menos tan denso como cualquier patrón que vaya a utilizar.
+|===
+
+[.only-security]
+En una xref:setup:zones.adoc#_set_a_security_zone[zona de seguridad], un objeto colocado en la escena activa una alarma constante.
+
+[[_how_the_model_works]]
+== Cómo funciona el modelo
+
+[[_background_model]]
+=== Modelo de fondo
+
+A diferencia de la xref:motion_detection/dynamic.adoc#_background_model[detección de movimiento dinámica], el modelo estático trabaja en coordenadas cartesianas: es una nube de puntos de la escena.
+
+[[_lifecycle]]
+==== Ciclo de vida
+
+Cuando hay un modelo de fondo almacenado, se carga al inicio del procesamiento y se aplica de inmediato, sin fase de inicialización.
+
+Cuando no hay ningún modelo almacenado, se aprende de la nube de puntos en directo: los primeros fotogramas, tantos como estén configurados, crean el modelo, que se almacena en cuanto está completo.
+Al restablecer el fondo se descarta el modelo almacenado y se aprende uno nuevo de la misma forma.
+
+El modelo se conserva cuando cambia el xref:working_principles:scan_pattern.adoc[patrón de escaneo] del sensor.
+
+[[_algorithm]]
+=== Algoritmo
+
+La detección de movimiento estática compara cada punto de la nube de puntos de entrada con el punto más cercano del modelo de fondo.
+Los puntos más cercanos al modelo que *Distancia mínima* son fondo; todos los demás puntos son primer plano.
+
+.Se eliminan los puntos cercanos al modelo de fondo (ejemplo 2D simplificado)
+image::background-subtraction-static.svg["Una fila de puntos a lo largo de dos puntos del modelo con un círculo de la distancia mínima alrededor de cada uno: los puntos dentro de los círculos se clasifican como fondo y los de fuera como primer plano"]

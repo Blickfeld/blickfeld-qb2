@@ -1,0 +1,5 @@
+= Leer volúmenes
+:page-lang: es
+:page-translation: ai
+
+include::shared:partial$volume/api-example.adoc[]

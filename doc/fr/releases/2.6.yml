@@ -1,0 +1,38 @@
+version: '2.6'
+codename: LINA
+date: '2025-01-30'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.6
+intro: This release adds a time zone setting, faster diagnostics and 802.1X network authentication.
+highlights:
+- title: Time zone configuration
+  text: ''
+  image: https://github.com/user-attachments/assets/8978a864-9d69-4c7f-aea2-6d94de769e7f
+  application: platform
+  summary: Configure the time zone of the sensor so that local times are displayed correctly.
+  see:
+  - protocol:blickfeld/system/config/time_synchronization.adoc
+- title: Faster diagnostics report and self test
+  text: ''
+  image:
+  application: platform
+  summary: The diagnostics report leaves out redundant data, so it downloads faster. A button runs the internal self test.
+  see:
+  - guides:diagnostics_health.adoc
+  - protocol:blickfeld/diagnostics/services/report.adoc
+  - protocol:blickfeld/diagnostics/services/self_test.adoc
+- title: 802.1X network authentication
+  text: ''
+  image:
+  application: platform
+  summary: Qb devices comply with 802.1X authentication for wired and wireless networks.
+  see:
+  - operation:firmware_networking.adoc
+  - protocol:blickfeld/system/config/network.adoc
+breaking: []
+fixes:
+- text: Video streaming is more stable.
+  application: security
+gallery:
+- caption: Time zone configuration
+  image: https://github.com/user-attachments/assets/8978a864-9d69-4c7f-aea2-6d94de769e7f
+sections: []

@@ -1,0 +1,72 @@
+= Qb2
+:page-lang: ja
+:page-translation: ai
+:page-pagination: next
+
+image::qb2.png[Qb2,210,float=right]
+
+Qb2は、Blickfeldのスマート3D LiDARです。高精度の3Dポイントクラウドデータに加えて、オブジェクトの検出や追跡などの実用的な情報とイベントのトリガーを提供し、交通管理、スマートインフラ、オートメーションなどのアプリケーションに活用できます。
+Qb2には、QbProtectのセキュリティゾーンやQbVolumeの体積測定など、Qbシリーズのすべての機能が含まれます。
+さらにこのマニュアルでは、車線の検出、人数カウント、群衆管理について説明します。
+セキュリティや体積測定に使用するQb2については、xref:manual-qbprotect::index.adoc[QbProtect]マニュアルとxref:manual-qbvolume::index.adoc[QbVolume]マニュアルで説明しています。
+
+[cols="2,3,2",options="header"]
+|===
+| アプリケーション | Qb2が報告する内容 | 詳細
+
+| 車線ごとの交通量カウント
+| 車両が車線を出るたびに1件のイベントを報告します。これにより、車線ごと、クラスごと、期間ごとに車両をカウントできます。
+| xref:traffic:how-it-works.adoc#_applications[交通アプリケーション]
+
+| 車両の速度、サイズ、クラス
+| 各車両の速度、長さ、幅、高さ、および8+1車両分類によるクラスを報告します。
+| xref:traffic:how-it-works.adoc[]
+
+| 出入口での人数カウント
+| ドア、ゲート、セキュリティチェックを1人ずつ通過する人を、方向ごとに報告します。
+| xref:people:how-it-works.adoc#_applications[人数カウントアプリケーション]
+
+| エリアの占有
+| ホームや待合エリアなどのエリアが占有されているか空いているか、およびその中で追跡されている人を報告します。
+| xref:people:how-it-works.adoc#_applications[人数カウントのアプリケーション]
+|===
+
+1台のセンサーで実行できるのは、車線と人数カウントのどちらか一方だけです。
+
+[IMPORTANT]
+====
+人数カウントは、セキュリティゾーンと占有ゾーンを使用します。これらはxref:manual-qbprotect::index.adoc[QbProtect]マニュアルで説明しています。人数カウントは完成した製品ではありません。密集した群衆の人数のカウント、行列の追跡、待ち時間の推定は行いません。xref:people:how-it-works.adoc[]を参照してください。
+====
+
+このマニュアルでは、現場の計画段階から、お使いのシステムで最初の車両やカウントを受け取るまで、Qb2の導入手順を説明します。
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:traffic:plan-site.adoc[設置する]*
+
+xref:traffic:plan-site.adoc[車線]またはxref:people:plan-site.adoc[通路]の上方への取り付けを計画し、センサーを取り付けて接続します。
+
+a|
+*xref:setup:configuration-dashboard.adoc[セットアップする]*
+
+スキャンパターンを選択し、センサーをアライメントし、ビューアでポイントクラウドを確認して、xref:traffic:set-up-lanes.adoc[車線ごとに1つの車線ゾーン]またはxref:setup:zones.adoc[人数をカウントするゾーン]を配置します。
+
+a|
+*xref:operation:push.adoc[接続する]*
+
+車両、イベント、ゾーンの状態を、MQTT、Blickfeld Flow、またはAPIを介してお使いのシステムに送信します。
+
+a|
+*xref:traffic:read-vehicles.adoc[運用する]*
+
+xref:traffic:read-vehicles.adoc[車両データ]、またはxref:security:event-history.adoc[イベント履歴]で人数をカウントするゾーンのイベントを読み取ります。
+|===
+
+センサーを初めて使用する場合は、xref:traffic:how-it-works.adoc[]とxref:people:how-it-works.adoc[]で結果の背後にある処理を、xref:operation:motion_detection/index.adoc[]とxref:operation:object_tracking/index.adoc[]で詳細を説明しています。シーンを設定する前にお読みください。
+最近の変更点はxref:releases:whats-new.adoc[]で確認できます。
+
+[IMPORTANT]
+====
+これらのページは、各ユニットに同梱されているxref:attachment$qb2_quick_start_manual_and_safety_information.pdf[クイックスタートマニュアル]を補足するものです。クイックスタートマニュアルの安全情報は常に適用され、このドキュメントよりも優先されます。
+====

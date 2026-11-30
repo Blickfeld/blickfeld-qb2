@@ -6,7 +6,7 @@ import "blickfeld/diagnostics/data/self_test_report.proto";
 package blickfeld.diagnostics.services;
 
 option (.blickfeld.base.access_control_file) = {
-  level: LEVEL_ADMIN
+  level: LEVEL_AUTHORIZED
 };
 
 // The self test run can be configured with this request
@@ -31,7 +31,7 @@ message SelfTestRunResponse {
 // The reports give an indication what the potential root cause for an found issue could be.
 service SelfTest {
   option (.blickfeld.base.access_control_service) = {
-    level: LEVEL_ADMIN
+    level: LEVEL_AUTHORIZED
   };
   option (.blickfeld.base.protocol_maturity_service) = {
     level: LEVEL_MAINTAINED

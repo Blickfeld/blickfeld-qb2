@@ -1,0 +1,39 @@
+= Service: Storage
+
+NOTE: This API is officially released and maintained.
+
+The Storage service provides access to the key / value based configuration of the device.
+
+.Available methods
+|===
+| Method | Request | Response
+
+| *xref:#FactoryReset[]* | https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]| https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]
+| *xref:#FactoryResetSoft[]* | https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]| https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]
+|===
+[#FactoryReset]
+== FactoryReset
+
+Delete all user generated settings, log files and cached data 
+ 
+WARNING: All non-factory provided settings in the device configuration will be permanently lost.
+
+[#FactoryResetSoft]
+== FactoryResetSoft
+
+Delete all user generated settings except the ones listed below, then reboot 
+ 
+Kept: 
+ 
+- the network configuration (blickfeld.system/network): addresses, DHCP, hostname, DNS, wireless and 802.1X 
+- the time synchronization (blickfeld.system/time_synchronization): NTP servers or manual time, time zone, and 
+  whether the device serves its time 
+- the user accounts with their passwords and application keys (blickfeld.secure/account) 
+- the firewall configuration (blickfeld.secure/firewall): SSH access, the insecure ports and the port forwardings 
+- the user device credentials (blickfeld.secure/user_device_credentials): the TLS certificate and key the device 
+  presents in place of the factory ones 
+- the factory provisioning and the access control 
+- the lifetime log 
+ 
+Every other setting returns to its default, and the data partition is erased.
+

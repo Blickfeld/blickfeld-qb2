@@ -29,7 +29,7 @@ service Serial {
     level: LEVEL_AUTHORIZED
   };
   option (.blickfeld.base.protocol_maturity_service) = {
-    level: LEVEL_EXPERIMENTAL
+    level: LEVEL_MAINTAINED
   };
   // Bi-directional stream for UART interface
   //  

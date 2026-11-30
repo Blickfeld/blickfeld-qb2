@@ -1,0 +1,43 @@
+[#_blickfeld_diagnostics_config_Health]
+= Health
+
+Configuration of the aggregated health
+
+.Available fields in blickfeld.diagnostics.config.Health
+|===
+| Field | Type | Default | Unit
+
+.2+| *ignores* | repeated xref:blickfeld/diagnostics/config/health.adoc#_blickfeld_diagnostics_config_Health_Ignore[Ignore] | - | - 
+3+| Conditions which are ignored
+
+|===
+
+[#_blickfeld_diagnostics_config_Health_Ignore]
+== Ignore
+
+A known condition of a module which is accepted, e.g. a link of 100 MBit/s which is intended. 
+ 
+An ignored module keeps its own state, but it neither changes the aggregated state nor causes an incident. 
+A module is ignored while every error flag it has set is one of the rule.
+
+.Available fields in blickfeld.diagnostics.config.Health.Ignore
+|===
+| Field | Type | Default | Unit
+
+.2+| *module* | string| - | - 
+3+| Module, as named in `data.Health.Module`
+
+.2+| *state* | optional xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| Worst state which is ignored, a worse one is not 
+ 
+Default: STATE_WARNING
+
+.2+| *note* | optional string| - | - 
+3+| Why it is ignored, for the user
+
+.2+| *error_flags* | optional xref:blickfeld/diagnostics/data/error_flags.adoc[data.ErrorFlags] | - | - 
+3+| Error flags which are ignored: those of the diagnostics, and those of the module itself, which have to be 
+the ones of `module`. Every state of the module up to `state` is ignored if none is set.
+
+|===
+

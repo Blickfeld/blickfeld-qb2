@@ -1,0 +1,87 @@
+= Mode de récupération
+:page-lang: fr
+:page-translation: ai
+
+[IMPORTANT]
+====
+En mode de récupération, l'appareil Qb ne balaie pas, ne fournit aucun nuage de points et n'exécute aucune de ses applications tant qu'il n'a pas de nouveau démarré sur son micrologiciel normal.
+====
+
+Le mode de récupération est un système minimal qui maintient l'appareil accessible sur le réseau, pour démarrer à nouveau le micrologiciel ou en installer un nouveau.
+Il ne supprime pas la configuration de l'appareil.
+
+[[_why_a_device_enters_recovery_mode]]
+== Pourquoi un appareil passe en mode de récupération
+
+Plusieurs démarrages interrompus::
+L'appareil compte les démarrages qui n'aboutissent pas, par exemple parce que l'alimentation est coupée pendant que l'appareil démarre.
+Après quatre démarrages de ce type consécutifs, il démarre en mode de récupération au démarrage suivant.
+Une alimentation instable ou insuffisante en est la cause la plus fréquente.
+
+Échec de la mise à jour du micrologiciel::
+Une mise à jour du micrologiciel a été interrompue, par exemple par une coupure de courant, ou ne s'est pas terminée correctement.
+
+[[_recognize_recovery_mode]]
+== Reconnaître le mode de récupération
+
+Ouvrez la WebGUI de l'appareil comme d'habitude.
+En mode de récupération, elle affiche la page *Mode de récupération*, et l'onglet du navigateur s'intitule `! Mode de récupération !`.
+La barre latérale ne contient que *Mode de récupération* et *Micrologiciel*.
+
+La carte rouge *Mode de récupération* indique `Cet appareil a démarré en mode de RÉCUPÉRATION. Le fonctionnement normal n'est pas possible.` et liste les causes possibles.
+À la fin de la carte, *Cause détectée* indique la cause qui s'applique :
+
+[cols="1,2",options="header"]
+|===
+| Cause détectée | Que faire
+
+| `Plusieurs démarrages interrompus`
+| Corrigez l'alimentation, puis démarrez le micrologiciel existant.
+
+| `Échec de la mise à jour du micrologiciel`
+| Installez un micrologiciel.
+
+| `Cause inconnue`
+| Installez un micrologiciel. Si cela ne suffit pas, contactez le xref:service_and_maintenance:customer_service.adoc[support Blickfeld].
+|===
+
+.Mode de récupération après l'échec d'une mise à jour du micrologiciel
+image::ROOT:webgui/recovery-mode.png["Page Mode de récupération : la carte rouge Mode de récupération avec Cet appareil a démarré en mode de RÉCUPÉRATION, les causes possibles et Cause détectée : Échec de la mise à jour du micrologiciel, et en dessous la carte Téléverser un micrologiciel",800]
+
+Les clients de l'API reçoivent l'erreur `Device is in recovery mode` avec la cause pour chaque appel qui n'est pas disponible en mode de récupération.
+
+[[_boot_the_existing_firmware]]
+== Démarrer le micrologiciel existant
+
+La carte *Démarrer le micrologiciel* n'est affichée que lorsque la cause détectée est `Plusieurs démarrages interrompus`.
+Après l'échec d'une mise à jour du micrologiciel, ni la WebGUI ni l'API ne démarrent le micrologiciel existant ; installez plutôt un micrologiciel.
+
+. Vérifiez que l'xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_power_over_ethernet[alimentation] de l'appareil est stable et suffisante, ainsi que le câblage.
+. Ouvrez la WebGUI de l'appareil. Elle affiche la page *Mode de récupération*.
+. Dans la carte *Démarrer le micrologiciel*, vérifiez la version indiquée après `Démarrer le micrologiciel existant :`.
+. Cliquez sur le bouton *Démarrer le micrologiciel*.
+. Patientez pendant que la WebGUI affiche *Redémarrage de l'appareil*. Elle se recharge dès que l'appareil est de nouveau accessible, au plus tard au bout de deux minutes et demie.
+. Vérifiez que la WebGUI affiche le tableau de bord normal.
+
+Si le démarrage est de nouveau interrompu quatre fois de suite, l'appareil revient en mode de récupération.
+
+WARNING: N'éteignez pas l'appareil pendant son démarrage.
+
+Si l'appareil revient en mode de récupération alors que son alimentation est stable et suffisante, contactez le xref:service_and_maintenance:customer_service.adoc[].
+
+[[_install_firmware_from_recovery_mode]]
+== Installer un micrologiciel depuis le mode de récupération
+
+Une installation réussie du micrologiciel met fin au mode de récupération. Elle est la seule issue après l'échec d'une mise à jour du micrologiciel.
+
+. Ouvrez la WebGUI de l'appareil. Elle affiche la page *Mode de récupération*.
+. Cliquez sur la carte *Téléverser un micrologiciel* ou sélectionnez *Micrologiciel* dans la barre latérale.
+. Installez le micrologiciel :
++
+* xref:firmware.adoc#_update_from_the_internet[Depuis Internet], si l'appareil peut accéder à Internet.
+* xref:firmware.adoc#_update_with_a_bundle_file[Avec un fichier de paquet], s'il ne le peut pas.
+* Depuis la xref:firmware.adoc#_install_a_specific_release[liste Versions], pour installer une version spécifique.
+. Attendez que l'installation soit terminée et que l'appareil ait redémarré.
+. Vérifiez que la WebGUI affiche le tableau de bord normal, puis xref:diagnostics.adoc[vérifiez l'état de santé].
+
+Les scripts vérifient l'état de récupération et démarrent le micrologiciel avec l'xref:guides:hardware_recovery_mode.adoc[API du mode de récupération].

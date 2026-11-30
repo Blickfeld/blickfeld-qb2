@@ -1,0 +1,174 @@
+= Reboot, reset and back up
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+[CAUTION]
+====
+A factory reset cannot be undone. *Erase everything* also deletes the network settings and the user accounts.
+Export the configuration first if you may need it again.
+====
+
+The *System > Maintenance* page is available to accounts with write access. Read-only accounts do not see it.
+*Factory reset* and *License* need an account with access level `ADMIN`.
+
+== Reboot the device
+
+. In the sidebar, click *System* > *Maintenance*.
+. In the row *Reboot*, click *Reboot*.
++
+The device reboots immediately, without a confirmation.
+. Wait while the WebGUI shows *Rebooting device*.
++
+The WebGUI reloads as soon as the device is reachable again, at the latest after two and a half minutes.
+
+.Reboot and Factory reset rows
+image::ROOT:webgui/maintenance-reboot-factory-reset.png["Maintenance page rows: Reboot with the button Reboot, Factory reset with its description, the button Reset and the arrow that opens the choice between Reset the settings and Erase everything",800]
+
+== Reset to the factory state
+
+A factory reset offers two choices. Both reboot the device.
+
+*Reset the settings*, the default::
+Resets the configuration and keeps the network settings, the time synchronization, the user accounts with their passwords and application keys, the firewall settings[.only-security]##, the xref:manual-qbprotect:operation:onvif/events.adoc#legacy-topics[ONVIF event topics] the VMS uses## and a TLS certificate you installed.
+*Erase everything*::
+Also deletes these and the log files. The device then uses its default network settings and has no user account.
+
+. Sign in with an account with access level `ADMIN`. Other accounts do not see the *Factory reset* row.
+. Optional: export the configuration.
+. Open *System > Maintenance*.
+. Optional: to delete the network settings and the user accounts as well, click image:ROOT:icons/chevron-down.svg[Arrow,16] next to *Reset* in the row *Factory reset* and select *Erase everything*.
++
+The button turns red and reads *Erase everything*.
++
+.Erase everything selected
+image::ROOT:webgui/maintenance-factory-reset-erase.png["Factory reset row with the choice opened below the red button Erase everything: Reset the settings, which keeps the network settings and the user accounts, and the selected Erase everything, which also deletes them",800]
+. Press and hold the button for three seconds, until the progress in the button is complete.
++
+A short click does nothing. Hover over the button to see what it deletes.
++
+.The button held down, with its tooltip
+image::ROOT:webgui/maintenance-factory-reset-erase-hold.png["Red button Erase everything with its progress bar half full while it is held, and the tooltip Press and hold to erase all settings, including the network settings and user accounts",800]
+. Wait while the WebGUI shows *Resetting the settings* or *Erasing all settings*. The device reboots.
++
+.The WebGUI while the device erases its settings
+image::ROOT:webgui/maintenance-factory-reset-erasing.png["Erasing all settings with a spinner and This may take a few minutes",400]
+. After *Erase everything* only: connect to the device with its xref:operation:firmware_networking.adoc[default network settings], under a possibly changed IP address.
+Then xref:operation:authentication.adoc#_set_up_the_device[set up the device] with a new administrator account.
+
+== Upload a license
+
+The license defines the product the device runs as, and with it the functions of the WebGUI.
+Blickfeld issues a signed license file (`.lic`) for the serial number of one device.
+The device rejects a license of another device or a modified file; contact xref:service_and_maintenance:customer_service.adoc[] for the right one.
+
+. Sign in with an account with access level `ADMIN`. Other accounts do not see the *License* row.
+. Open *System > Maintenance*.
+. Read the current product after *Active license*.
++
+A license with an end date also shows its state, *Valid*, *Ends soon*, *Grace period* or *Expired*, and the dates after *Paid until* and *stops on*.
+. To install a new license, click *Upload* and select the `.lic` file.
++
+The button shows image:ROOT:icons/check.svg[Check mark,16] when the device has accepted the license, and *Active license* shows the new product.
+
+[.only-qb2]
+.License and Blickfeld Services rows of a Qb2
+image::ROOT:webgui/maintenance-license-services.png["Maintenance page rows License with the text Active license: Qb2 and the button Upload, and Blickfeld Services with its description and the button Enable",800]
+
+[.only-security]
+.License and Blickfeld Services rows of a QbProtect
+image::ROOT:webgui/maintenance-license-services-security.png["Maintenance page rows License with the text Active license: QbProtect and the button Upload, and Blickfeld Services with its description and the button Enable",800]
+
+[.only-volume]
+.License and Blickfeld Services rows of a QbVolume
+image::ROOT:webgui/maintenance-license-services-volume.png["Maintenance page rows License with the text Active license: QbVolume and the button Upload, and Blickfeld Services with its description and the button Enable",800]
+
+[.only-basic]
+.License and Blickfeld Services rows of a QbBasic
+image::ROOT:webgui/maintenance-license-services-basic.png["Maintenance page rows License with the text Active license: QbBasic and the button Upload, and Blickfeld Services with its description and the button Enable",800]
+
+== Allow remote access for Blickfeld Support
+
+With *Blickfeld Services* enabled, the device opens an outbound tunnel through which Blickfeld Services and Blickfeld Support can access the sensor remotely.
+No inbound port has to be opened.
+Blickfeld Services are [.only-volume]#enabled# [.not-volume]#disabled# by default.
+A factory reset returns to this default.
+
+=== Enable Blickfeld Services
+
+. Make sure that your firewall lets the device open outbound HTTPS connections (port `443`) to `qb2.services.blickfeld.com`.
+. Open *System > Maintenance*.
+. In the row *Blickfeld Services*, click *Enable*.
+. Check the state icon next to the button:
++
+* image:state-ok.svg[OK,16]: the tunnel is connected.
+* image:state-busy.svg[Busy,16]: the tunnel is connecting.
+* image:state-warning.svg[Warning,16] or image:state-failed.svg[Failed,16]: the tunnel has a problem. Hover over the icon to read the reason. Usually the device cannot reach `qb2.services.blickfeld.com`: check its default gateway and DNS server and the firewall.
+
+=== Disable Blickfeld Services
+
+. Open *System > Maintenance*.
+. In the row *Blickfeld Services*, click *Disable*.
++
+The device closes the tunnel. Blickfeld Support can no longer reach the device remotely.
+
+For high-security sites, the API can also prohibit token-based access for Blickfeld Support permanently, see xref:guides:security_hardening.adoc[].
+A factory reset does not undo this.
+
+== Export and import the configuration
+
+The export is a ZIP file with the following groups:
+
+[cols="1,3",options="header"]
+|===
+| Group | Content
+
+| *Scan Pattern*
+| The active scan pattern and the stored scan patterns
+
+| *Network Setup*
+| Network settings and time synchronization
+
+| [.not-basic]#*Sensor Setup*#
+| Data source and reference frame of the sensor setup
+
+| [.not-basic]#*Zone Management*#
+| Zones, detection settings, health settings of the core processing and the point cloud filter
+
+| [.not-basic]#*Push*#
+| Push configurations
+
+| [.not-basic]#*Flow*#
+| Flows and their data
+|===
+
+User accounts are not part of the export.
+
+=== Export
+
+. Open *System > Maintenance*.
+. In the row *Export & import*, click *Export*.
+. The browser downloads a file named `export_<host>_<date>_<time>.zip`. Keep it in a safe place: it contains, for example, the network settings of the device.
+
+.Export and import row
+image::ROOT:webgui/maintenance-export-import.png["Maintenance page row Export & import with the buttons Export and Import",800]
+
+=== Import
+
+. Open *System > Maintenance* on the device that receives the configuration.
+. In the row *Export & import*, click *Import* and select the exported ZIP file.
+. The WebGUI lists the groups found in the file, each with a switch. All switches are off.
+. Switch on each group you want to import, or click *Select all*.
++
+.The groups of an export file, ready to be selected
+image::ROOT:webgui/maintenance-import-groups.png["Maintenance page row Export & import with the groups Flow, Scan Pattern and Sensor Setup of the selected file, each with its content and a switch that is off, the caution that existing configurations are overwritten and the buttons Apply, Select all and Cancel",800]
+. Click *Apply*.
++
+WARNING: Existing configurations of the selected groups are overwritten.
++
+An import with *Network Setup* applies the network settings of the file; leave it off when you copy a configuration to a second device.
+A group that could not be imported shows the error in red next to its switch.
+. Click *Cancel* to close the list without importing.
+
+[.not-basic]
+TIP: You can also import a recording made with the device. The WebGUI then offers the sensor setup, detection settings and scan pattern stored in the recording.

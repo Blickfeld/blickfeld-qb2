@@ -1,0 +1,157 @@
+= Lire les mesures de volume
+:page-lang: fr
+:page-translation: ai
+
+Chaque zone de volume signale deux valeurs à chaque mesure :
+
+[cols="1,4",options="header"]
+|===
+| Valeur | Signification
+
+| Volume
+| Le volume de matériau dans la zone, en m³, moins le *Volume à vide* de la zone.
+
+| Couverture
+| La part de la carte de volume de la zone que le capteur a réellement mesurée. Le reste a été complété à partir des tuiles voisines ou estimé à l'aide de l'angle de talus naturel.
+|===
+
+La WebGUI affiche le volume et la carte de volume dans le *Visualiseur*.
+Les paramètres d'une zone de volume ouverte affichent la couverture de la mesure actuelle sous *Couverture minimale*, par exemple `61 % couverts`. L'API et Push la signalent à chaque mesure.
+
+[[_read_the_volume_in_the_viewer]]
+== Lire le volume dans le Visualiseur
+
+. Dans la barre latérale, cliquez sur image:ROOT:icons/material-visibility.svg[Œil,16] *Visualiseur*.
+. Repérez l'étiquette de la zone à un coin inférieur de sa boîte. Elle affiche le nom de la zone et, en dessous, le volume de la dernière mesure, par exemple `178.76 m³`.
++
+Si les étiquettes sont masquées, activez *Étiquettes* sous *Zones* dans la *Configuration du visualiseur*, voir xref:introduction:viewer.adoc#_change_the_view[Modifier la vue].
+. Pour une vue en plan de toutes les zones, cliquez sur le bouton *Visualiseur* en haut à droite de la scène, puis sur *Caméra* > *Dessus*.
+
+.Deux zones de volume au-dessus d'une trémie, chacune avec sa carte de volume et le volume dans l'étiquette
+image::ROOT:webgui/volume-viewer.png["Visualiseur en 3D avec deux boîtes de zone jaunes côte à côte au-dessus d'une trémie, la carte de volume de chacune colorée du bleu à l'avant, en passant par le vert et le jaune, jusqu'à l'orange et au rouge là où le matériau est accumulé contre la paroi du fond, et les étiquettes Bunker 1 178.76 m³ et Bunker 2 aux coins inférieurs des boîtes",760]
+
+La valeur ne change que lorsque le capteur mesure, toutes les 10 secondes sauf si un intervalle est défini dans la *Configuration du capteur*.
+
+Une zone qui ne signale aucune valeur est dessinée en gris et son étiquette n'affiche que son nom.
+Cela se produit lorsque :
+
+* Sa couverture est inférieure à sa *Couverture minimale*.
+* L'une de ses zones d'occupation liées est occupée.
+* Elle ne contient aucun point.
+* Le capteur n'a pas mesuré depuis l'application de la zone.
+
+Un volume mesuré d'exactement 0 m³ n'affiche pas non plus de valeur dans l'étiquette.
+
+Attendez la mesure suivante, retirez ce qui masque le matériau, ou abaissez la *Couverture minimale* si la couverture de la zone reste toujours inférieure.
+
+[[_read_the_volume_map]]
+== Lire la carte de volume
+
+La carte de volume est dessinée sous forme de surface de tuiles colorées à l'intérieur de chaque zone de volume.
+Chaque tuile se trouve à la hauteur que le capteur a mesurée ou estimée pour elle.
+
+La couleur indique la hauteur par rapport au sommet de la zone : bleu au sol, puis cyan, vert et jaune, jusqu'à l'orange et au rouge au sommet de la zone.
+Le matériau qui atteint le sommet de la zone est rouge.
+
+.Cartes de volume de deux trémies vues d'en haut
+image::ROOT:webgui/volume-map-top.png["Vue de dessus de deux zones de volume rectangulaires côte à côte avec les étiquettes Bunker 1 178.74 m³ et Bunker 2 150.54 m³, les cartes de volume bleues à l'avant, puis vertes et jaunes, et orange à rouge vers la paroi du fond",560]
+
+Lorsque la zone ne signale aucune valeur, la carte de volume est dessinée en nuances de gris.
+Les tuiles montrent toujours la dernière surface calculée par le capteur.
+
+Dans *Configuration* > *Gestion des zones*, le cube à côté d'une zone de volume, *Afficher ou masquer la carte de volume*, masque ou affiche sa carte de volume pendant que vous travaillez sur les zones. La carte de volume de la zone en cours de modification est masquée. Dans le Visualiseur, toutes les cartes de volume sont toujours affichées.
+
+[[_what_the_coverage_tells_you]]
+== Ce que vous indique la couverture
+
+La couverture est une valeur comprise entre 0 et 1 dans l'API, affichée en pourcentage par la plupart des outils.
+
+[cols="1,3,3",options="header"]
+|===
+| Couverture | Signification | Ce qu'il faut faire
+
+| Élevée
+| La majeure partie de la surface a été mesurée. Le volume est fiable.
+| Rien.
+
+| Faible pendant un moment
+| Quelque chose a masqué une partie du matériau : une chargeuse sur pneus, un camion, une personne, de la poussière. Un saut soudain du volume accompagné d'une baisse de la couverture correspond à une telle perturbation, et non à une variation réelle du stock.
+| Liez une zone d'occupation ou réglez une *Couverture minimale*.
+
+| Faible en permanence
+| Certaines parties du matériau ne sont jamais visibles par le capteur, par exemple l'arrière d'un tas élevé. Le volume de ces parties dépend de l'*Angle de talus naturel*.
+| Vérifiez les positions des capteurs, ou ajoutez un capteur qui voit le côté masqué.
+|===
+
+[[_get_the_values_into_your_systems]]
+== Transmettre les valeurs à vos systèmes
+
+La WebGUI n'affiche que la dernière valeur. Pour enregistrer l'évolution du stock dans le temps ou la transmettre, lisez les valeurs depuis le capteur :
+
+[cols="1,3,2",options="header"]
+|===
+| Moyen | Ce qu'il fait | Comment
+
+| Push par MQTT
+| Le capteur envoie de lui-même les états des zones à un broker MQTT. Chaque message contient le volume et la couverture de chaque zone de volume.
+| Choisissez la source `STATES` dans xref:operation:push.adoc[Push].
+
+| API Python
+| Un court script lit le volume de chaque zone.
+| Voir le xref:guides:read_volumes.adoc[guide de volume].
+
+| Blickfeld Flow
+| Un flow sur le capteur transmet les valeurs par MQTT, REST, Websocket ou Kafka, par exemple à un ERP ou sous forme de message lorsqu'un stock minimal est atteint.
+| Voir xref:operation:blickfeld_flow.adoc[Blickfeld Flow].
+|===
+
+Les valeurs font partie de l'état de la zone, défini dans la xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_Volume[référence de l'API].
+Une zone qui ne signale aucune valeur est absente de l'état de cette mesure.
+
+[[_troubleshooting]]
+== Dépannage
+
+[cols="2,2,3,3",options="header"]
+|===
+| Symptôme | Cause | Ce qu'il faut vérifier | Ce qu'il faut modifier
+
+| Le volume est trop élevé, même lorsque la zone est vide
+| Quelque chose qui n'est pas du matériau se trouve dans la zone : le sol, un mur, un pilier, une machine.
+| Des tuiles dans la carte de volume là où il n'y a pas de matériau, par exemple le long d'un mur.
+| Déplacez ou redimensionnez la zone, couvrez l'objet avec une xref:setup:zones.adoc#_exclude_walls_and_machines[zone d'exclusion], ou effectuez la tare de la zone vide.
+
+| Le volume fait un saut alors qu'aucun matériau n'a été déplacé
+| Un véhicule, une personne, une bâche ou de la poussière a masqué une partie du matériau, ou a été mesuré comme du matériau.
+| Une baisse simultanée de la couverture, ou une bosse en forme de véhicule dans la carte de volume.
+| xref:setup:zones.adoc#_suppress_disturbed_measurements[Liez une zone d'occupation] là où roulent les véhicules, ou réglez une *Couverture minimale*.
+
+| Le volume est peu plausible du côté opposé au capteur
+| Ce côté est masqué pour tous les capteurs, et la carte de volume l'estime avec l'*Angle de talus naturel*.
+| Un plateau plat ou une falaise abrupte du côté éloigné de la carte de volume, et une couverture qui reste faible.
+| Réglez l'*Angle de talus naturel* du matériau, ou xref:plan-site.adoc#_cover_piles_from_two_sides[couvrez le côté masqué avec un autre capteur].
+
+| La couverture baisse lentement au fil des semaines
+| De la poussière sur la fenêtre, quelque chose qui bloque la vue, ou un capteur qui a bougé.
+| La fenêtre du capteur et la position du nuage de points dans le Visualiseur.
+| xref:service_and_maintenance:cleaning.adoc[Nettoyez la fenêtre], et orientez de nouveau le capteur dans la *Configuration du capteur* s'il a bougé.
+
+| La couverture baisse et des parties de la carte de volume sont complétées, avec plusieurs capteurs
+| Un capteur de la configuration n'est pas disponible ; sa partie de la scène n'est donc pas mesurée.
+| L'état de santé du capteur dans xref:maintenance:diagnostics.adoc[Diagnostic]. Avec *Tolérer les défaillances* activé, il affiche un avertissement avec la liste des capteurs indisponibles.
+| Rétablissez l'alimentation et la connexion réseau de ce capteur. Activez *Tolérer les défaillances* dans la *Configuration du capteur*, pour que la configuration continue de fonctionner lorsqu'un capteur est temporairement indisponible, voir xref:setup:sensor-setup.adoc#_add_another_sensor[Ajouter un autre capteur].
+
+| Le volume ne change pas alors que du matériau a été ajouté ou retiré
+| Le capteur mesure à intervalles réguliers, et non en continu.
+| *Déclenchement* dans *Configuration* > *Configuration du capteur*.
+| Attendez la mesure suivante, ou xref:setup:sensor-setup.adoc#_process_at_an_interval[définissez un intervalle plus court].
+
+| Le volume est négatif
+| Le *Volume à vide* est supérieur à ce que la zone mesure actuellement. La tare a été effectuée avec du matériau dans la zone, ou la zone a été modifiée ensuite.
+| Le *Volume à vide* de la zone.
+| Réinitialisez la tare et xref:setup:zones.adoc#_tare_an_empty_zone[tarez à nouveau la zone vide].
+
+| Il n'y a pas d'historique des événements à côté du Visualiseur
+| Les mesures de volume ne sont pas des événements. Une configuration de volume ne liste que les événements des zones d'occupation pour lesquelles *Générer des événements* est activé.
+| *Générer des événements* sous *Sortie* des zones d'occupation.
+| Activez *Générer des événements* dans les zones d'occupation dont les changements doivent être listés. Les événements d'une configuration de volume ne peuvent pas être rejoués, voir xref:security:event-history.adoc#_replay_an_event[Rejouer un événement].
+|===

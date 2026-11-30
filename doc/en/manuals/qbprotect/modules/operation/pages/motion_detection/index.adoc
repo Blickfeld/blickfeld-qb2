@@ -1,0 +1,44 @@
+= Motion detection
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:stem: latexmath
+
+Motion detection separates every frame into the static background of the scene and the foreground that moves.
+Only the foreground goes on.
+
+[.not-volume.not-basic]
+The foreground goes on to xref:object_tracking/index.adoc[object tracking] and the security zones[.only-traffic]##, and to the xref:manual-qb2:traffic:how-it-works.adoc[traffic lane zones], which find and track the vehicles in it##.
+
+.Simplified transformation from the raw to the foreground point cloud
+image::background-subtraction.svg["Raw point cloud, background model and foreground point cloud as grids of dots: the points that match the background model are removed and only the foreground points remain"]
+
+The technical term is https://en.wikipedia.org/wiki/Foreground_detection[background subtraction].
+The WebGUI and the xref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc[API] use this name.
+[.not-volume]##You choose the kind under *Background subtraction* in the *Detection settings* and xref:setup:background.adoc[learn the background] there.##
+
+== Choose the kind of motion detection
+
+[cols="1,2,2",options="header"]
+|===
+| | xref:motion_detection/dynamic.adoc[Dynamic] | xref:motion_detection/static.adoc[Static]
+
+| Use it for
+| Outdoor and changing scenes, with vegetation, weather or objects that are moved now and then
+| Fixed, clearly defined indoor scenes
+
+| Permanent changes in the scene
+| Become background over time
+| Stay foreground until you reset the background
+
+| After a change of the scan pattern
+| Learned again automatically
+| Kept, but it must have been learned with a pattern at least as dense
+
+| Background model
+| A mixture of Gaussian distributions of the distance along each laser ray
+| A point cloud of the scene in Cartesian coordinates
+|===
+
+[.only-security]
+With static motion detection, an object left behind in a security zone stays foreground, for example a piece of luggage.

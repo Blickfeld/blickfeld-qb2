@@ -1,0 +1,76 @@
+= Assistance et réparation
+:page-lang: fr
+:page-translation: ai
+
+[WARNING]
+====
+N'ouvrez jamais le boîtier du capteur.
+Il contient un laser intégré de classe 3B et, lorsqu'il est sous tension, des tensions dangereuses.
+Le capteur ne contient aucune pièce que vous pouvez entretenir. Les réparations ne peuvent être effectuées que par des techniciens autorisés par Blickfeld.
+
+N'utilisez pas un capteur présentant des dommages évidents ou un comportement anormal.
+====
+
+Le support Blickfeld vous aide pour les questions techniques, les problèmes et les demandes de réparation concernant les appareils Qb.
+Le câble peut être remplacé sur site ; il est raccordé de l'extérieur et ne fait pas partie du capteur.
+[.not-security]#L'antenne aussi ; utilisez uniquement l'antenne fournie par Blickfeld.#
+
+[[_contact_blickfeld_support]]
+== Contacter le support Blickfeld
+
+[%autowidth,cols="1h,3"]
+|===
+| E-mail
+| support@blickfeld.com
+
+| Formulaire en ligne
+| https://www.blickfeld.com/contact
+|===
+
+La page de récupération de la WebGUI renvoie au même formulaire en ligne avec la carte *Contacter le support Blickfeld*.
+
+Pour les accessoires, les solutions de montage et les licences, contactez sales@blickfeld.com.
+
+[[_what_to_include_in_a_request]]
+== Contenu d'une demande
+
+* Le numéro de série et le micrologiciel installé. La barre d'état en bas de la WebGUI affiche les deux, après `S/N:` et `Firmware:`. Le numéro de série figure également sur l'étiquette de l'appareil et sur l'étiquette du carton d'expédition.
+* Une description du problème : ce qui se passe, depuis quand, et ce qui a changé auparavant.
+* Un xref:maintenance:diagnostics.adoc#_download_a_diagnostics_report[rapport de diagnostic], généré pendant que le problème est présent.
+* Le fichier de résultat de l'xref:maintenance:diagnostics.adoc#_run_the_self_test[autotest].
+
+Consultez d'abord la page xref:maintenance:troubleshooting.adoc[].
+
+[[_remote_access_for_blickfeld_support]]
+== Accès à distance pour le support Blickfeld
+
+Si l'appareil peut ouvrir des connexions HTTPS sortantes, le support Blickfeld peut analyser un problème directement sur l'appareil.
+Vous l'autorisez avec *Blickfeld Services* dans *Système* > *Maintenance*. Sans cela, le support travaille avec le rapport de diagnostic que vous envoyez.
+
+[[_send_a_device_in_for_repair]]
+== Envoyer un appareil à Blickfeld
+
+IMPORTANT: N'envoyez pas d'appareil à Blickfeld sans autorisation préalable.
+
+Le support Blickfeld vous aide à trouver la cause et décide avec vous si une réparation est nécessaire.
+Pour envoyer un appareil, contactez le support Blickfeld. Il autorise le retour et vous envoie les instructions d'emballage et d'expédition.
+
+[[_take_a_device_out_of_service]]
+== Mettre un appareil hors service
+
+[[_store_the_device]]
+=== Stocker l'appareil
+
+* Mettez l'appareil hors tension et stockez-le dans un endroit sec, dans son emballage d'origine.
+* Respectez, pendant le stockage, les conditions environnementales de stockage de longue durée indiquées dans la fiche technique.
+* Conservez le guide de démarrage rapide avec l'appareil.
+
+[[_dispose_of_the_device]]
+=== Éliminer l'appareil
+
+. Effacez les données personnelles enregistrées sur l'appareil, telles que les adresses IP et les noms d'appareils, par une xref:maintenance:maintenance.adoc#_reset_to_the_factory_state[réinitialisation d'usine] avec *Tout effacer*.
+. Éliminez l'appareil de manière respectueuse de l'environnement, conformément aux ordonnances, réglementations et lois locales.
+
+Dans l'UE, l'appareil porte le symbole de la poubelle sur roues barrée (directive DEEE 2012/19/UE). Il ne doit pas être éliminé avec les déchets municipaux non triés. Déposez-le, ainsi que les pièces électroniques livrées avec lui, dans un point de collecte séparée des déchets électroniques.
+
+Les clients en Allemagne peuvent renvoyer les appareils mis hors service à Blickfeld. Contactez support@blickfeld.com pour plus de détails.

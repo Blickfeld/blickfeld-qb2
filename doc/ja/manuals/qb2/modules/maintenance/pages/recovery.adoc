@@ -1,0 +1,87 @@
+= リカバリーモード
+:page-lang: ja
+:page-translation: ai
+
+[IMPORTANT]
+====
+リカバリーモードでは、Qbデバイスは通常のファームウェアで再び起動するまで、スキャンを行わず、ポイントクラウドを出力せず、どのアプリケーションも実行しません。
+====
+
+リカバリーモードは、ファームウェアを再度起動したり新しいファームウェアをインストールしたりできるよう、デバイスにネットワーク経由で接続できる状態を保つ最小限のシステムです。
+デバイスの設定は削除されません。
+
+[[_why_a_device_enters_recovery_mode]]
+== デバイスがリカバリーモードに入る理由
+
+起動の中断の繰り返し::
+デバイスは、起動中に電源が切れた場合など、完了しなかった起動の回数を数えます。
+このような起動が4回連続すると、次回の起動時にリカバリーモードで起動します。
+最も多い原因は、不安定または不十分な電源です。
+
+ファームウェア更新の失敗::
+ファームウェアの更新が停電などによって中断されたか、正常に完了しませんでした。
+
+[[_recognize_recovery_mode]]
+== リカバリーモードを確認する
+
+通常どおりデバイスのWebGUIを開きます。
+リカバリーモードでは **リカバリーモード** ページが表示され、ブラウザのタブのタイトルは `! Recovery Mode !` になります。
+サイドバーには **リカバリーモード** と **ファームウェア** のみが表示されます。
+
+赤いカード **リカバリーモード** には `This device booted in RECOVERY mode. Normal operation is not possible.` と表示され、考えられる理由が一覧表示されます。
+カードの最後にある *Detected reason* に、該当する理由が表示されます。
+
+[cols="1,2",options="header"]
+|===
+| Detected reason | 対処方法
+
+| `Multiple aborted startups`
+| 電源を修正してから、既存のファームウェアを起動します。
+
+| `Failed firmware update`
+| ファームウェアをインストールします。
+
+| `Unknown reason`
+| ファームウェアをインストールします。それでも解決しない場合は、xref:service_and_maintenance:customer_service.adoc[Blickfeldサポート]にお問い合わせください。
+|===
+
+.ファームウェア更新の失敗後のリカバリーモード
+image::ROOT:webgui/recovery-mode.png["リカバリーモードページ：「This device booted in RECOVERY mode.」、考えられる理由、「Detected reason: Failed firmware update」のある赤いカード「リカバリーモード」と、その下のカード「Upload firmware」",800]
+
+APIクライアントは、リカバリーモードで利用できない呼び出しのたびに、理由を含むエラー `Device is in recovery mode` を受け取ります。
+
+[[_boot_the_existing_firmware]]
+== 既存のファームウェアを起動する
+
+カード *Boot firmware* は、検出された理由が `Multiple aborted startups` の場合にのみ表示されます。
+ファームウェア更新が失敗した後は、WebGUIでもAPIでも既存のファームウェアを起動できません。代わりにファームウェアをインストールしてください。
+
+. デバイスのxref:installation_and_integration:power_and_network_ethernet_interface.adoc#_power_over_ethernet[電源]が安定していて十分であること、およびケーブル配線を確認します。
+. デバイスのWebGUIを開きます。**リカバリーモード** ページが表示されます。
+. カード *Boot firmware* で、``Boot into existing firmware:`` の後に表示されるバージョンを確認します。
+. *Boot into firmware* をクリックします。
+. WebGUIに **デバイスを再起動中** が表示されている間、お待ちください。デバイスに再び接続できるようになると、WebGUIが再読み込みされます。遅くとも2分30秒後に再読み込みされます。
+. WebGUIに通常のダッシュボードが表示されることを確認します。
+
+再び起動が4回連続で中断されると、デバイスはリカバリーモードに戻ります。
+
+WARNING: 起動中にデバイスの電源を切らないでください。
+
+電源が安定していて十分であるにもかかわらずリカバリーモードに戻る場合は、xref:service_and_maintenance:customer_service.adoc[]にお問い合わせください。
+
+[[_install_firmware_from_recovery_mode]]
+== リカバリーモードからファームウェアをインストールする
+
+ファームウェアのインストールが成功すると、リカバリーモードは終了します。ファームウェア更新が失敗した後は、これが唯一の解決方法です。
+
+. デバイスのWebGUIを開きます。**リカバリーモード** ページが表示されます。
+. カード *Upload firmware* をクリックするか、サイドバーで **ファームウェア** を選択します。
+. ファームウェアをインストールします。
++
+* デバイスがインターネットに接続できる場合は、xref:firmware.adoc#_update_from_the_internet[インターネットから]インストールします。
+* 接続できない場合は、xref:firmware.adoc#_update_with_a_bundle_file[バンドルファイルで]インストールします。
+* 特定のリリースをインストールするには、xref:firmware.adoc#_install_a_specific_release[リリースリスト]からインストールします。
+. インストールが完了し、デバイスが再起動するまで待ちます。
+. WebGUIに通常のダッシュボードが表示されることを確認し、xref:diagnostics.adoc[健康状態を確認]します。
+
+スクリプトでは、xref:guides:hardware_recovery_mode.adoc[リカバリーモードAPI]でリカバリー状態を確認し、ファームウェアを起動します。

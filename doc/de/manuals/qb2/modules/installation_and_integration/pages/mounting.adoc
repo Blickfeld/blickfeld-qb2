@@ -1,0 +1,170 @@
+= Sensor montieren
+:page-lang: de
+:page-translation: ai
+
+[.only-volume]
+Die Positionen der Sensoren stammen aus der Simulation des Standorts in xref:manual-qbvolume:volume:plan-site.adoc[Volumeninstallation planen].
+Montieren Sie jeden Sensor in der Position, Höhe und Ausrichtung der Simulation; nur dann werden die Halden wie vorgesehen abgedeckt.
+
+[.not-basic.not-volume]
+Planen Sie die Positionen und die Anzahl der Sensoren zuerst in [.only-security]##xref:manual-qbprotect:security:plan-site.adoc[Sicherheitsinstallation planen]##[.only-traffic]##xref:manual-qb2:traffic:plan-site.adoc[Verkehrsinstallation planen]##[.only-qb2]## und, für die Personenzählung, in xref:manual-qb2:people:plan-site.adoc[Personenzählung planen]##.
+
+[IMPORTANT]
+====
+Betreiben Sie das Qb-Gerät erst, nachdem es auf einer stabilen Montagebasis installiert wurde.
+Lesen Sie vor Beginn die Sicherheitshinweise in der xref:ROOT:attachment$qb2_quick_start_manual_and_safety_information.pdf[Kurzanleitung].
+====
+
+[TIP]
+====
+CAD-Daten des Sensors können von https://www.blickfeld.com/resources[www.blickfeld.com] heruntergeladen werden.
+====
+
+[[_choose_the_position]]
+== Montageposition prüfen
+
+Prüfen Sie jede Montageposition:
+
+* Das Sichtfeld des Sensors ist nicht verdeckt.
+* Die Struktur wackelt oder vibriert nicht.
+* Ausreichend Abstand zu umgebenden Strukturen in alle Richtungen, empfohlen sind 20 cm.
+* Keine Quellen magnetischer Felder in unmittelbarer Nähe. Sie können die Messung beeinträchtigen und im Extremfall zu einer vorübergehenden Fehlfunktion führen.
+* Keine anderen Funksender oder Antennen neben dem Sensor.
+* Nur geschultes und autorisiertes Personal kann den Sensor erreichen.
+* Die Umgebung liegt innerhalb der unten genannten Grenzwerte. Der Sensor ist in explosionsgefährdeten oder korrosiven Umgebungen nicht zulässig.
+* Der Sensor ist später für die Reinigung des Fensters und für den Service erreichbar.
+* Das Fenster ist nach Möglichkeit weder direkt der Sonne noch ihren Reflexionen zugewandt.
+
+[.only-volume]
+Erfüllt eine geplante Position einen dieser Punkte nicht, fragen Sie Ihren Ansprechpartner bei Blickfeld, bevor Sie den Sensor an anderer Stelle montieren: Eine andere Position verändert die Abdeckung der Simulation.
+
+Der Sensor ist kein handgehaltenes oder am Körper getragenes Gerät. Halten Sie, wie in den Sicherheitshinweisen der Kurzanleitung angegeben, einen Abstand von mindestens 5 cm zu ihm ein, um eine schädliche Langzeitexposition gegenüber seinen elektromagnetischen Feldern zu vermeiden.
+
+[[_environmental_limits]]
+== Umgebungsgrenzwerte
+
+[.not-volume.not-qb2]
+Der Sensor wird im ETR-Gehäuse geliefert, Modellnummer QB2-AWP-ETRxxx auf dem Etikett.
+
+.Umgebungsgrenzwerte, aus den technischen Daten in der Kurzanleitung
+[cols="2,2,2",options="header"]
+|===
+| Bedingung | QB2-AWP-ST1xxx | QB2-AWP-ETRxxx
+
+| Umgebungstemperatur im Betrieb
+| -30 °C bis +40 °C
+| -30 °C bis +60 °C
+
+| Luftfeuchtigkeit
+2+| Höchstens 90 % bei 30 °C, nicht kondensierend
+
+| Maximale Höhe
+2+| 2000 m über dem Meeresspiegel
+
+| Schutzart
+2+| IP67 (IEC 60529), solange ein Kabel mit Schutzart IP67 oder die Schutzkappe auf den Ethernet-Anschluss geschraubt ist
+|===
+
+[[_mounting_interfaces]]
+== Montageschnittstellen
+
+Befestigen Sie den Sensor nur an seinen Montageschnittstellen: den M4-Gewindebohrungen auf der Rückseite und, nur bei der ETR-Variante, den 1/4"-Gewindebohrungen auf der Ober- und Unterseite.
+
+.Montageschnittstellen der Standardvariante (links), der ETR-Variante (rechts) und der Oberseite der ETR-Variante (unten)
+image::installation_and_integration:mounting-interfaces.svg["Rückansichten der Standard- und der ETR-Variante mit der Lage der vier M4-Befestigungsbohrungen und eine Draufsicht der ETR-Variante mit der Lage des Gewindes 1/4-20 UNC"]
+
+[cols="2,2,2",options="header"]
+|===
+| Eigenschaft | QB2-AWP-ST1xxx | QB2-AWP-ETRxxx
+
+| Abmessungen (H × B × T)
+| etwa 75 mm × 111 mm × 53 mm
+| etwa 75 mm × 111 mm × 83 mm
+
+| Gewicht
+| etwa 400 g
+| etwa 535 g
+|===
+
+Blickfeld bietet eine Schwenk-Neige-Halterung für Wände und Masten und ein Wetterschutzdach als xref:scope_of_delivery.adoc#_what_you_order_separately[Zubehör] an.
+Mit der Winkelskala der Halterung können Sie eine Ausrichtung notieren und wieder einstellen, zum Beispiel an einem ausgetauschten Sensor.
+Befestigungsmaterial für die Wand oder den Mast ist nicht enthalten.
+[.only-security]#Für zwei Sensoren an einem Mast gibt es außerdem eine <<_dual_sensor_mount,Doppelsensorhalterung>>.#
+Für andere Montagelösungen wenden Sie sich an sales@blickfeld.com.
+
+[[_mount_and_align]]
+== Montieren und ausrichten
+
+. Lassen Sie die Schutzkappen auf den Anschlüssen, bis Sie das Kabel anschließen.
+. Montieren Sie die Schwenk-Neige-Halterung, gegebenenfalls mit dem Wetterschutzdach, und befestigen Sie den Sensor daran.
+. Bringen Sie die Baugruppe am Mast oder an der Wand an.
+. Drehen und neigen Sie den Sensor grob in Richtung des Bereichs, den er abdecken soll.
++
+Bei horizontaler Montage liegt die 90°-Seite des Sichtfelds horizontal. Bei vertikaler Montage ist der Sensor um 90° um seine Blickrichtung gedreht.
+[.only-security]#Für einen Zaun, vertikal montiert, liegt die beste Ausrichtung bei etwa 45° zum Boden.#
+. Schließen Sie das Kabel an, siehe xref:power_and_network_ethernet_interface.adoc[].
+. Öffnen Sie in der WebGUI die *Ansicht* und passen Sie die Ausrichtung an, bis der Sensor den gesamten Bereich sieht. Prüfen Sie, dass nichts in der Nähe des Sensors einen Teil des Bereichs verdeckt.
+. Ziehen Sie alle Schrauben und Hebel der Halterung fest.
+
+[.not-basic]
+Richten Sie anschließend die Punktwolke in der xref:setup:sensor-setup.adoc[Sensoreinrichtung] am Boden aus.
+
+[.only-basic]
+Der Sensor liefert die Punktwolke im xref:working_principles:coordinate_system.adoc[Sensorkoordinatensystem]. Prüfen Sie die Ausrichtung in der xref:introduction:viewer.adoc[Ansicht].
+
+[CAUTION]
+====
+Heiße Oberfläche.
+Nach mehr als 5 Minuten Betrieb können das Gehäuse und die Montagefläche des Sensors so heiß werden, dass sie Verbrennungen der Haut verursachen.
+Vermeiden Sie es, sie während des Betriebs zu berühren, und lassen Sie den Sensor abkühlen, bevor Sie daran arbeiten.
+====
+
+[.only-security]
+[[_dual_sensor_mount]]
+=== Doppelsensorhalterung
+
+Die Doppelsensorhalterung hält zwei Sensoren an einem Mast, siehe die Zaunanordnungen in xref:manual-qbprotect:security:plan-site.adoc#_shadows_and_more_sensors[Sicherheitsinstallation planen].
+
+[.only-security]
+.Die Doppelsensorhalterung: zwei Schwenk-Neige-Halterungen unter der Wetterschutzabdeckung, am Arm der Masthalterung
+image::dual-sensor-mount.png["Zeichnung der Doppelsensorhalterung an einem Mast: eine Mastschelle mit einem Arm, der die Wetterschutzabdeckung trägt, darunter zwei Sensoren auf Schwenk-Neige-Halterungen",400]
+
+[.only-security]
+Sie besteht aus:
+
+[.only-security]
+* Eine Masthalterung für Masten mit 80 mm bis 100 mm Durchmesser.
+* Eine obere Wetterschutzabdeckung und eine untere Abdeckung.
+* Zwei verstellbare Schwenk-Neige-Halterungen, eine für jeden Sensor.
+
+[.only-security]
+So montieren Sie sie:
+
+[.only-security]
+. Montieren Sie die beiden Schwenk-Neige-Halterungen am Arm der Masthalterung.
+. Montieren Sie die Wetterschutzabdeckung am Arm.
+. Befestigen Sie die Sensoren an den Schwenk-Neige-Halterungen.
+. Montieren Sie die vorbereitete Einheit am Mast.
+. Richten Sie jeden Sensor entlang seines Zaunabschnitts aus und prüfen Sie beide in der Ansicht, bevor Sie die Halterungen festziehen.
+
+[.only-traffic]
+[[_align_for_traffic]]
+=== Für Verkehrsanwendungen ausrichten
+
+[.only-traffic]
+Richten Sie den Sensor wie in xref:manual-qb2:traffic:plan-site.adoc#_choose_the_mounting[Montage wählen] beschrieben aus. Dort sind die drei Montagearten für Verkehrsanwendungen dargestellt.
+
+[.only-qb2]
+[[_align_for_people_counting]]
+=== Für Personenzählung ausrichten
+
+Montieren Sie den Sensor hoch über dem Durchgang und neigen Sie ihn nach unten, bis er auf den Durchgang blickt.
+Halten Sie die Köpfe der größten Personen mindestens 1 m vom Sensor entfernt.
+Prüfen Sie in der Ansicht, dass der Boden vor und hinter der Zähllinie im Blick ist und dass jede Person als ein Objekt verfolgt wird.
+
+[.only-volume]
+[[_align_for_volume]]
+=== Für die Volumenmessung ausrichten
+
+Drehen und neigen Sie den Sensor in die Ausrichtung der Simulation.
+Prüfen Sie in der Ansicht, dass der Sensor den Teil der Halden und Bunker sieht, den die Simulation ihm zuweist, einschließlich der Spitze der höchsten Halde.

@@ -1,0 +1,169 @@
+= Understand an alarm
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+A security zone reports three states:
+
+* *Intrusion*, the pre-alarm: Set in the first frame in which an object entered the zone.
+* *Alarm*: The intrusion after the filters of the zone. The *Hold duration* keeps it on after the intrusion has ended.
+* *Tampering*: Less of the zone than its *Minimum coverage* is visible to the sensor.
+
+Each alarm and each tampering is listed in the xref:event-history.adoc[event history] of the Viewer, where it can be shown and replayed.
+
+// TODO verify: whether security events ever carry the Fog or Rain mark. In blickfeld-percept-pythonic the fog check is switched off (modules/common/disqualification.py) and rain is only set by the traffic processing.
+
+== When an alarm is false
+
+Change one setting at a time, and walk the zone again after each change: a filter that removes a false alarm also makes the zone less sensitive to real intruders.
+The more sensitive the zones, the more false alarms are to be expected.
+The settings are in the xref:setup:zones.adoc#_set_a_security_zone[security zone]; what each does is in xref:setup:zones.adoc#_object[Object].
+
+=== Something other than an intruder moved
+
+Vegetation::
+The replay shows objects appearing inside the zone at trees, hedges or tall grass.
+Put an xref:setup:zones.adoc#_exclusion[exclusion zone] around the vegetation, or move the zone away from it. Outdoors, use dynamic xref:setup:background.adoc[motion detection].
+
+Small animals::
+The entry has the size class *Small*, and the replay shows an animal.
+Switch off *Small objects* in the zone. A person who is partly hidden can also be *Small*.
+
+Vehicles::
+The entry has the size class *Large*, and the replay shows a vehicle.
+Switch off *Large objects*, or link an xref:setup:zones.adoc#_occupancy[occupancy zone] that disables the zone while vehicles pass, for example at a gate.
+
+Passing in an allowed direction::
+The replay shows people or vehicles that cross the zone in a direction that is allowed, for example when they leave the site.
+Switch on *Movement Direction*, so that only the direction into the site raises an alarm, or use a xref:setup:zones.adoc#_direction[directional zone].
+
+=== The background is out of date
+
+The replay shows an object that does not move, where something stood while the background was learned or where the scene has changed since.
+With dynamic xref:setup:background.adoc[motion detection], the background takes such changes in over time; with static motion detection, relearn the background with the scene empty. See <<_when_the_scene_has_changed>>.
+
+=== The zones are too sensitive
+
+Very short alarms::
+Entries last about one frame, often without a clear object in the replay.
+Set a *Minimum intruding duration* of a second or two.
+
+Noise::
+The tracked distance is close to 0 m, or the lifetime close to 0 s.
+Set a *Minimum track length* or a *Minimum lifetime*.
+
+Objects next to the zone::
+The replay shows objects that only touch the edge of the zone.
+Set *Intrusion point* to *Center*, or shrink the zone.
+
+Alarms that last too long::
+The entry lasts longer than the intrusion in the replay.
+Lower the *Hold duration*. With a *Minimum coverage*, it is at least 3 s.
+
+== When an alarm is missed
+
+In a system that has been set up and walked through, a missed alarm is very rare.
+Use this section to fine-tune a zone while you set it up, or when a test intrusion raised no alarm: watch the zone in the live Viewer while somebody walks through it the way an intruder would.
+
+=== The zone was not evaluated
+
+* An exclusion zone covers part of the zone, so its points never reach it: shrink or move the exclusion zone.
+* The zone is greyed out in the *List of Zones*: switch it on and click *Apply*.
+* A linked occupancy zone disabled the zone: remove the link, or make the occupancy zone cover only the area it is meant for.
+* *System* > *Diagnostics* shows a warning or a failure of *Percept*. The message names the reason, see xref:maintenance:diagnostics.adoc[Diagnostics].
+
+=== The sensor did not see the person in the zone
+
+Too few points::
+The person breaks up into parts, or is not continuously tracked at large distances.
+Raise the *Laser energy*, lower the *Target frame rate*, or use a foveated xref:setup:scan-pattern.adoc#_fine_tune[scan pattern]. Move the zone closer, or add a sensor at the other end.
+
+Hidden zone::
+Parts of the zone have no points, because an object stands in between.
+Move the obstacle, reshape the zone, or add a sensor that sees the hidden part. With a *Minimum coverage*, the zone reports tampering when its view is blocked.
+
+Wrong shape or placement::
+The zone does not cover the space a person passes through: it is too low, too high, too narrow or in the wrong place.
+Reshape the zone. Set *Intrusion point* to *Any* where only part of the person enters.
+
+Moved sensor::
+*Moved* in red on the Configuration Dashboard, or the point cloud no longer lies on the ground grid.
+Align the sensor again in Sensor Setup and check every zone.
+
+=== A filter of the zone rejected the person
+
+Size class::
+The person is tracked, but with a size class the zone does not accept. A person is typically *Medium*.
+Check that *Medium objects* is switched on in the zone.
+
+Duration and track::
+The zone flickers but raises no alarm: the person crossed faster than the *Minimum intruding duration*, or was tracked shorter than the *Minimum lifetime* or *Minimum track length*.
+Lower these values, or lower the *Intrusion confidence* to tolerate short gaps.
+
+Direction::
+*Movement Direction* is on and the arrow of the zone points the other way.
+Rotate the zone until the arrow points into the protected area.
+
+Intensity::
+The person is tracked inside the zone, but raises no intrusion.
+A typical *Minimum intensity* is about 300, and a person typically returns about 2000. Lower the value, or set it to 0.
+
+== When an alarm does not arrive
+
+The event history lists the alarm, but the video management system (VMS), the MQTT broker or your program did not receive it.
+
+=== ONVIF
+
+* *Event Subscription* on the *ONVIF* card of the Configuration Dashboard reads *Not active*: add the sensor with the ONVIF driver of the VMS and subscribe to the events, as the xref:operation:onvif/vms/index.adoc[guide of your VMS] describes.
+* The zone was created or renamed after the sensor was added to the VMS: add the sensor again, or let the VMS read the topics again.
+* The VMS lists no topics starting with `tns1:Blickfeld/`: use `tns1:RuleEngine/FieldDetector/ObjectsInside`, see xref:operation:onvif/events.adoc[ONVIF events].
+* For causes on the side of the VMS, such as a firewall, see xref:operation:onvif/index.adoc#_troubleshooting[ONVIF troubleshooting].
+
+=== MQTT
+
+In *Configuration* > *Push*, the state of the configuration is not `PUSHING` or `CONNECTED`, or its *Source* is not *EVENT*: fix the xref:operation:push.adoc[Push] configuration.
+
+[[_when_a_tampering_alarm_is_raised]]
+== When a tampering alarm is raised
+
+For a tampering, the event history shows how much of the zone the sensor still saw, next to the *Minimum coverage* the zone requires.
+
+* Something stands between the sensor and the zone, such as a parked vehicle or stacked goods: remove it, or keep that area free.
+* *Covered* or *Moved* in red on the Configuration Dashboard: check the sensor on site, and align it again in Sensor Setup if it was turned.
+* The point cloud has fewer points than usual, or gaps no object explains: xref:service_and_maintenance:cleaning.adoc[clean the window].
+* The zone reaches behind a wall, beyond the range of the scan pattern or into a shadow: reshape the zone, or lower its *Minimum coverage*.
+* The tampering starts just before an intrusion of the same zone: nothing to do, the intruder blocked the view on the way in. Once the intrusion is detected, a drop of the coverage raises no xref:setup:zones.adoc#_how_tampering_is_detected[tampering].
+
+In a swarm, a zone only reports tampering when every sensor that sees it is blocked.
+Tampering of the whole sensor, covered or moved, reaches a VMS as ONVIF events of its own.
+
+[[_when_the_scene_has_changed]]
+== When the scene has changed
+
+A change of the scene itself is foreground until the background takes it in. It can raise alarms or hide intruders.
+
+* Something new stands in the scene, or something that stood there was removed: with dynamic motion detection, wait until it is taken in. With static motion detection, reset the background with the scene empty.
+* The scan pattern has changed: dynamic motion detection learns the background again on its own, keep the scene empty meanwhile. With static motion detection, reset the background.
+* Vegetation has grown into a zone: cut it back, or put an exclusion zone around it.
+* The sensor has been moved or remounted: align it again in Sensor Setup, reset the background, and check every zone.
+
+== At night and in bad weather
+
+The sensor measures the same way by day and by night.
+Rain, snow, fog and dust shorten the range at which a person still returns enough points, and drops or flakes can appear as foreground points.
+
+* Intruders are missed at the far end of a zone in rain, snow or fog: walk the zone in such weather, check how far a person is still tracked as one object, and plan the zones within that range.
+* Rain or snow raises points or short-lived objects: the *Foreground neighbor filter* and the *Adaptive noise filter 🚧* in the detection settings remove them, and a *Minimum lifetime* or *Minimum track length* in the zone keeps them from raising an alarm.
+* The point cloud is weak after rain, snow or dust: clean the window.
+
+// TODO verify: whether the security processing reports fog or rain, and what the sensor does then. The disqualification flags exist in the API, but the fog check is switched off in blickfeld-percept-pythonic.
+
+== Collect evidence
+
+For an alarm you cannot explain, collect the evidence while it is fresh:
+
+. Note the zone, the date and the time of the alarm, and what was seen on site.
+. xref:event-history.adoc#_export_events[Export the events] around that time. The archive opens again in the Viewer on any computer.
+. Generate a xref:maintenance:diagnostics.adoc#_download_a_diagnostics_report[diagnostics report] while the problem is present, or as soon as possible afterwards.
+. xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Export the configuration].
+. Send everything with a description of the problem to xref:service_and_maintenance:customer_service.adoc#_what_to_include_in_a_request[Blickfeld Support].

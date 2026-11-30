@@ -1,0 +1,119 @@
+= Date and time
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The sensor stamps everything it produces with its system time, from the point cloud frames to the data it sends to other systems[.not-basic]##, objects, zone states and events included##.
+
+The sensor has no internal battery and no reference clock of its own.
+It gets its time from a time server over NTP, the default and recommended method, or you set it by hand.
+
+You set the date and time in the WebGUI under *Configuration* > *Network Setup*, in the *Time synchronization* panel on the right.
+Every selection there changes the sensor right away; there is no apply button.
+Over the API, the time synchronization is set in xref:protocol:blickfeld/system/config/time_synchronization.adoc[] and xref:protocol:blickfeld/system/services/time_synchronization.adoc[].
+
+.The settings of the *Time synchronization* panel
+image::ROOT:webgui/time-synchronization-settings.png["Time synchronization panel with the Help button, the time zone Etc/UTC and its check mark button, Method NTP selected, the Time server field with the plus button and the configured time server time3.google.com",500]
+
+== Select the time zone
+
+. In the sidebar, click *Configuration* > *Network Setup*.
+. In the *Time zone* list, select the time zone of the site, for example `Europe/Berlin`. The default is `Etc/UTC`.
++
+The button image:ROOT:icons/check.svg[Check mark,16] next to the list applies the selected time zone again.
+
+The WebGUI shows all times in the time zone of the sensor, for example in the status bar of the Viewer.
+
+== Synchronize with a time server (NTP)
+
+With *Method* set to *NTP*, the sensor sets its clock from a time server in the network and keeps it in step.
+
+. Make sure *Method* is set to *NTP* (highlighted in yellow).
+. Enter the hostname or IP address of your time server in the field *Add new time server*.
+. Click image:ROOT:icons/plus.svg[Plus,16].
++
+The server is added to *Configured time server(s)* and the sensor uses it from now on.
+. Repeat for further time servers.
+
+To work with the list of servers:
+
+* Click image:ROOT:icons/cross.svg[Cross,16] next to a server to remove it.
+* Drag a server up or down to change the order.
+* The server the sensor uses at the moment has a green frame. Hover over it to see its IP address and hostname.
+
+If you do not add a server, the sensor uses the time servers that the DHCP or DHCPv6 server of the network advertises.
+The list then shows the server the sensor uses by default, if it reports one. Hover over it to see the tooltip *Default time server*.
+Once you add a server, the sensor ignores the advertised servers, unless the API (`from_dhcp`) or a VMS over ONVIF switches them on. The API reports the advertised servers in the health of the time synchronization (`dhcp_servers`).
+
+== Set the time by hand
+
+Use *Manual* only where no time server is available, for example in a small isolated test setup.
+
+. Click *Manual*.
++
+The sensor takes the current time of your computer straight away.
+. To set another time, enter it in the *Reference timestamp* field and click image:ROOT:icons/check.svg[Check mark,16] next to it.
++
+image::ROOT:webgui/time-synchronization-manual.png["Time synchronization panel with the Help button, the time zone Etc/UTC, Method Manual selected, the Reference timestamp field with its check mark button and the tiles Time stamp and Time zone",500]
+
+[CAUTION]
+====
+A time set by hand has to be set again after every power cycle and at regular intervals.
+====
+
+[.not-basic]
+In a swarm that uses *Manual*, the swarm leader serves its time to the other sensors of the swarm.
+On the leader, the status shows the tile *Swarm time server* with *Active* and the number of clients that synchronize with it.
+
+== Read the status
+
+Below the settings, the panel shows the current state of the time synchronization.
+The values update continuously.
+
+.The status of the time synchronization
+image::ROOT:webgui/time-synchronization-status.png["Status tiles Time stamp, Active server time3.google.com, Synchronized Yes, Offset, Delay and Jitter in milliseconds and Time zone Etc/UTC",500]
+
+[cols="1,3,1",options="header"]
+|===
+| Tile | What it shows | Shown with
+
+| *Time stamp*
+| The current time of the sensor, in its time zone. Hover over image:ROOT:icons/info.svg[Info,16] to see the full date and time.
+| Both methods
+
+| *Active server*
+| The time server the sensor synchronizes with at the moment.
+| *NTP*
+
+| *Synchronized*
+| *Yes* when the clock of the sensor is synchronized with the time server, *No* when it is not.
+| *NTP*
+
+| *Offset*
+| The difference between the clock of the sensor and the time server, in milliseconds.
+| *NTP*
+
+| *Delay*
+| The time from the request of the sensor until the answer of the time server arrives, in milliseconds.
+| *NTP*
+
+| *Jitter*
+| How much the measured offset varies between several comparisons with the time server, in milliseconds.
+| *NTP*
+
+| *Time zone*
+| The time zone the sensor uses.
+| Both methods
+|===
+
+== Troubleshooting
+
+*Synchronized* stays *No*::
+The sensor does not reach a time server. Check that the server address is right, that the sensor has a gateway and a DNS server if the server is outside the local network (see xref:firmware_networking.adoc[]), and that no firewall blocks NTP.
+
+All configured time servers disappeared after I clicked *NTP*::
+Clicking *NTP* sets the method to NTP with an empty list of time servers, even when NTP was already selected. Add your time servers again.
+
+[.not-basic]
+The settings are greyed out and the panel says *Managed by the Swarm leader*::
+The sensor is a follower in a swarm. The swarm leader manages its time synchronization; change the settings on the leader.

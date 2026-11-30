@@ -2,6 +2,7 @@ syntax = "proto3";
 
 import "blickfeld/base/data/health.proto";
 import "blickfeld/base/options.proto";
+import "blickfeld/diagnostics/config/health.proto";
 import "blickfeld/diagnostics/data/health.proto";
 import "google/protobuf/empty.proto";
 package blickfeld.diagnostics.services;
@@ -22,6 +23,26 @@ message HealthWatchResponse {
   .blickfeld.diagnostics.data.Health health = 2;
 }
 
+// Request to set the configuration of the aggregated health
+message HealthSetConfigRequest {
+  option (.blickfeld.base.access_control_message) = {
+    level: LEVEL_AUTHORIZED
+  };
+  // Configuration
+  .blickfeld.diagnostics.config.Health config = 1 [(.blickfeld.base.validate) = {
+    optional: true
+  }];
+}
+
+// Response with the configuration of the aggregated health
+message HealthGetConfigResponse {
+  option (.blickfeld.base.access_control_message) = {
+    level: LEVEL_AUTHORIZED
+  };
+  // Configuration
+  .blickfeld.diagnostics.config.Health config = 1;
+}
+
 // This service provides the aggregated health state information of all Qb2 software modules (only state and state reason are included).
 // Service can be used to get an instant overview of the overall Qb2 device health.
 service Health {
@@ -40,6 +61,19 @@ service Health {
   // Returns the aggregated health status stream of Qb2 software modules.
   rpc Watch(.google.protobuf.Empty) returns (stream .blickfeld.diagnostics.services.HealthWatchResponse) {
     option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+  // Sets the configuration of the aggregated health, e.g. which conditions are ignored
+  rpc SetConfig(.blickfeld.diagnostics.services.HealthSetConfigRequest) returns (.google.protobuf.Empty) {
+    option (.blickfeld.base.access_control_method) = {
+      level: LEVEL_AUTHORIZED
+    };
+  }
+  // Returns the configuration of the aggregated health
+  rpc GetConfig(.google.protobuf.Empty) returns (.blickfeld.diagnostics.services.HealthGetConfigResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      level: LEVEL_AUTHORIZED
       read_only: true
     };
   }

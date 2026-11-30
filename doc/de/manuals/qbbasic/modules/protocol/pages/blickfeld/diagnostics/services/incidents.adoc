@@ -1,0 +1,139 @@
+= Service: Incidents
+
+NOTE: This API is officially released and maintained.
+
+The incidents of the device, on a swarm leader of the swarm, as they start and end. 
+ 
+They are kept on the device for 90 days, at most 1000 of them.
+
+.Available methods
+|===
+| Method | Request | Response
+
+| *xref:#List[]* | xref:blickfeld/diagnostics/services/incidents.adoc#_blickfeld_diagnostics_services_IncidentsListRequest[IncidentsListRequest]| xref:blickfeld/diagnostics/services/incidents.adoc#_blickfeld_diagnostics_services_IncidentsListResponse[IncidentsListResponse]
+| *xref:#Watch[]* | xref:blickfeld/diagnostics/services/incidents.adoc#_blickfeld_diagnostics_services_IncidentsWatchRequest[IncidentsWatchRequest]| xref:blickfeld/diagnostics/services/incidents.adoc#_blickfeld_diagnostics_services_IncidentsWatchResponse[IncidentsWatchResponse]Stream 
+| *xref:#Acknowledge[]* | xref:blickfeld/diagnostics/services/incidents.adoc#_blickfeld_diagnostics_services_IncidentsAcknowledgeRequest[IncidentsAcknowledgeRequest]| https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]
+|===
+[#List]
+== List
+
+Returns the incidents, the newest first
+
+[#_blickfeld_diagnostics_services_IncidentsListRequest]
+=== Request
+
+Request to list the incidents
+
+.Available fields in blickfeld.diagnostics.services.IncidentsListRequest
+|===
+| Field | Type | Default | Unit
+
+.2+| *time_span* | optional uint32| - | s 
+3+| Requested time span up to now. An incident which ended before is not listed. 
+ 
+Default: 7 days
+
+.2+| *ongoing* | optional bool| - | - 
+3+| List only the incidents which are ongoing
+
+.2+| *unacknowledged* | optional bool| - | - 
+3+| List only the incidents which are not acknowledged
+
+|===
+
+[#_blickfeld_diagnostics_services_IncidentsListResponse]
+=== Response
+
+Response to list the incidents
+
+.Available fields in blickfeld.diagnostics.services.IncidentsListResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *incidents* | repeated xref:blickfeld/diagnostics/data/incident.adoc[data.Incident] | - | - 
+3+| Incidents, the newest first
+
+|===
+
+[#Watch]
+== Watch
+
+Streams the incidents as they start, change and end. 
+ 
+The ongoing incidents are sent at the start of the stream.
+
+[#_blickfeld_diagnostics_services_IncidentsWatchRequest]
+=== Request
+
+Request to watch the incidents
+
+.Available fields in blickfeld.diagnostics.services.IncidentsWatchRequest
+|===
+| Field | Type | Default | Unit
+
+.2+| *delay* | optional uint32| - | s 
+3+| Time an incident has to last before it is reported as started. 
+An incident which ends or is acknowledged before is never reported as started, only as it ends or is 
+acknowledged. 
+ 
+Default: 0 s
+
+|===
+
+[#_blickfeld_diagnostics_services_IncidentsWatchResponse]
+=== Response Stream
+
+Stream response of the incidents
+
+.Available fields in blickfeld.diagnostics.services.IncidentsWatchResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *event* | xref:blickfeld/diagnostics/services/incidents.adoc#_blickfeld_diagnostics_services_IncidentsWatchResponse_Event[Event] | - | - 
+3+| What happened to the incident
+
+.2+| *incident* | xref:blickfeld/diagnostics/data/incident.adoc[data.Incident] | - | - 
+3+| The incident as it is now
+
+|===
+
+[#_blickfeld_diagnostics_services_IncidentsWatchResponse_Event]
+==== Event
+
+What happened to the incident
+
+.Available values for blickfeld.diagnostics.services.IncidentsWatchResponse.Event enum
+[cols='25h,5,~']
+|===
+| Name | Value | Description
+
+| EVENT_UNSPECIFIED ^| 0 | Not specified
+| EVENT_STARTED ^| 1 | The incident started, or its module is a cause again within a minute after it ended, and it lasted the 
+requested delay since
+| EVENT_CHANGED ^| 2 | The incident got worse or affects more modules
+| EVENT_ENDED ^| 3 | The incident ended: its module is no cause any more. `end` is when it stopped causing it.
+| EVENT_ACKNOWLEDGED ^| 4 | The incident was acknowledged
+|===
+
+[#Acknowledge]
+== Acknowledge
+
+Acknowledges incidents
+
+[#_blickfeld_diagnostics_services_IncidentsAcknowledgeRequest]
+=== Request
+
+Request to acknowledge incidents
+
+.Available fields in blickfeld.diagnostics.services.IncidentsAcknowledgeRequest
+|===
+| Field | Type | Default | Unit
+
+.2+| *ids* | repeated uint64| - | - 
+3+| Identifiers of the incidents
+
+.2+| *comment* | optional string| - | - 
+3+| Comment of the user
+
+|===
+

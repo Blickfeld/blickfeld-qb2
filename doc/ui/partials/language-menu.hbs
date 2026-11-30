@@ -1,0 +1,8 @@
+<div class="navbar-item language-menu">
+  <label class="language-label" for="language-select">{{t 'language'}}</label>
+  <select id="language-select" onchange="localStorage.setItem('doc-lang', this.value); location.href = this.options[this.selectedIndex].dataset.href">
+    {{#each (languages)}}
+    <option value="{{code}}" data-href="{{{@root.siteRootPath}}}/../{{code}}{{{@root.page.url}}}"{{#if current}} selected{{/if}}>{{name}}</option>
+    {{/each}}
+  </select>
+</div>

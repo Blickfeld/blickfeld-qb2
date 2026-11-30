@@ -1,0 +1,40 @@
+version: '1.7'
+codename: BIANCA
+date: '2023-08-17'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.7
+intro: Blickfeld Services Connect links the sensor to the Blickfeld volume monitoring solution, and the point cloud data becomes cleaner.
+highlights:
+- title: Blickfeld Services Connect
+  text: ''
+  image:
+  application: volume
+  summary: Blickfeld Services Connect integrates QbVolume with the Blickfeld Volume Monitoring solution and lets Blickfeld support you remotely in the field.
+  see:
+  - protocol:blickfeld/services_proxy/services/tunnel.adoc
+- title: Point cloud snapshot
+  text: ''
+  image:
+  application: platform
+  summary: Instead of opening a stream, you can get the latest point cloud frame with a single call.
+  see:
+  - protocol:blickfeld/core_processing/services/point_cloud.adoc
+  - guides:core_processing_point_cloud.adoc
+- title: Normalized intensity and less close-range noise
+  text: ''
+  image:
+  application: platform
+  summary: The intensity, or photon count, can be compensated for range, which makes the data more homogeneous. Noise that appeared at close range in certain scenarios is reduced.
+  see:
+  - protocol:blickfeld/core_processing/config/point_cloud.adoc
+gallery: []
+sections:
+- title: Patch Release v1.7.3
+  text: '* Bugfix: False positive security zone alarms'
+breaking: []
+fixes:
+- Scan patterns are constrained correctly, so a vertical field of view always gets the required number of up and down scanlines (1.7.0).
+- The laser voltage controller is more stable, which avoids a temporary device failure after several hours of operation (1.7.0).
+- The WebGUI handles errors better (1.7.0).
+- Security patches for known CVEs are applied (1.7.0).
+- text: Security zones no longer raise false positive alarms (1.7.3).
+  application: security

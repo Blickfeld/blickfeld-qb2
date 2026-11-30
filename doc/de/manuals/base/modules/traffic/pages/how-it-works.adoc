@@ -1,0 +1,137 @@
+= Wie Fahrspurzonen Fahrzeuge verfolgen
+:page-lang: de
+:page-translation: ai
+
+Ein Qb2 mit Fahrspurzonen erkennt jedes Fahrzeug, das die Fahrspur durchfährt, misst seine Geschwindigkeit und Größe und klassifiziert es.
+
+Jede Fahrspur benötigt eine *Fahrspurzone*, und jeder Frame durchläuft dieselbe Kette:
+
+. Die *Bewegungserkennung* trennt die bewegten Punkte von der Straße.
+. Die *Erkennung* gruppiert die Punkte in der Zone zu Clustern.
+. Die *Verfolgung* folgt jedem Fahrzeug Frame für Frame durch die Zone und schätzt seine Geschwindigkeit.
+. *Bewegungskorrektur und Aggregation.* Ein schnelles Fahrzeug wird verzerrt, weil es sich während des Scannens bewegt; anhand seiner Geschwindigkeit wird die Verzerrung korrigiert. Die Punkte jeder Erkennung werden dann zusammengeführt, sodass selbst lange Fahrzeuge vollständig sind, wenn sie die Zone verlassen.
+. Die *Klassifizierung* weist jedem Fahrzeug eine Klasse zu.
+. *Ereignis.* Wenn ein Fahrzeug die Zone verlässt, meldet es ein Ereignis mit Klasse, Geschwindigkeit, Abmessungen und seiner Punktwolke.
+
+.Ein Fahrzeug passiert die Fahrspur und wird gemeldet, wenn es sie verlässt
+image::shared:explainers/traffic-lane.svg[Animierte Draufsicht auf eine Fahrspurzone,480]
+
+IMPORTANT: Die Fahrspurzone kann auf demselben Sensor nicht mit Sicherheits- oder Volumenzonen kombiniert werden.
+
+[[_applications]]
+== Anwendungen
+
+Eine Fahrspur eignet sich für fließenden Verkehr auf Straßen, Autobahnen und den Zufahrten zu Kreuzungen, wo die Fahrzeuge auf den Sensor zufahren. Sie ist nicht für parkende Fahrzeuge gedacht.
+
+Fahrzeugzählung:: Ein Ereignis für jedes Fahrzeug, das die Fahrspur verlässt, gezählt nach Fahrspur, Klasse oder Zeitraum.
+Geschwindigkeitsmessung:: Die Geschwindigkeit jedes Fahrzeugs; Fahrzeuge, die schneller als die erwartete Geschwindigkeit der Fahrspur fahren, werden markiert.
+Fahrzeugklassifizierung:: Die Klasse jedes Fahrzeugs in der 8+1-Klassifizierung der deutschen TLS 2012.
+Messung der Fahrzeugabmessungen:: Länge, Breite und Höhe jedes Fahrzeugs.
+Kreuzungen:: Die Fahrzeuge auf jeder Zufahrt, gezählt und klassifiziert.
+
+[[_processing_chain]]
+== Verarbeitungskette
+
+[[_input]]
+=== Eingabe
+
+Die Zone arbeitet auf der Vordergrund-Punktwolke: den Punkten, die die xref:operation:motion_detection/index.adoc[Bewegungserkennung] vom Hintergrund getrennt hat, innerhalb des Quaders der Zone, ausgedrückt in den Achsen der Zone.
+Die Fahrbahnoberfläche, Leitplanken und andere statische Teile der Szene sind Hintergrund und erreichen die Zone nicht.
+Innerhalb der Zone werden die Vordergrundpunkte zu Objekten gruppiert, wie in xref:operation:object_tracking/detection.adoc[] beschrieben.
+Verfolgung, Bewegungskorrektur, Aggregation und Klassifizierung übernimmt die Zone selbst.
+
+[[_tracking]]
+=== Verfolgung
+
+Für jeden Frame führt die Zone diese Schritte aus:
+
+. Cluster aufteilen, die mehr als ein Fahrzeug enthalten. Ein Fahrrad, das neben einem Auto fährt, oder zwei Fahrräder, die dicht hintereinander fahren, können in einem Cluster landen; jedes davon wird einzeln verfolgt.
+. Die nächste Position jedes bereits verfolgten Fahrzeugs vorhersagen.
+. Erkannte Cluster zusammenführen, die zum selben Fahrzeug gehören. Ein Lkw und sein Anhänger können zum Beispiel als zwei Cluster erscheinen.
+. Die verfolgten Fahrzeuge den erkannten zuordnen.
+. Position und Geschwindigkeit jedes Fahrzeugs aktualisieren, seine Verzerrung durch Bewegungskorrektur beheben und seine Punkte zur aggregierten Punktwolke hinzufügen.
+. Jedes erstmals gesehene Fahrzeug neu in die Verfolgung aufnehmen. In den letzten 2 m der Zone beginnt keine Verfolgung.
+. Fahrzeuge, die die Zone verlassen haben, aus der Verfolgung entfernen.
+. Den aktuellen Zustand der Fahrspur und für jedes Fahrzeug, das sie verlassen hat, ein Ereignis aussenden.
+
+Die *Erwartete Geschwindigkeit* der Zone ist die Geschwindigkeit, die für ein Fahrzeug angenommen wird, wenn seine Verfolgung beginnt.
+Danach wird die Geschwindigkeit aus den Positionen des Fahrzeugs in den folgenden Frames geschätzt: zunächst aus der Bewegung seiner Front.
+Wenn sich die Front dem Ende der Zone nähert und sie verlässt, wird die Geschwindigkeit über die Bewegung des Fahrzeughecks gemittelt, des Teils, der sich noch in der Zone befindet, in den letzten Frames.
+Stellen Sie die *Erwartete Geschwindigkeit* auf die übliche Geschwindigkeit ein, mit der Fahrzeuge auf der Fahrspur fahren, siehe xref:set-up-lanes.adoc[].
+
+Ein Regenfilter entfernt Regenechos hinter einem Fahrzeug, die es sonst länger machen würden. Er kann Fahrzeuge zu kurz abschneiden; er ist eingeschaltet, sofern die API ihn nicht in jeder Fahrspurzone ausschaltet.
+
+[[_motion_correction]]
+=== Bewegungskorrektur
+
+Ein scannender LiDAR erfasst nicht alle Punkte eines Frames im selben Moment.
+Ein Fahrzeug in Fahrt bewegt sich, während es gescannt wird, daher sind seine Punkte in Fahrtrichtung verschmiert.
+Mit der geschätzten Geschwindigkeit des Fahrzeugs wird jeder Punkt dorthin zurückversetzt, wo er sich zu einem gemeinsamen Zeitpunkt befand, und das Fahrzeug erhält wieder seine wahre Form.
+
+[cols="a,a",frame=none,grid=none]
+|===
+| .Durch Bewegung verzerrtes Fahrzeug
+image::operation:motion-distortion.svg["Punktwolke eines Fahrzeugs, in Fahrtrichtung verschmiert"]
+| .Bewegungskorrigiertes Fahrzeug
+image::operation:motion-correction.svg[Punktwolke eines Fahrzeugs nach der Bewegungskorrektur]
+|===
+
+[[_aggregation]]
+=== Aggregation
+
+Während ein Fahrzeug durch die Zone und näher an den Sensor fährt, werden immer mehr seiner Teile sichtbar.
+Bei langen Fahrzeugen wie Lkw, Bussen oder Pkw mit Anhänger sind nicht alle Teile gleichzeitig sichtbar.
+Da die Position des Fahrzeugs in jedem Frame bekannt ist, werden die Erkennungen aller Frames zu einer dichten Punktwolke zusammengeführt.
+Länge, Breite und Höhe werden auf dieser aggregierten Punktwolke gemessen.
+
+[[_classification]]
+=== Klassifizierung
+
+Jedem Fahrzeug wird eine Klasse der xref:protocol:blickfeld/percept_pipeline/config/object_class.adoc#_blickfeld_percept_pipeline_config_ObjectClass_TlsVehicle[8+1-Fahrzeugklassifizierung] der deutschen TLS 2012 zugewiesen.
+
+[cols="1,1",options="header"]
+|===
+| Klasse | TLS-Bezeichnung
+
+| Motorrad | Krad
+| Pkw | Pkw
+| Pkw mit Anhänger | PkwA
+| Transporter | Lfw
+| Lkw | Lkw
+| Lkw mit Anhänger | LkwA
+| Sattelzug | Sattel-Kfz
+| Bus | Bus
+| Sonstige | nk Kfz
+|===
+
+Die Klassifizierung hat keine eigene Klasse für Fahrräder: Ein Fahrrad wird als Motorrad gemeldet.
+
+Das Klassifizierungsmodell, eine Support Vector Machine (SVM), weist die Klasse anhand von Merkmalen des Fahrzeugs zu, etwa seinem Volumen, seiner Intensität und seiner Punktverteilung.
+Der Sensor verwendet das mit der Firmware installierte Standard-Verkehrsmodell. Ein über die API konfiguriertes Modell ersetzt es.
+Ist sich das Modell bei einem Fahrzeug nicht sicher genug oder passt das Fahrzeug in keine der acht Klassen, wird es der Klasse Sonstige zugeordnet.
+Siehe xref:operation:object_tracking/classification.adoc[].
+
+[[_output]]
+=== Ausgabe
+
+[cols="1,3,1",options="header"]
+|===
+| Ausgabe | Was sie enthält | Wann
+
+| Zustand
+| Die Fahrzeuge, die sich gerade in der Zone befinden, jeweils mit Position, Abmessungen, Geschwindigkeit, Punktwolke und Klasse.
+| In jedem Frame
+
+| Ereignis
+| Ein Ereignis für jedes Fahrzeug, das die Zone verlässt, mit der UUID der Zone, der ID des Fahrzeugs und seiner Position, seinen Abmessungen, seiner Geschwindigkeit, seiner aggregierten Punktwolke und seiner Klasse.
+| Wenn das Fahrzeug die Zone verlässt
+|===
+
+Fahrzeugpositionen werden im lokalen Koordinatensystem ihrer Zone angegeben, nicht im Koordinatensystem des Sensors, und die y-Koordinate eines Fahrzeugs ist seine Front, nicht seine Mitte.
+In der API ist die Ausgabe einer Fahrspur xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_TrafficLane[State.TrafficLane] und xref:protocol:blickfeld/percept_processing/data/event.adoc#_blickfeld_percept_processing_data_Event_Traffic[Event.Traffic].
+
+In der Ansicht werden die verfolgten Fahrzeuge als blaue Quader in den Fahrspuren dargestellt, und die Ereignishistorie listet jedes Fahrzeug, das eine Fahrspur verlassen hat, mit seiner Klasse, Geschwindigkeit, Länge und Höhe.
+Eine Geschwindigkeit über der erwarteten Geschwindigkeit der Fahrspur wird markiert.
+
+.Eine Fahrspur mit einem verfolgten Fahrzeug und die Fahrzeugereignisse in der Ereignishistorie
+image::ROOT:webgui/traffic-how-3d.png["Perspektivische Ansicht einer Fahrspurzone mit einem als blauer Quader dargestellten verfolgten Fahrzeug, daneben die Ereignishistorie mit einem Lastwagen, Autos, einem Lieferwagen und einem Motorrad bei unterschiedlichen Geschwindigkeiten",800]

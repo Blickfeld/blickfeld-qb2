@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 86 480 236" width="480" height="236" data-i18n="true"
+     role="img" aria-label="Vue latérale d'une clôture surveillée par un LiDAR placé sur un poteau de la clôture : une personne qui s'approche de la clôture déclenche une pré-alarme, et l'escalade de la clôture déclenche l'alarme principale.">
+  <title>Pré-alarme et alarme principale à une clôture</title>
+  <desc>
+    Vue latérale. Un LiDAR placé sur un poteau de la clôture regarde le long de la clôture et observe le sol des deux côtés ; la clôture est vue de côté. Une zone de pré-alarme se trouve au sol devant la clôture et s'étend jusqu'à la zone d'alarme principale, qui se trouve autour et au-dessus de la clôture. Une personne marche vers la clôture ; en entrant dans la zone de pré-alarme, celle-ci devient jaune et signale une pré-alarme. La personne s'arrête à la clôture, grimpe les bras levés et passe par-dessus ; la zone d'alarme principale devient rouge et signale une alarme.
+  </desc>
+
+  <!-- WebGUI bf colours: yellow #FFDF63, green #64CDBF, red #FF5014, dark #33383A, greys #CDD2D5 and #F4F5F6 -->
+
+  <!-- field of view of the lidar along the fence, over the ground on both sides -->
+  <path fill="currentColor" opacity=".08" d="M286 118 L30 280 L470 280 Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity=".55" d="M30 280 L286 118 L470 280"/>
+
+  <!-- pre-alarm zone in front of the fence -->
+  <g>
+    <rect x="96" y="222" width="180" height="58" rx="4" fill="#FFDF63" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.45;0.45;0;0" keyTimes="0;0.1135;0.1435;0.5393;0.5793;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+    <rect x="96" y="222" width="180" height="58" rx="4" fill="none" stroke="#FFDF63" stroke-width="2" stroke-dasharray="6 4"/>
+    <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="currentColor" x="160" y="300" text-anchor="middle" opacity=".8">Zone de pré-alarme</text>
+  </g>
+
+  <!-- main alarm zone around and above the fence -->
+  <g>
+    <rect x="276" y="170" width="42" height="110" rx="4" fill="#FF5014" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.26;0.26;0;0" keyTimes="0;0.5393;0.5743;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+    <rect x="276" y="170" width="42" height="110" rx="4" fill="none" stroke="#FF5014" stroke-width="2" stroke-dasharray="6 4"/>
+    <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="currentColor" x="297" y="300" text-anchor="middle" opacity=".8"><tspan x="297" y="300">Zone d'alarme</tspan><tspan x="297" y="315">principale</tspan></text>
+  </g>
+
+  <!-- ground -->
+  <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 280 L470 280"/>
+
+  <!-- fence seen from the side: post with footing, and the outrigger with its wires facing the approach -->
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path stroke-width="3" d="M286 280 L286 205"/>
+    <path stroke-width="2" d="M286 205 L286 124"/>
+    <path stroke-width="2" d="M278 280 L294 280 M286 205 L275 195"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="282.3" cy="201.6" r="1.8"/>
+    <circle cx="278.6" cy="198.3" r="1.8"/>
+    <circle cx="275" cy="195" r="1.8"/>
+  </g>
+
+  <!-- the lidar on top of the fence post, mounted vertically and looking along the fence -->
+  <g data-device="rear" data-x="286" data-y="118" data-scale="0.36" data-rotate="90">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M299.5 95.86 L299.5 132.58 Q299.5 134.2 297.88 134.2 L274.12 134.2 Q272.5 134.2 272.5 132.58 L272.5 95.86 Q272.5 94.24 274.12 94.24 L297.88 94.24 Q299.5 94.24 299.5 95.86 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <circle cx="278.8" cy="126.64" r="2.97" fill="#CDD2D5"/>
+    <circle cx="278.8" cy="126.64" r="1.62" fill="#33383A"/>
+    <circle cx="292.12" cy="128.8" r="1.15" fill="#CDD2D5"/>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="308" y="116" text-anchor="start">Qb2</text>
+
+  <!-- person walking up to the fence, climbing it and stepping down behind it -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.005;0.025;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="30 266;30 266;266 266;266 266;276 214;292 189;308 266;308 266" keyTimes="0;0.02;0.36;0.38;0.52;0.6;0.7;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.35 0 .45 1;.4 0 .2 1;.4 0 .4 1;.4 0 .6 1;.4 0 .3 1;.4 0 .2 1"/>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="-20" r="6.5"/>
+        <path d="M0 -13 L0 2"/>
+        <path d="M-8 -6 L0 -6 L8 -6"><animate attributeName="d" values="M-8 -6 L0 -6 L8 -6;M-8 -6 L0 -6 L8 -6;M-11 -25 L0 -8 L11 -25;M-11 -25 L0 -8 L11 -25;M-9 3 L0 -8 L9 3;M-9 3 L0 -8 L9 3;M-8 -6 L0 -6 L8 -6;M-8 -6 L0 -6 L8 -6" keyTimes="0;0.36;0.4;0.5;0.55;0.61;0.67;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></path>
+        <path d="M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14"><animate attributeName="d" values="M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L-1 8 L-2 14 M0 2 L1 8 L2 14;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L-1 8 L-2 14 M0 2 L1 8 L2 14;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L-1 8 L-2 14 M0 2 L1 8 L2 14;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L-1 8 L-2 14 M0 2 L1 8 L2 14;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L-1 8 L-2 14 M0 2 L1 8 L2 14;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L-1 8 L-2 14 M0 2 L1 8 L2 14;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L-1 8 L-2 14 M0 2 L1 8 L2 14;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L-1 8 L-2 14 M0 2 L1 8 L2 14;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L6 5 L5 11 M0 2 L1 8 L0 14;M0 2 L1 8 L0 14 M0 2 L6 5 L5 11;M0 2 L6 5 L5 11 M0 2 L1 8 L0 14;M0 2 L1 8 L0 14 M0 2 L6 5 L5 11;M0 2 L6 5 L5 11 M0 2 L1 8 L0 14;M0 2 L-6 8 L-7 15 M0 2 L6 8 L7 15;M0 2 L-6 8 L-7 15 M0 2 L6 8 L7 15;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14;M0 2 L-3.5 8 L-7 14 M0 2 L3.5 8 L7 14" keyTimes="0;0.02;0.042;0.064;0.086;0.108;0.13;0.152;0.174;0.196;0.218;0.24;0.262;0.284;0.306;0.328;0.35;0.36;0.38;0.415;0.45;0.485;0.52;0.56;0.62;0.69;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/></path>
+      </g>
+    </g>
+  </g>
+
+  <!-- chips reporting each alarm above its zone -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1135;0.1385;0.5393;0.5793;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <rect x="143" y="192" width="86" height="22" rx="11" fill="#FFDF63"/>
+    <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#33383A" x="186" y="207.5" text-anchor="middle">Pré-alarme</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5393;0.5643;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <rect x="261" y="140" width="72" height="22" rx="11" fill="#FF5014"/>
+    <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" x="297" y="155.5" text-anchor="middle">Alarme</text>
+  </g>
+</svg>

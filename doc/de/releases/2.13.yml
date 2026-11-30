@@ -1,0 +1,68 @@
+version: '2.13'
+codename: MARI
+date: '2025-11-24'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.13
+intro: A tool for managing fleets of sensors and a more stable recording service.
+highlights:
+- title: QbManagement tool for sensor fleets
+  application: platform
+  summary: The QbManagement tool finds the Qb devices on your local network and runs operations on several of them at once, such as firmware updates, diagnostics reports, configuration exports and reboots. You install it offline; it is available on request.
+  see:
+  - guides:system_firmware_update.adoc
+  - protocol:blickfeld/diagnostics/services/report.adoc
+  text: "We are happy to introduce the first version of the QbManagement Tool available for offline installation. It is designed to enable efficient batch management of sensor fleets in the field, particularly recommended for deployments with three or more sensors.\n\nCurrent features include:\n\n* Automatic discovery of local Qb devices\n* Device-related batch operations such as: Firmware update with local storage, diagnostics report generation, configuration exports, device reboot, ONVIF key generation\n* Direct login to WebGUI\n* Batch zone editor with different views and update strategies\n* Visualization of perception, network, time series, and event data including batch event export\n\nAll reports, exports, and events are stored locally. The tool is available upon request."
+  image: https://github.com/user-attachments/assets/742fa11c-d96c-4aa5-b3bf-d23f07a68454
+- title: More stable recording
+  application: platform
+  qbbasic: false
+  summary: The recording service is more stable and gives clear feedback. You can also start recordings through the gRPC API.
+  see:
+  - guides:recording.adoc
+  - protocol:blickfeld/toolkit/services/record.adoc
+  text: "The recording service has been redesigned with a new architecture, resulting in improved stability and clear user feedback. Additionally, recordings are now supported via the gRPC API.\n\nIn the upcoming release, we will further improve the stability of event exports and introduce the option of minified recordings."
+  image: https://github.com/user-attachments/assets/ccbdbf2f-262c-417b-a09e-3e3784412fec
+- title: Rain spray in traffic lanes
+  text: The Traffic zone can now detect and filter rain spray.
+  image: https://github.com/user-attachments/assets/db11e9f7-f959-47f7-9db6-d2e212578976
+  application: traffic
+  summary: The traffic lane zone recognises rain spray and filters it out.
+  see:
+  - traffic:how-it-works.adoc#_tracking
+  - protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc
+- title: Polygon volume zones
+  text: The Volume zone now supports polygon-shaped configurations.
+  image:
+  application: volume
+  summary: A volume zone can have the shape of a polygon.
+  see:
+  - setup:zones.adoc#_set_a_volume_zone
+- title: Long-term statistics in the diagnostics
+  text: The diagnostics service has been extended with a TimeSeries API, enabling access to aggregated long-term statistics for zone fine-tuning and failure analysis.
+  image:
+  application: platform
+  summary: A TimeSeries API in the diagnostics service returns aggregated statistics over long periods, which help you analyse failures.
+  see:
+  - protocol:blickfeld/diagnostics/services/time_series.adoc
+- title: Encrypted RTSP over HTTPS
+  text: RTSP over HTTPs has been optimized and fully encrypted communication now works reliably, e.g. with Avigilon.
+  image:
+  application: security
+  summary: RTSP over HTTPS is optimized, so a fully encrypted video stream works reliably, for example with Avigilon.
+  see:
+  - operation:onvif/rtsp.adoc
+  - operation:onvif/vms/avigilon.adoc
+breaking: []
+fixes:
+- Security patches for known CVEs are applied to the operating system and system packages (2.13).
+- text: Object tracking is more stable for large objects (2.13.9).
+  qbbasic: false
+- text: The point cloud recorder performs better (2.13.10).
+  qbbasic: false
+- text: Vehicles are detected more reliably (2.13.10).
+  application: traffic
+gallery: []
+sections:
+- title: Patch Release v2.13.9
+  text: '* Bugfix: Improved stability of object tracking for large objects'
+- title: Patch Release v2.13.10
+  text: "* Improved performance of point cloud recorder\n* Improved vehicle detection performance"

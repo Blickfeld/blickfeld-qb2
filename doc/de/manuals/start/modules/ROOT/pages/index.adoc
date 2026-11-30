@@ -1,0 +1,41 @@
+= Dokumentation der Qb-Serie
+:page-lang: de
+:page-translation: ai
+
+Die Qb-Serie besteht aus vier Produkten: Qb2, QbProtect, QbVolume und QbBasic. Jedes Produkt hat ein eigenes Handbuch, das beschreibt, wie Sie den Sensor installieren, in der WebGUI konfigurieren, an Ihre Systeme anbinden und warten.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+image::manual-qb2:ROOT:qb2.png[Qb2,,100]
+
+*xref:manual-qb2::index.adoc[Qb2]*
+
+Verkehrsüberwachung, Personenzählung und Industrieautomatisierung: modulare Plattform für eigene Entwicklungen.
+
+a|
+image::manual-qbprotect:ROOT:qbprotect.png[QbProtect,,100]
+
+*xref:manual-qbprotect::index.adoc[QbProtect]*
+
+Perimeter- und Objektschutz: Sicherheitszonen, Alarmerzeugung und Anbindung an ein VMS.
+
+a|
+image::manual-qbvolume:ROOT:qbvolume.png[QbVolume,,100]
+
+*xref:manual-qbvolume::index.adoc[QbVolume]*
+
+Schüttgutmessung: Volumenzonen, Volumenmessung und Dashboard-Integration.
+
+a|
+image::manual-qbbasic:ROOT:qbbasic.png[QbBasic,,100]
+
+*xref:manual-qbbasic::index.adoc[QbBasic]*
+
+Rohe 3D-Punktwolke für OEMs und Integratorsysteme: Scanmuster, API und Client-Bibliotheken.
+|===
+
+[[_product_comparison]]
+== Produktvergleich
+
+include::partial$products.adoc[]

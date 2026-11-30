@@ -1,0 +1,123 @@
+= Fecha y hora
+:page-lang: es
+:page-translation: ai
+
+El sensor marca todo lo que produce con su hora del sistema, desde los fotogramas de la nube de puntos hasta los datos que envía a otros sistemas[.not-basic]##, incluidos los objetos, los estados de zona y los eventos##.
+
+El sensor no tiene batería interna ni reloj de referencia propio.
+Obtiene su hora de un servidor de hora mediante NTP, el método predeterminado y recomendado, o usted la ajusta manualmente.
+
+La fecha y la hora se ajustan en la WebGUI en *Configuración* > *Configuración de red*, en el panel *Sincronización horaria* de la derecha.
+Cada selección en este panel modifica el sensor de inmediato; no hay botón de aplicar.
+A través de la API, la sincronización horaria se ajusta en xref:protocol:blickfeld/system/config/time_synchronization.adoc[] y xref:protocol:blickfeld/system/services/time_synchronization.adoc[].
+
+.Los ajustes del panel *Sincronización horaria*
+image::ROOT:webgui/time-synchronization-settings.png["Panel Sincronización horaria con el botón Ayuda, la zona horaria Etc/UTC y su botón de marca de verificación, el Método NTP seleccionado, el campo Servidor de hora con el botón más y el servidor de hora configurado time3.google.com",500]
+
+[[_select_the_time_zone]]
+== Seleccionar la zona horaria
+
+. En la barra lateral, haga clic en *Configuración* > *Configuración de red*.
+. En la lista *Zona horaria*, seleccione la zona horaria de la instalación, por ejemplo `Europe/Berlin`. El valor predeterminado es `Etc/UTC`.
++
+El botón image:ROOT:icons/check.svg[Marca de verificación,16] junto a la lista vuelve a aplicar la zona horaria seleccionada.
+
+La WebGUI muestra todas las horas en la zona horaria del sensor, por ejemplo en la barra de estado del Visor.
+
+[[_synchronize_with_a_time_server_ntp]]
+== Sincronizar con un servidor de hora (NTP)
+
+Con *Método* ajustado a *NTP*, el sensor ajusta su reloj a partir de un servidor de hora de la red y lo mantiene sincronizado.
+
+. Asegúrese de que *Método* está ajustado a *NTP* (resaltado en amarillo).
+. Introduzca el nombre de host o la dirección IP de su servidor de hora en el campo *Añadir servidor de hora*.
+. Haga clic en image:ROOT:icons/plus.svg[Más,16].
++
+El servidor se añade a *Servidores de hora configurados* y el sensor lo utiliza a partir de ese momento.
+. Repita el proceso para otros servidores de hora.
+
+Para trabajar con la lista de servidores:
+
+* Haga clic en image:ROOT:icons/cross.svg[Cruz,16] junto a un servidor para eliminarlo.
+* Arrastre un servidor hacia arriba o hacia abajo para cambiar el orden.
+* El servidor que el sensor utiliza en ese momento tiene un marco verde. Pase el puntero sobre él para ver su dirección IP y su nombre de host.
+
+Si no añade ningún servidor, el sensor utiliza los servidores de hora que anuncia el servidor DHCP o DHCPv6 de la red.
+La lista muestra entonces el servidor que el sensor utiliza de forma predeterminada, si indica alguno. Pase el puntero sobre él para ver la información emergente *Servidor de hora predeterminado*.
+En cuanto añade un servidor, el sensor ignora los servidores anunciados, a menos que la API (`from_dhcp`) o un VMS a través de ONVIF los active. La API notifica los servidores anunciados en el estado de salud de la sincronización horaria (`dhcp_servers`).
+
+[[_set_the_time_by_hand]]
+== Ajustar la hora manualmente
+
+Utilice *Manual* solo cuando no haya ningún servidor de hora disponible, por ejemplo en una pequeña instalación de prueba aislada.
+
+. Haga clic en *Manual*.
++
+El sensor adopta de inmediato la hora actual de su ordenador.
+. Para ajustar otra hora, introdúzcala en el campo *Marca de tiempo de referencia* y haga clic en image:ROOT:icons/check.svg[Marca de verificación,16] junto a él.
++
+image::ROOT:webgui/time-synchronization-manual.png["Panel Sincronización horaria con el botón Ayuda, la zona horaria Etc/UTC, el Método Manual seleccionado, el campo Marca de tiempo de referencia con su botón de marca de verificación y los recuadros Marca de tiempo y Zona horaria",500]
+
+[CAUTION]
+====
+Una hora ajustada manualmente debe volver a ajustarse después de cada ciclo de alimentación y a intervalos regulares.
+====
+
+[.not-basic]
+En un enjambre que utiliza *Manual*, el líder del enjambre proporciona su hora a los demás sensores del enjambre.
+En el líder, el estado muestra el recuadro *Servidor de hora del enjambre* con *Activo* y el número de clientes que se sincronizan con él.
+
+[[_read_the_status]]
+== Leer el estado
+
+Debajo de los ajustes, el panel muestra el estado actual de la sincronización horaria.
+Los valores se actualizan continuamente.
+
+.El estado de la sincronización horaria
+image::ROOT:webgui/time-synchronization-status.png["Recuadros de estado Marca de tiempo, Servidor activo time3.google.com, Sincronizado Sí, Desfase, Retardo y Jitter en milisegundos y Zona horaria Etc/UTC",500]
+
+[cols="1,3,1",options="header"]
+|===
+| Recuadro | Qué muestra | Se muestra con
+
+| *Marca de tiempo*
+| La hora actual del sensor, en su zona horaria. Pase el puntero sobre image:ROOT:icons/info.svg[Información,16] para ver la fecha y la hora completas.
+| Ambos métodos
+
+| *Servidor activo*
+| El servidor de hora con el que el sensor se sincroniza en ese momento.
+| *NTP*
+
+| *Sincronizado*
+| *Sí* cuando el reloj del sensor está sincronizado con el servidor de hora, *No* cuando no lo está.
+| *NTP*
+
+| *Desfase*
+| La diferencia entre el reloj del sensor y el servidor de hora, en milisegundos.
+| *NTP*
+
+| *Retardo*
+| El tiempo desde la solicitud del sensor hasta que llega la respuesta del servidor de hora, en milisegundos.
+| *NTP*
+
+| *Jitter*
+| Cuánto varía el desfase medido entre varias comparaciones con el servidor de hora, en milisegundos.
+| *NTP*
+
+| *Zona horaria*
+| La zona horaria que utiliza el sensor.
+| Ambos métodos
+|===
+
+[[_troubleshooting]]
+== Solución de problemas
+
+*Sincronizado* permanece en *No*::
+El sensor no llega a ningún servidor de hora. Compruebe que la dirección del servidor es correcta, que el sensor tiene una puerta de enlace y un servidor DNS si el servidor está fuera de la red local (consulte xref:firmware_networking.adoc[]) y que ningún cortafuegos bloquea NTP.
+
+Todos los servidores de hora configurados han desaparecido después de hacer clic en *NTP*::
+Al hacer clic en *NTP*, el método se ajusta a NTP con una lista de servidores de hora vacía, incluso cuando NTP ya estaba seleccionado. Vuelva a añadir sus servidores de hora.
+
+[.not-basic]
+Los ajustes aparecen en gris y el panel indica *Gestionado por el líder del enjambre*::
+El sensor es un seguidor de un enjambre. El líder del enjambre gestiona su sincronización horaria; cambie los ajustes en el líder.

@@ -1,0 +1,89 @@
+= Fahrspuren einrichten
+:page-lang: de
+:page-translation: ai
+
+Eine Fahrspur ist eine Zone, die die Fahrzeuge verfolgt und klassifiziert, die durch sie fahren.
+Sie können für jede Fahrspur der Straße eine Fahrspur unter *Konfiguration* > xref:setup:zones.adoc[*Zonenverwaltung*] erstellen.
+Für jedes Fahrzeug, das eine Fahrspur verlässt, meldet der Sensor seine Klasse, Geschwindigkeit, Länge und Höhe, siehe xref:read-vehicles.adoc[].
+
+[[_before_you_start]]
+== Bevor Sie beginnen
+
+* Der Sensor ist wie in xref:plan-site.adoc[] geplant montiert und in der xref:setup:sensor-setup.adoc[Sensoreinrichtung] am Boden ausgerichtet. Bis dahin sind die Schaltflächen unter *Zone erstellen* ausgegraut und zeigen *Sensoreinrichtung nicht abgeschlossen*.
+* Auf dem Sensor ist keine Sicherheitszone und keine Volumenzone aktiviert. Fahrspuren können nicht mit ihnen kombiniert werden, siehe xref:manual-qb2:people:how-it-works.adoc#_one_processing_per_sensor[Eine Verarbeitung pro Sensor].
+* *Ereignishistorie* ist in den xref:setup:background.adoc#_further_settings_in_the_same_panel[Erkennungseinstellungen] eingeschaltet, sonst zeigt die Ansicht keine.
+
+[[_create_a_traffic_lane]]
+== Fahrspur erstellen
+
+. Klicken Sie in der Seitenleiste auf *Konfiguration* > *Zonenverwaltung*.
+. Klicken Sie unter *Zone erstellen* auf image:ROOT:icons/truck.svg[Lastwagen,16] *Fahrspur*. Ihre Beschreibung lautet *Verfolgt und klassifiziert Fahrzeuge im festgelegten Bereich.*
++
+Eine Zone namens `Traffic Lane 1` wird der *Zonenliste* hinzugefügt, und ihre Einstellungen öffnen sich rechts.
+Sie beginnt als Quader von 1 × 1 × 1 m, der im Ursprung auf dem Boden steht.
+. Geben Sie im Feld oben einen Namen für die Fahrspur ein, zum Beispiel `Northbound right`.
+. Platzieren Sie die Zone entlang der Fahrspur.
+. Stellen Sie unter *Verfolgung* die *Erwartete Geschwindigkeit* ein.
+. Klicken Sie auf *Übernehmen*.
+. Wiederholen Sie dies für jede weitere Fahrspur. Jede Fahrspur benötigt eine eigene Zone.
+
+.Zonenverwaltung mit einer Fahrspur
+image::ROOT:webgui/traffic-zone-list.png["Zone erstellen mit dem Mauszeiger über der Lastwagen-Schaltfläche, der Beschreibung Fahrspur, Verfolgt und klassifiziert Fahrzeuge im festgelegten Bereich unter den Schaltflächen und der Zonenliste mit ausgewählter Traffic Lane 1",400]
+
+[[_place_the_zone_along_the_lane]]
+== Zone entlang der Fahrspur platzieren
+
+Der Sensor blickt entlang der Straße, und die Fahrzeuge fahren auf ihn zu.
+Jede Zone sollte eine Fahrspur abdecken, von so weit entfernt, wie der Sensor Fahrzeuge sieht, bis zu dem Punkt, an dem sein Sichtfeld endet.
+
+.Eine Fahrspur von oben gesehen. Die Beschriftung markiert das Ende nahe dem Sensor.
+image::ROOT:webgui/traffic-lanes-top.png["Draufsicht auf eine lange, schmale Fahrspurzone über der Punktwolke einer Straße, mit ihrer Beschriftung am unteren Ende, nahe dem Sensor",320]
+
+. Klicken Sie unter *Transformation* auf *Skalieren*:
++
+* *x*: die Breite der Fahrspur.
+* *y*: die Länge des Fahrspurabschnitts, den der Sensor sieht, entlang der Fahrtrichtung.
+* *z*: höher als das höchste Fahrzeug, zum Beispiel 4,5 m.
+. Klicken Sie auf *Drehen* und drehen Sie die Zone um *z*, bis ihre lange Seite der Fahrspur folgt und ihre Beschriftung am sensornächsten Ende liegt.
++
+Die Beschriftung einer Zone sitzt an einer unteren Ecke einer ihrer kurzen Seiten. Die Fahrzeuge müssen auf dieses Ende zu durch die Zone fahren.
+. Klicken Sie auf *Verschieben* und verschieben Sie die Zone über die Fahrspur. Lassen Sie sie auf dem Boden stehen.
+. Lassen Sie das Ende mit der Beschriftung dort enden, wo das Sichtfeld des Sensors auf der Straße endet.
++
+Ein Fahrzeug wird gemeldet, wenn es die Zone an diesem Ende verlässt. Endet die Zone früher, wird das Fahrzeug gemeldet, bevor der Sensor es vollständig gesehen hat. Reicht die Zone weiter, als der Sensor sieht, kann das Fahrzeug verschwinden, bevor es die Zone verlässt, und wird dann nicht gemeldet.
+
+Richten Sie bei einer einzelnen Fahrspur den Sensor so aus, dass die Mitte seines Sichtfelds in der Mitte der Fahrspur liegt.
+Platzieren Sie bei mehreren Fahrspuren die Zonen nebeneinander, eine pro Fahrspur.
+
+Die Schieberegler unter *Verschieben* decken -25 bis 25 m ab. Geben Sie größere Werte in das Feld daneben ein, zum Beispiel ein *y* von 30 m für eine Fahrspur, die weit vom Sensor entfernt beginnt.
+Die Achsen folgen dem xref:working_principles:coordinate_system.adoc[Koordinatensystem].
+
+[[_set_the_expected_velocity]]
+== Erwartete Geschwindigkeit einstellen
+
+[cols="2,5,1",options="header"]
+|===
+| Einstellung | Funktion | Standard
+
+| [[help-traffic-lane-expected-velocity]]*Erwartete Geschwindigkeit*
+| Unter *Verfolgung*. Die Geschwindigkeit, mit der Fahrzeuge auf dieser Fahrspur üblicherweise fahren, in km/h. Die Verfolgung setzt für jedes neue Fahrzeug diese Geschwindigkeit an, bis sie die tatsächliche gemessen hat. Sie begrenzt die gemessenen Geschwindigkeiten nicht. Die Ereignishistorie markiert jedes Fahrzeug, das mehr als etwa 3 % schneller als diese Geschwindigkeit fährt, siehe xref:read-vehicles.adoc[].
+| 0 km/h
+|===
+
+In der API sind die Einstellungen einer Fahrspur die Nachricht xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc#_blickfeld_percept_pipeline_config_ZoneAlgorithm_TrafficLane[TrafficLane].
+
+.Einstellungen einer Fahrspur
+image::ROOT:webgui/traffic-lane-settings.png["Einstellungen einer Fahrspur mit dem Namen Traffic Lane 1, Transformation Verschieben mit x 0.98, y 30.54 und z 2.3 und Verfolgung mit Erwartete Geschwindigkeit 40 km/h",383]
+
+[[_test_the_lanes]]
+== Fahrspuren testen
+
+. Klicken Sie in der Seitenleiste auf image:ROOT:icons/material-visibility.svg[Auge,16] *Ansicht*.
+. Fahren Sie mit einem Fahrzeug durch jede Fahrspur oder warten Sie auf Verkehr.
++
+Solange sich das Fahrzeug auf einer Fahrspur befindet, zeigt die Ansicht seine Punkte in Blau. Drücken Sie kbd:[B], um einen Quader um jedes Fahrzeug zu zeichnen.
+. Prüfen Sie die *Ereignishistorie* rechts. Jedes Fahrzeug, das eine Fahrspur verlässt, fügt genau einen Eintrag mit seiner Klasse, Geschwindigkeit, Länge und Höhe hinzu.
+. Klicken Sie auf den Eintrag, um das Fahrzeug in der Punktwolke anzuzeigen, und prüfen Sie, ob es auf der richtigen Fahrspur dargestellt wird.
+. Vergleichen Sie Geschwindigkeit und Größe mit dem, was Sie über das Fahrzeug wissen.
+
+Erzeugt ein Fahrzeug mehrere Einträge oder keinen, siehe xref:read-vehicles.adoc#_troubleshooting[Fehlerbehebung] in Fahrzeugdaten auswerten.

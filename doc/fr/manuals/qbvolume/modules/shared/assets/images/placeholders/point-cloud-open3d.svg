@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 294" width="640" height="294" data-i18n="true"
+     role="img" aria-label="Image à venir : fenêtre Open3D avec le nuage de points du script du guide, caméra ajustée à la main">
+  <title>Espace réservé</title>
+  <desc>
+    Image à venir : fenêtre Open3D avec le nuage de points du script du guide, caméra ajustée à la main
+  </desc>
+
+  <rect x="4" y="4" width="632" height="286" rx="10" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-width="2" stroke-dasharray="10 7" opacity=".7"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".55"><rect x="300.0" y="103" width="40" height="30" rx="4"/><path d="M304.0 129 L315.0 117 L323.0 124 L329.0 119 L336.0 129"/><circle cx="329.0" cy="111" r="3"/></g>
+  <text font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="currentColor" x="320" y="161" text-anchor="middle">Image à venir : fenêtre Open3D avec le nuage de points du</text>
+  <text font-family="system-ui, sans-serif" font-size="15" font-weight="500" fill="currentColor" x="320" y="183" text-anchor="middle">script du guide, caméra ajustée à la main</text>
+</svg>

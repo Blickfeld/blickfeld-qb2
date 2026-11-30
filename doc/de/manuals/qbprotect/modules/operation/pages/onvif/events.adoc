@@ -1,0 +1,182 @@
+= ONVIF-Ereignisse
+:page-lang: de
+:page-translation: ai
+
+Neben dem Video meldet der Sensor, was er erkennt, als ONVIF-Ereignisse: Eindringen pro Sicherheitszone und für die gesamte Szene, Sabotage des Sensors und einzelner Sicherheitszonen, Bewegung und den Zustand des Sensors.
+Das VMS abonniert die Ereignisse, und seine Regeln setzen sie in Alarme, Aufzeichnungen oder Meldungen um.
+
+Sabotage des Sensors bedeutet, dass er abgedeckt oder bewegt wurde. Sabotage einer Sicherheitszone bedeutet, dass der Sensor nicht genug von der Zone sieht, um sie auszuwerten. Beides wird in xref:security:understand-alarm.adoc[] erläutert.
+
+[[_how_the_vms_receives_events]]
+== Wie das VMS Ereignisse empfängt
+
+[[events-table]]
+.ONVIF-Ereignismechanismen des Sensors
+[cols="1,1,1,3",options="header"]
+|===
+| Mechanismus | Unterstützt | Protokoll | Funktionsweise
+
+| Pull-Point
+| Ja
+| SOAP über HTTP
+| Das VMS legt ein Abonnement an und ruft die Ereignisse vom Sensor ab.
+
+| Base Notification
+| Ja
+| SOAP über HTTP
+| Das VMS abonniert, und der Sensor sendet die Ereignisse an das VMS.
+
+| Replay
+| Nein
+| SOAP über HTTP
+| Beide Richtungen.
+
+| RTSP Metadata
+| Nein
+| RTSP/RTP
+|
+|===
+
+Ein Pull-Point-Abonnement übersteht eine kurze Unterbrechung: Verbindet sich das VMS innerhalb von 5 Minuten erneut, erhält es die verpassten Ereignisse.
+Ein VMS kann die abonnierten Ereignisse nach Topic und nach Nachrichteninhalt filtern.
+
+Wenn das VMS abonniert, meldet der Sensor zuerst den aktuellen Zustand jedes Topics des Abonnements.
+
+[[_event_topics]]
+== Ereignis-Topics
+
+Jedes Ereignis ist ein ONVIF-Topic, das wahr ist, solange das Ereignis andauert, zum Beispiel solange in eine Zone eingedrungen wird.
+Der Sensor stellt seine Ereignisse im Standard-Namespace `ONVIF` und im Namespace `Blickfeld` bereit. Ein Ereignis, das in beiden existiert, wird unter beiden Topics veröffentlicht.
+
+Ereignisse der gesamten Szene sind `Static`: Sie existieren auf jedem Sensor.
+Ereignisse einer einzelnen Sicherheitszone sind `Dynamic`: Der Sensor legt sie für jede in der WebGUI konfigurierte Sicherheitszone an.
+
+[[events-list]]
+.ONVIF-Ereignisse des Sensors
+[%header,cols="1,6,1"]
+|===
+|Verfügbarkeit |Topic und Beschreibung | Namespace
+
+| Static
+a|
+[,console]
+----
+tns1:VideoSource/MotionAlarm
+----
+Bewegung in der beobachteten Szene.
+.3+.^|ONVIF
+
+| Dynamic
+a|
+[,console]
+----
+tns1:RuleEngine/FieldDetector/ObjectsInside
+----
+Eindringen in eine Sicherheitszone. Der Name der Sicherheitszone ist die `Rule` des Ereignisses.
+
+*Auch bereitgestellt als:* `tns1:Blickfeld/IntrusionZone\{Name}`
+
+| Static
+a|
+[,console]
+----
+tns1:VideoSource/GlobalSceneChange/AnalyticsService
+----
+Der Sensor wurde abgedeckt oder bewegt. Sabotage einer einzelnen Sicherheitszone hat kein Topic im Namespace `ONVIF`; sie wird nur als `TamperingZone\{Name}` im Namespace `Blickfeld` bereitgestellt.
+
+*Auch bereitgestellt als:* `tns1:Blickfeld/Tampering`
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/Intrusion
+----
+Eindringen in eine beliebige Sicherheitszone, einschließlich Zonen, deren eigene Topics das VMS nicht abonniert.
+.8+.^|Blickfeld
+
+| Dynamic
+a|
+[,console]
+----
+tns1:Blickfeld/IntrusionZone{Name}
+----
+Eindringen in eine Sicherheitszone, wobei \{Name} der Name der Zone ohne Leer- und Sonderzeichen ist. Eine Zone namens "Gate One" ergibt das Topic `IntrusionZoneGateOne`.
+
+*Auch bereitgestellt als:* `tns1:RuleEngine/FieldDetector/ObjectsInside`
+
+| Dynamic
+a|
+[,console]
+----
+tns1:Blickfeld/TamperingZone{Name}
+----
+Sabotage einer Sicherheitszone: Der Sensor sieht nicht genug von der Zone, um sie auszuwerten. \{Name} wird wie bei `IntrusionZone` gebildet. Dieses Ereignis hat keine Entsprechung im Namespace `ONVIF`.
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/HealthFailure
+----
+Der Sensor hat einen oder mehrere Fehler. Die Ursache wird unter *System* > *Diagnose* angezeigt.
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/HealthWarning
+----
+Der Sensor hat eine oder mehrere Warnungen. Die Ursache wird unter *System* > *Diagnose* angezeigt.
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/TamperingCovered
+----
+Das Fenster des Sensors wurde abgedeckt.
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/TamperingMoved
+----
+Der Sensor wurde verschoben oder gedreht.
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/Tampering
+----
+Der Sensor wurde abgedeckt oder bewegt.
+
+*Auch bereitgestellt als:* `tns1:VideoSource/GlobalSceneChange/AnalyticsService`
+|===
+
+[IMPORTANT]
+====
+Das VMS liest die dynamischen Topics, wenn der Sensor hinzugefügt wird. Legen Sie die Sicherheitszonen in der WebGUI an, bevor Sie den Sensor zum VMS hinzufügen. Nachdem Sie eine Zone angelegt oder umbenannt haben, fügen Sie den Sensor erneut zum VMS hinzu, damit es die neuen Topics sieht.
+====
+
+[[_troubleshooting]]
+== Fehlerbehebung
+
+Das Topic einer Zone sieht anders aus als der Zonenname::
+Das Topic lässt Leerzeichen und jedes Zeichen außer Buchstaben, Ziffern, `_` und `-` weg. Eine Zone namens "Gate 1 (north)" ergibt `IntrusionZoneGate1north`.
+
+[[legacy-topics]]Der Sensor wurde mit Firmware 2.9 oder älter für ONVIF eingerichtet und stellt andere Topics bereit::
++
+--
+Sensoren, deren ONVIF mit Firmware 2.9 oder älter eingerichtet wurde, stellen nach einem Firmware-Update weiterhin die Ereignis-Topics jener Zeit bereit, damit bestehende VMS-Konfigurationen weiter funktionieren. Diese Topics werden nicht mehr erweitert. In ihnen haben die `Blickfeld`-Topics das Präfix `tnsblickfeld:`, und die Topics einer Zone lauten `ZoneIntrusion\{Name}` und `ZoneTampering\{Name}` statt `IntrusionZone\{Name}` und `TamperingZone\{Name}`. Die `ONVIF`-Topics `tns1:RuleEngine/FieldDetector/ObjectsInside` und `tns1:VideoSource/GlobalSceneChange/AnalyticsService` sind in beiden Sätzen gleich.
+So wechseln Sie zu den aktuellen Topics:
+
+. Löschen Sie jeden Anwendungsschlüssel mit *ONVIF/RTSP-Zugriff* aus jedem Benutzerkonto, einschließlich der ONVIF-Benutzer, siehe xref:onvif/authentication.adoc[].
+. Starten Sie den Sensor neu, siehe xref:maintenance:maintenance.adoc[].
+. Richten Sie ONVIF erneut ein, siehe xref:onvif/quick_setup.adoc[], und fügen Sie den Sensor erneut zum VMS hinzu.
+
+Der Sensor stellt ab dann die aktuellen Topics bereit.
+Ein Zurücksetzen auf Werkseinstellungen mit xref:maintenance:maintenance.adoc#_reset_to_the_factory_state[Einstellungen zurücksetzen] behält den Topic-Satz des Sensors bei; *Alles löschen* stellt ihn auf die aktuellen Topics um.
+--

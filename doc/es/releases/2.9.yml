@@ -1,0 +1,59 @@
+version: '2.9'
+codename: JACK
+date: '2025-06-16'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.9
+intro: Export of alarm events, geo coordinates for objects and zones, and a more sensitive object-based security zone.
+highlights:
+- title: Alarm on partial entry in object-based zones
+  application: security
+  summary: With the parameter `intrusion_on_partial_entry`, an object-based security zone raises the alarm as soon as any single point of an object enters it. By default, the object's center point triggers the alarm.
+  see:
+  - setup:zones.adoc#_object
+  - protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc
+  text: "The intrusion conditions of the object-based security zone have a new parameter [intrusion_on_partial_entry](https://docs.blickfeld.com/qb2/Qb2/protocol/blickfeld/percept_pipeline/config/zone_algorithm.html#_blickfeld_percept_pipeline_config_ZoneAlgorithm_ObjectBasedSecurity).\n\nEither the objects center point (default) or any single point of the object (more sensitive) can now trigger the alarm."
+  image: https://github.com/user-attachments/assets/110aa0f3-a57f-4db1-9611-2d94ba9fef7d
+- title: Export alarm events
+  application: security
+  summary: In the WebGUI you can download all or selected alarm events from the device as ZIP archives, to keep them permanently or to share them with remote support. An archive contains the event files and, if available, the motion replay of 10 seconds before and after the event.
+  see:
+  - security:event-history.adoc
+  text: "Via an export button in the WebGUI, all or selected alarm events can be downloaded from the device to allow permanent persistence and remote support.\n\nThe ZIP archives contain the event files and, if available, the +/-10 seconds motion replay.\n\nIn upcoming releases, these files can be replayed in a viewer."
+  image: https://github.com/user-attachments/assets/0c9ba432-29ee-41c3-8d6f-696dab2eac29
+- title: ONVIF support for HxGN dC3
+  application: security
+  summary: HxGN dC3 (Qognify VMS) is a supported video management system. It receives the video stream and the alarm events over ONVIF.
+  see:
+  - operation:onvif/vms/hexagon.adoc
+  text: "We now officially support the VMS HxGN dC3.\n\nAs for all [supported VMS](https://docs.blickfeld.com/qb2/Qb2/operation/onvif/index.html#_video_management_systems_vms), the video visualization and alarm events are available via ONVIF."
+  image: https://github.com/user-attachments/assets/a652394c-b2b3-4cb5-9213-4949961ef666
+- title: Geo coordinates for objects and zones
+  application: platform
+  qbbasic: false
+  summary: Objects and zones in the API carry geolocation coordinates, which makes it easier to place them on the maps of a VMS or another application. The on-device dashboard shows zones and intruding objects on a 2D world map.
+  see:
+  - protocol:blickfeld/base/config/geolocation.adoc
+  - protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc
+  text: "To simplify the integration in existing VMS maps or third-party applications, we extended our [Objects](https://docs.blickfeld.com/qb2/Qb2/protocol/blickfeld/percept_processing/data/detected_object.html) and [Zone](https://docs.blickfeld.com/qb2/Qb2/protocol/blickfeld/percept_pipeline/config/zone_algorithm.html) API with geolocation coordinates.\n\nThe feature also allows a 2D world map view with zones and intruding objects in our on-device dashboard."
+  image: https://github.com/user-attachments/assets/022de921-4789-45ff-9ffc-f00232e45ab0
+- title: Manual time configuration
+  application: platform
+  summary: You can turn off NTP time synchronization, for example in small setups and proofs of concept.
+  see:
+  - protocol:blickfeld/system/config/time_synchronization.adoc
+  text: For small-scale and proof-of-concept setups, it is now possible to turn off the NTP time synchronization.
+  image: https://github.com/user-attachments/assets/99acb04b-78ba-49b4-926d-ff2162d87289
+- title: C++ library in vcpkg
+  application: platform
+  summary: The blickfeld-qb2 library is published in the vcpkg registry, which makes it easier to use in MSVC and Windows applications.
+  see:
+  - developer:client_libraries/cpp.adoc
+  text: We have published our blickfeld-qb2 library to the [vcpkg registry](https://vcpkg.io/en/package/blickfeld-qb2). This simplifies the integration in MSVC / Windows applications.
+  image: https://github.com/user-attachments/assets/471c43f6-0dde-43c0-902e-63984e55d58e
+breaking: []
+fixes:
+- text: Events are propagated correctly to the Senstar Symphony VMS (2.9.5).
+  application: security
+gallery: []
+sections:
+- title: Patch Release v2.9.5
+  text: '* Fix event propagation to the VMS Senstar Symphony'

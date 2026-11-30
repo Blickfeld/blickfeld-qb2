@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 228" width="480" height="228" data-i18n="true"
+     role="img" aria-label="Ein Schwarm aus drei Sensoren: Zwei Follower erkennen jeweils den Vordergrund und die Objekte in ihrer eigenen Punktwolke und senden sie an den Leader, der auch in seiner eigenen Punktwolke erkennt, alles zusammenführt, die Objekte verfolgt, die Zonen auswertet und die Ereignisse und Alarme meldet. Der Leader sendet seine Einstellungen an die Follower.">
+  <title>So arbeitet ein Schwarm</title>
+  <desc>
+    Zwei Follower verarbeiten jeweils ihre eigene Punktwolke und senden den Vordergrund und die Objekte an den Leader. Der Leader, der eine eigene Punktwolke hat, führt sie mit dem zusammen, was er selbst erkennt, verfolgt die Objekte über das gemeinsame Sichtfeld, wertet die Zonen aus und meldet die Ereignisse und Alarme. Ein gestrichelter Pfeil zeigt, wie der Leader seine Einstellungen an die Follower sendet.
+  </desc>
+
+  <!-- WebGUI bf colours: yellow #FFDF63, green #64CDBF, red #FF5014, dark #33383A, greys #CDD2D5 and #F4F5F6 -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <!-- followers -->
+  <g data-device="front" data-x="66.22" data-y="40" data-scale="0.36" data-rotate="0">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M51.64 26.5 L88.36 26.5 Q89.98 26.5 89.98 28.12 L89.98 51.88 Q89.98 53.5 88.36 53.5 L51.64 53.5 Q50.02 53.5 50.02 51.88 L50.02 28.12 Q50.02 26.5 51.64 26.5 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M53.48 31 L75.78 31 Q76.3 31 76.67 31.37 L79.53 34.23 Q79.9 34.6 79.9 35.12 L79.9 50.04 Q79.9 50.98 78.96 50.98 L53.48 50.98 Q52.54 50.98 52.54 50.04 L52.54 31.94 Q52.54 31 53.48 31 Z" fill="#CDD2D5"/>
+  </g>
+  <rect x="10" y="64" width="120" height="46" rx="6" fill="#CDD2D5" opacity=".35"/>
+  <rect x="10" y="64" width="120" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="70.0" y="84" text-anchor="middle">Follower</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="70.0" y="101" text-anchor="middle" opacity=".8">eigene Punktwolke</text>
+  <g data-device="front" data-x="66.22" data-y="150" data-scale="0.36" data-rotate="0">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M51.64 136.5 L88.36 136.5 Q89.98 136.5 89.98 138.12 L89.98 161.88 Q89.98 163.5 88.36 163.5 L51.64 163.5 Q50.02 163.5 50.02 161.88 L50.02 138.12 Q50.02 136.5 51.64 136.5 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M53.48 141 L75.78 141 Q76.3 141 76.67 141.37 L79.53 144.23 Q79.9 144.6 79.9 145.12 L79.9 160.04 Q79.9 160.98 78.96 160.98 L53.48 160.98 Q52.54 160.98 52.54 160.04 L52.54 141.94 Q52.54 141 53.48 141 Z" fill="#CDD2D5"/>
+  </g>
+  <rect x="10" y="174" width="120" height="46" rx="6" fill="#CDD2D5" opacity=".35"/>
+  <rect x="10" y="174" width="120" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="70.0" y="194" text-anchor="middle">Follower</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="70.0" y="211" text-anchor="middle" opacity=".8">eigene Punktwolke</text>
+
+  <!-- leader -->
+  <g data-device="front" data-x="236.22" data-y="95" data-scale="0.36" data-rotate="0">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M221.64 81.5 L258.36 81.5 Q259.98 81.5 259.98 83.12 L259.98 106.88 Q259.98 108.5 258.36 108.5 L221.64 108.5 Q220.02 108.5 220.02 106.88 L220.02 83.12 Q220.02 81.5 221.64 81.5 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M223.48 86 L245.78 86 Q246.3 86 246.67 86.37 L249.53 89.23 Q249.9 89.6 249.9 90.12 L249.9 105.04 Q249.9 105.98 248.96 105.98 L223.48 105.98 Q222.54 105.98 222.54 105.04 L222.54 86.94 Q222.54 86 223.48 86 Z" fill="#CDD2D5"/>
+  </g>
+  <rect x="170" y="119" width="140" height="78" rx="6" fill="#FFDF63" opacity=".35"/>
+  <rect x="170" y="119" width="140" height="78" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="240.0" y="139" text-anchor="middle">Leader</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="240.0" y="156" text-anchor="middle" opacity=".8">eigene Punktwolke</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="240.0" y="172" text-anchor="middle" opacity=".8">vereint und verfolgt</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="240" y="188" text-anchor="middle" opacity=".8">wertet die Zonen aus</text>
+
+  <!-- what flows: foreground and objects to the leader, settings to the followers -->
+  <path fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow)" d="M130 87 L170 135"/>
+  <path fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow)" d="M130 197 L170 165"/>
+  <text font-family="system-ui, sans-serif" font-size="11" fill="currentColor" x="164" y="147" text-anchor="end" opacity=".75">Vordergrund</text>
+  <text font-family="system-ui, sans-serif" font-size="11" fill="currentColor" x="164" y="161" text-anchor="end" opacity=".75">und Objekte</text>
+  <path fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow)" d="M200 119 C 180 60, 160 50, 132 62"/>
+  <text font-family="system-ui, sans-serif" font-size="11" fill="currentColor" x="190" y="58" opacity=".75">Einstellungen</text>
+
+  <!-- results -->
+  <path fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow)" d="M310 150 L360 150"/>
+  <rect x="362" y="126" width="108" height="48" rx="6" fill="#64CDBF" opacity=".35"/>
+  <rect x="362" y="126" width="108" height="48" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="416" y="146" text-anchor="middle">Ereignisse</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="416" y="163" text-anchor="middle">und Alarme</text>
+</svg>

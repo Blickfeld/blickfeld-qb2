@@ -1,0 +1,147 @@
+= Planifier une installation de mesure de volume
+:page-lang: fr
+:page-translation: ai
+
+QbVolume mesure le volume de matériaux en vrac en tas, en trémies et en silos, comme le sable, le gravier, les aliments pour animaux ou les déchets, à partir de la surface qu'il voit en 3D.
+
+[IMPORTANT]
+====
+Les capteurs ne mesurent que la surface qu'ils voient.
+Un côté d'un tas qu'aucun capteur ne voit est estimé à partir de l'angle de talus naturel du matériau, et non mesuré.
+La simulation du site place les capteurs de sorte que la surface de chaque tas soit vue aussi complètement que possible.
+====
+
+[[_step_1_specify_what_you_need]]
+== Étape 1 : Définir vos besoins
+
+Ces points déterminent le nombre de zones, l'intervalle de mesure et l'intégration.
+
+[cols="2,5",options="header"]
+|===
+| Besoin | Ce qu'il détermine
+
+| Espaces à mesurer
+| *Ensemble du stock* : une zone de volume qui le couvre entièrement. +
+*Trémies ou tas individuels* : une zone de volume par trémie ou par tas. +
+*Livraisons* : une zone de volume sur l'aire de livraison.
+
+| Fréquence à laquelle une valeur est nécessaire
+| *À intervalles courts* : une mesure pouvant aller jusqu'à toutes les 10 secondes. +
+*Toutes les heures ou tous les jours* : un intervalle plus long, jusqu'à une mesure tous les quelques jours. Pour un rapport de stock quotidien, une mesure par heure ou par jour suffit. +
+*Sur demande* : la valeur est lue lorsque votre système la demande.
+
+| Destination des valeurs
+| *Blickfeld Dashboard* : l'option standard, utilisée par la plupart des clients volume. Il fonctionne sur ThingsBoard. Demandez la mise en place à votre interlocuteur Blickfeld. +
+*Un système de gestion des matériaux ou un ERP* : une intégration par MQTT ou par l'API, et un chemin réseau entre les capteurs et ce système.
+
+| Indicateurs clés
+| *Un message lorsque le stock minimal est atteint*, ou un seuil similaire : la logique dans le système récepteur, ou un flow sur le capteur qui compare le volume au seuil.
+|===
+
+[[_step_2_simulate_the_site_and_plan_the_setup]]
+== Étape 2 : Simuler le site et planifier la configuration
+
+Recueillez les conditions sur site :
+
+* Les dimensions de l'entrepôt ou de l'espace extérieur.
+* Les structures existantes pouvant porter des capteurs : plafonds, poutres, murs, mâts.
+* Les formes que prennent les tas, et la hauteur maximale du matériau.
+* L'endroit où le matériau est déversé et celui où il est prélevé.
+
+À partir de ces éléments, Blickfeld simule le site en 3D avant tout montage. Adressez-vous à votre interlocuteur Blickfeld.
+La simulation détermine le nombre de capteurs nécessaires au site, quel type de capteur est installé à quel endroit, ainsi que la position, la hauteur et l'orientation de chacun, de sorte que les capteurs se chevauchent et qu'il reste aussi peu d'ombres que possible.
+
+Déterminez ensuite comment réaliser les supports aux positions de la simulation :
+
+[cols="1,1,3",options="header"]
+|===
+| Montage | Où | Ce qu'il faut prévoir
+
+| Plafond ou mur
+| En intérieur
+| Le plafond ou une poutre atteint généralement la position prévue sans structures supplémentaires.
+
+| Mât ou poteau
+| En extérieur
+| Il n'y a souvent rien d'assez haut. Prévoyez des mâts ou des poteaux qui amènent les capteurs à la hauteur prévue.
+|===
+
+[IMPORTANT]
+====
+Montez chaque capteur à la position, à la hauteur et avec l'orientation de la simulation.
+Ce n'est qu'à cette condition que les tas sont couverts comme prévu.
+====
+
+[[_why_one_sensor_or_several]]
+=== Un capteur ou plusieurs
+
+Un seul capteur suffit lorsque l'espace tient dans son champ de vision et que rien à l'intérieur de l'espace n'en masque une partie.
+La simulation place plusieurs capteurs dans l'un des cas suivants :
+
+* L'espace est trop grand ou comporte des recoins qu'un seul capteur ne peut pas voir.
+* L'espace est éloigné du capteur. La portée du capteur est limitée, et plus courte sur un matériau sombre qui réfléchit peu la lumière. Dans cette portée, l'espacement des points augmente avec la distance : un capteur plus proche du matériau le mesure donc de manière plus dense.
+* Des murs, des piliers ou les tas eux-mêmes projettent des ombres. Un capteur placé sous un autre angle voit à l'intérieur de celles-ci.
+
+.Deux capteurs face à face couvrent leurs ombres
+image::operation:multi-sensor-shadows.svg["Vue en plan de deux capteurs sur des murs opposés avec un pilier entre eux : l'ombre de chaque capteur derrière le pilier se trouve dans le champ de vision de l'autre",480]
+
+[[_cover_piles_from_two_sides]]
+Un seul capteur voit le côté d'un tas qui lui fait face ; la carte de volume complète le côté opposé à l'aide de l'angle de talus naturel.
+Cette estimation est bonne pour un cône régulier fraîchement déversé, et médiocre pour un tas qui a été entamé du côté éloigné.
+Les grands tas, et les tas dont le matériau est prélevé du côté opposé au capteur, sont donc couverts par un second capteur placé du côté opposé.
+
+Avec plusieurs capteurs, le capteur dont la WebGUI contient la configuration récupère les nuages de points des autres capteurs et mesure sur l'ensemble de ceux-ci.
+Par défaut, la configuration échoue lorsque l'un de ses capteurs n'est pas disponible ; *Tolérer les défaillances* dans la xref:setup:sensor-setup.adoc#_add_another_sensor[Configuration du capteur] la maintient en fonctionnement avec les capteurs restants.
+Une fois la configuration opérationnelle, exportez la configuration de chaque capteur, afin qu'un capteur remplacé puisse être reconfiguré, voir xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Exporter et importer la configuration].
+
+[[_overlap_for_registration]]
+=== Chevauchement pour le recalage
+
+Avec plusieurs capteurs, les nuages de points sont combinés en une seule scène avant le calcul du volume.
+Des capteurs voisins doivent voir une partie commune de la scène, par exemple le sol, un mur ou le bord d'une trémie, pour être recalés les uns sur les autres.
+Des capteurs dont les nuages de points ne se chevauchent pas ne peuvent pas être recalés ; leurs nuages de points restent là où vous les placez manuellement : mesurez donc précisément leurs positions sur site.
+Si la partie commune comporte peu de structures distinctes, placez-y un objet pour le recalage, par exemple une boîte rectangulaire, à un moment où la scène est vide.
+
+[[_qbvolume_hemispherical]]
+=== QbVolume Hemispherical
+
+Le QbVolume Hemispherical est la variante de QbVolume destinée à la gestion des stocks en tas depuis une platine rotative.
+Sa licence inclut toutes les fonctions de QbVolume.
+Demandez à votre interlocuteur Blickfeld si cette variante convient à votre site.
+
+La platine fait passer le capteur par ses positions et combine leurs images en un seul nuage de points de l'hémisphère supérieur, une capture. Le volume est mesuré sur chaque capture.
+Avec un intervalle de mesure de 2 minutes ou moins, la platine capture en continu. Avec un intervalle plus long, elle prend une capture par intervalle et reste au repos entre deux, voir xref:setup:sensor-setup.adoc#_process_at_an_interval[Traiter à intervalles réguliers].
+
+Tant que la première capture n'est pas terminée, l'état de santé du traitement affiche sa progression, par exemple *Capturing hemispherical point cloud: position 3/35*.
+
+IMPORTANT: Le QbVolume Hemispherical n'est actuellement vendu qu'en Allemagne, sous forme de prototype. Il n'est pas certifié CE.
+
+[[_protection_against_dust_and_water]]
+=== Protection contre la poussière et l'eau
+
+* Le capteur est classé IP67 lorsque le câble Ethernet ou le capuchon de protection est entièrement vissé.
+* En extérieur, un toit de protection contre les intempéries protège le capteur de la pluie, de la neige, de la saleté et de la poussière.
+* La poussière qui se dépose sur la fenêtre dégrade la mesure. Prévoyez un accès aux capteurs pour le xref:service_and_maintenance:cleaning.adoc[nettoyage].
+* Faites d'abord descendre les câbles à partir du capteur, afin que l'eau ne ruisselle pas jusqu'au connecteur. Voir xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Bonnes pratiques de câblage].
+
+[[_network_and_it]]
+=== Réseau et informatique
+
+Planifiez le câblage vers chaque point de montage. Chaque capteur est alimenté par Ethernet (IEEE 802.3af ou 802.3at) et nécessite un câble vers un switch ou un injecteur PoE.
+Vérifiez les conditions réseau sur site et planifiez la manière dont les valeurs parviennent au système cible : xref:operation:push.adoc[push par MQTT], l'xref:guides:read_volumes.adoc[API], ou un xref:operation:blickfeld_flow.adoc[Blickfeld Flow] sur le capteur.
+
+[[_step_3_install_and_configure]]
+== Étape 3 : Installer et configurer
+
+. xref:installation_and_integration:mounting.adoc[Montez] les capteurs aux positions de la simulation et xref:installation_and_integration:power_and_network_ethernet_interface.adoc[raccordez-les].
+. Orientez les capteurs et, s'il y en a plusieurs, recalez-les en un seul nuage de points dans la xref:setup:sensor-setup.adoc[Configuration du capteur].
+. Définissez l'intervalle de mesure avec xref:setup:sensor-setup.adoc#_process_at_an_interval[*Déclenchement*].
+. xref:setup:zones.adoc#_set_a_volume_zone[Créez une zone de volume] par espace mesuré. Laissez les murs, les piliers et les autres structures en dehors des zones ; seul le matériau doit être mesuré.
+
+[[_step_4_keep_the_system_healthy]]
+== Étape 4 : Maintenir le système en bon état
+
+* Vérifiez régulièrement l'xref:maintenance:diagnostics.adoc[état de santé des capteurs].
+* Installez les xref:maintenance:firmware.adoc[mises à jour du micrologiciel].
+* Nettoyez les fenêtres lorsque de la poussière s'y est déposée.
+* Surveillez la couverture de chaque zone. Une couverture qui diminue avec le temps indique un capteur obstrué ou sale, ou un capteur qui a bougé.

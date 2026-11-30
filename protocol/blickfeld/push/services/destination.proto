@@ -23,7 +23,7 @@ service Destination {
     level: LEVEL_AUTHORIZED
   };
   option (.blickfeld.base.protocol_maturity_service) = {
-    level: LEVEL_EXPERIMENTAL
+    level: LEVEL_MAINTAINED
   };
   // Setting validation
   rpc Validate(.blickfeld.push.services.DestinationValidateRequest) returns (.google.protobuf.Empty) {

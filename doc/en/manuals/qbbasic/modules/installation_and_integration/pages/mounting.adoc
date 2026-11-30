@@ -1,0 +1,164 @@
+= Mount the sensor
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+[.only-volume]
+The positions of the sensors come from the simulation of the site in xref:manual-qbvolume:volume:plan-site.adoc[Plan a volume installation].
+Mount every sensor at the position, height and orientation of the simulation; only then are the piles covered as intended.
+
+[.not-basic.not-volume]
+Plan the positions and the number of sensors first in [.only-security]##xref:manual-qbprotect:security:plan-site.adoc[Plan a security installation]##[.only-traffic]##xref:manual-qb2:traffic:plan-site.adoc[Plan a traffic installation]##[.only-qb2]## and, for people counting, xref:manual-qb2:people:plan-site.adoc[Plan people counting]##.
+
+[IMPORTANT]
+====
+Operate the Qb device only after it has been installed on a stable mounting base.
+Read the safety information in the xref:ROOT:attachment$qb2_quick_start_manual_and_safety_information.pdf[Quick Start Manual] before you start.
+====
+
+[TIP]
+====
+CAD data of the sensor can be downloaded from https://www.blickfeld.com/resources[www.blickfeld.com].
+====
+
+[[_choose_the_position]]
+== Check the mounting position
+
+Check every mounting position:
+
+* The field of view of the sensor is not obstructed.
+* The structure does not shake or vibrate.
+* Sufficient space to surrounding structures in all directions, 20 cm recommended.
+* No sources of magnetic fields in the immediate vicinity. They can degrade the measurement and, in extreme cases, lead to a temporary malfunction.
+* No other radio transmitters or antennas next to the sensor.
+* Only trained and authorized personnel can reach the sensor.
+* The environment is within the limits below. The sensor is not permitted in potentially explosive or corrosive environments.
+* There is a way to reach the sensor later, for cleaning the window and for service.
+* If possible, the window does not face the sun or its reflections directly.
+
+[.only-volume]
+If a planned position does not meet one of these points, ask your Blickfeld contact before you mount the sensor elsewhere: another position changes the coverage of the simulation.
+
+The sensor is not a handheld or body-worn device. As the safety information in the Quick Start Manual states, keep a distance of at least 5 cm from it to avoid harmful long-term exposure to its electromagnetic fields.
+
+== Environmental limits
+
+[.not-volume.not-qb2]
+The sensor comes in the ETR housing, model number QB2-AWP-ETRxxx on the label.
+
+.Environmental limits, from the technical data in the Quick Start Manual
+[cols="2,2,2",options="header"]
+|===
+| Condition | QB2-AWP-ST1xxx | QB2-AWP-ETRxxx
+
+| Operating ambient temperature
+| -30 °C to +40 °C
+| -30 °C to +60 °C
+
+| Humidity
+2+| At most 90 % at 30 °C, non-condensing
+
+| Maximum altitude
+2+| 2000 m above sea level
+
+| Ingress protection
+2+| IP67 (IEC 60529), while an IP67-rated cable or the protective cap is screwed onto the Ethernet port
+|===
+
+== Mounting interfaces
+
+Fasten the sensor only at its mounting interfaces: the M4 tapped holes on the back and, on the ETR variant only, the 1/4" tapped holes on the top and the bottom.
+
+.Mounting interfaces of the standard variant (left), the ETR variant (right) and the top of the ETR variant (below)
+image::installation_and_integration:mounting-interfaces.svg["Rear views of the standard and the ETR variant with the positions of the four M4 mounting holes, and a top view of the ETR variant with the position of the 1/4-20 UNC thread"]
+
+[cols="2,2,2",options="header"]
+|===
+| Property | QB2-AWP-ST1xxx | QB2-AWP-ETRxxx
+
+| Dimensions (H × W × D)
+| about 75 mm × 111 mm × 53 mm
+| about 75 mm × 111 mm × 83 mm
+
+| Weight
+| about 400 g
+| about 535 g
+|===
+
+Blickfeld offers a pan-tilt mounting bracket for walls and poles and a weather protection roof as xref:scope_of_delivery.adoc#_what_you_order_separately[accessories].
+The angle scale of the bracket lets you note an orientation and set it again, for example on a replaced sensor.
+Fasteners for the wall or the pole are not included.
+[.only-security]#For two sensors on one pole, there is also a <<_dual_sensor_mount,dual sensor mount>>.#
+For other mounting solutions, contact sales@blickfeld.com.
+
+== Mount and align
+
+. Keep the protective caps on the ports until you connect the cable.
+. Assemble the pan-tilt mounting bracket, with the weather protection roof if you use one, and fasten the sensor to it.
+. Attach the assembly to the pole or the wall.
+. Turn and tilt the sensor roughly towards the area it has to cover.
++
+For a horizontal mounting, the 90° side of the field of view is horizontal. For a vertical mounting, the sensor is turned by 90° around its viewing direction.
+[.only-security]#For a fence, mounted vertically, the best alignment is about 45° to the ground.#
+. Connect the cable, see xref:power_and_network_ethernet_interface.adoc[].
+. Open the *Viewer* in the WebGUI and adjust the orientation until the sensor sees the whole area. Check that nothing close to the sensor hides part of the area.
+. Tighten all screws and levers of the bracket.
+
+[.not-basic]
+Then level the point cloud to the ground in xref:setup:sensor-setup.adoc[Sensor Setup].
+
+[.only-basic]
+The sensor delivers the point cloud in the xref:working_principles:coordinate_system.adoc[sensor coordinate system]. Check the orientation in the xref:introduction:viewer.adoc[Viewer].
+
+[CAUTION]
+====
+Hot surface.
+After more than 5 minutes of operation, the housing and the mounting surface of the sensor can become hot enough to burn the skin.
+Avoid touching it during operation, and let the sensor cool down before you work on it.
+====
+
+[.only-security]
+=== Dual sensor mount
+
+The dual sensor mount holds two sensors on one pole, see the fence layouts in xref:manual-qbprotect:security:plan-site.adoc#_shadows_and_more_sensors[Plan a security installation].
+
+[.only-security]
+.The dual sensor mount: two pan-tilt mounting brackets under the weather protection cover, on the arm of the pole mount
+image::dual-sensor-mount.png["Drawing of the dual sensor mount on a pole: a pole clamp with an arm that carries the weather protection cover, with two sensors on pan-tilt mounting brackets below it",400]
+
+[.only-security]
+It consists of:
+
+[.only-security]
+* A pole mount for poles of 80 mm to 100 mm diameter.
+* A top weather protection cover and a bottom cover.
+* Two adjustable pan-tilt mounting brackets, one for each sensor.
+
+[.only-security]
+To mount it:
+
+[.only-security]
+. Assemble the two pan-tilt mounting brackets onto the arm of the pole mount.
+. Assemble the weather protection cover onto the arm.
+. Fasten the sensors to the pan-tilt mounting brackets.
+. Mount the prepared unit on the pole.
+. Align each sensor along its section of the fence, and check both in the Viewer before you tighten the brackets.
+
+[.only-traffic]
+=== Align for traffic
+
+[.only-traffic]
+Align the sensor as described in xref:manual-qb2:traffic:plan-site.adoc#_choose_the_mounting[Choose the mounting], which shows the three ways to mount it for traffic.
+
+[.only-qb2]
+=== Align for people counting
+
+Mount the sensor high above the passage and tilt it down until it looks onto the passage.
+Keep the heads of the tallest persons at least 1 m away from the sensor.
+In the Viewer, check that the floor in front of and behind the counting line is in view and that every person is tracked as one object.
+
+[.only-volume]
+=== Align for volume
+
+Turn and tilt the sensor to the orientation of the simulation.
+In the Viewer, check that the sensor sees the part of the piles and bunkers the simulation gives it, including the top of the highest pile.

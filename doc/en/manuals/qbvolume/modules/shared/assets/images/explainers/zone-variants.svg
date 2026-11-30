@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" data-i18n="true"
+     role="img" aria-label="Three security zones in plan view, each first passed by something that raises no alarm and then entered by something that does: an Object zone ignores a fox and raises an alarm for a person; a Direction zone ignores a person crossing against its arrow and raises an alarm for a person crossing with it; a Points zone ignores a few foreground points and raises an alarm for a dense cluster of them.">
+  <title>Object, Direction and Points zones</title>
+  <desc>
+    Three panels in plan view. Object: a fox, tracked with the class Small, crosses the zone and the zone reports no alarm; then a person, tracked with the class Medium, walks in and the zone turns red and reports an alarm. Direction: the zone carries an arrow pointing up. A tracked person crosses it downwards, against the arrow, and the zone reports no alarm; then a person crosses it upwards and the zone reports an alarm as the person passes its middle. Points: a few scattered foreground points drift through the zone and it reports no alarm; then a dense cluster of foreground points, without box or class, moves in and the zone reports an alarm.
+  </desc>
+
+  <!-- WebGUI bf colours: yellow #FFDF63, green #64CDBF, red #FF5014, orange #FC8843, dark #33383A, greys #CDD2D5 and #F4F5F6 -->
+
+
+  <!-- Object: panel 1 -->
+  <g>
+    <rect x="45" y="80" width="150" height="90" rx="8" fill="#FF5014" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.24;0.24;0;0" keyTimes="0;0.6288;0.658;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+    <rect x="45" y="80" width="150" height="90" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" opacity=".8"/>
+    <rect x="45" y="80" width="150" height="90" rx="8" fill="none" stroke="#FF5014" stroke-width="2" stroke-dasharray="6 4" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6288;0.658;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.025;0.0458;0.3583;0.3917;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="44 150;44 150;196 150;196 150" keyTimes="0;0.0417;0.3833;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/>
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0667;0.0875;0.3583;0.3917;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+        <rect x="-40" y="-35" width="75" height="40" rx="1" fill="#FFDF63" fill-opacity=".14" stroke="#FFDF63" stroke-width="1.4"/>
+        <rect x="-40.7" y="-51" width="46" height="16" rx="3" fill="#FFDF63"/>
+        <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="-17.7" y="-38.8" text-anchor="middle">Small</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="scale(1.35)">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 0" keyTimes="0;0.5;1" dur=".3s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+          <path d="M-12 -13 C-5 -16.5 5 -16.5 10 -13.5 C12.5 -11 11 -8 7 -8 L-9 -8 C-13 -8 -14.5 -11 -12 -13 Z"/>
+          <path d="M8.5 -14 L12 -17 L13 -22.5 L15.5 -18 L17.5 -20.5 L17.8 -16.5 L24.5 -13.2 L16.5 -10.8 L10 -9"/>
+          <path d="M-11.5 -12.5 C-18 -16.5 -25 -14.5 -28.5 -8.5 C-26 -5.5 -19 -5.5 -11.5 -9.5"/>
+          <path d="M-25 -13 C-23.8 -10.5 -24.2 -8 -26.2 -6.3"/>
+          <circle cx="16.6" cy="-14.6" r=".7" fill="currentColor"/>
+        </g>
+        <g transform="translate(8 -8)"><path d="M0 0 L0 8"><animateTransform attributeName="transform" type="rotate" values="-24 0 0;24 0 0;-24 0 0" keyTimes="0;0.5;1" dur=".6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></g>
+        <g transform="translate(5 -8)"><path d="M0 0 L0 8"><animateTransform attributeName="transform" type="rotate" values="24 0 0;-24 0 0;24 0 0" keyTimes="0;0.5;1" dur=".6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></g>
+        <g transform="translate(-6 -8)"><path d="M0 0 L0 8"><animateTransform attributeName="transform" type="rotate" values="24 0 0;-24 0 0;24 0 0" keyTimes="0;0.5;1" dur=".6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></g>
+        <g transform="translate(-9 -8)"><path d="M0 0 L0 8"><animateTransform attributeName="transform" type="rotate" values="-24 0 0;24 0 0;-24 0 0" keyTimes="0;0.5;1" dur=".6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></g>
+      </g>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.425;0.4458;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="62 232;62 232;125 128;125 128" keyTimes="0;0.45;0.75;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/>
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.475;0.4958;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+        <rect x="-15" y="-31" width="30" height="50" rx="1" fill="#FFDF63" fill-opacity=".14" stroke="#FFDF63" stroke-width="1.4"/>
+        <rect x="-17.7" y="-47" width="60" height="16" rx="3" fill="#FFDF63"/>
+        <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="12.3" y="-34.8" text-anchor="middle">Medium</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="-20" r="6.5"/>
+        <path d="M0 -13 L0 2"/>
+        <path d="M-8 -6 L8 -6"/>
+        <path d="M0 2 L-7 14 M0 2 L7 14"><animate attributeName="d" values="M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14" keyTimes="0;0.45;0.475;0.5;0.525;0.55;0.575;0.6;0.625;0.65;0.675;0.7;0.725;0.75;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/></path>
+      </g>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0664;0.0872;0.3811;0.4144;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <circle cx="80" cy="36" r="11" fill="#64CDBF"/>
+    <path fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M75 36 L78.5 40 L85 32"/>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0664;0.0872;0.3811;0.4144;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <rect x="95" y="26" width="84" height="20" rx="10" fill="#64CDBF"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="137" y="40.32" text-anchor="middle">No alarm</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6288;0.6497;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <circle cx="80" cy="36" r="11" fill="#FF5014"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 80 30;0 80 30;16 80 30;-14 80 30;10 80 30;-6 80 30;0 80 30;0 80 30" keyTimes="0;0.6455;0.6605;0.6755;0.6905;0.7055;0.7205;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/>
+      <path fill="#FFFFFF" d="M74.5 39 L85.5 39 C83.5 37 83.5 35 83.5 33.5 C83.5 30.5 82 29 80 29 C78 29 76.5 30.5 76.5 33.5 C76.5 35 76.5 37 74.5 39 Z"/>
+      <circle cx="80" cy="41" r="1.6" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6288;0.6497;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <rect x="95" y="26" width="84" height="20" rx="10" fill="#FF5014"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" x="137" y="40.32" text-anchor="middle">Alarm</text>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="120" y="258" text-anchor="middle">Object</text>
+
+  <!-- Direction: panel 2 -->
+  <path stroke="currentColor" stroke-width="1" opacity=".2" d="M240 10 L240 250"/>
+  <g>
+    <rect x="285" y="80" width="150" height="90" rx="8" fill="#FF5014" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.24;0.24;0;0" keyTimes="0;0.7316;0.7608;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+    <rect x="285" y="80" width="150" height="90" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" opacity=".8"/>
+    <rect x="285" y="80" width="150" height="90" rx="8" fill="none" stroke="#FF5014" stroke-width="2" stroke-dasharray="6 4" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7316;0.7608;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+  </g>
+  <path stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 4" opacity=".5" d="M291 125.0 L429 125.0"/>
+  <path fill="currentColor" opacity=".18" d="M360.0 91.0 L382.0 115.0 L369.0 115.0 L369.0 159.0 L351.0 159.0 L351.0 115.0 L338.0 115.0 Z"/>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0167;0.0375;0.3833;0.425;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="312 66;312 66;312 228;312 228" keyTimes="0;0.0417;0.3833;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/>
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0667;0.0875;0.3833;0.4167;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+        <rect x="-15" y="-31" width="30" height="50" rx="1" fill="#FFDF63" fill-opacity=".14" stroke="#FFDF63" stroke-width="1.4"/>
+        <rect x="-17.7" y="-47" width="60" height="16" rx="3" fill="#FFDF63"/>
+        <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="12.3" y="-34.8" text-anchor="middle">Medium</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="-20" r="6.5"/>
+        <path d="M0 -13 L0 2"/>
+        <path d="M-8 -6 L8 -6"/>
+        <path d="M0 2 L-7 14 M0 2 L7 14"><animate attributeName="d" values="M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14" keyTimes="0;0.0417;0.0667;0.0917;0.1167;0.1417;0.1667;0.1917;0.2167;0.2417;0.2667;0.2917;0.3167;0.3417;0.3667;0.3833;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/></path>
+      </g>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.425;0.4458;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="408 228;408 228;408 100;408 100" keyTimes="0;0.45;0.8;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/>
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.475;0.4958;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+        <rect x="-15" y="-31" width="30" height="50" rx="1" fill="#FFDF63" fill-opacity=".14" stroke="#FFDF63" stroke-width="1.4"/>
+        <rect x="-17.7" y="-47" width="60" height="16" rx="3" fill="#FFDF63"/>
+        <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="12.3" y="-34.8" text-anchor="middle">Medium</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="-20" r="6.5"/>
+        <path d="M0 -13 L0 2"/>
+        <path d="M-8 -6 L8 -6"/>
+        <path d="M0 2 L-7 14 M0 2 L7 14"><animate attributeName="d" values="M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14" keyTimes="0;0.45;0.475;0.5;0.525;0.55;0.575;0.6;0.625;0.65;0.675;0.7;0.725;0.75;0.775;0.8;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/></path>
+      </g>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1661;0.1869;0.3833;0.4167;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <circle cx="320" cy="36" r="11" fill="#64CDBF"/>
+    <path fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M315 36 L318.5 40 L325 32"/>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1661;0.1869;0.3833;0.4167;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <rect x="335" y="26" width="84" height="20" rx="10" fill="#64CDBF"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="377" y="40.32" text-anchor="middle">No alarm</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7316;0.7525;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <circle cx="320" cy="36" r="11" fill="#FF5014"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 320 30;0 320 30;16 320 30;-14 320 30;10 320 30;-6 320 30;0 320 30;0 320 30" keyTimes="0;0.7483;0.7633;0.7783;0.7933;0.8083;0.8233;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/>
+      <path fill="#FFFFFF" d="M314.5 39 L325.5 39 C323.5 37 323.5 35 323.5 33.5 C323.5 30.5 322 29 320 29 C318 29 316.5 30.5 316.5 33.5 C316.5 35 316.5 37 314.5 39 Z"/>
+      <circle cx="320" cy="41" r="1.6" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7316;0.7525;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <rect x="335" y="26" width="84" height="20" rx="10" fill="#FF5014"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" x="377" y="40.32" text-anchor="middle">Alarm</text>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="360" y="258" text-anchor="middle">Direction</text>
+
+  <!-- Points: panel 3 -->
+  <path stroke="currentColor" stroke-width="1" opacity=".2" d="M480 10 L480 250"/>
+  <g>
+    <rect x="525" y="80" width="150" height="90" rx="8" fill="#FF5014" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.24;0.24;0;0" keyTimes="0;0.607;0.6362;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+    <rect x="525" y="80" width="150" height="90" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" opacity=".8"/>
+    <rect x="525" y="80" width="150" height="90" rx="8" fill="none" stroke="#FF5014" stroke-width="2" stroke-dasharray="6 4" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.607;0.6362;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.025;0.0458;0.3583;0.3917;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="520 125;520 125;680 125;680 125" keyTimes="0;0.0417;0.3833;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/>
+      <g fill="#64CDBF" stroke="#33383A" stroke-width=".6"><circle cx="-30" cy="-14" r="2.1"/><circle cx="4" cy="10" r="2.1"/><circle cx="28" cy="-6" r="2.1"/><circle cx="-12" cy="22" r="2.1"/><circle cx="16" cy="-24" r="2.1"/></g>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.425;0.4458;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="542 232;542 232;600 125;600 125" keyTimes="0;0.45;0.75;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/>
+      <g fill="#64CDBF" stroke="#33383A" stroke-width=".6"><circle cx="-6.81" cy="1.15" r="2.1"/><circle cx="-3.38" cy="2.7" r="2.1"/><circle cx="3.27" cy="-11.3" r="2.1"/><circle cx="-6.26" cy="-6.91" r="2.1"/><circle cx="12.89" cy="-0.77" r="2.1"/><circle cx="8.75" cy="-0.61" r="2.1"/><circle cx="3.62" cy="-9.08" r="2.1"/><circle cx="3.51" cy="9.57" r="2.1"/><circle cx="0.6" cy="6.27" r="2.1"/><circle cx="4.46" cy="-11.34" r="2.1"/><circle cx="6.71" cy="2.37" r="2.1"/><circle cx="9.5" cy="-0.71" r="2.1"/><circle cx="5.69" cy="9.85" r="2.1"/><circle cx="5.57" cy="10.95" r="2.1"/><circle cx="-2.73" cy="7.82" r="2.1"/><circle cx="-1.44" cy="11.33" r="2.1"/><circle cx="-9.46" cy="-7.36" r="2.1"/><circle cx="12.1" cy="-1.66" r="2.1"/></g>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0951;0.1159;0.3299;0.3633;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <circle cx="560" cy="36" r="11" fill="#64CDBF"/>
+    <path fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M555 36 L558.5 40 L565 32"/>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0951;0.1159;0.3299;0.3633;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <rect x="575" y="26" width="84" height="20" rx="10" fill="#64CDBF"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="617" y="40.32" text-anchor="middle">No alarm</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.607;0.6278;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <circle cx="560" cy="36" r="11" fill="#FF5014"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 560 30;0 560 30;16 560 30;-14 560 30;10 560 30;-6 560 30;0 560 30;0 560 30" keyTimes="0;0.6237;0.6387;0.6537;0.6687;0.6837;0.6987;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/>
+      <path fill="#FFFFFF" d="M554.5 39 L565.5 39 C563.5 37 563.5 35 563.5 33.5 C563.5 30.5 562 29 560 29 C558 29 556.5 30.5 556.5 33.5 C556.5 35 556.5 37 554.5 39 Z"/>
+      <circle cx="560" cy="41" r="1.6" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.607;0.6278;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <rect x="575" y="26" width="84" height="20" rx="10" fill="#FF5014"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" x="617" y="40.32" text-anchor="middle">Alarm</text>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="600" y="258" text-anchor="middle">Points</text>
+</svg>

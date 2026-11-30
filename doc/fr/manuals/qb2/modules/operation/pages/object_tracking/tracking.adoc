@@ -1,0 +1,61 @@
+= Suivi
+:page-lang: fr
+:page-translation: ai
+
+Le suivi est la deuxième étape du xref:object_tracking/index.adoc[suivi d'objets]. Il suit les objets détectés dans le temps, de sorte que chaque objet conserve une même identité aussi longtemps qu'il se trouve dans la scène.
+Le suivi n'a pas de paramètres dans la WebGUI.
+
+Grâce au suivi, chaque objet reçoit :
+
+* Un ID unique qu'il conserve d'une image à l'autre.
+* Sa durée de vie, sa vitesse et son orientation.
+* La distance qu'il a parcourue, et sa trajectoire.
+
+[.only-security]
+Les zones de sécurité basées sur les objets et directionnelles utilisent ces attributs, par exemple une xref:setup:zones.adoc#_object[durée de vie minimale ou une longueur minimale de piste] avant une alarme.
+
+[.only-qb2]
+Les zones de sécurité qui comptent les personnes utilisent ce suivi : l'ID distingue les personnes, et la trajectoire indique si une personne a franchi la ligne de comptage.
+
+[NOTE.only-traffic]
+====
+Les voies de circulation n'utilisent pas ce suivi. Chaque voie suit ses véhicules avec son propre algorithme de suivi, voir le xref:manual-qb2:traffic:how-it-works.adoc#_tracking[suivi de la voie de circulation].
+====
+
+[[_parameters]]
+== Paramètres
+
+Tous les paramètres et leurs valeurs par défaut sont listés dans la xref:protocol:blickfeld/percept_pipeline/config/tracking.adoc[définition de l'API].
+
+[[_limitations]]
+== Limites
+
+Paramétrage difficile:: Le suivi comporte de nombreux paramètres, qui s'influencent mutuellement. Des valeurs modifiées peuvent amplifier des comportements indésirables. Conservez les valeurs par défaut, sauf avis contraire du Support Blickfeld.
+
+[[_algorithm]]
+== Algorithme
+
+Le suivi identifie chaque objet de manière cohérente pendant toute sa durée de vie, avec un modèle de mouvement qui suppose une vitesse constante. Il fonctionne en trois étapes par image.
+
+[[_predict_tracks]]
+=== Prédire les pistes
+
+La position de chaque objet suivi dans l'image suivante est prédite à partir de sa position, de son orientation et de sa vitesse.
+Le modèle à vitesse constante, associé au bruit d'accélération configuré, fournit des prédictions dispersées le long de la trajectoire de l'objet.
+
+Lors de la prédiction, la probabilité d'existence de chaque piste est multipliée par la probabilité de survie configurée.
+
+[[_update_tracks]]
+=== Mettre à jour les pistes
+
+Les objets détectés sont mis en correspondance avec les états prédits de toutes les pistes.
+Lorsqu'une détection correspond à une prédiction et au modèle de mouvement, la piste est mise à jour : elle reprend la position mesurée, une vitesse nouvellement estimée et une orientation dérivée de la différence entre ses dernières positions.
+
+Chaque piste mise à jour avec une nouvelle détection gagne en probabilité d'existence.
+
+[[_create_and_delete_tracks]]
+=== Créer et supprimer des pistes
+
+Chaque objet détecté qui ne correspond à aucune piste démarre une nouvelle piste avec un ID unique. La nouvelle piste commence à la position de la détection avec une probabilité d'existence par défaut.
+
+Une piste qui ne correspond à aucun objet détecté perd de la probabilité d'existence à chaque image. La piste est supprimée lorsque sa probabilité d'existence passe sous la probabilité d'existence minimale.

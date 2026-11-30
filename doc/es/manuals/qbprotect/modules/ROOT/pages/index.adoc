@@ -1,0 +1,41 @@
+= QbProtect
+:page-lang: es
+:page-translation: ai
+:page-pagination: next
+
+image::qbprotect.png[QbProtect,210,float=right]
+
+QbProtect protege perímetros, fachadas, puertas, objetos y salas. Procesa su nube de puntos 3D en el propio dispositivo para generar alarmas: detecta cada objeto en movimiento, mide su tamaño y su trayectoria, y activa una alarma cuando una persona entra en una zona de seguridad. Las alarmas se envían al sistema de gestión de vídeo (VMS) a través de ONVIF, junto con un flujo de vídeo RTSP de la nube de puntos. Este manual también se aplica a QbProtect S y a un Qb2 que se utiliza para seguridad.
+
+Este manual acompaña a un QbProtect desde la caja hasta la primera alarma y, después, a lo largo de su funcionamiento diario.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:security:plan-site.adoc[Instalarlo]*
+
+Planifique la instalación, elija el montaje y el patrón de escaneo, y monte y conecte los sensores.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Configurarlo]*
+
+Elija el patrón de escaneo, alinee los sensores, compruebe la nube de puntos en el Visor, aprenda el fondo y dibuje las zonas de seguridad.
+
+a|
+*xref:operation:onvif/index.adoc[Conectarlo]*
+
+Envíe las alarmas y el vídeo a su VMS a través de ONVIF, o a otros sistemas con MQTT, Blickfeld Flow o la API.
+
+a|
+*xref:security:event-history.adoc[Operarlo]*
+
+Revise los eventos, comprenda una alarma y distinga una intrusión real de una falsa alarma.
+|===
+
+¿Es la primera vez que usa el sensor? xref:security:how-it-works.adoc[] explica el procesamiento que hay detrás de cada alarma, y xref:operation:motion_detection/index.adoc[] y xref:operation:object_tracking/index.adoc[] entran en los detalles. Léalos antes de configurar la escena.
+Los cambios recientes se encuentran en xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+Estas páginas complementan el xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Manual de inicio rápido] que se suministra con cada unidad. Su información de seguridad se aplica en todo momento y prevalece sobre esta documentación.
+====

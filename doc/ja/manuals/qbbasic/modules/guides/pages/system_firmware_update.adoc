@@ -1,0 +1,51 @@
+= ファームウェアの更新
+:page-lang: ja
+:page-translation: ai
+
+APIを介してファームウェアステータスを読み出し、ファームウェアを更新します。WebGUIでの操作は、xref:maintenance:firmware.adoc[]を参照してください。
+これらの例は xref:developer:client_libraries/python.adoc[Pythonライブラリ]を使用し、xref:working_principles:authentication.adoc#_application_key[アプリケーションキー]でサインインします。``qb2-xxxxxxxxx`` をお使いのセンサーのホスト名またはIPアドレスに、``application-key-for-qb2-xxxxxxxxx`` をキーのシークレットに置き換えてください。
+
+[[_get_the_firmware_status]]
+== ファームウェアステータスの取得
+
+xref:protocol:blickfeld/system/services/firmware.adoc#GetStatus[GetStatus]メソッドは、インストール済みのファームウェアと、実行中または失敗したインストールを返します。
+
+[source,python]
+----
+include::example$firmware_status.py[]
+----
+
+出力（1行に1フィールド）：
+
+[,console]
+----
+include::example$firmware_status.out[]
+----
+
+[[_fetch_and_install_a_firmware]]
+== ファームウェアの取得とインストール
+
+xref:protocol:blickfeld/system/services/firmware.adoc#FetchAndInstall[FetchAndInstall]メソッドは、ファームウェアバンドルをダウンロードしてセンサーにインストールし、その後センサーが再起動します。
+例のようにソースを指定しない場合は、最新のリリースを取得します。別のファームウェアをインストールするには、ファームウェアバンドルのアドレスを指定した``url``、または``version``を渡してください。
+センサーは、バンドルを保持するサーバーに到達できる必要があります。
+
+[source,python]
+----
+include::example$firmware_fetch_and_install.py[]
+----
+
+出力：
+
+[,console]
+----
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(message='Installing')))
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(message='Determining slot states')))
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(percent=20, message='Determining slot states done.')))
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(percent=20, message='Checking bundle')))
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(percent=20, message='Verifying signature')))
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(percent=40, message='Verifying signature done.')))
+
+...
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(percent=99, message='Updating slots done.')))
+FirmwareStatus(reboot=FirmwareStatusReboot())
+----

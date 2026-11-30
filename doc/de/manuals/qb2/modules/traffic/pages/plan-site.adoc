@@ -1,0 +1,68 @@
+= Verkehrsinstallation planen
+:page-lang: de
+:page-translation: ai
+
+Jede Fahrspur ist eine Fahrspurzone, und jedes Fahrzeug, das eine Zone verlässt, wird als ein Ereignis gemeldet.
+Planen Sie einen eigenen Sensor für die Fahrspuren ein, siehe xref:manual-qb2:people:how-it-works.adoc#_one_processing_per_sensor[Eine Verarbeitung pro Sensor].
+
+[[_choose_the_mounting]]
+== Montage wählen
+
+Die Verfolgung erwartet, dass die Fahrzeuge auf den Sensor zufahren, entlang der Blickrichtung des Sensors, und der dichteste Teil des Scanmusters muss auf der Fahrspur liegen.
+Das Scanmuster für den Verkehr hat ein dichtes Band bei geringer Elevation, die foveierte Mittellinie, siehe xref:setup:scan-pattern.adoc#_which_pattern_to_choose[Nach Anwendung wählen]. Wie der Sensor gedreht ist, entscheidet, wo dieses Band auf der Straße liegt.
+
+.Drei Arten, einen Qb2 für den Verkehr zu montieren
+image::shared:explainers/traffic-mounting.svg["Drei Bilder: ein Sensor über der Fahrspur mit dem dichten Band entlang der Fahrspurmitte, ein Sensor am Straßenrand, so gekippt, dass das dichte Band ebenfalls entlang der Fahrspurmitte liegt und ein horizontal montierter Sensor, nach unten geneigt über zwei Fahrspuren",720]
+
+[cols="1,2,2",options="header"]
+|===
+| Montage | Wo | Was auszurichten ist
+
+| Vertikal, über der Fahrspur
+| Über der Fahrspur, zum Beispiel an einem Ampelmast oder einer Schilderbrücke, mit dem Sensor in vertikaler Ausrichtung.
+| Die foveierte Mittellinie verläuft entlang der Fahrspur. Richten Sie sie an der Mitte der Fahrspur aus.
+
+| Vertikal, von der Seite
+| Am Straßenrand, ebenfalls in vertikaler Ausrichtung.
+| Kippen Sie den Sensor zur Fahrspur hin, sodass die foveierte Mittellinie wie von oben entlang der Fahrspurmitte liegt.
+
+| Horizontal
+| Über oder neben der Straße, in normaler Ausrichtung. Beobachtet zwei Fahrspuren.
+| Neigen Sie den Sensor nach unten, sodass das dichte Band quer über der Straße liegt und beide Fahrspuren abdeckt.
+|===
+
+In jeder Konfiguration:
+
+* Blicken Sie entgegen der Fahrtrichtung, sodass die Fahrzeuge auf den Sensor zukommen.
+* Prüfen Sie die Ausrichtung in der Ansicht, bevor Sie die Zonen zeichnen: Die dichtesten Punkte müssen auf der Fahrspur liegen, bei horizontaler Montage auf beiden Fahrspuren.
+* Ein Fahrzeug auf einer sensornahen Fahrspur kann ein Fahrzeug auf einer weiter entfernten Fahrspur verdecken. Eine Montage über der Fahrspur vermeidet dies.
+
+Jedes Fahrzeug muss in mehreren Frames gesehen werden, damit seine Geschwindigkeit geschätzt werden kann.
+Je schneller der Verkehr und je kürzer die Zone, desto weniger Frames sehen jedes Fahrzeug. Planen Sie die Zone so lang, wie das Sichtfeld es zulässt, und verwenden Sie die hohe Bildrate des Verkehrsmusters. Der Frame-Modus *Aufwärts* verformt schnelle Objekte gleichmäßiger als *Auf & Ab*.
+
+[[_lay_out_one_zone_per_lane]]
+== Eine Zone pro Fahrspur anordnen
+
+Jede Fahrspur, die Sie getrennt auswerten möchten, benötigt eine eigene Fahrspurzone.
+
+* Zeichnen Sie die Zone entlang der Fahrspur, entlang der y-Achse des Sensors, mit der Zonenbeschriftung zum Sensor hin. Die Fahrzeuge bewegen sich in negativer y-Richtung, auf den Sensor zu.
+* Lassen Sie das dem Sensor nächstgelegene Ende dort enden, wo das Sichtfeld des Sensors endet. Ein Fahrzeug wird gemeldet, wenn es die Zone dort verlässt.
+* Machen Sie jede Zone so breit wie ihre Fahrspur und lassen Sie die Zonen benachbarter Fahrspuren nicht überlappen.
+
+.Platzierung mehrerer Zonen, eine pro Fahrspur
+image::operation:traffic-lane-placement.svg["Draufsicht auf einen Sensor mit mehreren Fahrspurzonen, die sich von ihm weg erstrecken",480]
+
+.Platzierung einer einzelnen Zone, mittig im Sichtfeld
+image::operation:traffic-lane-placement-single.svg[Draufsicht auf einen Sensor mit einer einzelnen Fahrspurzone in der Mitte seines Sichtfelds,480]
+
+Jede Zone hat eine *Erwartete Geschwindigkeit*, die übliche Geschwindigkeit auf ihrer Fahrspur.
+
+[[_cabling_and_mounting]]
+== Verkabelung und Montage
+
+Die Empfehlungen zu Verkabelung und Montage sind dieselben wie für jedes Qb-Gerät im Außenbereich:
+
+* Halten Sie jedes PoE-Kabel unter 80 m und verwenden Sie PoE-Switches mit Gbit-Bandbreite nach IEEE 802.3af oder 802.3at.
+* Drehen Sie den Ring des M12-Steckverbinders fest. Drehen Sie nur den Ring, nicht den Steckverbinder selbst. Der Sensor erreicht IP67 nur bei ordnungsgemäß angeschlossenem Kabel.
+* Führen Sie das Kabel vom Sensor zuerst nach unten, siehe xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Empfehlungen zur Verkabelung], und planen Sie an Masten einen Überspannungsschutz ein.
+* Montieren Sie an einer Struktur, die nicht vibriert, siehe xref:installation_and_integration:mounting.adoc[]. Eine Bewegung des Sensors verschiebt die Zonen gegenüber der Straße.

@@ -1,0 +1,133 @@
+{
+  "id": "121835269-1",
+  "event": {
+    "timestamp": "1794519909613957754",
+    "securityZoneIntrusionStarted": {
+      "zoneUuid": "6dde4732-d2d2-4981-bee6-6864d7669a75",
+      "state": {
+        "generatorName": "Pre-Alarm",
+        "objectBasedSecurity": {
+          "alarm": true,
+          "objects": {
+            "25": {
+              "pose": {
+                "position": {
+                  "x": -1.2360198,
+                  "y": 7.185154,
+                  "z": 1.0974624
+                }
+              },
+              "shape": {
+                "pose": {
+                  "position": {
+                    "x": -1.2197115,
+                    "y": 7.1045322,
+                    "z": 1.0974624
+                  }
+                },
+                "box": {
+                  "dimensions": {
+                    "x": 0.32164937,
+                    "y": 0.33779913,
+                    "z": 1.2932388
+                  }
+                }
+              },
+              "properties": {
+                "size": "OBJECT_SIZE_MEDIUM",
+                "numPoints": 220,
+                "averageIntensity": 3884,
+                "boundingBox2dSurface": 0.43685493,
+                "trackLength": 5.4758716,
+                "medianReflectivity": 4146,
+                "confidence": 0.0,
+                "inBackground": false
+              },
+              "pointCloud": {
+                "binary": {
+                  "length": 220,
+                  "cartesian": "H32Sv2m04UANBJ4/HKuVvy4a5EAuJMs/1deqv1yO... (cut for the example: 3480 more characters)",
+                  "photonCount": "BRUWFJYS0xRvEt8J3hQZCLMVphUcEHgJQhK+FYsJ... (cut for the example: 548 more characters)",
+                  "directionId": "iQEAADIAAABQCgAAPwcAALgDAAA8BwAA/gEAAIoI... (cut for the example: 1136 more characters)",
+                  "ambientPhotonCount": "",
+                  "timestamp": "",
+                  "metadata": ""
+                },
+                "id": "0",
+                "timestamp": "0"
+              },
+              "timestamp": "1794519901613957754",
+              "path": [
+                {
+                  "position": {
+                    "x": -4.121706,
+                    "y": 1.7800682,
+                    "z": 0.48398313
+                  }
+                },
+                {
+                  "position": {
+                    "x": -3.4880276,
+                    "y": 3.0714903,
+                    "z": 1.0790641
+                  }
+                },
+                {
+                  "position": {
+                    "x": -2.863406,
+                    "y": 4.3938727,
+                    "z": 1.0780154
+                  }
+                },
+                "(cut for the example: 3 more elements)"
+              ],
+              "visibleToSensors": [
+                "ABC123XYZ"
+              ],
+              "intruding": {
+                "state": true,
+                "sinceTimestamp": "1794519901613957754",
+                "sinceDuration": "0"
+              },
+              "intruder": {
+                "state": true,
+                "sinceTimestamp": "1794519901613957754",
+                "sinceDuration": "0"
+              },
+              "lifetime": "8000000000",
+              "velocity": {
+                "x": 0.3014989,
+                "y": 0.2740657,
+                "z": 0.0
+              },
+              "inZoneUuids": [
+                "6dde4732-d2d2-4981-bee6-6864d7669a75"
+              ]
+            }
+          },
+          "intrusion": {
+            "state": true,
+            "sinceTimestamp": "1794519909613957754",
+            "sinceDuration": "0"
+          },
+          "intrusionConfidence": 1.0,
+          "tampering": {
+            "sinceTimestamp": "1794519900113957754",
+            "sinceDuration": "9500000000",
+            "state": false
+          },
+          "tampered": false
+        },
+        "coverage": 1.0,
+        "coverageObservedArea": 24.43
+      },
+      "disqualification": {
+        "fog": false,
+        "rain": false
+      }
+    },
+    "injected": false,
+    "endNotObserved": false
+  },
+  "endOfBatch": true
+}

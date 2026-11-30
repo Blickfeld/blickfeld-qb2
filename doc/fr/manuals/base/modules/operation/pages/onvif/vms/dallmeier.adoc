@@ -1,0 +1,64 @@
+= Dallmeier SeMSy Compact
+:page-lang: fr
+:page-translation: ai
+
+Ajoutez le capteur à Dallmeier Hemisphere SeMSy Compact via ONVIF, par l'intermédiaire d'un enregistreur VideoNetBox (MK4), et affichez sa vidéo.
+Il vous faut le nom d'utilisateur et le mot de passe issus de la xref:onvif/quick_setup.adoc[configuration ONVIF] du capteur.
+
+[NOTE]
+====
+Les étapes ont été testées avec :
+
+* Dallmeier VideoNetBox MK4
+* Dallmeier Hemisphere SeMSy Compact 5.6.11.354
+* Dallmeier NetConfig3 11.11.2
+====
+
+[[add-device]]
+== Ajouter le capteur
+
+[IMPORTANT]
+====
+SeMSy Compact reçoit les événements ONVIF via le flux de métadonnées RTSP, que le capteur ne fournit pas : il affiche la vidéo du capteur, mais aucun événement.
+Pour transmettre les événements à un autre système, envoyez-les via MQTT avec xref:push.adoc#_publish_with_blickfeld_flow[Blickfeld Flow].
+====
+
+. Démarrez NetConfig3 et connectez-vous à l'enregistreur VideoNetBox (MK4) avec les identifiants de l'enregistreur.
++
+.Connexion à l'enregistreur dans NetConfig3
+image::operation:onvif/vms/dallmeier/add/netconf3.png["Dallmeier NetConfig3 avec la connexion à la VideoNetBox et les champs de connexion",400]
+. Dans l'onglet *Recording*, cliquez sur *Cameras / Tracks*.
++
+.Caméras et pistes de l'enregistreur
+image::operation:onvif/vms/dallmeier/add/cameras_tracks.png["NetConfig3 avec l'onglet Recording et le bouton Cameras / Tracks",800]
+. Cliquez sur un emplacement libre dans la colonne *Camera Name* et donnez à l'appareil un nom tel que `QbProtect`.
++
+.Le nom de la caméra
+image::operation:onvif/vms/dallmeier/add/give_name.png["Paramètres d'enregistrement dans NetConfig3 avec la caméra QbProtect dans le premier emplacement",800]
+. Cliquez sur l'emplacement dans la colonne *LP-Track*. Sélectionnez *3rd Party* comme catégorie et *ONVIF Camera* comme type de caméra, puis cliquez sur *OK*.
++
+.Une caméra ONVIF tierce
+image::operation:onvif/vms/dallmeier/add/third_party.png["Boîte de dialogue Select camera type avec la catégorie 3rd Party et le type de caméra ONVIF Camera",200]
+. Vérifiez que *Recording active* et *NAT* sont activés.
+. Vérifiez que *Port* est réglé sur `80` et *Protocol* sur *http*.
+. Saisissez le nom d'hôte ou l'adresse IP du capteur dans le champ *IP Adress* ainsi que le nom d'utilisateur et le mot de passe ONVIF. Cliquez sur *Check Camera*.
++
+.Les paramètres de connexion de la caméra
+image::operation:onvif/vms/dallmeier/add/add_device.png["Onglet Login de la caméra QbProtect avec le nom d'hôte, le port 80, les identifiants, le protocole http et NAT activé",800]
+. Le capteur est trouvé en tant que caméra ONVIF tierce, et un message indique sa version de micrologiciel. Cliquez sur *OK*.
++
+.La vérification de la caméra a réussi
+image::operation:onvif/vms/dallmeier/add/add_general.png["Message Camera check successful avec le fabricant Blickfeld GmbH, le modèle QbProtect et la version du micrologiciel",800]
+. Vérifiez que le profil média apparaît sous *Profile* et cliquez sur *OK*.
++
+.Le profil média du capteur
+image::operation:onvif/vms/dallmeier/add/media_profile.png["Onglet Login de la caméra avec le profil media_profile_token et le nom media_profile",800]
+. Démarrez Hemisphere SeMSy Compact et vérifiez que la VideoNetBox est ajoutée, dans cet exemple sous le nom `VNB`.
++
+.La VideoNetBox dans SeMSy Compact
+image::operation:onvif/vms/dallmeier/add/add_vnb.png["Boîte de dialogue Edit Device de SeMSy Compact avec l'appareil VNB et ses informations de connexion",600]
+. Cliquez avec le bouton droit sur `VNB` et cliquez sur *Update all devices*. `QbProtect` apparaît parmi les appareils connectés via la VideoNetBox.
+. Faites glisser l'appareil dans la visionneuse. La visionneuse affiche la vidéo du nuage de points.
++
+.La vidéo du capteur dans SeMSy Compact
+image::operation:onvif/vms/dallmeier/add/add_result.png["SeMSy Compact avec la vidéo en direct du capteur via la VideoNetBox",800]

@@ -2,6 +2,8 @@ syntax = "proto3";
 
 import "blickfeld/base/data/health.proto";
 import "blickfeld/base/options.proto";
+import "blickfeld/diagnostics/data/error_flags.proto";
+import "google/protobuf/timestamp.proto";
 package blickfeld.diagnostics.data;
 
 option (.blickfeld.base.access_control_file) = {
@@ -18,6 +20,13 @@ message Health {
       .blickfeld.base.data.Health.State state = 1;
       // Reason for given state (user-friendly). Is not set if state is STATE_OK.
       string state_reason = 2;
+      // Since when the module is OK, or since when it is not OK. Not set while it is not known.
+      .google.protobuf.Timestamp state_since = 3;
+      // Whether the state is ignored as configured, it then neither changes the aggregated state nor causes
+      // an incident
+      bool ignored = 4;
+      // Error flags of the module which are set. Only set while the module is not OK.
+      .blickfeld.diagnostics.data.ErrorFlags error_flags = 5;
     }
     // health of laser module
     .blickfeld.diagnostics.data.Health.Module.Health laser = 1;
@@ -32,9 +41,9 @@ message Health {
     // health of the Blickfeld core processing module
     .blickfeld.diagnostics.data.Health.Module.Health core_processing = 7;
     // health of percept pipeline
-    .blickfeld.diagnostics.data.Health.Module.Health percept_pipeline = 9 [(.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBPROTECT, (.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBVOLUME];
+    .blickfeld.diagnostics.data.Health.Module.Health percept_pipeline = 9 [(.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBPROTECT, (.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBVOLUME, (.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBVOLUME_HEMISPHERICAL];
     // Health of the Blickfeld Push module
-    .blickfeld.diagnostics.data.Health.Module.Health push = 10 [(.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBPROTECT, (.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBVOLUME];
+    .blickfeld.diagnostics.data.Health.Module.Health push = 10 [(.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBPROTECT, (.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBVOLUME, (.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBVOLUME_HEMISPHERICAL];
     // Health of the Blickfeld Secure module
     .blickfeld.diagnostics.data.Health.Module.Health secure = 11;
     // Health of the Blickfeld Video module
@@ -43,14 +52,71 @@ message Health {
     .blickfeld.diagnostics.data.Health.Module.Health compute_module = 13;
     // Health of the Blickfeld onvif module
     .blickfeld.diagnostics.data.Health.Module.Health onvif = 14 [(.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBPROTECT];
+    // Health of the hemispherical capture and its rotation stage
+    .blickfeld.diagnostics.data.Health.Module.Health hemispherical = 15 [(.blickfeld.base.product_variant_field) = PRODUCT_VARIANT_QBVOLUME_HEMISPHERICAL];
     reserved 8;
     reserved "percept_processing";
   }
-  // High-level aggregated health state of the device (if one of the modules reports FAILED -> aggregated state is also FAILED)
+  // A failing module (or one with a warning) which does not fail because of another module, and what fails
+  // because of it.
+  message Incident {
+    // A module which is not OK because of the cause of the incident
+    message Affected {
+      // Serial number of the device of the module
+      string device = 1;
+      // Module, as named in `Module`
+      string module = 2;
+      // State of the module
+      .blickfeld.base.data.Health.State state = 3;
+      // Reason for the state
+      string state_reason = 4;
+      // Number of dependencies between the cause and this module
+      uint32 distance = 5;
+      // Error flags of the module which are set
+      .blickfeld.diagnostics.data.ErrorFlags error_flags = 6;
+    }
+    // Serial number of the device of the cause, empty if the device has no serial number of its own
+    string device = 1;
+    // Module which causes the incident, as named in `Module`. `device` if the device as a whole is the cause,
+    // e.g. as it is not reachable, and the software module serving several modules if it is not reachable, e.g.
+    // `hardware` for the laser, the detector and the beam deflection controls. `self_test` while devices run a
+    // self test, which stops and restarts their modules: every module of those devices which is not OK is
+    // affected by it, and it is on the swarm leader, else on the device.
+    string module = 2;
+    // State of the module
+    .blickfeld.base.data.Health.State state = 3;
+    // Reason for the state
+    string state_reason = 4;
+    // Since when the module is not OK. Not set while it is not known.
+    .google.protobuf.Timestamp start = 5;
+    // Modules which are not OK because of it, the nearest first
+    repeated .blickfeld.diagnostics.data.Health.Incident.Affected affected_modules = 6;
+    // Error flags of the module which are set
+    .blickfeld.diagnostics.data.ErrorFlags error_flags = 7;
+  }
+  // High-level aggregated health state of the device (if one of the modules reports FAILED -> aggregated state is also FAILED).
+  // On a swarm leader this also covers all devices of the swarm.
   .blickfeld.base.data.Health.State state = 1;
   // Reason for given state (user-friendly). Is not set if state is STATE_OK. Aggregated string from modules state reasons
   string state_reason = 2;
   // Qb2 modules
   .blickfeld.diagnostics.data.Health.Module module = 3;
+  // Health of every device of the swarm, including the leader itself. The key is the serial number of the device,
+  // or its host name in the sensor setup if that names no serial number.
+  // The health of a device does not list devices itself.
+  //  
+  // [NOTE]
+  // This is only set on a swarm leader.
+  map<string, .blickfeld.diagnostics.data.Health> device = 4;
+  // Incidents of the device, on a swarm leader of the swarm, the worst first. A module which fails because a
+  // module it depends on fails is not an incident of its own, it is listed as affected by it.
+  repeated .blickfeld.diagnostics.data.Health.Incident incidents = 5;
+  // Error flags of the device as a whole, only those of the diagnostics: `self_test_running` with its modules, else
+  // set while it reports no modules: `device_unreachable`, `device_waiting`, `device_shutting_down` or `device_starting` on a
+  // swarm leader, and `device_shutting_down` or `module_stopping` in the last health the diagnostics send as they
+  // stop, with the device or on their own. A swarm leader lists a device which restarts as FAILED from its shutdown
+  // until its modules started again. It keeps a device whose diagnostics alone stop BUSY with `module_stopping` for
+  // up to 5 minutes, before it is `device_unreachable`.
+  .blickfeld.diagnostics.data.ErrorFlags error_flags = 6;
 }
 

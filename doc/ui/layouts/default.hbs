@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{or site.keys.lang 'en'}}" dir="{{or site.keys.dir 'ltr'}}">
+  <head>
+{{> head defaultPageTitle='Untitled'}}
+  </head>
+  <body class="article{{#with (or page.attributes.role page.role)}} {{{this}}}{{/with}}"{{#with page.attributes.app}} data-app="{{this}}"{{/with}}>
+{{> header}}
+{{> body}}
+{{> footer}}
+{{#if site.keys.review}}
+{{> review}}
+{{/if}}
+  </body>
+</html>

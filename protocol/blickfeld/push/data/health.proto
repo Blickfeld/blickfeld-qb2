@@ -19,5 +19,7 @@ message Health {
   string state_reason = 2;
   // map of push status
   map<string, .blickfeld.push.data.Status> status = 3;
+  // Conditions of all pushes that are not OK
+  .blickfeld.push.data.ErrorFlags error_flags = 4;
 }
 

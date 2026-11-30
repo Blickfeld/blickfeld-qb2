@@ -1,0 +1,157 @@
+= Watch the scene in the Viewer
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The *Viewer* shows what the sensor sees: the live point cloud in 3D, which you can rotate, zoom and look at from above.
+[.not-basic]##The zones and the results of the processing are drawn into it.##
+
+[[_the_viewer]]
+== Open the Viewer
+
+. In the sidebar, click image:ROOT:icons/material-visibility.svg[Eye,16] *Viewer*.
+. Drag with the left mouse button to rotate the scene, drag with the right mouse button to move it, and turn the mouse wheel to zoom.
+
+[.not-volume.not-basic]
+.The *Viewer* with the event history on the right
+image::ROOT:webgui/webgui-viewer.png["Viewer with the point cloud of a fence line, a person inside the security zone Pre-Alarm drawn in red, the bar with Viewer, the question mark and Record, the minimap and the event history with the ongoing intrusion and earlier ones",800]
+
+[.only-volume]
+.The *Viewer* with the volume maps of two volume zones
+image::ROOT:webgui/webgui-viewer-volume.png["Viewer of a QbVolume with the collapsed sidebar, the status bars at the top and the bottom, the point cloud of a bunker and the volume zones Bunker 1 and Bunker 2 with their coloured volume maps and their volumes in the labels",800]
+
+[.only-basic]
+.The *Viewer* with the point cloud of a room
+image::ROOT:webgui/webgui-tour-viewer-basic.png["Viewer of a QbBasic with the collapsed sidebar, the status bar at the top with QbBasic, the serial number, the firmware and the time, the point cloud of a room from above on the ground grid, and the bar at the bottom with Malfunction: OK",800]
+
+The Viewer has these parts:
+
+* The 3D scene in the middle shows the point cloud[.only-volume]## and the zones##[.not-volume.not-basic]##, the zones and the tracked objects##.
+* The yellow bar at the top shows the product, the serial number and the firmware on the left, and the time of the displayed data on the right, in the xref:operation:time_synchronization.adoc[time zone of the sensor]. At the far right, image:ROOT:icons/fullscreen.svg[Full screen,16] switches to full screen.
+
+//-
+[.not-basic]
+* The yellow bar at the bottom shows the state of the detection (*Detection: ON*) and, after *Malfunction:*, the overall health of the sensor: *OK*, *WARNING*, *ALARM* or *BUSY*. Click the health state to open *Diagnostics*; hover over it to see the reason.
+
+
+[.not-basic]
+The Viewer only displays data. You edit zones in xref:setup:zones.adoc[*Configuration* > *Zone Management*].
+
+== Change the view
+
+. Move the mouse over the 3D scene. A small bar with image:ROOT:icons/cog.svg[Gear,16] *Viewer*, image:ROOT:icons/question-mark-circle.svg[Question mark,16] for help and *Record* appears at the top right.
+. Click *Viewer* to open the *Viewer configuration* window.
++
+.The *Viewer configuration* window
+image::ROOT:webgui/webgui-viewer-configuration.png["Bar with Viewer, the question mark for help and Record above the Viewer configuration window, which lists Point cloud, Zones, Camera and General on the left and shows Visibility, Mode, Color, Grayscale and Color range of the point cloud",500]
+. Pick a topic on the left:
++
+* *Point cloud*: show or hide the point cloud, choose the *Color* (*Intensity*, *Distance*, *Height*) and the *Color range*. [.not-volume.not-basic]##Also the *Mode* (*Standard*, *Raw*, *Foreground*, *Filtered*), which lasts until the browser tab is closed; a new tab opens with *Standard*. A past event is always drawn on *Standard*.##
+* *Zones*: show or hide the zones, their labels and the disabled zones.
+* *Camera*: move the camera to a preset *View*, or allow *Free movement*.
+* *General*: show or hide the ground *Grid* and the *Minimap*.
+
+The window can be dragged anywhere over the scene.
+The button image:ROOT:icons/reset.svg[Arrow,16] in its title bar restores every viewer setting and the camera to their defaults.
+These settings only change the display in your browser, not the sensor.
+
+When the drawn point cloud has no points, the scene reads *The point cloud is empty*, or *Nothing is moving* in the *Foreground* mode.
+
+[.not-basic]
+== Minimap
+
+Switch on the *Minimap* under *General*, or press kbd:[M]. The minimap is a 2D map from above in the bottom left corner of the scene. It shows where the sensor sits, with a scale bar[.not-basic]##, and the zones and objects where there are any##.
+
+[.only-qb2]
+.The minimap over a street
+image::ROOT:webgui/webgui-viewer-minimap.png["Minimap from above with the street seen by the sensor in grey, the traffic lane as a narrow yellow rectangle along it, the position of the sensor as a yellow dot at the bottom and a 20 m scale bar",340]
+
+[.only-security]
+.The minimap over a fence line
+image::ROOT:webgui/webgui-viewer-minimap-security.png["Minimap from above with the area seen by the sensor in grey, the security zone as a narrow red rectangle along the fence, an object in it as an orange dot with its track, the position of the sensor as a yellow dot at the bottom and a 20 m scale bar",340]
+
+[.only-volume]
+.The minimap over two bunkers
+image::ROOT:webgui/webgui-viewer-minimap-volume.png["Minimap from above with the bunkers seen by the sensor, the volume zones Bunker 1 and Bunker 2 as yellow rectangles over them, the position of the sensor as a yellow dot at the bottom and a 10 m scale bar",340]
+
+== Keyboard shortcuts
+
+[cols="1,3"]
+|===
+| Key | Action
+
+| kbd:[M] | Show or hide the minimap
+| kbd:[G] | Show or hide the ground grid
+| kbd:[C] | Switch to the next color mode
+| kbd:[U] | Switch free camera movement on or off
+| kbd:[+] / kbd:[-] | Make the points larger or smaller
+| kbd:[F11] | Full screen
+|===
+
+[.not-basic]
+kbd:[Z] shows or hides the zones.
+While a replay is shown, kbd:[Space] plays or pauses it, and kbd:[←] and kbd:[→] step one frame back or forward.
+
+[.not-volume.not-basic]
+[cols="1,3"]
+|===
+| Key | Action
+
+| kbd:[R] | Switch to the next point cloud *Mode*: *Standard*, *Raw*, *Foreground*, *Filtered*
+| kbd:[F] | Show or hide the foreground points
+| kbd:[B] | Show or hide the bounding boxes of the objects
+| kbd:[L] | Show or hide the object labels
+| kbd:[Shift+T] | Show or hide the tracks of the objects
+| kbd:[Shift+V] | Copy the current view to the xref:manual-qbprotect:operation:onvif/rtsp.adoc[RTSP video stream]
+|===
+
+[.not-basic]
+== Follow the events
+
+The *Event history* panel on the right lists the events of the sensor, newest first, grouped by how long ago they happened.
+It is shown for [.only-security]##security zones and for## [.only-qb2]##security and traffic, and for## occupancy zones that generate events.
+
+Each entry shows what happened, for example [.not-volume]##*«Security Zone 1» intruded*##[.only-volume]##*«Bay 1» occupied*##, and the time.
+Below it are details such as the duration of the event; hover over a detail to see what it means.
+
+. Hover over an event to show it in the scene. The status bars turn grey while the scene shows a past event instead of live data.
+. Click the event to keep it on display. Click it again to return to live data. With an event pinned, the arrow keys *Up* and *Down* move to the previous or next event.
+. [.not-volume]##Replay the motion that caused the event in the player bar below the scene.##[.only-volume]##A volume setup has no motion replay: the entry shows image:ROOT:icons/eye-slash.svg[Crossed-out eye,16] with the tooltip *No motion replay for this event*.##
+. Click *Load more* to load older events.
++
+[.not-volume]
+.An intrusion event on display
+image::ROOT:webgui/webgui-viewer-event.png["Viewer showing a pinned event with grey status bars, the zone Pre-Alarm in red, the player bar below the scene and the entry highlighted in the event history",800]
+
+The button image:ROOT:icons/chevron-down.svg[Arrow,16] at the top right of the panel shows more tools, such as exporting events.
+The button image:ROOT:icons/chevron-double-left.svg[Double arrow,16] at the bottom left of the panel hides the panel and shows it again.
+[.not-volume]##The xref:security:event-history.adoc[event history] page explains every entry and how to export and replay events.##
+
+[.only-security]
+xref:manual-qbprotect:security:understand-alarm.adoc[] explains what an alarm event tells you.
+
+[.not-basic]
+== Record the point cloud
+
+The Viewer records the point cloud into a ZIP archive that your browser downloads.
+
+. Move the mouse over the 3D scene.
+. Optionally, click image:ROOT:icons/chevron-down.svg[Arrow,16] next to *Record* to set up the recording:
++
+* *Duration*: how many minutes the recording runs before it stops itself, 1 unless you change it.
+* *Only foreground*: records only the foreground points.
+* *Disable states*: leaves out the states.
+* *Disable objects*: leaves out the tracked objects.
+. Click *Record*.
++
+The bar counts down the remaining time and shows the size of the recording in MB.
++
+image::ROOT:webgui/viewer-record-menu.png["Bar of the Viewer with Viewer, the question mark for help and Record, and below it the Record menu with Duration 1 min, Only foreground, Disable states, Disable objects and Replay a recording",260]
+. Wait for the end of the duration, or click *Stop*.
++
+The bar shows *Finalizing zip archive...*, and the browser saves a file named after the sensor with the date and time, for example `qb2-ABC123XYZ.local_2026-10-14_09-30-00.zip`.
+
+To replay a recording, click *Replay a recording* in the same menu and choose its `.zip` archive. It plays in the player bar below the scene, in the point cloud *Mode* it was taken in. Zone Management offers no replay.
+
+The Viewer hides *Record* in narrow browser windows; make the window wider.
+The archive contents and recording from a program are in xref:guides:recording.adoc[].

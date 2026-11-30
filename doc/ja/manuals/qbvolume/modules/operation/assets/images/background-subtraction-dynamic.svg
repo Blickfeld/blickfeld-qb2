@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" data-i18n="true"
+     role="img" aria-label="1本のレイに沿って測定された距離のヒストグラム。約8 mのモデル2と約11.5 mのモデル1の2つの分布があり、分布内の測定値は背景、分布の間にある2つの測定値は前景に分類されています。">
+  <title>1本のレイの動的背景モデル</title>
+  <desc>
+    7 mから12 mまでの距離（メートル）に対する発生確率のヒストグラム。モデル2は約8.2 mを中心とする低い分布、モデル1は約11.6 mを中心とする高く狭い分布です。軸の下の帯にはレイの測定値が示されています。8 m付近の3つと11.5 m付近の3つはモデル内に入り、リングとして描かれた背景です。9.8 m付近と10.2 m付近の2つの測定値はモデルの間に入り、黄色の点として描かれた前景です。
+  </desc>
+
+  <defs><marker id="bd-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+  <path d="M70 350 V34" stroke="currentColor" stroke-width="1.6" marker-end="url(#bd-a)"/>
+  <path d="M70 350 H686" stroke="currentColor" stroke-width="1.6" marker-end="url(#bd-a)"/>
+  <path d="M70 290 H680" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+  <rect x="71" y="291" width="608" height="58" fill="currentColor" fill-opacity=".05"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="110.67" y="370" text-anchor="middle">7</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="212.33" y="370" text-anchor="middle">8</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="314" y="370" text-anchor="middle">9</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="415.67" y="370" text-anchor="middle">10</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="517.33" y="370" text-anchor="middle">11</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="619" y="370" text-anchor="middle">12</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="375" y="392" text-anchor="middle">距離（m）</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="60" y="294" text-anchor="end">0</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="60" y="74" text-anchor="end">1</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="42" y="165" text-anchor="middle" transform="rotate(-90 42 165)">発生確率</text>
+  <rect x="166.58" y="281.2" width="11.71" height="8.8" fill="currentColor" fill-opacity=".45"/>
+  <rect x="179.29" y="270.2" width="11.71" height="19.8" fill="currentColor" fill-opacity=".45"/>
+  <rect x="192" y="261.4" width="11.71" height="28.6" fill="currentColor" fill-opacity=".45"/>
+  <rect x="204.71" y="241.6" width="11.71" height="48.4" fill="currentColor" fill-opacity=".45"/>
+  <rect x="217.42" y="221.8" width="11.71" height="68.2" fill="currentColor" fill-opacity=".45"/>
+  <rect x="230.13" y="208.6" width="11.71" height="81.4" fill="currentColor" fill-opacity=".45"/>
+  <rect x="242.83" y="221.8" width="11.71" height="68.2" fill="currentColor" fill-opacity=".45"/>
+  <rect x="255.54" y="241.6" width="11.71" height="48.4" fill="currentColor" fill-opacity=".45"/>
+  <rect x="268.25" y="261.4" width="11.71" height="28.6" fill="currentColor" fill-opacity=".45"/>
+  <rect x="280.96" y="281.2" width="11.71" height="8.8" fill="currentColor" fill-opacity=".45"/>
+  <rect x="512.25" y="281.2" width="11.71" height="8.8" fill="currentColor" fill-opacity=".45"/>
+  <rect x="524.96" y="261.4" width="11.71" height="28.6" fill="currentColor" fill-opacity=".45"/>
+  <rect x="537.67" y="230.6" width="11.71" height="59.4" fill="currentColor" fill-opacity=".45"/>
+  <rect x="550.38" y="191" width="11.71" height="99" fill="currentColor" fill-opacity=".45"/>
+  <rect x="563.08" y="138.2" width="11.71" height="151.8" fill="currentColor" fill-opacity=".45"/>
+  <rect x="575.79" y="70" width="11.71" height="220" fill="currentColor" fill-opacity=".45"/>
+  <rect x="588.5" y="120.6" width="11.71" height="169.4" fill="currentColor" fill-opacity=".45"/>
+  <rect x="601.21" y="191" width="11.71" height="99" fill="currentColor" fill-opacity=".45"/>
+  <rect x="613.92" y="230.6" width="11.71" height="59.4" fill="currentColor" fill-opacity=".45"/>
+  <rect x="626.62" y="279" width="11.71" height="11" fill="currentColor" fill-opacity=".45"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="currentColor" x="229.62" y="198.6" text-anchor="middle">モデル2</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="currentColor" x="575.28" y="60" text-anchor="middle">モデル1</text>
+  <circle cx="212.33" cy="320" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="237.75" cy="320" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="258.08" cy="320" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="542.75" cy="320" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="578.33" cy="320" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="593.58" cy="320" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="395.33" cy="320" r="10" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="436" cy="320" r="10" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="334.33" y="80" text-anchor="start">分類：</text>
+  <circle cx="344.33" cy="102" r="7" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="360.33" y="106" text-anchor="start">背景</text>
+  <circle cx="344.33" cy="128" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="360.33" y="132" text-anchor="start">前景</text>
+</svg>

@@ -1,0 +1,257 @@
+= C++
+:page-lang: ja
+:page-translation: ai
+
+pass:[C++] CMakeクライアントライブラリは、pass:[C++]プロジェクト用のプロトコルコードを生成するヘッダーファイルとCMakeサポートを提供します。
+
+[[_dependencies]]
+== 依存関係
+
+* CMake
+* ProtobufおよびProtobufコンパイラー
+* gRPCおよびgRPCコンパイラープラグイン
+
+このライブラリは、最新のLTSリリースであるUbuntu 26.04 LTSとDebian 13でビルドおよびテストされています。ディストリビューションのパッケージをインストールします。
+
+[,console]
+----
+$ sudo apt update
+$ sudo apt install -y libgrpc++-dev protobuf-compiler-grpc libprotobuf-dev
+----
+
+その他のディストリビューションでは、依存関係をご自身でコンパイルし、システムにインストールしてください。
+
+[[_add_the_library_to_a_cmake_project]]
+== CMakeプロジェクトにライブラリを追加する
+
+[[_fetchcontent]]
+=== FetchContent
+
+https://cmake.org/cmake/help/latest/module/FetchContent.html[CMake FetchContent]モジュールは、ソースコードを取得し、ターゲットをプロジェクトに追加します。
+
+[,cmake]
+----
+include(FetchContent)
+FetchContent_Declare(blickfeld-qb2
+    GIT_REPOSITORY https://github.com/Blickfeld/blickfeld-qb2.git
+    GIT_TAG        main
+)
+FetchContent_MakeAvailable(blickfeld-qb2)
+----
+
+これで、CMakeプロジェクトで``blickfeld-qb2``ターゲットを使用できます。
+
+[[_install]]
+=== インストール
+
+リポジトリをクローンし、CMakeで設定およびビルドして、システムにインストールします。
+
+[,console]
+----
+$ git clone https://github.com/Blickfeld/blickfeld-qb2.git
+$ mkdir blickfeld-qb2/build
+$ cd blickfeld-qb2/build
+$ cmake ..
+$ make -j
+$ sudo make install
+----
+
+これで、CMakeプロジェクトからライブラリが見つかるようになります。
+
+[,cmake]
+----
+find_package(blickfeld-qb2 REQUIRED)
+----
+
+これで、CMakeプロジェクトで``blickfeld-qb2``ターゲットを使用できます。
+
+[[_use_the_library]]
+== ライブラリを使用する
+
+``target_link_libraries``で、``blickfeld-qb2``を実行ファイルまたはライブラリにリンクします。
+
+[,cmake]
+----
+find_package(blickfeld-qb2 REQUIRED) # or FetchContent
+
+add_executable(example main.cpp)
+target_link_libraries(example PUBLIC blickfeld-qb2)
+----
+
+[[_connect_to_qb2]]
+=== センサーに接続する
+
+``blickfeld::hardware::connect_to_device``は、センサーへの暗号化された接続を開きます。接続は渡したアプリケーションキーで認証されます。
+
+[cols="1,3",options="header"]
+|===
+| 引数 | 値
+
+| `fqdn_or_ip`
+| センサーのホスト名またはIPアドレス。
+
+| `serial_number`
+| センサーのシリアル番号。アプリケーションキーと併せて指定する必要があります。指定しない場合、``connect_to_device``はまず暗号化されていないポート50051でセンサーからシリアル番号を読み取ります。xref:guides:security_hardening.adoc#_network_ports[`disable_insecure_network_ports`]を設定したセンサーは、このポートに応答しません。
+
+| `application_key`
+| センサー上のxref:working_principles:authentication.adoc#_application_key[アプリケーションキー]のシークレット。
+|===
+
+[source,cpp]
+----
+#include <blickfeld/hardware/client.h>
+
+int main() {
+    auto channel = blickfeld::hardware::connect_to_device(
+        "qb2-xxxxxxx",
+        "serial-number-xxx",
+        "application-key-xxxxxxx"
+    );
+    // Call the services of the sensor here
+    return 0;
+}
+----
+
+[NOTE]
+====
+例の``qb2-xxxxxxx``をホスト名またはIPアドレスに、``serial-number-xxx``をシリアル番号に、``application-key-xxxxxxx``をアプリケーションキーのシークレットに置き換えてください。
+
+アプリケーションキーが無効な場合、チャネル上の最初のAPI呼び出しは https://grpc.github.io/grpc/core/md_doc_statuscodes.html[gRPCステータスコード14、``UNAVAILABLE``]で失敗します。
+====
+
+センサーのすべてのAPIサービスにこのチャネルを使用してください。1つのチャネルで任意の数のリクエストを処理できます。
+
+[[_fetch_a_point_cloud]]
+=== ポイントクラウドを取得する
+
+サービスの同期スタブは、リクエストと書き込み先のレスポンスを受け取り、``grpc::Status``を返します。
+
+.1つのフレームを取得してIDを出力する
+[source,cpp]
+----
+#include <blickfeld/core_processing/services/point_cloud.grpc.pb.h>
+#include <blickfeld/hardware/client.h>
+#include <iostream>
+
+using namespace blickfeld::core_processing::services;
+
+int main() {
+    auto channel = blickfeld::hardware::connect_to_device(
+        "qb2-xxxxxxx",
+        "serial-number-xxx",
+        "application-key-xxxxxxx"
+    );
+
+    // Fetch one point cloud frame
+    auto service = PointCloud::NewStub(channel);
+    grpc::ClientContext context;
+    PointCloudGetResponse response;
+    auto status = service->Get(&context, PointCloudGetRequest(), &response);
+    if (!status.ok()) {
+        std::cerr << "Request failed: " << status.error_message() << std::endl;
+        return 1;
+    }
+    std::cout << "Received a frame with the ID " << response.frame().id() << std::endl;
+
+    return 0;
+}
+----
+
+[[_process_a_point_cloud]]
+=== ポイントクラウドを処理する
+
+``response``には、ポイントクラウドデータを含む``frame``が格納されています。xref:protocol:blickfeld/core_processing/services/point_cloud.adoc#Get[PointCloud Get]を参照してください。
+
+パフォーマンスのため、フレームはポイントをバイナリフィールドで伝送します。
+読み取るには、バイナリフィールドをそれぞれのxref:protocol:blickfeld/core_processing/data/frame.adoc#_blickfeld_core_processing_data_Frame_Binary[型]にキャストしてください。
+
+.バイナリフィールドをキャストして1つのポイントを出力する
+[source,cpp]
+----
+#include <blickfeld/core_processing/data/frame.pb.h>
+#include <cstdint>
+#include <cstdio>
+
+void process_frame(const blickfeld::core_processing::data::Frame& frame) {
+    // print frame parameters
+    printf("frame size: %u\n", frame.binary().length());
+
+    // access cartesian point data (flat array of floats)
+    auto xyz = (const float*) frame.binary().cartesian().data();
+    // access photon count / intensity of the points
+    auto photon_counts = (const uint16_t*) frame.binary().photon_count().data();
+    // access direction_id of the points
+    auto direction_ids = (const uint32_t*) frame.binary().direction_id().data();
+
+    // read out x,y,z coordinates, photon count, direction_id of a point in the frame
+    int pointIndex = 10;
+    float x = xyz[pointIndex * 3 + 0];
+    float y = xyz[pointIndex * 3 + 1];
+    float z = xyz[pointIndex * 3 + 2];
+    uint16_t photon_count = photon_counts[pointIndex];
+    uint32_t direction_id = direction_ids[pointIndex];
+
+    printf("point: %d, x: %.3f m, y: %.3f m, z: %.3f m, photon count: %u, direction_id: %u\n",
+           pointIndex, x, y, z, photon_count, direction_id);
+}
+----
+
+[[_stream_point_clouds]]
+=== ポイントクラウドをストリーミングする
+
+ストリーミングの例は、各フレームを上記の``process_frame``に渡します。この関数を同じファイルの``main``の前に置いてください。
+
+.ストリームを要求して10フレームを読み取る
+[source,cpp]
+----
+#include <blickfeld/core_processing/services/point_cloud.grpc.pb.h>
+#include <blickfeld/hardware/client.h>
+#include <iostream>
+
+using namespace blickfeld::core_processing::services;
+
+int main() {
+    auto channel = blickfeld::hardware::connect_to_device(
+        "qb2-xxxxxxx",
+        "serial-number-xxx",
+        "application-key-xxxxxxx"
+    );
+
+    // Stream point cloud frames
+    auto service = PointCloud::NewStub(channel);
+    grpc::ClientContext context;
+    PointCloudStreamResponse response;
+    auto stream = service->Stream(&context, PointCloudStreamRequest());
+
+    for (int i = 0; i < 10; i++) {
+        if (!stream->Read(&response)) {
+            auto status = stream->Finish();
+            std::cerr << "Stream failed: " << status.error_message() << std::endl;
+            return 1;
+        }
+        std::cout << "Received a frame with the ID " << response.frame().id() << std::endl;
+        process_frame(response.frame());
+    }
+
+    // Stop stream
+    context.TryCancel();
+
+    return 0;
+}
+----
+
+.上記のCMakeプロジェクトの実行ファイル``example``としてビルドしたストリーミング例の出力
+[,console]
+----
+$ ./example
+Received a frame with the ID 27
+frame size: 144395
+point: 10, x: 2.238 m, y: -0.269 m, z: -2.248 m, photon count: 2343, direction_id: 10
+Received a frame with the ID 28
+frame size: 144398
+point: 10, x: 2.242 m, y: -0.269 m, z: -2.227 m, photon count: 2158, direction_id: 10
+...
+----
+
+https://github.com/Blickfeld/blickfeld-qb2/tree/main/cpp/examples[リポジトリのexamples]では、認証の方法と、ライブラリをプロジェクトに追加する方法を示しています。
+gRPC自体については、 https://grpc.io/docs/languages/cpp/quickstart/[gRPC C++のドキュメント]を参照してください。

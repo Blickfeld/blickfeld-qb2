@@ -1,0 +1,46 @@
+.Funciones de los productos de la serie Qb
+[width="100%",cols="60%,10%,10%,10%,10%",options="header",]
+|===
+| Función |Qb2 |QbProtect |QbVolume |QbBasic
+5+h|Nube de puntos
+|Generación de datos LiDAR 3D |✅ |✅ |✅ |✅
+|Visor de nubes de puntos 3D |✅ |✅ |✅ |✅
+|Grabador de nubes de puntos 3D |✅ |✅ |✅ |❌
+|Alineación de nubes de puntos 3D en la WebGUI |✅ |✅ |✅ |❌
+|Fusión de nubes de puntos de varios sensores en la WebGUI |✅ |✅ |✅ |❌
+|Configuración del patrón de escaneo en la WebGUI |✅ |✅ |✅ |✅
+|Datos de geolocalización |✅ |✅ |✅ |❌
+
+5+h|Detección
+|Software de detección en el dispositivo |✅ |✅ |✅ |❌
+|Detección y seguimiento de objetos |✅ |✅ |❌ |❌
+|Clasificación de objetos por tamaño (pequeño, mediano, grande) |✅ |✅ |❌ |❌
+|Ajuste fino de los parámetros de detección |✅ |✅ |❌ |❌
+
+5+h|Zonas
+|Zonas de seguridad |✅ |✅ |❌ |❌
+|Zonas de volumen |✅ |❌ |✅ |❌
+|Zonas de carril |✅ |❌ |❌ |❌
+|Zonas de ocupación |✅ |✅ |✅ |❌
+|Zonas de exclusión |✅ |✅ |✅ |❌
+
+5+h|Eventos
+|Historial de eventos de alarmas de seguridad |✅ |✅ |❌ |❌
+|Historial de eventos de zonas de ocupación que generan eventos |✅ |✅ |✅ |❌
+|Historial de eventos de vehículos en zonas de carril |✅ |❌ |❌ |❌
+|Eventos compatibles con ONVIF |✅ |✅ |❌ |❌
+
+5+h|Integración y administración
+|Flujo RTSP para la integración en VMS |✅ |✅ |❌ |❌
+|Herramienta low-code integrada (Blickfeld Flow) |✅ |✅ |✅ |❌
+|Panel de supervisión de volumen alojado por Blickfeld (opcional) |✅ |❌ |✅ |❌
+|Configuración de la telemetría MQTT en la WebGUI |✅ |✅ |✅ |❌
+|Acceso a la API gRPC |✅ |✅ |✅ |✅
+|Gestión de usuarios |✅ |✅ |✅ |✅
+|===
+
+[NOTE]
+====
+Una licencia de Qb2 incluye todas las funciones de QbProtect, QbVolume y QbBasic, y añade la zona de carril. En un sensor solo se ejecuta un tipo de procesamiento a la vez: seguridad, volumen o tráfico.
+Una licencia de QbProtect S incluye las funciones de QbProtect, y una licencia de QbVolume Hemispherical incluye las funciones de QbVolume.
+====

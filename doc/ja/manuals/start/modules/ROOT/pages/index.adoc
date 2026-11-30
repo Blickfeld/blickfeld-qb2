@@ -1,0 +1,41 @@
+= Qbシリーズのドキュメント
+:page-lang: ja
+:page-translation: ai
+
+Qbシリーズは、Qb2、QbProtect、QbVolume、QbBasicの4つの製品で構成されています。製品ごとに専用のマニュアルがあり、センサーの設置、WebGUIでの設定、お使いのシステムへの接続、メンテナンスの方法を説明しています。
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+image::manual-qb2:ROOT:qb2.png[Qb2,,100]
+
+*xref:manual-qb2::index.adoc[Qb2]*
+
+交通監視、人数カウント、産業オートメーション：独自開発のためのモジュール型プラットフォーム。
+
+a|
+image::manual-qbprotect:ROOT:qbprotect.png[QbProtect,,100]
+
+*xref:manual-qbprotect::index.adoc[QbProtect]*
+
+外周警備と対象物の保護：セキュリティゾーン、アラームの生成、VMSとの接続。
+
+a|
+image::manual-qbvolume:ROOT:qbvolume.png[QbVolume,,100]
+
+*xref:manual-qbvolume::index.adoc[QbVolume]*
+
+バルク材の測定：体積ゾーン、体積測定、ダッシュボードとの連携。
+
+a|
+image::manual-qbbasic:ROOT:qbbasic.png[QbBasic,,100]
+
+*xref:manual-qbbasic::index.adoc[QbBasic]*
+
+OEMおよびインテグレーターのシステム向けの未加工の3Dポイントクラウド：スキャンパターン、API、クライアントライブラリ。
+|===
+
+[[_product_comparison]]
+== 製品比較
+
+include::partial$products.adoc[]

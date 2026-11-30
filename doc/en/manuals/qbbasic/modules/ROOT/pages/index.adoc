@@ -1,0 +1,36 @@
+= QbBasic
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:page-pagination: next
+
+image::qbbasic.png[QbBasic,210,float=right]
+
+include::basic:page$index.adoc[tag=lead]
+
+[.cards,cols="1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:installation_and_integration:mounting.adoc[Install it]*
+
+Mount the sensor, connect it and log in for the first time.
+
+a|
+*xref:setup:scan-pattern.adoc[Set it up]*
+
+Create the scan pattern your software needs and check the point cloud in the Viewer.
+
+a|
+*xref:developer:client_libraries/index.adoc[Connect it]*
+
+Fetch the point cloud with the client libraries for Python and C++, or the ROS 2 driver.
+|===
+
+include::basic:page$index.adoc[tag=details]
+
+What changed recently is in xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+These pages supplement the xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Quick Start Manual] shipped with each unit. Its safety information applies at all times and takes precedence over this documentation.
+====

@@ -1,0 +1,123 @@
+= Date et heure
+:page-lang: fr
+:page-translation: ai
+
+Le capteur horodate tout ce qu'il produit avec son heure système, des trames du nuage de points aux données qu'il envoie à d'autres systèmes[.not-basic]##, objets, états des zones et événements compris##.
+
+Le capteur ne dispose ni de pile interne ni d'horloge de référence propre.
+Il obtient son heure d'un serveur de temps via NTP, la méthode par défaut et recommandée, ou vous la réglez manuellement.
+
+Vous réglez la date et l'heure dans la WebGUI sous *Configuration* > *Configuration réseau*, dans le panneau *Synchronisation de l'heure* à droite.
+Chaque sélection y modifie immédiatement le capteur ; il n'y a pas de bouton d'application.
+Via l'API, la synchronisation de l'heure se règle dans xref:protocol:blickfeld/system/config/time_synchronization.adoc[] et xref:protocol:blickfeld/system/services/time_synchronization.adoc[].
+
+.Les paramètres du panneau *Synchronisation de l'heure*
+image::ROOT:webgui/time-synchronization-settings.png["Panneau Synchronisation de l'heure avec le bouton Aide, le Fuseau horaire Etc/UTC et son bouton en forme de coche, la Méthode NTP sélectionnée, le champ Serveur de temps avec le bouton plus et le serveur de temps configuré time3.google.com",500]
+
+[[_select_the_time_zone]]
+== Sélectionner le fuseau horaire
+
+. Dans la barre latérale, cliquez sur *Configuration* > *Configuration réseau*.
+. Dans la liste *Fuseau horaire*, sélectionnez le fuseau horaire du site, par exemple `Europe/Berlin`. La valeur par défaut est `Etc/UTC`.
++
+Le bouton image:ROOT:icons/check.svg[Coche,16] à côté de la liste applique de nouveau le fuseau horaire sélectionné.
+
+La WebGUI affiche toutes les heures dans le fuseau horaire du capteur, par exemple dans la barre d'état du Visualiseur.
+
+[[_synchronize_with_a_time_server_ntp]]
+== Synchroniser avec un serveur de temps (NTP)
+
+Avec la *Méthode* réglée sur *NTP*, le capteur règle son horloge d'après un serveur de temps du réseau et la maintient synchronisée.
+
+. Assurez-vous que la *Méthode* est réglée sur *NTP* (surligné en jaune).
+. Saisissez le nom d'hôte ou l'adresse IP de votre serveur de temps dans le champ *Ajouter un serveur de temps*.
+. Cliquez sur image:ROOT:icons/plus.svg[Plus,16].
++
+Le serveur est ajouté à *Serveur(s) de temps configuré(s)* et le capteur l'utilise désormais.
+. Répétez l'opération pour d'autres serveurs de temps.
+
+Pour gérer la liste des serveurs :
+
+* Cliquez sur image:ROOT:icons/cross.svg[Croix,16] à côté d'un serveur pour le supprimer.
+* Faites glisser un serveur vers le haut ou vers le bas pour modifier l'ordre.
+* Le serveur que le capteur utilise actuellement est encadré en vert. Survolez-le pour voir son adresse IP et son nom d'hôte.
+
+Si vous n'ajoutez aucun serveur, le capteur utilise les serveurs de temps annoncés par le serveur DHCP ou DHCPv6 du réseau.
+La liste affiche alors le serveur que le capteur utilise par défaut, s'il en signale un. Survolez-le pour voir l'infobulle *Serveur de temps par défaut*.
+Dès que vous ajoutez un serveur, le capteur ignore les serveurs annoncés, sauf si l'API (`from_dhcp`) ou un VMS via ONVIF les active. L'API indique les serveurs annoncés dans l'état de santé de la synchronisation de l'heure (`dhcp_servers`).
+
+[[_set_the_time_by_hand]]
+== Régler l'heure manuellement
+
+N'utilisez *Manuel* que lorsqu'aucun serveur de temps n'est disponible, par exemple dans une petite installation de test isolée.
+
+. Cliquez sur *Manuel*.
++
+Le capteur reprend immédiatement l'heure actuelle de votre ordinateur.
+. Pour régler une autre heure, saisissez-la dans le champ *Horodatage de référence* et cliquez sur image:ROOT:icons/check.svg[Coche,16] à côté.
++
+image::ROOT:webgui/time-synchronization-manual.png["Panneau Synchronisation de l'heure avec le bouton Aide, le Fuseau horaire Etc/UTC, la Méthode Manuel sélectionnée, le champ Horodatage de référence avec son bouton en forme de coche et les tuiles Horodatage et Fuseau horaire",500]
+
+[CAUTION]
+====
+Une heure réglée manuellement doit être réglée de nouveau après chaque mise hors tension puis sous tension, et à intervalles réguliers.
+====
+
+[.not-basic]
+Dans un essaim qui utilise *Manuel*, le leader de l'essaim fournit son heure aux autres capteurs de l'essaim.
+Sur le leader, l'état affiche la tuile *Serveur de temps du Swarm* avec *Actif* et le nombre de clients qui se synchronisent avec lui.
+
+[[_read_the_status]]
+== Lire l'état
+
+Sous les paramètres, le panneau affiche l'état actuel de la synchronisation de l'heure.
+Les valeurs sont mises à jour en continu.
+
+.L'état de la synchronisation de l'heure
+image::ROOT:webgui/time-synchronization-status.png["Tuiles d'état Horodatage, Serveur actif time3.google.com, Synchronisé Oui, Décalage, Délai et Gigue en millisecondes et Fuseau horaire Etc/UTC",500]
+
+[cols="1,3,1",options="header"]
+|===
+| Tuile | Ce qu'elle affiche | Affichée avec
+
+| *Horodatage*
+| L'heure actuelle du capteur, dans son fuseau horaire. Survolez image:ROOT:icons/info.svg[Information,16] pour voir la date et l'heure complètes.
+| Les deux méthodes
+
+| *Serveur actif*
+| Le serveur de temps avec lequel le capteur se synchronise actuellement.
+| *NTP*
+
+| *Synchronisé*
+| *Oui* lorsque l'horloge du capteur est synchronisée avec le serveur de temps, *Non* dans le cas contraire.
+| *NTP*
+
+| *Décalage*
+| L'écart entre l'horloge du capteur et le serveur de temps, en millisecondes.
+| *NTP*
+
+| *Délai*
+| Le temps écoulé entre la requête du capteur et l'arrivée de la réponse du serveur de temps, en millisecondes.
+| *NTP*
+
+| *Gigue*
+| La variation du décalage mesuré entre plusieurs comparaisons avec le serveur de temps, en millisecondes.
+| *NTP*
+
+| *Fuseau horaire*
+| Le fuseau horaire utilisé par le capteur.
+| Les deux méthodes
+|===
+
+[[_troubleshooting]]
+== Dépannage
+
+*Synchronisé* reste sur *Non*::
+Le capteur n'atteint aucun serveur de temps. Vérifiez que l'adresse du serveur est correcte, que le capteur dispose d'une passerelle et d'un serveur DNS si le serveur se trouve hors du réseau local (voir xref:firmware_networking.adoc[]), et qu'aucun pare-feu ne bloque NTP.
+
+Tous les serveurs de temps configurés ont disparu après un clic sur *NTP*::
+Un clic sur *NTP* règle la méthode sur NTP avec une liste de serveurs de temps vide, même lorsque NTP était déjà sélectionné. Ajoutez de nouveau vos serveurs de temps.
+
+[.not-basic]
+Les paramètres sont grisés et le panneau indique *Géré par le leader du Swarm*::
+Le capteur est un suiveur dans un essaim. Le leader de l'essaim gère sa synchronisation de l'heure ; modifiez les paramètres sur le leader.

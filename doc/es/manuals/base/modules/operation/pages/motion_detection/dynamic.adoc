@@ -1,0 +1,94 @@
+= Detección de movimiento dinámica
+:page-lang: es
+:page-translation: ai
+:stem: latexmath
+
+La detección de movimiento dinámica aprende la escena a partir de las nubes de puntos entrantes y sigue aprendiendo, de modo que los cambios permanentes en la escena pasan a ser fondo con el tiempo.
+
+[[_application]]
+== Aplicación
+
+Utilice la detección de movimiento dinámica para escenas exteriores y escenas que cambian, por ejemplo con vegetación, condiciones meteorológicas u objetos que se desplazan de vez en cuando.
+
+[[_parameters]]
+== Parámetros
+
+En la WebGUI, los ajustes se encuentran en *Sustracción de fondo* dentro de xref:setup:background.adoc#_choose_static_or_dynamic_motion_detection[*Ajustes de detección*], con el *Tipo* *Dinámica*.
+Para la API, consulte xref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc#_blickfeld_percept_pipeline_config_BackgroundSubtraction_MixtureOfGaussians[MixtureOfGaussians].
+
+[cols="2,5,1,2",options="header"]
+|===
+| Ajuste | Qué hace | Valor predeterminado | Rango
+
+| *Fotogramas de inicialización*
+| El número de fotogramas utilizados para crear el primer modelo de fondo. Más fotogramas dan un primer modelo de la escena más preciso. En la API: `num_initialization_frames`.
+| 10
+| 1 a 30
+
+| *Pendiente de confianza*
+| La tasa de aprendizaje del modelo. Los valores más altos dan más peso a las mediciones nuevas, de modo que el modelo se adapta más rápido: la vegetación en movimiento pasa antes a ser fondo, pero también puede hacerlo un objeto que debería detectarse. En la API: `exponential_decay`.
+| 0,005
+| 0,0001 a 0,01
+
+| *Confianza mínima*
+| Lo seguro que debe estar el modelo de un rayo antes de que una medición que coincide con él cuente como fondo. Los valores más altos exigen más confianza. Los valores más bajos hacen el modelo más adaptativo, de modo que los datos nuevos pasan antes a ser fondo. En la API: `min_weight_threshold_for_background`.
+| 0,25
+| 0,1 a 0,5
+
+| *Percepción de objetos*
+| Si está activado, el modelo no se actualiza alrededor de los objetos detectados, de forma predeterminada los de tamaño mediano y grande. Esto evita que pasen a ser fondo los objetos que permanecen quietos durante un tiempo, como coches aparcados, o que siguen las mismas trayectorias, como personas en un pasillo. Los objetos pequeños y el ruido, por ejemplo de la vegetación, se siguen incorporando. En la API: `object_awareness`.
+| Activado en la WebGUI
+|
+
+| *Duración de fusión automática de objetos*
+| En *Percepción de objetos*. Después de que un objeto se haya seguido durante este tiempo, el área a su alrededor se vuelve a aprender, de modo que el objeto pasa a ser fondo. 0 desactiva la fusión automática.
+| 10 min
+|
+|===
+
+A partir de *Pendiente de confianza* y *Confianza mínima*, la WebGUI muestra *La integración del fondo tardará ... fotogramas*: cuántos fotogramas tarda algo nuevo que permanece en su sitio en formar parte del fondo.
+
+[[_limitations]]
+== Limitaciones
+
+[cols="1,3",options="header"]
+|===
+| Limitación | Qué significa
+
+| Se vuelve a aprender cuando cambia el patrón de escaneo
+| El modelo tiene que volver a crearse cada vez que cambia el xref:working_principles:scan_pattern.adoc[patrón de escaneo]. Mantenga la escena vacía después de un cambio.
+
+| Los objetos retirados dejan un área que el modelo no conoce
+| Cuando se retira un objeto estático que formaba parte del fondo, el sensor mide por primera vez el área que había detrás. La detección de sombras reconoce esos puntos, porque se encuentran detrás de una distancia de la que el modelo está seguro. Un objeto formado por ellos se marca como parte del fondo y no activa ninguna alarma en una xref:manual-qbprotect:setup:zones.adoc#_how_the_object_zone_decides[zona basada en objetos]. La detección de sombras no detecta todos los casos: hasta que el modelo se ha adaptado, una parte del área puede seguir notificándose como un objeto que no está.
+|===
+
+[[_how_the_model_works]]
+== Cómo funciona el modelo
+
+[[_background_model]]
+=== Modelo de fondo
+
+A diferencia de la xref:motion_detection/static.adoc#_background_model[detección de movimiento estática], el modelo dinámico trabaja con la distancia medida a lo largo de cada rayo láser.
+La escena se modela por separado para cada rayo con una mezcla de https://en.wikipedia.org/wiki/Normal_distribution[distribuciones gaussianas].
+
+[[_lifecycle]]
+==== Ciclo de vida
+
+Cuando se inicia el procesamiento, el modelo se crea a partir del número configurado de fotogramas de inicialización.
+Durante el funcionamiento, el sensor guarda el modelo cada pocos minutos. Si el procesamiento se vuelve a iniciar en los 5 minutos siguientes al último modelo guardado, por ejemplo tras un reinicio del procesamiento o del dispositivo, se utiliza ese modelo en lugar de crear uno nuevo.
+
+El modelo se vuelve a crear desde cero:
+
+* Cuando cambia el patrón de escaneo, porque los rayos láser cambian por completo.
+* Cuando usted restablece el fondo.
+
+[[_algorithm]]
+=== Algoritmo
+
+Para cada punto de la nube de puntos de entrada se actualiza el modelo de su rayo. *Pendiente de confianza* determina cuánto modifica el modelo cada nueva medición.
+Un mismo rayo puede tener más de una distribución gaussiana, cada una para otra distancia a la que el rayo se refleja con frecuencia, por ejemplo cuando atraviesa un material semitransparente como el vidrio.
+
+.Ejemplo de distribución de distancias a lo largo de un solo rayo
+image::background-subtraction-dynamic.svg["Histograma de las distancias medidas a lo largo de un rayo con dos distribuciones, el modelo 2 en torno a 8 m y el modelo 1 en torno a 11,5 m; las mediciones dentro de ellas se clasifican como fondo y dos mediciones entre ellas como primer plano"]
+
+Cada vez que se actualiza el modelo, también se aplica. *Confianza mínima* decide si una distribución es suficientemente fiable. A continuación, cada punto se clasifica como fondo cuando coincide con una distribución fiable de su rayo, y como primer plano en caso contrario.

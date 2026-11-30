@@ -1,0 +1,182 @@
+= Événements ONVIF
+:page-lang: fr
+:page-translation: ai
+
+Outre la vidéo, le capteur signale ce qu'il détecte sous forme d'événements ONVIF : intrusions par zone de sécurité et pour l'ensemble de la scène, sabotage du capteur et de zones de sécurité individuelles, mouvement et état de santé du capteur.
+Le VMS s'abonne aux événements et ses règles les transforment en alarmes, en enregistrements ou en messages.
+
+Le sabotage du capteur signifie qu'il a été masqué ou déplacé. Le sabotage d'une zone de sécurité signifie que le capteur ne voit pas suffisamment la zone pour l'évaluer. Les deux sont expliqués dans xref:security:understand-alarm.adoc[].
+
+[[_how_the_vms_receives_events]]
+== Comment le VMS reçoit les événements
+
+[[events-table]]
+.Mécanismes d'événements ONVIF du capteur
+[cols="1,1,1,3",options="header"]
+|===
+| Mécanisme | Pris en charge | Protocole | Fonctionnement
+
+| Pull-Point
+| Oui
+| SOAP sur HTTP
+| Le VMS crée un abonnement et récupère les événements auprès du capteur.
+
+| Base Notification
+| Oui
+| SOAP sur HTTP
+| Le VMS s'abonne, et le capteur envoie les événements au VMS.
+
+| Replay
+| Non
+| SOAP sur HTTP
+| Les deux sens.
+
+| RTSP Metadata
+| Non
+| RTSP/RTP
+|
+|===
+
+Un abonnement Pull-Point survit à une courte interruption : lorsque le VMS se reconnecte dans les 5 minutes, il reçoit les événements qu'il a manqués.
+Un VMS peut filtrer les événements auxquels il s'abonne par topic et par contenu de message.
+
+Lorsque le VMS s'abonne, le capteur signale d'abord l'état actuel de chaque topic de l'abonnement.
+
+[[_event_topics]]
+== Topics d'événements
+
+Chaque événement est un topic ONVIF qui est vrai tant que dure l'événement, par exemple tant qu'une zone fait l'objet d'une intrusion.
+Le capteur publie ses événements dans l'espace de noms standard `ONVIF` et dans l'espace de noms `Blickfeld`. Un événement qui existe dans les deux est publié sous les deux topics.
+
+Les événements de l'ensemble de la scène sont `Static` : ils existent sur chaque capteur.
+Les événements d'une zone de sécurité individuelle sont `Dynamic` : le capteur les crée pour chaque zone de sécurité configurée dans la WebGUI.
+
+[[events-list]]
+.Événements ONVIF du capteur
+[%header,cols="1,6,1"]
+|===
+|Disponibilité |Topic et description | Espace de noms
+
+| Static
+a|
+[,console]
+----
+tns1:VideoSource/MotionAlarm
+----
+Mouvement dans la scène observée.
+.3+.^|ONVIF
+
+| Dynamic
+a|
+[,console]
+----
+tns1:RuleEngine/FieldDetector/ObjectsInside
+----
+Intrusion dans une zone de sécurité. Le nom de la zone de sécurité est la `Rule` de l'événement.
+
+*Également publié sous :* `tns1:Blickfeld/IntrusionZone\{Name}`
+
+| Static
+a|
+[,console]
+----
+tns1:VideoSource/GlobalSceneChange/AnalyticsService
+----
+Le capteur a été masqué ou déplacé. Le sabotage d'une zone de sécurité individuelle n'a pas de topic dans l'espace de noms `ONVIF` ; il est uniquement publié sous `TamperingZone\{Name}` dans l'espace de noms `Blickfeld`.
+
+*Également publié sous :* `tns1:Blickfeld/Tampering`
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/Intrusion
+----
+Intrusion dans une zone de sécurité quelconque, y compris les zones aux topics desquelles le VMS ne s'abonne pas.
+.8+.^|Blickfeld
+
+| Dynamic
+a|
+[,console]
+----
+tns1:Blickfeld/IntrusionZone{Name}
+----
+Intrusion dans une zone de sécurité, où \{Name} est le nom de la zone sans espaces ni caractères spéciaux. Une zone nommée « Gate One » donne le topic `IntrusionZoneGateOne`.
+
+*Également publié sous :* `tns1:RuleEngine/FieldDetector/ObjectsInside`
+
+| Dynamic
+a|
+[,console]
+----
+tns1:Blickfeld/TamperingZone{Name}
+----
+Sabotage d'une zone de sécurité : le capteur ne voit pas suffisamment la zone pour l'évaluer. \{Name} est formé comme pour `IntrusionZone`. Cet événement n'a pas d'équivalent dans l'espace de noms `ONVIF`.
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/HealthFailure
+----
+Le capteur présente une ou plusieurs défaillances. La cause est indiquée sous *Système* > *Diagnostic*.
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/HealthWarning
+----
+Le capteur présente un ou plusieurs avertissements. La cause est indiquée sous *Système* > *Diagnostic*.
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/TamperingCovered
+----
+La fenêtre du capteur a été masquée.
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/TamperingMoved
+----
+Le capteur a été déplacé ou pivoté.
+
+| Static
+a|
+[,console]
+----
+tns1:Blickfeld/Tampering
+----
+Le capteur a été masqué ou déplacé.
+
+*Également publié sous :* `tns1:VideoSource/GlobalSceneChange/AnalyticsService`
+|===
+
+[IMPORTANT]
+====
+Le VMS lit les topics dynamiques lors de l'ajout du capteur. Créez les zones de sécurité dans la WebGUI avant d'ajouter le capteur au VMS. Après avoir créé ou renommé une zone, ajoutez de nouveau le capteur au VMS afin qu'il voie les nouveaux topics.
+====
+
+[[_troubleshooting]]
+== Dépannage
+
+Le topic d'une zone diffère du nom de la zone::
+Le topic omet les espaces et tous les caractères autres que les lettres, les chiffres, `_` et `-`. Une zone nommée « Gate 1 (north) » donne `IntrusionZoneGate1north`.
+
+[[legacy-topics]]Le capteur a été configuré pour ONVIF avec le micrologiciel 2.9 ou antérieur et publie d'autres topics::
++
+--
+Les capteurs dont ONVIF a été configuré avec le micrologiciel 2.9 ou antérieur continuent de publier les topics d'événements de l'époque après une mise à jour du micrologiciel, afin que les configurations VMS existantes continuent de fonctionner. Ces topics ne sont plus étendus. Dans ceux-ci, les topics `Blickfeld` ont le préfixe `tnsblickfeld:` et les topics d'une zone sont `ZoneIntrusion\{Name}` et `ZoneTampering\{Name}` au lieu de `IntrusionZone\{Name}` et `TamperingZone\{Name}`. Les topics `ONVIF` `tns1:RuleEngine/FieldDetector/ObjectsInside` et `tns1:VideoSource/GlobalSceneChange/AnalyticsService` sont identiques dans les deux ensembles.
+Pour passer aux topics actuels :
+
+. Supprimez toutes les clés d'application avec *Accès ONVIF / RTSP* de tous les comptes utilisateur, y compris les utilisateurs ONVIF, voir xref:onvif/authentication.adoc[].
+. Redémarrez le capteur, voir xref:maintenance:maintenance.adoc[].
+. Configurez de nouveau ONVIF, voir xref:onvif/quick_setup.adoc[], et ajoutez de nouveau le capteur au VMS.
+
+Le capteur publie dès lors les topics actuels.
+Une réinitialisation d'usine avec xref:maintenance:maintenance.adoc#_reset_to_the_factory_state[Réinitialiser les paramètres] conserve l'ensemble de topics du capteur ; *Tout effacer* le fait passer aux topics actuels.
+--

@@ -1,0 +1,145 @@
+= Review events
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The *Viewer* lists what the zones reported in the *Event history* panel on its right: intrusions and tampering of security zones, the state changes of occupancy zones that generate events[.only-traffic]##, and vehicles in traffic lanes##.
+Every entry can be shown in the point cloud at the moment it happened, and most can be replayed.
+
+[NOTE.not-basic]
+====
+[.not-volume]
+The panel appears while *Event history* is switched on in the xref:setup:background.adoc[detection settings][.only-qb2]##, and the sensor runs security or traffic processing##.
+
+[.not-security]
+[.only-qb2]##While a volume zone is enabled, the panel##[.only-volume]##The panel## appears only when an occupancy zone has *Generate events* switched on.
+
+It is folded away while you edit zones.
+====
+
+== Read the event history
+
+. In the sidebar on the left, click *Viewer*.
++
+The *Event history* panel pops up on the right and lists the newest events first. On windows narrower than 1280 pixels it starts folded; open it with image:ROOT:icons/chevron-double-left.svg[Double arrow,16] at the bottom of the Viewer.
++
+The entries are grouped under the age of their events, such as *a day ago*. Events that have not ended yet are grouped under *ongoing*. A new event flashes briefly when it arrives.
+. To see older events, click *Load more* at the end of the list.
+
+.Event history in the Viewer
+image::ROOT:webgui/event-history.png["Event history panel with an ongoing entry Pre-Alarm intruded and earlier ones grouped under a minute ago and a few minutes ago, each with its time, duration, size Medium and distance",384]
+
+Each entry shows:
+
+[cols="1,4",options="header"]
+|===
+| Part | What it shows
+
+| Title
+| The zone in guillemets and what happened: *«Zone» intruded*, *«Zone» Tampering detected* or *«Zone» occupied*.[.only-traffic]## For a traffic lane, the class of the vehicle.##
+
+| Time
+| The time the event started. Hover over it for the date and the time zone.
+
+| Details
+a| The facts the sensor measured. Hover over each one for its meaning.
+
+* *Duration*, with a stopwatch. It counts up while the event is ongoing. *Aborted* means the sensor stopped before the event ended, so its duration is not known.
+* For an object that intruded: its *Size class*, for example *Large*, or its predicted class, and the *Distance tracked* in m. With several objects, the largest is described.
+* For a point-based zone: the *Points measured in the zone*.
+* *Confidence that the intrusion is real*, only when it is below 100 %.
+* For tampering: the *Coverage the device still saw* and the coverage below which the zone reports tampering.
+* For occupancy: the *Points measured in the zone* and the *Adaptive baseline the points were measured against*.
+* *Rain* or *Fog* when the weather disqualified the measurement. The tooltip reads *Disqualified measurement: Rain* or *Disqualified measurement: Fog*.
+|===
+
+[.only-traffic]
+For a vehicle, the details are its *Velocity* in km/h, marked when above what the lane expects, its *Length* and its *Height*, see xref:manual-qb2:traffic:read-vehicles.adoc[].
+
+== Show an event in the point cloud
+
+. Move the mouse over an entry.
++
+The point cloud shows the moment of the event: the zone states, the object that caused it and the foreground points. Moving the mouse out of the list returns to the live view.
+. Click the entry to pin it.
++
+The entry is highlighted and stays in the point cloud.
+. Click the pinned entry again, or image:ROOT:icons/cross.svg[Cross,16] in the player bar, to return to the live view.
+
+An event is drawn on the *Standard* point cloud; the point cloud *Mode* of the Viewer returns when you leave the event.
+
+[.not-volume]
+.A pinned event: the zone that raised the alarm is drawn in red
+image::ROOT:webgui/event-history-pinned.png["Viewer showing a pinned event with the security zone Pre-Alarm in red, the person who caused it, the player bar and the header showing the time of the event",800]
+
+== Replay an event
+
+[.only-volume]
+Events in a volume setup cannot be replayed: the sensor records no frames around them.
+
+[.not-volume]
+. Click the entry to pin it.
++
+The player bar below the scene spans the 10 seconds before and after the event, with a dot at the moment of the event. It fills in grey while the sensor sends the recorded frames.
+. Click image:ROOT:icons/material-play-arrow.svg[Play,16], or press kbd:[Space].
++
+The tracked objects move along their paths and the zones change their states as recorded. The bar is red where a zone reported an intrusion, orange where the scene or a zone was tampered with, and blue where a zone was occupied.
+When a camera filmed the event, its video opens with the event and follows the replay. Press kbd:[P] to hide or show it.
+. Step frame by frame with image:ROOT:icons/material-skip-previous.svg[Previous frame,16] and image:ROOT:icons/material-skip-next.svg[Next frame,16] or kbd:[←] and kbd:[→]. Click in the bar or drag the slider to go to a moment; the replay stops there.
+. To change the speed, click *Playback speed*, the button showing the speed, and pick 0.25x to 4x. Replays start at 2x; a speed you pick applies to every later replay in your browser.
+. Click image:ROOT:icons/cross.svg[Cross,16], *Close the event and return to the live view*, to end the replay.
+
+[.only-security]
+.An event replayed: the player bar below the scene
+image::ROOT:webgui/event-history-replay.png["Viewer replaying a pinned intrusion of Pre-Alarm, the person inside the zone drawn in red, and below the scene the player bar with the frame steps, the play button, the time 00:07 of 00:16, the bar red where the zone reported the intrusion, the frame counter 15 of 34, the speed 2x and the cross; the pinned entry is highlighted in the event history",800]
+
+[.not-volume]
+The sensor keeps the recorded frames only for the latest events, and loses them with a restart. An older event cannot be replayed: its player bar is disabled.
+When only part of the frames could be read, the bar plays that part and shows a warning sign.
+
+[.only-qb2]
+While a volume zone is enabled, events cannot be replayed.
+
+[.only-security]
+Test events raised with image:ROOT:icons/science.svg[Flask,16] in xref:setup:zones.adoc#_test_a_security_zone[Zone Management] are marked with image:ROOT:icons/science.svg[Flask,16] and have no replay.
+
+== Export events
+
+. Click the chevron at the top right of the panel.
++
+The buttons image:ROOT:icons/pause-circle.svg[Pause,16], image:ROOT:icons/arrow-up-tray.svg[Upload,16] and image:ROOT:icons/arrow-down-tray.svg[Download,16] appear next to *Event history*, and a checkbox on each entry.
+. Optionally, tick the events to export. Without a selection, all events are exported.
+. Click image:ROOT:icons/arrow-down-tray.svg[Download,16]. Its tooltip reads *Export all events* or *Export <n> selected events*.
++
+The panel shows *Ongoing event export* with the size reached so far, then *Finalizing event export archive...*.
+. The browser saves a file named `events_<sensor>_<date>_<time>.zip`.
+. Untick the events you ticked for the export.
+
+The archive holds the metadata and, for each event, the foreground, objects and states around it. Open it later on another computer, or share it, for example with Blickfeld support.
+
+.Event history with the tools shown
+image::ROOT:webgui/event-history-tools.png["Event history header with the pause, upload and download buttons, and a checkbox on each entry",384]
+
+== Open an exported archive
+
+. Click the chevron at the top right of the panel.
+. Click image:ROOT:icons/arrow-up-tray.svg[Upload,16], *Visualize event export from local device*, and choose a `.zip` archive.
++
+The panel title changes to *Event history replay* and lists the events of the archive. Show and replay them as described above; the camera video comes from the archive.
+. To return to the live data, click image:ROOT:icons/cross.svg[Cross,16], *Stop visualization of event export and re-attach to live data*.
+
+== Pause the event history
+
+The button image:ROOT:icons/pause-circle.svg[Pause,16], *Pause event history*, stops storing events on the sensor.
+The panel then reads *Event History is paused. Events are generated but not persisted.* Click *Resume* to store them again.
+
+[CAUTION]
+====
+Pausing is a setting of the sensor, not of your browser. It applies to everyone who uses the sensor. Alarms are still raised while the history is paused, but they cannot be reviewed afterwards.
+====
+
+[[_advanced]]
+== Troubleshooting
+
+An event is not in the list::
+Events of zones that no longer exist are not listed.

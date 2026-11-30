@@ -1,0 +1,354 @@
+= Alinear y registrar los sensores
+:page-lang: es
+:page-translation: ai
+
+[.not-basic]
+Cada zona se coloca en relación con el suelo, por lo que la nube de puntos debe quedar plana sobre la cuadrícula de la WebGUI antes de dibujar cualquier zona: la alineación.
+Con varios sensores, sus nubes de puntos se combinan además en una sola escena: el registro.
+Ambos pasos se realizan en *Configuración* > *Configuración del sensor*.
+
+[.not-volume.not-basic]
+xref:operation:sensor_setup.adoc[Uno o varios sensores] explica cuándo planificar varios sensores y cómo funciona un enjambre.
+
+[.only-volume]
+xref:manual-qbvolume:volume:plan-site.adoc#_why_one_sensor_or_several[Planificar una instalación de volumen] explica cuándo un emplazamiento necesita varios sensores.
+
+[.only-traffic]
+Los carriles se evalúan sobre la nube de puntos de un solo sensor, el primero de la lista. Configure un sensor por emplazamiento y alinéelo.
+
+[IMPORTANT.not-basic]
+====
+* Nada de lo que cambie en esta vista surte efecto antes de hacer clic en *Aplicar*. *Restablecer* descarta todo lo que no se ha aplicado.
+* Alinee y registre mientras la escena siga vacía. Gestión de zonas rechaza nuevas zonas con *Configuración del sensor no completada* hasta que el sensor se haya alineado con el suelo.
+====
+
+[[_the_sensor_setup_view]]
+[.not-basic]
+== La vista Configuración del sensor
+
+[cols="1,4",options="header"]
+|===
+| Parte | Qué contiene
+
+| Panel izquierdo
+| *Añadir fuente de datos* para añadir sensores, la lista de sensores con una fila por cada sensor de la configuración, *Registrar dispositivos*, *Geolocalización*, [.not-security]##*Modo de disparo*, ##*Restablecer* y *Aplicar*.
+
+| Nube de puntos
+| Una instantánea de la nube de puntos de cada sensor, en su propio color, sobre la cuadrícula del suelo. Cambie entre una vista superior y una vista en perspectiva con *2D* y *3D* en la parte inferior.
+
+| Panel derecho
+| Los parámetros del sensor seleccionado en la lista de sensores: su posición, su rotación, la alineación y la conexión.
+|===
+
+[.not-volume]
+.Configuración del sensor en la vista 3D con dos sensores sobre una calle, sobre el mapa aéreo de su emplazamiento
+image::ROOT:webgui/sensor-setup-overview.png["Vista Configuración del sensor con dos sensores en la lista y el primero seleccionado. En el centro, la vista 3D, vista en diagonal desde arriba: la calle delante de los sensores queda plana sobre la cuadrícula y se dibuja en blanco, los árboles junto a ella en los colores de los dos sensores, debajo el mapa aéreo con el tejado de un edificio y las flechas del sensor seleccionado en el borde del tejado. A la derecha, el panel Mover con Posición x -0,24, y -3,72, z 8,13 m, Alineación y Conexión con FQDN 192.168.1.42",900]
+
+[.only-volume]
+.Configuración del sensor en la vista 3D con tres sensores sobre los compartimentos de un almacén de material a granel
+image::ROOT:webgui/sensor-setup-overview-volume.png["Vista Configuración del sensor con qb2-ABC123XYZ, qb2-DEF456UVW y qb2-GHI789RST en la lista y el primero seleccionado, Swarm activado, Permitir fallos y Geolocalización desactivados, y Modo de disparo activado cada 30 minutos. En el centro, la vista 3D, vista en diagonal desde arriba: las paredes y los compartimentos de un almacén de material a granel, las nubes de puntos de los tres sensores en turquesa, azul y amarillo superpuestas, el suelo alrededor del primer sensor en blanco sobre la cuadrícula y las flechas del primer sensor. A la derecha, el panel Mover con Posición x 0, y 0, z 9,78 m, Alineación y Conexión con FQDN 192.168.1.42",900]
+
+La lista de sensores, en el panel izquierdo bajo *Añadir fuente de datos*, muestra una fila por cada sensor de la configuración, con su nombre, por ejemplo `qb2-ABC123XYZ`:
+
+* La casilla de verificación a la izquierda del nombre del sensor selecciona el sensor para los botones situados encima de la lista.
+* El nombre muestra el firmware del sensor al pasar el cursor sobre él.
+* image:ROOT:icons/refresh.svg[Flechas circulares,16] toma una nueva instantánea de la nube de puntos de este sensor.
+* image:ROOT:icons/eye.svg[Ojo,16] muestra u oculta la nube de puntos de este sensor.
+* Un image:ROOT:icons/exclamation.svg[Signo de exclamación,16] rojo indica un número de serie incorrecto o credenciales que faltan. Haga clic en él para completar la configuración del sensor.
+* Una image:ROOT:icons/cross.svg[Cruz,16] roja indica que el sensor no es accesible. Haga clic en ella para volver a conectar.
+
+Los botones situados encima de la lista actúan sobre los sensores seleccionados: image:ROOT:icons/refresh.svg[Flechas circulares,16] toma una nueva instantánea de todas las nubes de puntos, image:ROOT:icons/eye.svg[Ojo,16] muestra u oculta los sensores seleccionados y la image:ROOT:icons/delete.svg[Papelera,16] roja los elimina de la configuración.
+
+.Lista de sensores
+image::ROOT:webgui/sensor-setup-device-list.png["Sección Añadir fuente de datos sobre los botones de nueva instantánea, visibilidad y eliminación, y dos sensores en la lista, qb2-ABC123XYZ seleccionado y qb2-DEF456UVW, cada uno con sus botones de instantánea y visibilidad",290]
+
+[[_set_up_one_sensor]]
+[.not-basic]
+== Configurar un sensor
+
+Un único sensor solo necesita quedar plano sobre la cuadrícula. Su alineación es automática: compruébela y corrija la posición o la rotación donde su emplazamiento lo requiera.
+
+[[_align_a_sensor_to_the_ground]]
+[.not-basic]
+=== Alinear un sensor con el suelo
+
+Un sensor que aún no tiene posición se alinea automáticamente con la estrategia *Automático* en cuanto la WebGUI dispone de su nube de puntos: el propio sensor la primera vez que abre *Configuración del sensor*, y cada sensor que añade.
+Su nube de puntos se coloca sobre la cuadrícula en *x* 0 e *y* 0.
+Compruebe el resultado como en los pasos siguientes, y vuelva a alinear siempre que el suelo no se haya vuelto blanco.
+
+. En la lista de sensores, haga clic en el sensor.
+. A la derecha, en *Alineación*, elija una *Estrategia*:
++
+[cols="1,4",options="header"]
+|===
+| Estrategia | Cómo alinea
+
+| *Automático*
+| Utiliza el plano del suelo detectado cuando coincide con la gravedad medida por el acelerómetro; en caso contrario, solo el acelerómetro.
+
+| *Acelerómetro*
+| Alinea con el vector de gravedad medido por el acelerómetro.
+
+| *Segmentación de planos*
+| Alinea con el plano más grande de la nube de puntos.
+|===
+. Haga clic en *Alinear con el suelo*.
++
+La WebGUI calcula la transformación y coloca la nube de puntos sobre la cuadrícula. El alabeo y el cabeceo se establecen a partir del resultado; la rotación alrededor del eje vertical y la posición x e y que usted estableció antes se conservan.
+. Compruebe que el suelo se ha vuelto blanco.
++
+La vista dibuja en blanco cada punto que está a menos de 10 cm por encima o por debajo de la cuadrícula, y todos los demás en el color de la nube de puntos de ese sensor: turquesa para el primer sensor de la lista de sensores, azul para el segundo y amarillo para el tercero, y después de nuevo desde el turquesa. Cuando la alineación ha encontrado el suelo, este queda sobre la cuadrícula y se vuelve blanco de inmediato, antes de que usted aplique nada. Lo que se encuentra sobre el suelo, como bordillos, plantas y paredes, conserva el color de su nube de puntos. Si el suelo conserva ese color, o solo una franja de él se vuelve blanca, la nube de puntos está inclinada: consulte <<_troubleshooting,Solución de problemas>>.
++
+[.not-volume]
+.La nube de puntos después de Alinear con el suelo: el suelo se ha vuelto blanco
+image::ROOT:webgui/sensor-setup-align-ground.png["Nube de puntos de un sensor en la vista 2D después de Alinear con el suelo: el suelo delante del sensor dibujado en blanco, los árboles y arbustos a su alrededor en turquesa, con las flechas para desplazar el sensor",600]
++
+[.only-volume]
+.La nube de puntos alineada con el suelo: el suelo se ha vuelto blanco
+image::ROOT:webgui/sensor-setup-align-ground-volume.png["Nube de puntos de un sensor en la vista 2D, alineada con el suelo: el suelo delante de dos búnkeres dibujado en blanco sobre la cuadrícula, sus paredes a lo largo de las líneas de la cuadrícula y el material que contienen en turquesa, con las flechas para desplazar el sensor",600]
+. Corrija la posición y la rotación si es necesario, consulte más abajo.
+. Haga clic en *Aplicar*.
++
+La configuración se guarda, y el sensor registra su orientación actual como referencia para xref:configuration-dashboard.adoc#_check_the_sensor_setup[*Desplazado*].
+
+[[_correct_position_and_rotation]]
+[.not-basic]
+=== Corregir la posición y la rotación
+
+La nube de puntos del sensor seleccionado en la lista de sensores se desplaza arrastrándola en la nube de puntos, y se ajusta con precisión en el panel derecho.
+Los controles para arrastrar se dibujan en la posición de ese sensor.
+
+. En la parte superior del panel derecho, haga clic en *Mover* y arrastre las flechas en la nube de puntos: la flecha roja desplaza la nube de puntos a lo largo de *x*, la verde a lo largo de *y*, y el cuadrado azul entre ellas en ambas direcciones. En la vista *3D*, la flecha azul la desplaza hacia arriba y hacia abajo.
+. Haga clic en *Rotar* y arrastre el anillo: en la vista *2D*, el anillo azul gira la nube de puntos alrededor del eje vertical. En la vista *3D*, los anillos rojo y verde también la inclinan alrededor de *x* e *y*.
+. Ajuste con precisión con los controles deslizantes y los campos del panel derecho.
+
+.Arrastre la nube de puntos en la vista y ajústela después con precisión en el panel derecho
+image::shared:explainers/sensor-setup-move.svg["Esquema animado de Configuración del sensor en la vista 2D: en el modo Mover, el ratón arrastra las flechas del segundo sensor hasta que su nube de puntos queda cerca de la del primero, después hace clic en Rotar y arrastra el anillo para girarla alrededor del eje vertical y, por último, la gira los últimos grados con el control deslizante z de Rotar alrededor del eje en el panel derecho, hasta que las paredes de ambas nubes de puntos quedan superpuestas",480]
+
+El panel derecho establece la posición y la rotación con exactitud:
+
+[cols="1,4",options="header"]
+|===
+| Modo | Qué establece
+
+| *Mover*
+| En *Posición*, desplace la nube de puntos a lo largo de *x* e *y* con el control deslizante, que abarca de -25 a 25 m, o escribiendo el valor. *z*, la altura, solo se puede cambiar en la vista *3D*.
+
+| *Rotar*
+| En *Rotar alrededor del eje*, gire la nube de puntos en pequeños pasos de hasta 20° alrededor de *x*, *y* y *z*. En *Ángulos de Euler*, establezca la rotación absoluta alrededor de cada eje entre -180° y 180°. La rotación alrededor de *x* e *y* en *Rotar alrededor del eje* solo es posible en la vista *3D*.
+|===
+
+[.images,cols="1,1",frame=none,grid=none]
+|===
+a|
+.Mover en la vista 3D
+image::ROOT:webgui/sensor-setup-translate.png["Panel Mover con Posición x 0, y 0 y z 2,06 m, Alineación Estrategia Automático y Alinear con el suelo, y Conexión con FQDN Dispositivo local",320]
+a|
+.Rotar en la vista 2D
+image::ROOT:webgui/sensor-setup-rotate.png["Panel Rotar con Rotar alrededor del eje, donde x e y muestran Disponible en modo 3D en la vista 2D, y Ángulos de Euler",320]
+|===
+
+El interruptor junto al nombre del sensor en la parte superior del panel derecho desactiva el sensor en la configuración. Su fila permanece en la lista.
+
+Los ejes y la cuadrícula siguen el xref:working_principles:coordinate_system.adoc[sistema de coordenadas].
+
+[[_set_up_several_sensors]]
+[.not-basic]
+== Configurar varios sensores
+
+Con más de un sensor, añada los demás a la configuración, coloque sus nubes de puntos aproximadamente sobre la del primero y deje que el registro las haga coincidir.
+
+[[_add_another_sensor]]
+[.not-basic]
+=== Añadir otro sensor
+
+. Si *Añadir fuente de datos* está contraído, haga clic en image:ROOT:icons/chevron-down.svg[Flecha,16] a la derecha de su título para desplegarlo.
+. En *FQDN*, escriba el nombre de host o la dirección IP del otro sensor.
++
+La WebGUI se conecta a él. Cuando lo encuentra, su nombre aparece bajo el campo con el botón image:ROOT:icons/plus.svg[Más,16].
++
+.Un sensor encontrado por su dirección
+image::ROOT:webgui/sensor-setup-add-source.png["Añadir fuente de datos con el interruptor Descubrimiento automático desactivado, la dirección 192.168.1.43 con una marca de verificación, debajo el sensor encontrado qb2-DEF456UVW con un botón más, y la lista con el sensor qb2-ABC123XYZ",290]
+. Haga clic en image:ROOT:icons/plus.svg[Más,16]. El sensor se añade al final de la lista de sensores. El panel derecho sigue mostrando el sensor seleccionado antes.
+. Haga clic en el nuevo sensor de la lista de sensores y compruebe *Conexión* a la derecha:
++
+[cols="1,4",options="header"]
+|===
+| Campo | Qué muestra
+
+| *FQDN*
+| image:ROOT:icons/check.svg[Marca de verificación,16] cuando la conexión está establecida.
+
+| *Número de serie*
+| El número de serie del sensor. El botón image:ROOT:icons/refresh.svg[Flechas circulares,16] aparece cuando el número de serie guardado no coincide con el sensor; haga clic en ella para adoptar el número notificado.
+
+| *Clave de aplicación*
+| Aparece cuando la gestión de usuarios está activa en ese sensor. Introduzca una xref:working_principles:authentication.adoc[clave de aplicación] de ese sensor para conceder el acceso.
+
+| *Abrir*
+| Abre la WebGUI de ese sensor en una nueva pestaña.
+|===
++
+.Conexión de un segundo sensor sin gestión de usuarios
+image::ROOT:webgui/sensor-setup-register-connection.png["Bloque Conexión del segundo sensor: FQDN 192.168.1.43 con una marca de verificación, Número de serie DEF456UVW y el botón Abrir",320]
+. Compruebe su alineación.
++
+En cuanto se establece la conexión, con la clave de aplicación donde se necesite, la WebGUI toma una instantánea de la nube de puntos del nuevo sensor y la alinea con el suelo con *Automático*, en *x* 0 e *y* 0. Si su suelo no se ha vuelto blanco, alinéelo como en <<_align_a_sensor_to_the_ground>>.
+. Añada los demás sensores de la misma manera y, después, coloque sus nubes de puntos y regístrelos, consulte <<_register_several_sensors>>.
+
+El sensor en el que se ejecuta esta WebGUI aparece en la lista con un campo *FQDN* vacío que indica *Dispositivo local*.
+
+Con más de un sensor en la configuración, aparecen los interruptores *Swarm* y *Permitir fallos* encima de *Geolocalización*.
+
+.Swarm y Permitir fallos con dos sensores en la configuración
+image::ROOT:webgui/sensor-setup-register-swarm.png["Swarm activado, Permitir fallos y Geolocalización desactivados, cada uno con su icono de ayuda",290]
+
+Permitir fallos:: La configuración sigue funcionando mientras algunos de sus sensores hayan fallado o no estén disponibles temporalmente.
+
+[.not-volume]
+Swarm:: Convierte este sensor en el líder de un enjambre. Actívelo siempre que la configuración tenga más de un sensor.
+
+[[_register_several_sensors]]
+[.not-basic]
+=== Registrar varios sensores
+
+El registro afina las posiciones de todas las nubes de puntos para que coincidan entre sí, y nivela el suelo combinado.
+Parte de sensores alineados con el suelo: cada sensor que añade se alinea automáticamente, consulte <<_add_another_sensor>>.
+
+. Desplace la nube de puntos de cada sensor añadido, consulte <<_correct_position_and_rotation>>, de modo que las áreas que comparte con los demás queden aproximadamente superpuestas.
++
+[.not-volume]
+.Dos sensores antes del registro
+image::ROOT:webgui/sensor-setup-register-before.png["Configuración del sensor con qb2-ABC123XYZ y qb2-DEF456UVW en la lista y el segundo seleccionado, las nubes de puntos de ambos sensores en dos colores superpuestas en la vista 2D, Registrar dispositivos sobre los interruptores Swarm, Permitir fallos y Geolocalización, y la posición y la conexión del segundo sensor a la derecha",900]
++
+[.only-volume]
+.Tres sensores antes del registro
+image::ROOT:webgui/sensor-setup-register-before-volume.png["Configuración del sensor con qb2-ABC123XYZ, qb2-DEF456UVW y qb2-GHI789RST en la lista y el primero seleccionado, las nubes de puntos de los tres sensores en turquesa, azul y amarillo superpuestas en la vista 2D de todo el almacén, Registrar dispositivos sobre los interruptores Swarm, Permitir fallos y Geolocalización, y la posición y la conexión del primer sensor a la derecha",900]
+. Opcionalmente, seleccione con sus casillas de verificación los sensores que desea afinar. Sin selección, se afinan todos los sensores.
+. Haga clic en *Registrar dispositivos*.
+. Compruebe el resultado:
++
+[cols="1,3,1,1",options="header"]
+|===
+| Resultado | Qué muestra | Bueno | Advertencia
+
+| Icono de estado de cada sensor afinado
+| image:maintenance:state-ok.svg[OK,16] cuando el sensor coincide bien con los demás. En caso de advertencia o error, pase el cursor sobre el icono para ver cuántos de sus puntos coinciden con los demás sensores. Por debajo del rango de advertencia, el registro ha fallado.
+| 60 % o más
+| Del 30 % al 60 %
+
+| *Inclinación del suelo*, bajo el botón
+| Cuánto se desvía el suelo combinado de la horizontal, con la frase *Los sensores sitúan el suelo con una diferencia máxima de ... cm entre sí.*
+| Hasta 0,2°
+| Hasta 0,5°
+|===
++
+// TODO: Staged figure. Register devices fails on the two-sensor outdoor recording; the suite reports a good result instead of the computed one (staged_registration in scripts/screenshots/lib/sensor_setup.py). Retake it for real once blickfeld/blickfeld-qb2#881 registers such setups.
+[.not-volume]
+.Un registro correcto: ambos sensores coinciden con el 60 % o más de sus puntos, y el suelo está nivelado dentro del rango bueno
+image::ROOT:webgui/sensor-setup-register-result.png["Lista de sensores después de Registrar dispositivos con una marca de verificación verde como icono de estado de ambos sensores y, bajo el botón, Inclinación del suelo 0,083° con una marca de verificación verde y Los sensores sitúan el suelo con una diferencia máxima de 3,1 cm entre sí",450]
++
+[.only-volume]
+.Un registro con advertencias: dos sensores coinciden con entre el 30 % y el 60 % de sus puntos, y el suelo está nivelado dentro del rango de advertencia
+image::ROOT:webgui/sensor-setup-register-result-volume.png["Lista de sensores después de Registrar dispositivos con un signo de exclamación amarillo como icono de estado del primer y el tercer sensor y una marca de verificación verde para el segundo, la información sobre herramientas del tercero con el texto El 42% de los puntos de este sensor coincide con los demás sensores y, bajo el botón, Inclinación del suelo 0,201° con un icono de advertencia y Los sensores sitúan el suelo con una diferencia máxima de 22,9 cm entre sí",450]
+. Si el resultado no es bueno, corrija las posiciones a mano y vuelva a hacer clic en *Registrar dispositivos*.
+. Haga clic en *Aplicar*.
++
+Si el registro ha nivelado el suelo y existen zonas, un cuadro de diálogo pregunta si deben desplazarse las zonas con él. Haga clic en *Aceptar* para mantener las zonas sobre la misma parte de la escena, o en *Cancelar* para conservar sus coordenadas guardadas, lo que suele ser lo correcto para zonas colocadas sobre la cuadrícula.
+
+[[_place_the_scene_on_a_map]]
+[.not-basic]
+== Situar la escena en un mapa
+
+Active *Geolocalización* para mostrar un mapa bajo la nube de puntos.
+
+. Active *Geolocalización*. Si el navegador puede compartir su ubicación, *Latitud* y *Longitud* se rellenan con ella.
+. Introduzca o corrija la *Latitud* y la *Longitud* del sensor.
+. En *Mapa*, elija un proveedor: *OpenStreetMap*, *BingMaps* o *BayernAtlas*.
++
+[.not-volume]
+.Geolocalización con un mapa aéreo de BayernAtlas bajo la nube de puntos
+image::ROOT:webgui/sensor-setup-geolocation.png["Panel izquierdo con Geolocalización activada, Latitud 48.13886642456055, Longitud 11.527015686035156 y Mapa BayernAtlas, junto a las nubes de puntos de dos sensores en la vista 2D sobre la fotografía aérea de su emplazamiento: árboles, una calle dibujada en blanco y el tejado de un edificio",900]
+. Desplace y gire la nube de puntos de cada sensor hasta que quede sobre el mapa donde está la escena, por ejemplo el suelo sobre la calle y las paredes sobre los contornos de los edificios, consulte <<_correct_position_and_rotation>>.
+. Haga clic en *Aplicar*.
+
+[[_process_at_an_interval]]
+[.only-volume]
+== Procesar a intervalos
+
+*Modo de disparo* establece el intervalo de la medición de volumen; sin él, el sensor mide cada 10 segundos.
+
+. Active *Modo de disparo*. El intervalo comienza en 5 minutos.
+. Junto a *Cada*, introduzca el intervalo y elija *minuto(s)*, *hora(s)* o *día(s)*. No puede ser inferior a 10 segundos.
++
+.Modo de disparo activado
+image::ROOT:webgui/sensor-setup-trigger-mode.png["Modo de disparo activado con Cada 5 minuto(s)",290]
+. Haga clic en *Aplicar*.
+
+Las mediciones coinciden con múltiplos enteros del intervalo en el reloj: con 1 hora, el sensor mide a la hora en punto.
+
+[[_set_up_a_qbvolume_hemispherical]]
+[.only-volume]
+== Configurar un QbVolume Hemispherical
+
+En un xref:manual-qbvolume:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical], la nube de puntos del sensor en el que se ejecuta esta WebGUI es una captura de la plataforma giratoria:
+
+* Al abrir *Configuración del sensor* y con image:ROOT:icons/refresh.svg[Flechas circulares,16] de la fila del sensor se muestra la última captura. El botón image:ROOT:icons/refresh.svg[Flechas circulares,16] situado encima de la lista toma una nueva captura, lo que tarda un minuto o más.
+* *Alinear con el suelo* solo nivela la nube de puntos y conserva su altura *z*.
+* *Aplicar* no guarda ninguna orientación de referencia, porque el sensor gira con su plataforma: nunca se notifica *Desplazado* para él.
+
+La rotación de montaje del sensor sobre la plataforma se calibra en *Calibración hemisférica*, en el panel derecho del sensor. La calibración se guarda en el dispositivo y se conserva tras un restablecimiento de fábrica.
+
+. En la lista de sensores, haga clic en el sensor en el que se ejecuta esta WebGUI.
+. En *Calibración hemisférica*, haga clic en *Capturar posiciones*.
++
+El panel muestra *Capturando posición ...* y después conserva un fotograma por cada posición de la plataforma. La nube de puntos sigue a *x* e *y* a medida que los cambia.
+. Ajuste la rotación alrededor de *x* e *y* con los controles deslizantes, o introdúzcala en pasos de 0,05°. Donde se solapan los fotogramas de posiciones contiguas, la misma superficie debe quedar en un único lugar.
+. Opcionalmente, haga clic en *Autocalibrar*. Busca, dentro de 5° de los valores mostrados, la rotación con la que mejor se solapan las posiciones contiguas, y la muestra con *Error de solapamiento ... mm → ... mm*. Haga clic en *Usar* para adoptarla.
+. Haga clic en *Guardar calibración*.
+
+[[_troubleshooting]]
+[.not-basic]
+== Solución de problemas
+
+*Aplicar* aparece en gris::
+La configuración no tiene ningún sensor, [.not-security]##el intervalo del modo de disparo no es válido, ##o un sensor añadido con gestión de usuarios no tiene una clave de aplicación válida. Compruebe las marcas rojas en la lista y a la derecha.
+
+*Alinear con el suelo* falla con *No hay nube de puntos disponible*::
+La WebGUI no tiene ninguna instantánea de ese sensor. Haga clic en image:ROOT:icons/refresh.svg[Flechas circulares,16] de su fila para tomar una e inténtelo de nuevo.
+
+La nube de puntos está inclinada después de *Alinear con el suelo*::
+Pruebe otra *Estrategia*. *Segmentación de planos* toma el plano más grande, lo que es incorrecto cuando una pared es mayor que el suelo visible. *Acelerómetro* ignora la escena. Corrija el resto con *Rotar*.
+
+Un sensor muestra *Error de conexión*::
+El nombre de host es incorrecto o la red no está disponible temporalmente. Corrija el campo *FQDN*; al editarlo se reintenta la conexión.
+
+Aparece *Corrección de distorsión desactivada* encima de la lista::
+Uno o varios sensores funcionan sin su corrección de distorsión de fábrica. Haga clic en *Activar*, o en *Activar en todos los sensores*, para activarla. Las posiciones y las dimensiones son más precisas, pero la nube de puntos se desplaza ligeramente: vuelva a registrar y compruebe después las zonas y las mediciones de volumen.
+
+El registro ha desplazado las zonas fuera de la escena::
+Usted aplicó el registro y respondió *Cancelar* a la pregunta de desplazar las zonas. Desplácelas a mano en *Gestión de zonas*.
+
+[.only-volume]
+*La autocalibración no encontró solapamiento entre posiciones contiguas de la plataforma dentro de 5° de la rotación de montaje*::
+Los valores mostrados están demasiado desviados. Haga coincidir a mano, de forma aproximada, los fotogramas de posiciones contiguas y vuelva a hacer clic en *Autocalibrar*.
+
+[.not-volume]
+Aparece *Fallo de la sincronización del enjambre* en el estado::
+El líder no ha podido transmitir sus parámetros. Compruebe que cada seguidor esté alimentado, sea accesible y tenga una clave de aplicación válida.
+
+[.not-volume]
+Aparece *Data loss during stream synchronization* en el estado::
+La red entre los sensores pierde datos. Compruebe el cableado y los switches entre ellos.
+
+[.not-volume]
+*Please select a uniform scan-pattern for swarm operation*::
+Elija en el líder un xref:scan-pattern.adoc[patrón de escaneo] con el *Tipo de patrón de escaneo* *Uniforme*.
+
+[.not-volume]
+El estado indica que las zonas de seguridad que abarcan varios dispositivos solo se admiten en modo enjambre::
+Active *Swarm*.
+
+[.not-volume]
+Un seguidor muestra *Dispositivo gestionado* y su Configuración del sensor, Gestión de zonas y Patrón de escaneo aparecen en gris::
+El líder los gestiona; su WebGUI muestra la nota *Líder del enjambre*. Para sacar un sensor del enjambre, elimínelo en el líder y haga clic en *Aplicar*, o haga clic en *Abandonar el enjambre* en la nota del seguidor.

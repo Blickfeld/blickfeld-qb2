@@ -1,0 +1,158 @@
+[
+  {
+    "id": "b1f10a0e00000001",
+    "type": "tab",
+    "label": "Publish to MQTT",
+    "disabled": false,
+    "info": "Publishes the events and the zone states of the sensor to an MQTT broker over TLS, as Push configurations with the sources EVENT and STATES and the encoding JSON do.",
+    "env": []
+  },
+  {
+    "id": "b1f10a0e00000011",
+    "type": "inject",
+    "z": "b1f10a0e00000001",
+    "name": "Start",
+    "props": [],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 110,
+    "y": 80,
+    "wires": [
+      [
+        "b1f10a0e00000012",
+        "b1f10a0e00000014"
+      ]
+    ]
+  },
+  {
+    "id": "b1f10a0e00000012",
+    "type": "blickfeld-qb2-method",
+    "z": "b1f10a0e00000001",
+    "name": "",
+    "connection": "local",
+    "device": "",
+    "fqdn": "",
+    "key": "",
+    "method": "/blickfeld.percept_processing.services.Event/Stream",
+    "request": "{}",
+    "request-type": "json",
+    "response": "",
+    "response-type": "*",
+    "response-format": "json",
+    "timeout": "",
+    "injectButton": false,
+    "autoReconnect": true,
+    "reconnectInterval": "5",
+    "x": 340,
+    "y": 80,
+    "wires": [
+      [
+        "b1f10a0e00000013"
+      ]
+    ]
+  },
+  {
+    "id": "b1f10a0e00000013",
+    "type": "mqtt out",
+    "z": "b1f10a0e00000001",
+    "name": "",
+    "topic": "blickfeld/events",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "b1f10a0e00000002",
+    "x": 610,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "b1f10a0e00000014",
+    "type": "blickfeld-qb2-method",
+    "z": "b1f10a0e00000001",
+    "name": "",
+    "connection": "local",
+    "device": "",
+    "fqdn": "",
+    "key": "",
+    "method": "/blickfeld.percept_processing.services.States/Stream",
+    "request": "",
+    "request-type": "*",
+    "response": "",
+    "response-type": "*",
+    "response-format": "json",
+    "timeout": "",
+    "injectButton": false,
+    "autoReconnect": true,
+    "reconnectInterval": "5",
+    "x": 340,
+    "y": 160,
+    "wires": [
+      [
+        "b1f10a0e00000015"
+      ]
+    ]
+  },
+  {
+    "id": "b1f10a0e00000015",
+    "type": "mqtt out",
+    "z": "b1f10a0e00000001",
+    "name": "",
+    "topic": "blickfeld/zone-states",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "b1f10a0e00000002",
+    "x": 620,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "b1f10a0e00000002",
+    "type": "mqtt-broker",
+    "name": "",
+    "broker": "mqtt.example.com",
+    "port": "8883",
+    "tls": "b1f10a0e00000003",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": true,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": ""
+  },
+  {
+    "id": "b1f10a0e00000003",
+    "type": "tls-config",
+    "name": "",
+    "cert": "",
+    "key": "",
+    "ca": "",
+    "certname": "",
+    "keyname": "",
+    "caname": "",
+    "servername": "",
+    "verifyservercert": true,
+    "alpnprotocol": ""
+  }
+]

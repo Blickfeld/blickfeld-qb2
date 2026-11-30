@@ -1,0 +1,140 @@
+= Flujo de vídeo RTSP
+:page-lang: es
+:page-translation: ai
+
+El sensor representa su nube de puntos como vídeo y lo ofrece a través de https://en.wikipedia.org/wiki/Real-Time_Streaming_Protocol[RTSP].
+Un VMS obtiene la dirección del flujo a través de ONVIF y lo muestra como el vídeo de una cámara. Un reproductor de vídeo como VLC puede abrir el flujo directamente.
+
+El flujo solo transporta la imagen. Las alarmas llegan a un VMS como eventos ONVIF, por lo que un VMS que solo reproduce el flujo RTSP no recibe alarmas, consulte xref:onvif/events.adoc[].
+
+El vídeo muestra la nube de puntos con las zonas y sus nombres, debajo de un encabezado con la fecha y la hora del sensor y encima de un pie con su nombre de host.
+
+[[rtsp-stream-frame]]
+.Un fotograma del vídeo de la nube de puntos del sensor
+image::ROOT:webgui/rtsp-stream-frame.png["Fotograma del vídeo: un encabezado amarillo con el logotipo de Blickfeld, la fecha y la hora, la nube de puntos de una valla con una persona en la zona de seguridad Pre-Alarm, dibujada en rojo mientras está en alarma, y un pie amarillo con el nombre de host qb2-ABC123XYZ",800]
+
+[[_the_stream]]
+== El flujo
+
+[cols="1,3",options="header"]
+|===
+| Propiedad | Valor
+
+| Dirección
+| `rtsp://<user>:<key>@<sensor>:554/local/pointcloud/core`, donde `<user>` y `<key>` son las credenciales ONVIF, consulte xref:onvif/authentication.adoc[], y `<sensor>` es el nombre de host o la dirección IP del sensor.
+
+| Frecuencia de fotogramas
+| 20 fotogramas por segundo, independientemente de la frecuencia de fotogramas del patrón de escaneo.
+
+| Resolución y codificación
+| 1920 x 1080 (Full HD) o 1280 x 720 (HD), codificado como H.264 o MJPEG. El VMS los elige en sus ajustes multimedia ONVIF del sensor; la WebGUI no tiene ningún ajuste para ellos.
+
+| Varios sensores
+| En un enjambre, cada sensor ofrece su propio flujo de su propia nube de puntos.
+|===
+
+Para una dirección IPv6, póngala entre corchetes, por ejemplo `rtsp://<user>:<key>@[fd00::42]:554/local/pointcloud/core`.
+Mientras el sensor no ve ningún punto, el vídeo muestra la escena vacía con sus zonas y el flujo continúa.
+
+[[_set_the_perspective]]
+== Ajustar la perspectiva
+
+El flujo muestra la escena desde una perspectiva que usted elige en la WebGUI.
+
+. En la barra lateral, haga clic en image:ROOT:icons/material-visibility.svg[Ojo,16] *Visor*.
+. Mueva la vista a la perspectiva que debe mostrar el VMS.
+. Pulse kbd:[Shift+V].
+
+El flujo cambia a esta perspectiva. Se restablece cualquier rotación de la imagen ajustada anteriormente.
+
+[[_transports]]
+== Transportes
+
+Los reproductores de vídeo y los VMS abren el flujo a través de RTSP en el puerto 554. El sensor también lo ofrece tunelizado a través de HTTP (puerto 80) y HTTPS (puerto 443), aunque no a clientes directos y tunelizados al mismo tiempo: mientras un cliente recibe el flujo a través del puerto 554, se rechaza a un cliente que llega por un túnel, y a la inversa.
+
+La configuración del cortafuegos del sensor puede trasladar el puerto RTSP a un puerto entre 10500 y 10599 o cerrarlo, consulte xref:guides:security_hardening.adoc[].
+
+[[_open_the_stream_in_a_video_player]]
+== Abrir el flujo en un reproductor de vídeo
+
+Los ejemplos utilizan el nombre de host `qb2-ABC123XYZ.local` y las credenciales `user:key`. Sustitúyalos por el nombre de host de su sensor y sus credenciales ONVIF.
+
+[[_vlc]]
+=== https://www.videolan.org/[VLC]
+
+. Haga clic en *Media* > *Open Network Stream*.
+. Introduzca la dirección y haga clic en *Play*:
++
+[,console]
+----
+rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core
+----
++
+[[vlc-url]]
+.La dirección del flujo en VLC
+image::operation:onvif/generic/rtsp/vlc_open_network_stream.png["Cuadro de diálogo Open Media de VLC, pestaña Network, con la URL de red rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core y el botón Play",600]
+
+VLC reproduce el flujo con sus ajustes predeterminados. Si el vídeo no llega por UDP, cambia a TCP por sí solo al cabo de 10 segundos.
+
+[[_gstreamer]]
+=== https://gstreamer.freedesktop.org/[GStreamer]
+
+[,console]
+----
+$ gst-launch-1.0 rtspsrc location=rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core protocols=tcp ! decodebin ! autovideosink
+----
+
+[[_ffmpeg]]
+=== https://www.ffmpeg.org/[FFmpeg]
+
+[,console]
+----
+$ ffplay -rtsp_transport tcp rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core
+----
+
+[[_stream_into_a_vms]]
+== Transmitir a un VMS
+
+Añada el sensor con el controlador ONVIF del VMS: el VMS solicita al sensor la dirección del flujo a través de ONVIF y recibe también las alarmas. Las guías de los VMS probados se encuentran en xref:onvif/vms/index.adoc[].
+
+Un VMS también puede abrir la dirección del flujo directamente con su controlador RTSP genérico, como hace Senstar Symphony con el controlador *RTSP URL*. En ese caso no recibe alarmas.
+
+[[rtsp-generic-senstar]]
+.El controlador RTSP genérico en Senstar Symphony
+image::operation:onvif/generic/rtsp/senstar_generic_rtsp_driver.png["Senstar Symphony, Devices, Cameras, Add Cameras, con el controlador RTSP URL seleccionado para una cámara nueva",800]
+
+[[_check_the_stream]]
+== Comprobar el flujo
+
+. En la barra lateral, haga clic en *Configuración*.
+. Lea *Flujo de vídeo / RTSP* en la tarjeta *ONVIF*. *Activo* significa que al menos un cliente reproduce el flujo.
++
+[[rtsp-dashboard]]
+.La tarjeta *ONVIF* con un flujo de vídeo activo
+image::ROOT:webgui/onvif-card-video-active.png["Tarjeta ONVIF mientras un VMS está suscrito a los eventos y un reproductor de vídeo reproduce el flujo: Suscripción de eventos Activo, Flujo de vídeo / RTSP Activo",400]
+. Para ver los detalles, haga clic en *Sistema* > *Diagnóstico* y haga clic en el recuadro *Vídeo RTSP* de *Integraciones*.
++
+[[rtsp-diagnostics]]
+.Diagnóstico del flujo de vídeo
+image::ROOT:webgui/rtsp-diagnostics.png["Gráfico de diagnóstico con el recuadro Vídeo RTSP seleccionado en Integraciones y sus detalles con Clientes, Tasa de obtención, Tasa de renderizado y Tasa de envío",800]
++
+[cols="1,3",options="header"]
+|===
+| Detalle | Qué muestra
+
+| *Clientes*
+| El número de clientes RTSP conectados.
+
+| *Tasa de obtención*
+| Cuántos fotogramas de nube de puntos por segundo toma el vídeo del procesamiento.
+
+| *Tasa de renderizado*
+| Cuántos fotogramas de vídeo por segundo se representan a partir de ellos.
+
+| *Tasa de envío*
+| Cuántos fotogramas representados por segundo pasan al flujo de vídeo.
+|===
+
+Las tres tasas siguen la frecuencia de fotogramas del patrón de escaneo activo; con un patrón de 8 Hz muestran unos 8 fps. Sirven para el diagnóstico: el flujo en sí se entrega siempre a 20 fotogramas por segundo.
+
+El estado de salud del vídeo también está disponible para los desarrolladores a través de la API, consulte xref:protocol:blickfeld/video/data/health.adoc[].

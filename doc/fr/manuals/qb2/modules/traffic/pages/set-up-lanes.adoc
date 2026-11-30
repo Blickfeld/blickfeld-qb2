@@ -1,0 +1,89 @@
+= Configurer les voies de circulation
+:page-lang: fr
+:page-translation: ai
+
+Une voie de circulation est une zone qui suit et classe les véhicules qui la traversent.
+Vous pouvez créer une voie de circulation pour chaque voie de la route dans *Configuration* > xref:setup:zones.adoc[*Gestion des zones*].
+Pour chaque véhicule qui quitte une voie de circulation, le capteur indique sa classe, sa vitesse, sa longueur et sa hauteur, voir xref:read-vehicles.adoc[].
+
+[[_before_you_start]]
+== Avant de commencer
+
+* Le capteur est monté comme prévu dans xref:plan-site.adoc[] et orienté par rapport au sol dans xref:setup:sensor-setup.adoc[Configuration du capteur]. D'ici là, les boutons *Créer une zone* sont grisés avec la mention *Configuration du capteur non terminée*.
+* Aucune zone de sécurité et aucune zone de volume n'est activée sur le capteur. Les voies de circulation ne peuvent pas être combinées avec elles, voir xref:manual-qb2:people:how-it-works.adoc#_one_processing_per_sensor[Un traitement par capteur].
+* L'*Historique des événements* est activé dans les xref:setup:background.adoc#_further_settings_in_the_same_panel[paramètres de détection], sinon le Visualiseur n'en affiche aucun.
+
+[[_create_a_traffic_lane]]
+== Créer une voie de circulation
+
+. Dans la barre latérale, cliquez sur *Configuration* > *Gestion des zones*.
+. Sous *Créer une zone*, cliquez sur image:ROOT:icons/truck.svg[Camion,16] *Voie de circulation*. Sa description indique *Suit et classifie les véhicules dans la zone définie.*
++
+Une zone nommée `Traffic Lane 1` est ajoutée à la *Liste des zones* et ses paramètres s'ouvrent à droite.
+Elle commence sous la forme d'une boîte de 1 × 1 × 1 m posée au sol à l'origine.
+. Saisissez un nom pour la voie dans le champ en haut, par exemple `Northbound right`.
+. Placez la zone le long de la voie.
+. Sous *Suivi*, réglez la *Vitesse attendue*.
+. Cliquez sur *Appliquer*.
+. Répétez l'opération pour chaque voie supplémentaire. Chaque voie a besoin de sa propre zone.
+
+.Gestion des zones avec une voie de circulation
+image::ROOT:webgui/traffic-zone-list.png["Créer une zone avec la souris sur le bouton du camion, la description Voie de circulation, Suit et classifie les véhicules dans la zone définie sous les boutons, et la Liste des zones avec Traffic Lane 1 sélectionnée",400]
+
+[[_place_the_zone_along_the_lane]]
+== Placer la zone le long de la voie
+
+Le capteur regarde le long de la route, et les véhicules roulent vers lui.
+Chaque zone doit couvrir une voie, depuis le point le plus éloigné où le capteur voit des véhicules jusqu'au point où se termine son champ de vision.
+
+.Une voie de circulation vue d'en haut. L'étiquette marque l'extrémité proche du capteur.
+image::ROOT:webgui/traffic-lanes-top.png["Vue de dessus d'une longue zone de voie de circulation étroite sur le nuage de points d'une route, avec son étiquette à l'extrémité inférieure, près du capteur",320]
+
+. Sous *Transformation*, cliquez sur *Échelle* :
++
+* *x* : la largeur de la voie.
+* *y* : la longueur du tronçon de voie que le capteur voit, dans le sens de la marche.
+* *z* : plus haut que le véhicule le plus haut, par exemple 4,5 m.
+. Cliquez sur *Pivoter* et faites pivoter la zone autour de *z* jusqu'à ce que son grand côté suive la voie et que son étiquette se trouve à l'extrémité la plus proche du capteur.
++
+L'étiquette d'une zone se trouve à un coin inférieur de l'un de ses petits côtés. Les véhicules doivent traverser la zone en direction de cette extrémité.
+. Cliquez sur *Déplacer* et déplacez la zone sur la voie. Faites-la reposer sur le sol.
+. Faites s'arrêter l'extrémité portant l'étiquette là où se termine le champ de vision du capteur sur la route.
++
+Un véhicule est signalé lorsqu'il quitte la zone par cette extrémité. Si la zone se termine plus tôt, le véhicule est signalé avant que le capteur ne l'ait vu entièrement. Si la zone s'étend au-delà de ce que le capteur voit, le véhicule peut disparaître avant de quitter la zone et n'est alors pas signalé.
+
+Avec une seule voie, orientez le capteur de sorte que le centre de son champ de vision se trouve au milieu de la voie.
+Avec plusieurs voies, placez les zones côte à côte, une par voie.
+
+Les curseurs *Déplacer* couvrent de -25 à 25 m. Saisissez des valeurs plus grandes dans le champ à côté, par exemple un *y* de 30 m pour une voie qui commence loin du capteur.
+Les axes suivent le xref:working_principles:coordinate_system.adoc[système de coordonnées].
+
+[[_set_the_expected_velocity]]
+== Régler la vitesse attendue
+
+[cols="2,5,1",options="header"]
+|===
+| Paramètre | Effet | Valeur par défaut
+
+| [[help-traffic-lane-expected-velocity]]*Vitesse attendue*
+| Sous *Suivi*. La vitesse à laquelle les véhicules roulent habituellement sur cette voie, en km/h. Le suivi démarre chaque nouveau véhicule avec cette vitesse jusqu'à ce qu'il ait mesuré la vitesse réelle. Elle ne limite pas les vitesses mesurées. L'historique des événements signale chaque véhicule qui dépasse cette vitesse de plus de 3 % environ, voir xref:read-vehicles.adoc[].
+| 0 km/h
+|===
+
+Dans l'API, les paramètres d'une voie de circulation correspondent au message xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc#_blickfeld_percept_pipeline_config_ZoneAlgorithm_TrafficLane[TrafficLane].
+
+.Paramètres d'une voie de circulation
+image::ROOT:webgui/traffic-lane-settings.png["Paramètres de voie de circulation avec le nom Traffic Lane 1, Transformation Déplacer avec x 0.98, y 30.54 et z 2.3, et Suivi avec une Vitesse attendue de 40 km/h",383]
+
+[[_test_the_lanes]]
+== Tester les voies
+
+. Dans la barre latérale, cliquez sur image:ROOT:icons/material-visibility.svg[Œil,16] *Visualiseur*.
+. Faites passer un véhicule sur chaque voie, ou attendez la circulation.
++
+Pendant que le véhicule se trouve sur une voie, le Visualiseur affiche ses points en bleu. Appuyez sur kbd:[B] pour dessiner une boîte autour de chaque véhicule.
+. Vérifiez l'*Historique des événements* à droite. Chaque véhicule qui quitte une voie ajoute exactement une entrée avec sa classe, sa vitesse, sa longueur et sa hauteur.
+. Cliquez sur l'entrée pour afficher le véhicule dans le nuage de points, et vérifiez qu'il est dessiné sur la bonne voie.
+. Comparez la vitesse et la taille avec ce que vous savez du véhicule.
+
+Si un véhicule produit plusieurs entrées, ou aucune, voir xref:read-vehicles.adoc#_troubleshooting[Dépannage] dans Lire les données des véhicules.

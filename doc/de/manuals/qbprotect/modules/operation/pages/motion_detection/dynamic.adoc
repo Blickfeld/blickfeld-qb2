@@ -1,0 +1,94 @@
+= Dynamische Bewegungserkennung
+:page-lang: de
+:page-translation: ai
+:stem: latexmath
+
+Die dynamische Bewegungserkennung lernt die Szene aus den eingehenden Punktwolken und lernt fortlaufend weiter, sodass dauerhafte Veränderungen in der Szene mit der Zeit zum Hintergrund werden.
+
+[[_application]]
+== Anwendung
+
+Verwenden Sie die dynamische Bewegungserkennung für Außenszenen und sich verändernde Szenen, zum Beispiel mit Vegetation, Witterung oder Objekten, die gelegentlich bewegt werden.
+
+[[_parameters]]
+== Parameter
+
+In der WebGUI befinden sich die Einstellungen unter *Hintergrundsubtraktion* in den xref:setup:background.adoc#_choose_static_or_dynamic_motion_detection[*Erkennungseinstellungen*], mit dem *Typ* *Dynamisch*.
+Für die API siehe xref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc#_blickfeld_percept_pipeline_config_BackgroundSubtraction_MixtureOfGaussians[MixtureOfGaussians].
+
+[cols="2,5,1,2",options="header"]
+|===
+| Einstellung | Wirkung | Standard | Bereich
+
+| *Initialisierungsframes*
+| Die Anzahl der Frames, aus denen das erste Hintergrundmodell aufgebaut wird. Mehr Frames ergeben ein genaueres erstes Modell der Szene. In der API: `num_initialization_frames`.
+| 10
+| 1 bis 30
+
+| *Konfidenzsteigung*
+| Die Lernrate des Modells. Höhere Werte gewichten neue Messungen stärker, sodass sich das Modell schneller anpasst: Bewegte Vegetation wird früher zum Hintergrund, aber ebenso ein Objekt, das erkannt werden sollte. In der API: `exponential_decay`.
+| 0,005
+| 0,0001 bis 0,01
+
+| *Mindestkonfidenz*
+| Wie sicher das Modell eines Strahls sein muss, bevor eine dazu passende Messung als Hintergrund gilt. Höhere Werte erfordern mehr Konfidenz. Niedrigere Werte machen das Modell anpassungsfähiger, sodass neue Daten schneller zum Hintergrund werden. In der API: `min_weight_threshold_for_background`.
+| 0,25
+| 0,1 bis 0,5
+
+| *Objektwahrnehmung*
+| Wenn eingeschaltet, wird das Modell im Umfeld erkannter Objekte nicht aktualisiert, standardmäßig im Umfeld mittlerer und großer Objekte. So werden Objekte, die eine Weile stillstehen, etwa geparkte Autos, oder die denselben Wegen folgen, etwa Personen in einem Flur, nicht zum Hintergrund. Kleine Objekte und Rauschen, zum Beispiel von Vegetation, werden weiterhin aufgenommen. In der API: `object_awareness`.
+| In der WebGUI ein
+|
+
+| *Dauer bis zur automatischen Übernahme von Objekten*
+| Unter *Objektwahrnehmung*. Nachdem ein Objekt so lange verfolgt wurde, wird der Bereich um es herum neu eingelernt, sodass das Objekt zum Hintergrund wird. 0 schaltet die automatische Übernahme aus.
+| 10 min
+|
+|===
+
+Aus *Konfidenzsteigung* und *Mindestkonfidenz* zeigt die WebGUI *Die Übernahme in den Hintergrund dauert ... Frames* an: wie viele Frames es dauert, bis etwas Neues, das an seinem Platz bleibt, Teil des Hintergrunds wird.
+
+[[_limitations]]
+== Einschränkungen
+
+[cols="1,3",options="header"]
+|===
+| Einschränkung | Bedeutung
+
+| Neues Einlernen bei Änderung des Scanmusters
+| Das Modell muss bei jeder Änderung des xref:working_principles:scan_pattern.adoc[Scanmusters] neu aufgebaut werden. Halten Sie die Szene nach einer Änderung leer.
+
+| Entfernte Objekte hinterlassen einen Bereich, den das Modell nicht kennt
+| Wird ein statisches Objekt entfernt, das Teil des Hintergrunds war, misst der Sensor den Bereich dahinter zum ersten Mal. Die Schattenerkennung erkennt solche Punkte, weil sie hinter einer Entfernung liegen, derer sich das Modell sicher ist. Ein Objekt, das aus ihnen besteht, wird als Teil des Hintergrunds markiert und löst in einer xref:manual-qbprotect:setup:zones.adoc#_how_the_object_zone_decides[Objektzone] keinen Alarm aus. Die Schattenerkennung erfasst nicht jeden Fall: Bis sich das Modell angepasst hat, kann ein Teil des Bereichs noch als Objekt gemeldet werden, das nicht vorhanden ist.
+|===
+
+[[_how_the_model_works]]
+== Wie das Modell arbeitet
+
+[[_background_model]]
+=== Hintergrundmodell
+
+Anders als die xref:motion_detection/static.adoc#_background_model[statische Bewegungserkennung] arbeitet das dynamische Modell mit der entlang jedes Laserstrahls gemessenen Entfernung.
+Die Szene wird für jeden Strahl getrennt mit einer Mischung von https://en.wikipedia.org/wiki/Normal_distribution[Gauß-Verteilungen] modelliert.
+
+[[_lifecycle]]
+==== Lebenszyklus
+
+Beim Start der Verarbeitung wird das Modell aus der konfigurierten Anzahl von Initialisierungsframes aufgebaut.
+Während der Laufzeit speichert der Sensor das Modell alle paar Minuten. Startet die Verarbeitung innerhalb von 5 Minuten nach dem zuletzt gespeicherten Modell erneut, zum Beispiel nach einem Neustart der Verarbeitung oder des Sensors, wird dieses Modell verwendet, statt ein neues aufzubauen.
+
+Das Modell wird von Grund auf neu aufgebaut:
+
+* Wenn sich das Scanmuster ändert, da sich die Laserstrahlen grundlegend ändern.
+* Wenn Sie den Hintergrund zurücksetzen.
+
+[[_algorithm]]
+=== Algorithmus
+
+Für jeden Punkt der Eingangspunktwolke wird das Modell seines Strahls aktualisiert. *Konfidenzsteigung* legt fest, wie stark jede neue Messung das Modell verändert.
+Ein einzelner Strahl kann mehr als eine Gauß-Verteilung haben, jede für eine andere Entfernung, in der der Strahl häufig reflektiert wird, zum Beispiel wenn er ein halbtransparentes Material wie Glas durchdringt.
+
+.Beispielhafte Entfernungsverteilung entlang eines einzelnen Strahls
+image::background-subtraction-dynamic.svg["Histogramm der entlang eines Strahls gemessenen Entfernungen mit zwei Verteilungen, Modell 2 bei etwa 8 m und Modell 1 bei etwa 11,5 m; die Messungen darin sind als Hintergrund klassifiziert, zwei Messungen dazwischen als Vordergrund"]
+
+Bei jeder Aktualisierung wird das Modell auch angewendet. *Mindestkonfidenz* entscheidet, ob eine Verteilung zuverlässig genug ist. Jeder Punkt wird dann als Hintergrund klassifiziert, wenn er zu einer zuverlässigen Verteilung seines Strahls passt, und andernfalls als Vordergrund.

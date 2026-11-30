@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+import "blickfeld/base/options.proto";
+package blickfeld.hemispherical.config;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_AUTHORIZED
+};
+
+// Mount rotation of the QbVolume on the rotation stage, calibrated in the field. An axis which is not set takes the
+// design rotation of the mount, x 45 deg and y 90 deg.
+message Calibration {
+  // Rotation of the QbVolume about the x axis of the stage.
+  optional float mount_rotation_x = 1 [(.blickfeld.base.unit) = "deg", (.blickfeld.base.validate) = {
+    number {
+      greater_or_equal: -180
+      less_or_equal: 180
+    }
+    optional: true
+  }];
+  // Rotation of the QbVolume about the y axis of the stage.
+  optional float mount_rotation_y = 2 [(.blickfeld.base.unit) = "deg", (.blickfeld.base.validate) = {
+    number {
+      greater_or_equal: -180
+      less_or_equal: 180
+    }
+    optional: true
+  }];
+}
+

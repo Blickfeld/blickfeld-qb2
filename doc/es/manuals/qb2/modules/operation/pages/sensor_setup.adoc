@@ -1,0 +1,95 @@
+= Uno o varios sensores
+:page-lang: es
+:page-translation: ai
+
+Antes de montar nada, decida cuántos sensores necesita la instalación y cómo trabajan juntos.
+
+[[_when_one_sensor_is_enough]]
+== Cuándo basta un sensor
+
+Un sensor es suficiente cuando:
+
+* El área que desea vigilar cabe en el campo de visión del sensor.
+* Nada dentro del área oculta parte de ella al sensor, de modo que no hay puntos ciegos.
+
+[[_when_to_plan_several_sensors]]
+== Cuándo planificar varios sensores
+
+Planifique un segundo sensor, o más, cuando se dé alguno de estos casos:
+
+* El área es demasiado grande o tiene esquinas que un solo sensor no puede ver.
+* El área está lejos del sensor. La separación entre puntos aumenta con la distancia, por lo que los objetos pequeños devuelven menos puntos y pueden quedar entre dos líneas de escaneo. Un segundo sensor desde el lado opuesto los ve más cerca.
+* Las posiciones de montaje son complicadas. Un sensor montado en alto cubre un área grande, pero ve las partes lejanas con una separación entre puntos amplia. Un sensor montado en bajo no detecta los objetos cercanos a él, por debajo de su alcance mínimo o detrás de objetos situados delante.
+* Paredes, pilares, vehículos aparcados u otros objetos proyectan sombras en el área. Un sensor desde otro ángulo ve dentro de ellas.
+
+.Dos sensores enfrentados cubren sus sombras
+image::operation:multi-sensor-shadows.svg["Vista en planta de dos sensores en paredes opuestas con un pilar entre ellos: la sombra de cada sensor detrás del pilar queda en el campo de visión del otro",480]
+
+[[_several_sensors_work_as_a_swarm]]
+== Varios sensores trabajan como un enjambre
+
+[.not-volume]
+Con más de un sensor en la instalación, active *Swarm* en la xref:setup:sensor-setup.adoc#_add_another_sensor[Configuración del sensor].
+Los sensores trabajan entonces como un único sistema con un líder: cada sensor procesa su propia nube de puntos y el líder combina los resultados.
+
+[.not-volume]
+.Un enjambre: cada sensor detecta en su propia nube de puntos y el líder combina los resultados
+image::operation:multi-sensor-swarm.svg["Dos seguidores envían al líder el primer plano y los objetos de sus propias nubes de puntos; el líder, que tiene su propia nube de puntos, los fusiona todos y los sigue, evalúa las zonas y notifica los eventos y las alarmas; el líder envía sus ajustes a los seguidores",480]
+
+[[_how_a_swarm_works]]
+[.not-volume]
+=== Cómo funciona un enjambre
+
+El líder es el sensor en el que añade los demás sensores en la Configuración del sensor y activa *Swarm*.
+Los demás sensores pasan a ser sus seguidores.
+
+* El líder distribuye sus ajustes a todos los seguidores: el patrón de escaneo, los ajustes de detección, las zonas de exclusión y las zonas de seguridad con una alarma de sabotaje.
+* Cada sensor detecta el primer plano y los objetos en su propia nube de puntos. El líder fusiona los puntos de primer plano y las listas de objetos de todos los sensores, sigue los objetos en el campo de visión combinado y evalúa las zonas.
+* Los eventos, los estados de zona y las alarmas proceden del líder.
+* Con *NTP*, todos los sensores del enjambre se sincronizan con los servidores de hora introducidos en el líder. Si allí no hay ninguno, cada sensor utiliza los servidores de hora que anuncia su servidor DHCP. Con *Manual*, el líder ofrece su propia hora a los seguidores, para redes sin servidor de hora. Consulte xref:time_synchronization.adoc[].
+
+Un enjambre necesita:
+
+* Una red con baja latencia y gran ancho de banda entre todos los sensores.
+* El mismo firmware en todos los sensores. De lo contrario, el líder notifica una discrepancia de firmware, y el seguimiento y las alarmas de zona no funcionan como se espera.
+* Un xref:setup:scan-pattern.adoc[patrón de escaneo] del tipo Uniforme.
+
+[[_zones_in_a_swarm]]
+[.not-volume]
+=== Zonas en un enjambre
+
+Las zonas se dibujan una sola vez, en el líder, en la escena combinada.
+Las zonas de seguridad basadas en objetos y direccionales siguen a un objeto desde el campo de visión de un sensor al del siguiente.
+
+[[_tampering_in_a_swarm]]
+[.only-security]
+=== Sabotaje en un enjambre
+
+En un enjambre, una zona de seguridad solo activa una alarma de sabotaje cuando la visión de todos los sensores que ven la zona está bloqueada. Mientras un sensor siga viendo la zona, esta sigue funcionando.
+
+La cobertura mínima se ajusta en la xref:setup:zones.adoc#_output_linked_zones_and_tampering[zona de seguridad].
+
+[[_when_a_sensor_drops_out]]
+=== Cuando falla un sensor
+
+De forma predeterminada, una instalación de varios sensores falla cuando uno de ellos no está disponible.
+*Permitir fallos* en la Configuración del sensor lo mantiene en funcionamiento con los sensores restantes.
+Una vez que la instalación funcione, exporte la configuración de cada sensor para poder volver a configurar un sensor sustituido; consulte xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Exportar e importar la configuración].
+
+[.not-volume]
+Las cámaras se configuran junto a los sensores y utilizan la salida de seguimiento del líder, pero no pueden formar parte del enjambre: no participan en la sincronización ni en la fusión.
+
+[[_plan_the_overlap]]
+== Planificar el solapamiento
+
+Varios sensores se combinan en una sola escena en la xref:setup:sensor-setup.adoc[Configuración del sensor]: cada uno se alinea con el suelo, y el registro los hace coincidir después en las partes de la escena que ven ambos.
+Planifique las posiciones de montaje de modo que las nubes de puntos de los sensores vecinos se solapen.
+Los sensores cuyas nubes de puntos no se solapan no pueden registrarse. Sus nubes de puntos permanecen donde usted las coloque manualmente, así que mida con precisión sus posiciones en el lugar.
+
+Una escena vacía con superficies lisas y uniformes ofrece al registro poco que hacer coincidir. Planifique un momento en que la escena esté vacía y pueda colocar algunos objetos de referencia en las áreas que comparten los sensores.
+
+[[_plan_the_mounting_positions]]
+== Planificar las posiciones de montaje
+
+Dibuje un plano con la posición, la altura y la orientación de cada sensor antes de montarlos.
+Para comprobar la orientación en el lugar, coloque un objeto de referencia, como una caja o una persona, en una posición calculada a partir del plano y ajuste la inclinación del sensor hasta que la cara del objeto orientada hacia el sensor sea completamente visible.

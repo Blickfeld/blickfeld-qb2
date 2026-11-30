@@ -1,0 +1,171 @@
+= Hintergrund einlernen
+:page-lang: de
+:page-translation: ai
+
+Die Bewegungserkennung vergleicht jeden Frame mit einem eingelernten Modell der Szene, dem Hintergrund.
+Punkte, die dazu passen, sind Hintergrund, etwa Boden, Wände und Zäune. Alles andere ist Vordergrund.
+
+[.not-volume.not-basic]
+Die Objektverfolgung[.not-qb2]## und die Sicherheitszonen##[.only-qb2]##, die Sicherheitszonen und die Fahrspuren## arbeiten auf dem Vordergrund.
+[.only-qb2]#Belegungszonen zählen alle Punkte in ihrem Inneren und hängen nicht vom Hintergrund ab.#
+
+[.not-volume.not-basic]
+[cols="1,3,2",options="header"]
+|===
+| Typ | Wie der Hintergrund gehalten wird | Einsatz
+
+| xref:operation:motion_detection/dynamic.adoc[*Dynamisch*]
+| Passt sich ständig an und übernimmt dauerhafte Änderungen langsam.
+| Außenbereiche und sich verändernde Szenen
+
+| xref:operation:motion_detection/static.adoc[*Statisch*]
+| Wird einmal eingelernt und behalten, bis Sie ihn zurücksetzen. Jede Änderung der Szene bleibt Vordergrund.
+| Feste Innenraumszenen
+|===
+
+[IMPORTANT.not-volume.not-basic]
+====
+Setzen Sie den Hintergrund nur zurück, während die Szene leer ist.
+Alles, was sich beim Einlernen des Hintergrunds in der Szene befindet, wird Teil davon, und an dieser Stelle kann danach nichts erkannt werden.
+Lernen Sie bei statischer Bewegungserkennung den Hintergrund mit einem Scanmuster ein, das mindestens so dicht ist wie jedes Muster, das Sie verwenden werden.
+====
+
+[.not-volume.not-basic]
+[[_reset_the_background_from_the_configuration_dashboard]]
+== Hintergrund zurücksetzen
+
+. Stellen Sie sicher, dass sich im Sichtfeld des Sensors nichts bewegt.
+. Klicken Sie an einer von zwei Stellen auf image:ROOT:icons/refresh.svg[Kreisförmige Pfeile,16]:
++
+* Klicken Sie in der Seitenleiste auf *Konfiguration*. Klicken Sie auf der Karte *Bewegungserkennung* auf image:ROOT:icons/refresh.svg[Kreisförmige Pfeile,16] neben *Hintergrund zurücksetzen*. Sein Tooltip lautet *Hintergrundmodell neu aufbauen*. Die Karte zeigt *Hintergrund wird zurückgesetzt*, bis der Sensor die Anforderung angenommen hat.
++
+.Karte Bewegungserkennung in der Konfigurationsübersicht
+image::ROOT:webgui/configuration-motion-detection.png[Karte Bewegungserkennung mit der Schaltfläche Hintergrund zurücksetzen,340]
+* Klicken Sie in der Seitenleiste auf *Konfiguration* > *Zonenverwaltung*. Klicken Sie in der Zeile *Erkennung* am unteren Rand des linken Bereichs auf image:ROOT:icons/refresh.svg[Kreisförmige Pfeile,16], *Hintergrund zurücksetzen/neu aufbauen*. Hier sehen Sie das Ergebnis sofort in der Live-Punktwolke.
++
+.Konfiguration > Zonenverwaltung: die Schaltfläche zum Zurücksetzen in der Zeile Erkennung unten im linken Bereich
+image::ROOT:webgui/zone-management-reset-background.png["Zonenverwaltung mit der Seitenleiste, dem linken Bereich und der Live-Punktwolke: Unten im linken Bereich, in der Zeile Erkennung, sind die kreisförmigen Pfeile hervorgehoben und zeigen den Tooltip Hintergrund zurücksetzen/neu aufbauen",800]
+. Halten Sie die Szene leer, während der Sensor die Initialisierungsframes aufzeichnet. Je nach Bildrate und Anzahl der *Initialisierungsframes* kann dies bis zu 60 Sekunden dauern.
+
+[.not-volume.not-basic]
+[[_choose_static_or_dynamic_motion_detection]]
+== Statische oder dynamische Bewegungserkennung wählen
+
+. Schließen Sie unter *Konfiguration* > *Zonenverwaltung* jede geöffnete Zone.
+. Klicken Sie in der Zeile *Erkennung* auf image:ROOT:icons/cog.svg[Zahnrad,16], *Erkennungseinstellungen*.
++
+Der Bereich *Erkennungseinstellungen* öffnet sich rechts.
+. Wählen Sie unter *Hintergrundsubtraktion* den *Typ*: *Dynamisch* oder *Statisch*.
++
+.Hintergrundsubtraktion mit dem *Typ* *Statisch*
+image::ROOT:webgui/perception-configuration-static.png["Bereich Erkennungseinstellungen mit Hintergrundsubtraktion, ausgewähltem Typ Statisch, Initialisierungsframes 10 und Mindestabstand 0,15 m",384]
+. Passen Sie die Einstellungen dieses Typs an, siehe unten.
+. Klicken Sie auf *Übernehmen*.
+. Setzen Sie den Hintergrund bei leerer Szene zurück.
+
+.Erkennungseinstellungen mit dynamischer Hintergrundsubtraktion
+image::ROOT:webgui/perception-configuration.png["Bereich Erkennungseinstellungen mit Hintergrundsubtraktion, Typ Dynamisch, Initialisierungsframes, Hintergrundmodell mit Konfidenzsteigung und Mindestkonfidenz, Objektwahrnehmung mit Dauer bis zur automatischen Übernahme von Objekten, Vordergrund-Nachbarfilter mit Mindestpunktzahl und Nachbarradius, dem Schalter Adaptiver Rauschfilter und den Schaltflächen Schließen und Übernehmen",384]
+
+[[_static]]
+=== Statisch
+
+[cols="2,5,1,1",options="header"]
+|===
+| Einstellung | Funktion | Bereich | Standard
+
+| *Initialisierungsframes*
+| Frames zum Einlernen des Hintergrunds. Mehr Frames ergeben ein genaueres Modell, und die Szene muss länger leer bleiben.
+| 1 bis 30
+| 10
+
+| *Mindestabstand*
+| Abstand, den ein Punkt vom Hintergrund haben muss, um als Vordergrund zu gelten. Ein kleinerer Wert ist empfindlicher und kann Rauschen oder Fehlerkennungen verursachen.
+| 0,05 bis 0,5 m
+| 0,15 m
+|===
+
+[[_dynamic]]
+=== Dynamisch
+
+[cols="2,5,1,1",options="header"]
+|===
+| Einstellung | Funktion | Bereich | Standard
+
+| *Initialisierungsframes*
+| Frames zum Einlernen des ersten Hintergrunds.
+| 1 bis 30
+| 10
+
+| *Konfidenzsteigung*
+| Wie schnell der Hintergrund aktualisiert wird. Ein höherer Wert übernimmt Rauschen wie sich bewegende Vegetation schneller, kann aber auch Objekte übernehmen, die einen Alarm auslösen sollten.
+| 0,0001 bis 0,01
+| 0,005
+
+| *Mindestkonfidenz*
+| Wie viel Rauschen für Hintergrund und Vordergrund erwartet wird.
+| 0,1 bis 0,5
+| 0,25
+
+| *Objektwahrnehmung*
+| Wenn eingeschaltet, wird der Hintergrund um erkannte Objekte herum nicht aktualisiert. So werden Objekte, die eine Weile stillstehen oder denselben Wegen folgen, nicht zum Hintergrund.
+| Ein oder aus
+| Ein
+
+| *Dauer bis zur automatischen Übernahme von Objekten*
+| Bei eingeschalteter *Objektwahrnehmung*: Nachdem ein Objekt so lange verfolgt wurde, wird sein Bereich neu eingelernt, und das Objekt wird Hintergrund. 0 schaltet das automatische Zusammenführen aus.
+| 0 bis 20 min
+| 10 min
+|===
+
+Unter diesen beiden Einstellungen zeigt *Die Übernahme in den Hintergrund dauert ... Frames*, wie viele Frames es dauert, bis etwas Neues, das an seinem Platz bleibt, Teil des Hintergrunds wird. Der Wert wird aus der *Konfidenzsteigung* und der *Mindestkonfidenz* berechnet.
+
+[[_further_settings_in_the_same_panel]]
+=== Weitere Einstellungen im selben Bereich
+
+[cols="1,4",options="header"]
+|===
+| Einstellung | Funktion
+
+| *Vordergrund-Nachbarfilter*
+| Entfernt Vordergrundpunkte mit zu wenigen Nachbarn: weniger als *Mindestpunktzahl* innerhalb des *Nachbarradius*. Siehe xref:operation:object_tracking/detection.adoc[].
+
+| *Adaptiver Rauschfilter 🚧*
+| Entfernt Vordergrundpunkte mit geringer Reflektivität. Nur verfügbar bei eingeschaltetem Vordergrund-Nachbarfilter.
+
+| *Ereignishistorie*
+| Zeichnet die Zustände und Objekte 10 Sekunden vor und nach jedem Ereignis für die xref:security:event-history.adoc[Ereignishistorie] auf.
+|===
+
+[.not-volume.not-basic]
+*Minimale Objektoberfläche* legt die Fläche des Begrenzungsquaders in m² fest, ab der ein Objekt als *Klein*, *Mittel* oder *Groß* gilt, siehe xref:operation:object_tracking/classification.adoc[].
+[.only-traffic]##Die Sicherheitszonen, die Personen zählen, verwenden diese Klassen. Fahrspuren klassifizieren Fahrzeuge stattdessen nach ihrer Höhe oder mit einem Modell und ignorieren diese Grenzen, siehe xref:manual-qb2:traffic:how-it-works.adoc#_classification[Klassifizierung].##
+
+Die Schaltflächen am unteren Rand:
+
+[cols="1,4",options="header"]
+|===
+| Schaltfläche | Funktion
+
+| *Übernehmen*
+| Speichert die Einstellungen. Ausgegraut, bis sich etwas geändert hat.
+
+| *Schließen*
+| Schließt den Bereich. Lautet *Zurücksetzen*, sobald Sie etwas geändert haben, und stellt dann die gespeicherten Einstellungen wieder her.
+
+| *Werkseinstellungen*
+| Halten Sie *Schließen* oder *Zurücksetzen* gedrückt. Stellt die werkseitigen Erkennungseinstellungen wieder her.
+|===
+
+[.not-volume.not-basic]
+[[_troubleshooting]]
+== Fehlerbehebung
+
+Nach dem Wechsel des Scanmusters ist die gesamte Szene Vordergrund::
+Warten Sie bei dynamischer Bewegungserkennung die Initialisierungsframes ab; der Hintergrund wird von selbst neu eingelernt. Setzen Sie bei statischer Bewegungserkennung den Hintergrund bei leerer Szene zurück.
+
+Sich bewegende Vegetation erscheint immer wieder als Vordergrund::
+Verwenden Sie die dynamische Bewegungserkennung, erhöhen Sie die *Konfidenzsteigung* etwas oder legen Sie, sofern die Anwendung es zulässt, eine xref:zones.adoc#_exclusion[Ausschlusszone] um die Vegetation.
+
+
+Ein entferntes Objekt hinterlässt ein Geisterobjekt::
+Der Boden dahinter war beim Einlernen des Hintergrunds verdeckt. Die dynamische Bewegungserkennung übernimmt ihn mit der Zeit. Setzen Sie bei statischer Bewegungserkennung den Hintergrund zurück.

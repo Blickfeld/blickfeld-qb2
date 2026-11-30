@@ -1,0 +1,188 @@
+= Comptes et clés d'application
+:page-lang: fr
+:page-translation: ai
+
+Chaque personne qui travaille avec le capteur se connecte avec un compte : un nom d'utilisateur, un mot de passe et un niveau d'accès.
+Les programmes se connectent plutôt avec une clé d'application, un secret qui appartient à un compte.
+Les administrateurs gèrent les comptes d'autres personnes dans la xref:user-management.adoc[Gestion des utilisateurs].
+
+[[_open_your_account]]
+== Ouvrir votre compte
+
+. Regardez en bas de la barre latérale. Lorsque vous êtes connecté, elle affiche votre compte : une icône, votre nom d'utilisateur et un ou deux boutons.
++
+.Le compte dans la barre latérale d'un administrateur
+image::ROOT:webgui/user-account-indicator.png["Compte dans la barre latérale avec le nom d'utilisateur admin, un bouton en forme de clé et un bouton de déconnexion",290]
+. Cliquez sur votre nom d'utilisateur. La vue *Compte utilisateur* s'ouvre.
+
+Les boutons à côté du nom :
+
+image:ROOT:icons/wrench.svg[Clé,16]:: *Gestion des utilisateurs*, uniquement pour les comptes disposant du niveau d'accès `ADMIN`.
+image:ROOT:icons/logout.svg[Porte avec une flèche,16]:: *Se déconnecter*.
+
+Le nom d'utilisateur et les boutons ne sont affichés que lorsque la barre latérale est dépliée. Dans la barre latérale repliée, cliquez sur l'icône de votre compte, image:ROOT:icons/user.svg[Compte,16], ou image:ROOT:icons/admin.svg[Compte administrateur,16] pour un administrateur, pour ouvrir la vue *Compte utilisateur*.
+
+[[_account]]
+== Consulter votre compte
+
+La vue *Compte utilisateur* comporte deux panneaux : *Profil* avec votre compte et *Clés d'application* avec ses clés.
+
+[.not-basic.not-volume]
+.La vue Compte utilisateur
+image::ROOT:webgui/user-account.png["Vue Compte utilisateur avec le bouton Aide, le panneau Profil affichant Nom d'utilisateur admin, Niveau d'accès ADMIN, État du compte Actif et les champs Modifier le mot de passe, et le panneau Clés d'application avec le formulaire Créer une clé d'application et les trois clés Video management system, Data logger et Control room display",800]
+
+[.not-qb2.not-security]
+.La vue Compte utilisateur
+image::ROOT:webgui/user-account-volume.png["Vue Compte utilisateur avec le bouton Aide, le panneau Profil affichant Nom d'utilisateur admin, Niveau d'accès ADMIN, État du compte Actif et les champs Modifier le mot de passe, et le panneau Clés d'application avec le formulaire Créer une clé d'application et les trois clés Integration, Data logger et Control room display",800]
+
+*Profil* affiche :
+
+Nom d'utilisateur:: Le nom avec lequel vous vous connectez.
+Niveau d'accès:: `AUTHORIZED` ou `ADMIN`. Seul un administrateur peut le modifier.
+État du compte:: `Actif` pour un compte en service. Les autres états sont expliqués dans xref:user-management.adoc#block_reset[Bloquer ou réinitialiser un compte].
+
+[[_change_your_user_name]]
+== Modifier votre nom d'utilisateur
+
+. Dans *Profil*, cliquez dans le champ *Nom d'utilisateur* et saisissez le nouveau nom.
++
+Le nom ne doit pas contenir d'espaces ; sinon, le champ indique *Espaces non autorisés*. Utilisez des lettres, des chiffres, `.`, `_` et `-`, jusqu'à 100 caractères.
+. Cliquez sur *Appliquer*.
+
+Connectez-vous désormais avec le nouveau nom.
+*Réinitialiser* abandonne une modification que vous n'avez pas encore appliquée.
+
+[[_change_your_password]]
+== Modifier votre mot de passe
+
+. Dans *Profil* > *Modifier le mot de passe*, saisissez votre *Mot de passe actuel*.
+. Saisissez le nouveau mot de passe dans *Nouveau mot de passe* puis à nouveau dans *Confirmer le nouveau mot de passe*.
++
+Le bouton image:ROOT:icons/password-eye.svg[Œil,16] affiche les mots de passe pendant la saisie.
++
+Le cadre de *Nouveau mot de passe* devient vert pour un mot de passe fort, orange pour un mot de passe de force moyenne et rouge pour un mot de passe que le capteur n'accepte pas :
++
+* *Password is too short (min 8 characters).*
+* *Password is too weak. Avoid using simple dictionary words.*
+* *Le mot de passe est identique au mot de passe actuel.*
+. Cliquez sur *Appliquer*.
+
+La WebGUI vous reconnecte avec le nouveau mot de passe.
+
+[WARNING]
+====
+Conservez le mot de passe en lieu sûr.
+Si vous l'oubliez, un administrateur peut le réinitialiser pour vous.
+Si plus aucun administrateur ne peut se connecter, utilisez xref:operation:authentication.adoc#_forgot_password[Mot de passe oublié ?] sur la page de connexion.
+====
+
+[[_access_level]]
+== Niveaux d'accès
+
+Chaque compte possède l'un des deux niveaux d'accès, défini par un administrateur.
+
+`AUTHORIZED`:: Utiliser toutes les fonctions qu'offre la licence du capteur, comme le Visualiseur, le motif de balayage et les autres vues de configuration. Modifier son propre compte et créer des clés d'application.
+`ADMIN`:: Tout ce que permet `AUTHORIZED`, plus la *Gestion des utilisateurs* pour créer et gérer d'autres comptes, et les fonctions réservées aux administrateurs, comme *Réinitialisation d'usine* et *Licence* dans *Système* > *Maintenance* et les paramètres du xref:protocol:blickfeld/secure/services/firewall.adoc[pare-feu] dans l'API.
+
+Sans connexion, un client ne dispose que du niveau d'accès `PUBLIC` : il peut lire les informations de base de l'appareil, comme la version du micrologiciel et le numéro de série, se connecter et récupérer un mot de passe perdu.
+
+.Fonctions disponibles avec chaque niveau d'accès
+image::access-levels.svg["Niveaux d'accès imbriqués : PUBLIC avec la connexion et les informations sur l'appareil, AUTHORIZED ajoute le nuage de points, les zones, le motif de balayage, le réseau, Flow, les algorithmes, le compte et les clés d'application, ADMIN ajoute la gestion des utilisateurs et le pare-feu",480]
+
+[[_read_only_mode]]
+=== Accès en lecture seule
+
+Un administrateur peut également attribuer à un compte un accès en lecture seule, par exemple pour les écrans qui ne font qu'observer la scène.
+Un compte en lecture seule voit tout ce que son niveau d'accès autorise, mais ne peut pas modifier la configuration.
+La barre latérale masque tout le menu *Configuration*, *Micrologiciel* et *Maintenance*.
+
+[[_application_key]]
+== Clés d'application
+
+Une clé d'application permet à un programme de se connecter sans votre mot de passe.
+Elle appartient à votre compte et possède ses propres autorisations, qui peuvent être plus restreintes que celles de votre compte :
+
+[.not-basic.not-volume]
+* Son niveau d'accès, `AUTHORIZED` ou, pour les administrateurs, `ADMIN`.
+* L'accès en lecture seule.
+* L'accès ONVIF / RTSP.
+
+[.not-qb2.not-security]
+* Son niveau d'accès, `AUTHORIZED` ou, pour les administrateurs, `ADMIN`.
+* L'accès en lecture seule.
+
+[.only-security]
+Les systèmes de gestion vidéo et les lecteurs vidéo ont besoin d'une clé avec accès ONVIF / RTSP pour ONVIF et RTSP. Une telle clé ne fonctionne que pour ONVIF et RTSP, pas pour se connecter à la WebGUI ou à l'API, et un compte en possède au plus une qui lui est propre.
+
+Attribuez à chaque programme sa propre clé, afin de pouvoir retirer l'accès d'un programme en supprimant sa clé sans modifier votre mot de passe.
+
+[[_create_an_application_key]]
+=== Créer une clé d'application
+
+. Dans le panneau *Clés d'application*, sous *Créer une clé d'application*, saisissez un *Usage*, par exemple le nom du programme ou du système qui utilisera la clé. L'usage est facultatif.
+. Sélectionnez le *Niveau d'accès*. Seuls les niveaux allant jusqu'au vôtre sont proposés.
+. Activez *Lecture seule* pour une clé qui ne doit rien modifier.
++
+Pour un compte en lecture seule, le commutateur est grisé : toutes les clés du compte sont en lecture seule.
++
+[.not-basic.not-volume]
+Laissez *Accès ONVIF / RTSP* désactivé. Une clé qui en dispose ne connecte que des clients ONVIF et RTSP ; la WebGUI et les bibliothèques clientes la refusent.
++
+[.only-security]
+Activez-le pour une clé qu'un système de gestion vidéo ou un lecteur vidéo utilise pour ONVIF ou RTSP. Le niveau d'accès détermine xref:manual-qbprotect:operation:onvif/authentication.adoc#_user_levels[ce que le VMS peut faire].
+. Cliquez sur *Générer*.
+. Copiez la clé avec le bouton de copie situé à côté et conservez-la en lieu sûr.
++
+La clé n'est affichée qu'une seule fois, comme l'indique la remarque *La clé secrète n'est affichée qu'une seule fois*. Si vous la perdez, créez une nouvelle clé, saisissez-la dans le programme et supprimez l'ancienne.
+
+La nouvelle clé apparaît dans la liste ci-dessous avec son usage, son niveau d'accès et le badge *Lecture seule* pour une clé en lecture seule[.not-basic.not-volume]##, *ONVIF* pour une clé avec accès ONVIF / RTSP##.
+
+[.only-security]
+Un utilisateur ONVIF qu'un système de gestion vidéo a créé via ONVIF apparaît dans la liste comme une clé avec le badge *ONVIF* et la ligne *Utilisateur ONVIF :* suivie de son nom d'utilisateur.
+
+[.not-basic.not-volume]
+.Création d'une clé d'application et liste des clés
+image::ROOT:webgui/user-account-application-keys.png["Formulaire Créer une clé d'application avec Usage, Niveau d'accès AUTHORIZED, les commutateurs Lecture seule et Accès ONVIF / RTSP et le bouton Générer, et en dessous trois clés avec le niveau d'accès AUTHORIZED : Video management system avec le badge ONVIF, Data logger et Control room display avec le badge Lecture seule",500]
+
+[.not-qb2.not-security]
+.Création d'une clé d'application et liste des clés
+image::ROOT:webgui/user-account-application-keys-volume.png["Formulaire Créer une clé d'application avec Usage, Niveau d'accès AUTHORIZED, le commutateur Lecture seule et le bouton Générer, et en dessous trois clés avec le niveau d'accès AUTHORIZED : Integration, Data logger et Control room display avec le badge Lecture seule",500]
+
+[[_use_an_application_key]]
+=== Utiliser une clé d'application
+
+Votre propre logiciel:: Transmettez la clé à la bibliothèque cliente pour xref:developer:client_libraries/python.adoc[Python] ou xref:developer:client_libraries/cpp.adoc[C++].
+
+[.not-basic]
+Un autre capteur dans la configuration du capteur:: Saisissez une clé de ce capteur dans son champ *Clé d'application* lorsque vous xref:setup:sensor-setup.adoc#_add_another_sensor[ajoutez un autre capteur].
+
+[.only-security]
+Système de gestion vidéo ou lecteur vidéo:: Saisissez votre nom d'utilisateur comme identifiant et la clé avec accès ONVIF / RTSP comme mot de passe.
+
+[[_delete_an_application_key]]
+=== Supprimer une clé d'application
+
+. Dans la liste des clés, repérez la clé à son usage.
+. Cliquez sur le bouton rouge image:ROOT:icons/delete.svg[Corbeille,16] à côté.
+
+WARNING: La clé est supprimée immédiatement, sans confirmation, et aucun programme qui l'utilise ne peut plus se connecter.
+
+[[_remember_me]]
+== Dépannage
+
+*Appliquer* reste grisé::
+*Appliquer* n'est actif que lorsque vous avez modifié quelque chose et que tous les champs sont valides. Pour un nouveau mot de passe, vérifiez que vous avez saisi le *Mot de passe actuel*, que les deux nouveaux mots de passe correspondent et que le cadre de *Nouveau mot de passe* n'est pas rouge.
+
+[.not-basic.not-volume]
+*Accès ONVIF / RTSP* ne peut pas être activé::
+Il nécessite une clé disposant du niveau d'accès `AUTHORIZED` ou `ADMIN`, et un compte ne possède qu'une seule clé ONVIF qui lui est propre. L'infobulle du commutateur en indique la raison. Si le compte possède déjà sa clé ONVIF, supprimez-la d'abord.
+
+La liste contient des clés que vous n'avez pas créées::
+Certaines clés sont créées pour vous, par exemple *Login renewal key (<browser>)*, qui maintient un navigateur connecté.
+Ne supprimez une clé que si vous savez qu'aucun programme ne l'utilise plus.
++
+[.only-security]
+Le préréglage ONVIF de la WebGUI crée la clé *ONVIF / RTSP-Video Streaming*, la configuration de l'appareil la clé *ONVIF*. Toutes deux s'utilisent avec le nom du compte comme nom d'utilisateur.
++
+[.not-basic]
+Sur un autre capteur, la clé *Sensor Setup on <host name>* est créée lorsque vous avez saisi son mot de passe au lieu d'une clé d'application dans la Configuration du capteur.

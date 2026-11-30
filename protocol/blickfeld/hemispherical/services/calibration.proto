@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+import "blickfeld/base/options.proto";
+import "blickfeld/core_processing/data/frame.proto";
+import "blickfeld/hemispherical/config/calibration.proto";
+import "google/protobuf/empty.proto";
+package blickfeld.hemispherical.services;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_AUTHORIZED
+};
+
+// Response with the calibration
+message CalibrationGetResponse {
+  // Calibration the capture runs with
+  .blickfeld.hemispherical.config.Calibration calibration = 1;
+}
+
+// Request to set the calibration
+message CalibrationSetRequest {
+  // Calibration
+  .blickfeld.hemispherical.config.Calibration calibration = 1;
+}
+
+// Request to stream the frames of one capture
+message CalibrationStreamPositionsRequest {
+}
+
+// Frame of one position of the stage
+message CalibrationStreamPositionsResponse {
+  // Position of the frame in the capture, from 1
+  uint32 position = 1;
+  // Number of positions of the capture
+  uint32 position_count = 2;
+  // Angle of the stage
+  float angle = 3 [(.blickfeld.base.unit) = "deg"];
+  // Frame in the frame of the QbVolume, downsampled with the voxel size of the capture
+  .blickfeld.core_processing.data.Frame frame = 4;
+  // Calibration the capture runs with
+  .blickfeld.hemispherical.config.Calibration calibration = 5;
+}
+
+// The calibration service calibrates the mount rotation of the QbVolume on the rotation stage in the field.
+// The calibration survives a factory reset.
+service Calibration {
+  option (.blickfeld.base.access_control_service) = {
+    level: LEVEL_AUTHORIZED
+  };
+  option (.blickfeld.base.protocol_maturity_service) = {
+    level: LEVEL_MAINTAINED
+  };
+  // Returns the calibration in use
+  rpc Get(.google.protobuf.Empty) returns (.blickfeld.hemispherical.services.CalibrationGetResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+  // Sets the calibration, replacing the one set before: an axis which is not set takes the design rotation of the
+  // mount. The running capture is restarted with it.
+  rpc Set(.blickfeld.hemispherical.services.CalibrationSetRequest) returns (.google.protobuf.Empty);
+  // Returns the frames of one capture, one per position of the stage, in the frame of the QbVolume. A frame is
+  // rotated into the frame of the stage by Rz(-angle) * Rx(mount_rotation_x) * Ry(-mount_rotation_y), so a client can
+  // aggregate them with another calibration without capturing again. A capture which is restarted, as by Set, starts
+  // again from position 1.
+  rpc StreamPositions(.blickfeld.hemispherical.services.CalibrationStreamPositionsRequest) returns (stream .blickfeld.hemispherical.services.CalibrationStreamPositionsResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+}
+

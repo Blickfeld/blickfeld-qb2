@@ -1,0 +1,257 @@
+= C++
+:page-lang: es
+:page-translation: ai
+
+La biblioteca cliente pass:[C++] con CMake aporta los archivos de cabecera y la compatibilidad con CMake que generan el código del protocolo para su proyecto pass:[C++].
+
+[[_dependencies]]
+== Dependencias
+
+* CMake
+* Protobuf con Protobuf Compiler
+* gRPC con gRPC Compiler Plugin
+
+La biblioteca se compila y se prueba en las últimas versiones LTS, Ubuntu 26.04 LTS y Debian 13. Instale los paquetes de la distribución:
+
+[,console]
+----
+$ sudo apt update
+$ sudo apt install -y libgrpc++-dev protobuf-compiler-grpc libprotobuf-dev
+----
+
+En otras distribuciones, compile usted mismo las dependencias e instálelas en el sistema.
+
+[[_add_the_library_to_a_cmake_project]]
+== Añadir la biblioteca a un proyecto CMake
+
+[[_fetchcontent]]
+=== FetchContent
+
+El módulo https://cmake.org/cmake/help/latest/module/FetchContent.html[CMake FetchContent] obtiene el código fuente y añade el destino a su proyecto.
+
+[,cmake]
+----
+include(FetchContent)
+FetchContent_Declare(blickfeld-qb2
+    GIT_REPOSITORY https://github.com/Blickfeld/blickfeld-qb2.git
+    GIT_TAG        main
+)
+FetchContent_MakeAvailable(blickfeld-qb2)
+----
+
+El destino `blickfeld-qb2` queda entonces disponible en el proyecto CMake.
+
+[[_install]]
+=== Instalar
+
+Clone el repositorio, configúrelo y compílelo con CMake, e instálelo en el sistema:
+
+[,console]
+----
+$ git clone https://github.com/Blickfeld/blickfeld-qb2.git
+$ mkdir blickfeld-qb2/build
+$ cd blickfeld-qb2/build
+$ cmake ..
+$ make -j
+$ sudo make install
+----
+
+Su proyecto CMake encuentra entonces la biblioteca:
+
+[,cmake]
+----
+find_package(blickfeld-qb2 REQUIRED)
+----
+
+El destino `blickfeld-qb2` queda entonces disponible en el proyecto CMake.
+
+[[_use_the_library]]
+== Utilizar la biblioteca
+
+Enlace `blickfeld-qb2` con su ejecutable o su biblioteca mediante `target_link_libraries`:
+
+[,cmake]
+----
+find_package(blickfeld-qb2 REQUIRED) # or FetchContent
+
+add_executable(example main.cpp)
+target_link_libraries(example PUBLIC blickfeld-qb2)
+----
+
+[[_connect_to_qb2]]
+=== Conectarse al sensor
+
+`blickfeld::hardware::connect_to_device` abre una conexión cifrada con el sensor, autenticada con la clave de aplicación que usted indique.
+
+[cols="1,3",options="header"]
+|===
+| Argumento | Valor
+
+| `fqdn_or_ip`
+| El nombre de host o la dirección IP del sensor.
+
+| `serial_number`
+| El número de serie del sensor. Obligatorio junto con una clave de aplicación. Sin él, `connect_to_device` lee primero el número de serie del sensor a través del puerto sin cifrar 50051, al que no responde un sensor con xref:guides:security_hardening.adoc#_network_ports[`disable_insecure_network_ports`].
+
+| `application_key`
+| El secreto de una xref:working_principles:authentication.adoc#_application_key[clave de aplicación] del sensor.
+|===
+
+[source,cpp]
+----
+#include <blickfeld/hardware/client.h>
+
+int main() {
+    auto channel = blickfeld::hardware::connect_to_device(
+        "qb2-xxxxxxx",
+        "serial-number-xxx",
+        "application-key-xxxxxxx"
+    );
+    // Call the services of the sensor here
+    return 0;
+}
+----
+
+[NOTE]
+====
+En el ejemplo, sustituya `qb2-xxxxxxx` por el nombre de host o la dirección IP, `serial-number-xxx` por el número de serie y `application-key-xxxxxxx` por el secreto de la clave de aplicación.
+
+Si la clave de aplicación no es válida, la primera llamada a la API en el canal falla con el https://grpc.github.io/grpc/core/md_doc_statuscodes.html[código de estado gRPC 14, `UNAVAILABLE`].
+====
+
+Utilice el canal para todos los servicios de la API del sensor. Un canal atiende cualquier número de solicitudes.
+
+[[_fetch_a_point_cloud]]
+=== Obtener una nube de puntos
+
+El stub síncrono de un servicio recibe la solicitud y una respuesta que rellenar, y devuelve un `grpc::Status`.
+
+.Obtener un fotograma e imprimir su ID
+[source,cpp]
+----
+#include <blickfeld/core_processing/services/point_cloud.grpc.pb.h>
+#include <blickfeld/hardware/client.h>
+#include <iostream>
+
+using namespace blickfeld::core_processing::services;
+
+int main() {
+    auto channel = blickfeld::hardware::connect_to_device(
+        "qb2-xxxxxxx",
+        "serial-number-xxx",
+        "application-key-xxxxxxx"
+    );
+
+    // Fetch one point cloud frame
+    auto service = PointCloud::NewStub(channel);
+    grpc::ClientContext context;
+    PointCloudGetResponse response;
+    auto status = service->Get(&context, PointCloudGetRequest(), &response);
+    if (!status.ok()) {
+        std::cerr << "Request failed: " << status.error_message() << std::endl;
+        return 1;
+    }
+    std::cout << "Received a frame with the ID " << response.frame().id() << std::endl;
+
+    return 0;
+}
+----
+
+[[_process_a_point_cloud]]
+=== Procesar una nube de puntos
+
+La `response` contiene el `frame` con los datos de la nube de puntos, consulte xref:protocol:blickfeld/core_processing/services/point_cloud.adoc#Get[PointCloud Get].
+
+Por motivos de rendimiento, el fotograma transporta sus puntos en campos binarios.
+Conviértalos a sus xref:protocol:blickfeld/core_processing/data/frame.adoc#_blickfeld_core_processing_data_Frame_Binary[tipos] para leerlos.
+
+.Convertir los campos binarios e imprimir un punto
+[source,cpp]
+----
+#include <blickfeld/core_processing/data/frame.pb.h>
+#include <cstdint>
+#include <cstdio>
+
+void process_frame(const blickfeld::core_processing::data::Frame& frame) {
+    // print frame parameters
+    printf("frame size: %u\n", frame.binary().length());
+
+    // access cartesian point data (flat array of floats)
+    auto xyz = (const float*) frame.binary().cartesian().data();
+    // access photon count / intensity of the points
+    auto photon_counts = (const uint16_t*) frame.binary().photon_count().data();
+    // access direction_id of the points
+    auto direction_ids = (const uint32_t*) frame.binary().direction_id().data();
+
+    // read out x,y,z coordinates, photon count, direction_id of a point in the frame
+    int pointIndex = 10;
+    float x = xyz[pointIndex * 3 + 0];
+    float y = xyz[pointIndex * 3 + 1];
+    float z = xyz[pointIndex * 3 + 2];
+    uint16_t photon_count = photon_counts[pointIndex];
+    uint32_t direction_id = direction_ids[pointIndex];
+
+    printf("point: %d, x: %.3f m, y: %.3f m, z: %.3f m, photon count: %u, direction_id: %u\n",
+           pointIndex, x, y, z, photon_count, direction_id);
+}
+----
+
+[[_stream_point_clouds]]
+=== Transmitir nubes de puntos
+
+El ejemplo de flujo pasa cada fotograma a la función `process_frame` de arriba; colóquela antes de `main` en el mismo archivo.
+
+.Solicitar un flujo y leer 10 fotogramas
+[source,cpp]
+----
+#include <blickfeld/core_processing/services/point_cloud.grpc.pb.h>
+#include <blickfeld/hardware/client.h>
+#include <iostream>
+
+using namespace blickfeld::core_processing::services;
+
+int main() {
+    auto channel = blickfeld::hardware::connect_to_device(
+        "qb2-xxxxxxx",
+        "serial-number-xxx",
+        "application-key-xxxxxxx"
+    );
+
+    // Stream point cloud frames
+    auto service = PointCloud::NewStub(channel);
+    grpc::ClientContext context;
+    PointCloudStreamResponse response;
+    auto stream = service->Stream(&context, PointCloudStreamRequest());
+
+    for (int i = 0; i < 10; i++) {
+        if (!stream->Read(&response)) {
+            auto status = stream->Finish();
+            std::cerr << "Stream failed: " << status.error_message() << std::endl;
+            return 1;
+        }
+        std::cout << "Received a frame with the ID " << response.frame().id() << std::endl;
+        process_frame(response.frame());
+    }
+
+    // Stop stream
+    context.TryCancel();
+
+    return 0;
+}
+----
+
+.Salida del ejemplo de flujo, compilado como el ejecutable `example` del proyecto CMake anterior
+[,console]
+----
+$ ./example
+Received a frame with the ID 27
+frame size: 144395
+point: 10, x: 2.238 m, y: -0.269 m, z: -2.248 m, photon count: 2343, direction_id: 10
+Received a frame with the ID 28
+frame size: 144398
+point: 10, x: 2.242 m, y: -0.269 m, z: -2.227 m, photon count: 2158, direction_id: 10
+...
+----
+
+Los https://github.com/Blickfeld/blickfeld-qb2/tree/main/cpp/examples[ejemplos del repositorio] muestran la autenticación y las formas de añadir la biblioteca a un proyecto.
+Para gRPC en sí, consulte la https://grpc.io/docs/languages/cpp/quickstart/[documentación de gRPC para C++].

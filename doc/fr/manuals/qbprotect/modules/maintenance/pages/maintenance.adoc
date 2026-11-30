@@ -1,0 +1,182 @@
+= Redémarrer, réinitialiser et sauvegarder
+:page-lang: fr
+:page-translation: ai
+
+[CAUTION]
+====
+Une réinitialisation d'usine ne peut pas être annulée. *Tout effacer* supprime aussi les paramètres réseau et les comptes utilisateur.
+Exportez d'abord la configuration si vous risquez d'en avoir à nouveau besoin.
+====
+
+La page *Système > Maintenance* est accessible aux comptes disposant d'un accès en écriture. Les comptes en lecture seule ne la voient pas.
+*Réinitialisation d'usine* et *Licence* nécessitent un compte disposant du niveau d'accès `ADMIN`.
+
+[[_reboot_the_device]]
+== Redémarrer l'appareil
+
+. Dans la barre latérale, cliquez sur *Système* > *Maintenance*.
+. Dans la ligne *Redémarrer*, cliquez sur *Redémarrer*.
++
+L'appareil redémarre immédiatement, sans confirmation.
+. Patientez pendant que la WebGUI affiche *Redémarrage de l'appareil*.
++
+La WebGUI se recharge dès que l'appareil est de nouveau accessible, au plus tard au bout de deux minutes et demie.
+
+.Lignes Redémarrer et Réinitialisation d'usine
+image::ROOT:webgui/maintenance-reboot-factory-reset.png["Lignes de la page Maintenance : Redémarrer avec le bouton Redémarrer, Réinitialisation d'usine avec sa description, le bouton Réinitialiser et la flèche qui ouvre le choix entre Réinitialiser les paramètres et Tout effacer",800]
+
+[[_reset_to_the_factory_state]]
+== Réinitialiser à l'état d'usine
+
+Une réinitialisation d'usine propose deux choix. Les deux redémarrent l'appareil.
+
+*Réinitialiser les paramètres*, le choix par défaut::
+Réinitialise la configuration et conserve les paramètres réseau, la synchronisation de l'heure, les comptes utilisateur avec leurs mots de passe et leurs clés d'application, les paramètres du pare-feu[.only-security]##, les xref:manual-qbprotect:operation:onvif/events.adoc#legacy-topics[sujets d'événements ONVIF] qu'utilise le VMS## et un certificat TLS que vous avez installé.
+*Tout effacer*::
+Supprime aussi ces éléments et les fichiers journaux. L'appareil utilise alors ses paramètres réseau par défaut et n'a aucun compte utilisateur.
+
+. Connectez-vous avec un compte disposant du niveau d'accès `ADMIN`. Les autres comptes ne voient pas la ligne *Réinitialisation d'usine*.
+. Facultatif : exportez la configuration.
+. Ouvrez *Système > Maintenance*.
+. Facultatif : pour supprimer aussi les paramètres réseau et les comptes utilisateur, cliquez sur image:ROOT:icons/chevron-down.svg[Flèche,16] à côté de *Réinitialiser* dans la ligne *Réinitialisation d'usine* et sélectionnez *Tout effacer*.
++
+Le bouton devient rouge et affiche *Tout effacer*.
++
+.Tout effacer sélectionné
+image::ROOT:webgui/maintenance-factory-reset-erase.png["Ligne Réinitialisation d'usine avec le choix ouvert sous le bouton rouge Tout effacer : Réinitialiser les paramètres, qui conserve les paramètres réseau et les comptes utilisateur, et Tout effacer, sélectionné, qui les supprime aussi",800]
+. Maintenez le bouton enfoncé pendant trois secondes, jusqu'à ce que la progression dans le bouton soit complète.
++
+Un clic bref n'a aucun effet. Survolez le bouton pour voir ce qu'il supprime.
++
+.Le bouton maintenu enfoncé, avec son infobulle
+image::ROOT:webgui/maintenance-factory-reset-erase-hold.png["Bouton rouge Tout effacer avec sa barre de progression à moitié remplie pendant qu'il est maintenu, et l'infobulle Maintenez appuyé pour effacer tous les paramètres, y compris les paramètres réseau et les comptes utilisateur",800]
+. Patientez pendant que la WebGUI affiche *Réinitialisation des paramètres* ou *Effacement de tous les paramètres*. L'appareil redémarre.
++
+.La WebGUI pendant que l'appareil efface ses paramètres
+image::ROOT:webgui/maintenance-factory-reset-erasing.png["Effacement de tous les paramètres avec un indicateur de chargement et Cela peut prendre quelques minutes",400]
+. Après *Tout effacer* uniquement : connectez-vous à l'appareil avec ses xref:operation:firmware_networking.adoc[paramètres réseau par défaut], sous une adresse IP éventuellement modifiée.
+Ensuite, xref:operation:authentication.adoc#_set_up_the_device[configurez l'appareil] avec un nouveau compte administrateur.
+
+[[_upload_a_license]]
+== Charger une licence
+
+La licence définit le produit sous lequel l'appareil fonctionne, et donc les fonctions de la WebGUI.
+Blickfeld délivre un fichier de licence signé (`.lic`) pour le numéro de série d'un appareil.
+L'appareil refuse la licence d'un autre appareil ou un fichier modifié ; contactez le xref:service_and_maintenance:customer_service.adoc[] pour obtenir la bonne licence.
+
+. Connectez-vous avec un compte disposant du niveau d'accès `ADMIN`. Les autres comptes ne voient pas la ligne *Licence*.
+. Ouvrez *Système > Maintenance*.
+. Lisez le produit actuel après *Licence active*.
++
+Une licence avec une date de fin affiche aussi son état, *Valide*, *Expire bientôt*, *Délai de grâce* ou *Expirée*, ainsi que les dates après *Payée jusqu'au* et *arrêt le*.
+. Pour installer une nouvelle licence, cliquez sur *Téléverser* et sélectionnez le fichier `.lic`.
++
+Le bouton affiche image:ROOT:icons/check.svg[Coche,16] lorsque l'appareil a accepté la licence, et *Licence active* affiche le nouveau produit.
+
+[.only-qb2]
+.Lignes Licence et Blickfeld Services d'un Qb2
+image::ROOT:webgui/maintenance-license-services.png["Lignes de la page Maintenance : Licence avec le texte Licence active : Qb2 et le bouton Téléverser, et Blickfeld Services avec sa description et le bouton Activer",800]
+
+[.only-security]
+.Lignes Licence et Blickfeld Services d'un QbProtect
+image::ROOT:webgui/maintenance-license-services-security.png["Lignes de la page Maintenance : Licence avec le texte Licence active : QbProtect et le bouton Téléverser, et Blickfeld Services avec sa description et le bouton Activer",800]
+
+[.only-volume]
+.Lignes Licence et Blickfeld Services d'un QbVolume
+image::ROOT:webgui/maintenance-license-services-volume.png["Lignes de la page Maintenance : Licence avec le texte Licence active : QbVolume et le bouton Téléverser, et Blickfeld Services avec sa description et le bouton Activer",800]
+
+[.only-basic]
+.Lignes Licence et Blickfeld Services d'un QbBasic
+image::ROOT:webgui/maintenance-license-services-basic.png["Lignes de la page Maintenance : Licence avec le texte Licence active : QbBasic et le bouton Téléverser, et Blickfeld Services avec sa description et le bouton Activer",800]
+
+[[_allow_remote_access_for_blickfeld_support]]
+== Autoriser l'accès à distance du support Blickfeld
+
+Lorsque *Blickfeld Services* est activé, l'appareil ouvre un tunnel sortant par lequel Blickfeld Services et le support Blickfeld peuvent accéder au capteur à distance.
+Aucun port entrant ne doit être ouvert.
+Blickfeld Services est [.only-volume]#activé# [.not-volume]#désactivé# par défaut.
+Une réinitialisation d'usine rétablit ce réglage par défaut.
+
+[[_enable_blickfeld_services]]
+=== Activer Blickfeld Services
+
+. Assurez-vous que votre pare-feu autorise l'appareil à ouvrir des connexions HTTPS sortantes (port `443`) vers `qb2.services.blickfeld.com`.
+. Ouvrez *Système > Maintenance*.
+. Dans la ligne *Blickfeld Services*, cliquez sur *Activer*.
+. Vérifiez l'icône d'état à côté du bouton :
++
+* image:state-ok.svg[OK,16] : le tunnel est connecté.
+* image:state-busy.svg[Occupé,16] : le tunnel est en cours de connexion.
+* image:state-warning.svg[Avertissement,16] ou image:state-failed.svg[Échec,16] : le tunnel présente un problème. Survolez l'icône pour lire la raison. Le plus souvent, l'appareil ne peut pas joindre `qb2.services.blickfeld.com` : vérifiez sa passerelle par défaut, son serveur DNS et le pare-feu.
+
+[[_disable_blickfeld_services]]
+=== Désactiver Blickfeld Services
+
+. Ouvrez *Système > Maintenance*.
+. Dans la ligne *Blickfeld Services*, cliquez sur *Désactiver*.
++
+L'appareil ferme le tunnel. Le support Blickfeld ne peut plus accéder à l'appareil à distance.
+
+Pour les sites à haute sécurité, l'API permet également d'interdire définitivement l'accès par jeton du support Blickfeld, voir xref:guides:security_hardening.adoc[].
+Une réinitialisation d'usine n'annule pas cette interdiction.
+
+[[_export_and_import_the_configuration]]
+== Exporter et importer la configuration
+
+L'export est un fichier ZIP contenant les groupes suivants :
+
+[cols="1,3",options="header"]
+|===
+| Groupe | Contenu
+
+| *Motif de balayage*
+| Le motif de balayage actif et les motifs de balayage enregistrés
+
+| *Configuration réseau*
+| Paramètres réseau et synchronisation de l'heure
+
+| [.not-basic]#*Configuration du capteur*#
+| Source de données et repère de référence de la configuration du capteur
+
+| [.not-basic]#*Gestion des zones*#
+| Zones, paramètres de détection, paramètres d'état de santé du traitement principal et filtre du nuage de points
+
+| [.not-basic]#*Push*#
+| Configurations push
+
+| [.not-basic]#*Flow*#
+| Flows et leurs données
+|===
+
+Les comptes utilisateur ne font pas partie de l'export.
+
+[[_export]]
+=== Exporter
+
+. Ouvrez *Système > Maintenance*.
+. Dans la ligne *Export et import*, cliquez sur *Exporter*.
+. Le navigateur télécharge un fichier nommé `export_<host>_<date>_<time>.zip`. Conservez-le en lieu sûr : il contient, par exemple, les paramètres réseau de l'appareil.
+
+.Ligne Export et import
+image::ROOT:webgui/maintenance-export-import.png["Ligne Export et import de la page Maintenance avec les boutons Exporter et Importer",800]
+
+[[_import]]
+=== Importer
+
+. Ouvrez *Système > Maintenance* sur l'appareil qui reçoit la configuration.
+. Dans la ligne *Export et import*, cliquez sur *Importer* et sélectionnez le fichier ZIP exporté.
+. La WebGUI liste les groupes trouvés dans le fichier, chacun avec un commutateur. Tous les commutateurs sont désactivés.
+. Activez chaque groupe que vous souhaitez importer, ou cliquez sur *Tout sélectionner*.
++
+.Les groupes d'un fichier d'export, prêts à être sélectionnés
+image::ROOT:webgui/maintenance-import-groups.png["Ligne Export et import de la page Maintenance avec les groupes Flow, Motif de balayage et Configuration du capteur du fichier sélectionné, chacun avec son contenu et un commutateur désactivé, l'avertissement indiquant que les configurations existantes sont écrasées et les boutons Appliquer, Tout sélectionner et Annuler",800]
+. Cliquez sur *Appliquer*.
++
+WARNING: Les configurations existantes des groupes sélectionnés sont écrasées.
++
+Une importation avec *Configuration réseau* applique les paramètres réseau du fichier ; laissez-le désactivé lorsque vous copiez une configuration sur un second appareil.
+Un groupe qui n'a pas pu être importé affiche l'erreur en rouge à côté de son commutateur.
+. Cliquez sur *Annuler* pour fermer la liste sans importer.
+
+[.not-basic]
+TIP: Vous pouvez également importer un enregistrement réalisé avec l'appareil. La WebGUI propose alors la configuration du capteur, les paramètres de détection et le motif de balayage enregistrés dans l'enregistrement.

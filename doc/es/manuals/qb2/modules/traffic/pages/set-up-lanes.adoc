@@ -1,0 +1,89 @@
+= Configurar los carriles
+:page-lang: es
+:page-translation: ai
+
+Un carril es una zona que sigue y clasifica los vehículos que circulan por ella.
+Puede crear un carril para cada carril de la calzada en *Configuración* > xref:setup:zones.adoc[*Gestión de zonas*].
+Por cada vehículo que abandona un carril, el sensor informa de su clase, velocidad, longitud y altura, consulte xref:read-vehicles.adoc[].
+
+[[_before_you_start]]
+== Antes de empezar
+
+* El sensor está montado como se ha planificado en xref:plan-site.adoc[] y alineado con el suelo en xref:setup:sensor-setup.adoc[Configuración del sensor]. Hasta entonces, los botones *Crear zona* aparecen atenuados con *Configuración del sensor no completada*.
+* No hay ninguna zona de seguridad ni ninguna zona de volumen activada en el sensor. Los carriles no se pueden combinar con ellas, consulte xref:manual-qb2:people:how-it-works.adoc#_one_processing_per_sensor[Un procesamiento por sensor].
+* *Historial de eventos* está activado en los xref:setup:background.adoc#_further_settings_in_the_same_panel[ajustes de detección]; de lo contrario, el visor no muestra ninguno.
+
+[[_create_a_traffic_lane]]
+== Crear un carril
+
+. En la barra lateral, haga clic en *Configuración* > *Gestión de zonas*.
+. En *Crear zona*, haga clic en image:ROOT:icons/truck.svg[Camión,16] *Carril*. Su descripción indica *Sigue y clasifica vehículos en el área indicada*.
++
+Se añade una zona llamada `Traffic Lane 1` a la *Lista de zonas* y sus ajustes se abren a la derecha.
+Comienza como una caja de 1 × 1 × 1 m apoyada en el suelo en el origen.
+. Introduzca un nombre para el carril en el campo superior, por ejemplo `Northbound right`.
+. Coloque la zona a lo largo del carril.
+. En *Seguimiento*, ajuste la *Velocidad esperada*.
+. Haga clic en *Aplicar*.
+. Repita el procedimiento para cada carril adicional. Cada carril necesita su propia zona.
+
+.Gestión de zonas con un carril
+image::ROOT:webgui/traffic-zone-list.png["Crear zona con el ratón sobre el botón del camión, la descripción Carril, Sigue y clasifica vehículos en el área indicada debajo de los botones, y la Lista de zonas con Traffic Lane 1 seleccionada",400]
+
+[[_place_the_zone_along_the_lane]]
+== Colocar la zona a lo largo del carril
+
+El sensor mira a lo largo de la calzada y los vehículos circulan hacia él.
+Cada zona debe cubrir un carril, desde la distancia máxima a la que el sensor ve vehículos hasta el punto en que termina su campo de visión.
+
+.Un carril visto desde arriba. La etiqueta marca el extremo cercano al sensor.
+image::ROOT:webgui/traffic-lanes-top.png["Vista superior de una zona de carril larga y estrecha sobre la nube de puntos de una calzada, con su etiqueta en el extremo inferior, cerca del sensor",320]
+
+. En *Transformación*, haga clic en *Escalar*:
++
+* *x*: la anchura del carril.
+* *y*: la longitud del tramo de carril que ve el sensor, en la dirección de circulación.
+* *z*: más alto que el vehículo más alto, por ejemplo 4,5 m.
+. Haga clic en *Rotar* y gire la zona alrededor de *z* hasta que su lado largo siga el carril y su etiqueta quede en el extremo más cercano al sensor.
++
+La etiqueta de una zona se sitúa en una esquina inferior de uno de sus extremos cortos. Los vehículos deben atravesar la zona hacia este extremo.
+. Haga clic en *Mover* y desplace la zona sobre el carril. Déjela apoyada en el suelo.
+. Haga que el extremo con la etiqueta termine donde termina el campo de visión del sensor sobre la calzada.
++
+Un vehículo se notifica cuando sale de la zona por este extremo. Si la zona termina antes, el vehículo se notifica antes de que el sensor lo haya visto por completo. Si la zona llega más allá de lo que ve el sensor, el vehículo puede desaparecer antes de salir de la zona y entonces no se notifica.
+
+Con un solo carril, oriente el sensor de modo que el centro de su campo de visión quede en el centro del carril.
+Con varios carriles, coloque las zonas una al lado de otra, una por carril.
+
+Los controles deslizantes de *Mover* abarcan de -25 a 25 m. Escriba valores mayores en el campo situado junto a ellos, por ejemplo una *y* de 30 m para un carril que empieza lejos del sensor.
+Los ejes siguen el xref:working_principles:coordinate_system.adoc[sistema de coordenadas].
+
+[[_set_the_expected_velocity]]
+== Ajustar la velocidad esperada
+
+[cols="2,5,1",options="header"]
+|===
+| Ajuste | Qué hace | Valor predeterminado
+
+| [[help-traffic-lane-expected-velocity]]*Velocidad esperada*
+| En *Seguimiento*. La velocidad a la que suelen circular los vehículos en este carril, en km/h. El seguimiento inicia cada vehículo nuevo con esta velocidad hasta que ha medido la real. No limita las velocidades que se miden. El historial de eventos marca cada vehículo que circula aproximadamente un 3 % más rápido que esta velocidad, consulte xref:read-vehicles.adoc[].
+| 0 km/h
+|===
+
+En la API, los ajustes de un carril son el mensaje xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc#_blickfeld_percept_pipeline_config_ZoneAlgorithm_TrafficLane[TrafficLane].
+
+.Ajustes de un carril
+image::ROOT:webgui/traffic-lane-settings.png["Ajustes del carril con el nombre Traffic Lane 1, Transformación Mover con x 0.98, y 30.54 y z 2.3, y Seguimiento con Velocidad esperada 40 km/h",383]
+
+[[_test_the_lanes]]
+== Probar los carriles
+
+. En la barra lateral, haga clic en image:ROOT:icons/material-visibility.svg[Ojo,16] *Visor*.
+. Haga circular un vehículo por cada carril o espere a que haya tráfico.
++
+Mientras el vehículo está en un carril, el visor muestra sus puntos en azul. Pulse kbd:[B] para dibujar una caja alrededor de cada vehículo.
+. Compruebe el *Historial de eventos* a la derecha. Cada vehículo que sale de un carril añade exactamente una entrada con su clase, velocidad, longitud y altura.
+. Haga clic en la entrada para mostrar el vehículo en la nube de puntos y compruebe que se dibuja en el carril correcto.
+. Compare la velocidad y el tamaño con lo que sabe del vehículo.
+
+Si un vehículo genera varias entradas, o ninguna, consulte xref:read-vehicles.adoc#_troubleshooting[Solución de problemas] en Leer los datos de vehículos.

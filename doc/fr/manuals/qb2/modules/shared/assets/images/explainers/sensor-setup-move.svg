@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 262" width="480" height="262" data-i18n="true"
+     role="img" aria-label="Configuration du capteur dans la vue 2D : le nuage de points du deuxième capteur est glissé par ses flèches sur le nuage de points du premier, tourné en faisant glisser son anneau après le passage à Pivoter, puis tourné des derniers degrés avec le curseur du panneau de droite.">
+  <title>Déplacer un nuage de points dans Configuration du capteur</title>
+  <desc>
+    Croquis de Configuration du capteur dans la vue 2D, avec le panneau de droite à côté. Le nuage de points du premier capteur, en turquoise, montre un mur, une caisse et un arbre. Le nuage de points du deuxième capteur, en bleu, montre le même mur, la même caisse et le même arbre, mais décalés et tournés. En mode Déplacer, la souris saisit les flèches à l'origine du nuage de points bleu et le fait glisser jusqu'à ce que le capteur se trouve à sa place ; x et y suivent dans le panneau de droite. La souris clique sur Pivoter dans le panneau de droite, les flèches deviennent un anneau, et faire glisser l'anneau tourne le nuage de points bleu autour de l'axe vertical jusqu'à ce que les murs se rejoignent presque ; l'angle d'Euler z suit. Les derniers degrés se règlent avec le curseur z sous Pivoter autour d'un axe dans le panneau de droite, et les murs, la caisse et l'arbre des deux nuages de points se superposent.
+  </desc>
+
+  <!-- WebGUI bf colours: yellow #FFDF63, green #64CDBF, red #FF5014, dark #33383A, greys #CDD2D5 and #F4F5F6; second sensor #5FB0E6 -->
+  <!-- the arrows and the ring are the three.js transform gizmo the WebGUI draws: x red, y green, z blue -->
+
+  <!-- 2D view: ground grid -->
+  <rect x="0" y="0" width="330" height="230" rx="6" fill="currentColor" opacity=".04"/>
+  <path d="M0 0 L0 230 M20 0 L20 230 M40 0 L40 230 M60 0 L60 230 M80 0 L80 230 M100 0 L100 230 M120 0 L120 230 M140 0 L140 230 M160 0 L160 230 M180 0 L180 230 M200 0 L200 230 M220 0 L220 230 M240 0 L240 230 M260 0 L260 230 M280 0 L280 230 M300 0 L300 230 M320 0 L320 230 M0 10 L330 10 M0 30 L330 30 M0 50 L330 50 M0 70 L330 70 M0 90 L330 90 M0 110 L330 110 M0 130 L330 130 M0 150 L330 150 M0 170 L330 170 M0 190 L330 190 M0 210 L330 210 M0 230 L330 230" stroke="currentColor" stroke-width="1" opacity=".1"/>
+
+  <!-- point cloud of the first sensor, already in place -->
+  <g fill="#64CDBF">
+      <circle cx="69.1" cy="66.8" r="1.7"/>
+      <circle cx="77.4" cy="65.4" r="1.7"/>
+      <circle cx="83.5" cy="65.9" r="1.7"/>
+      <circle cx="90.6" cy="66.7" r="1.7"/>
+      <circle cx="96.0" cy="64.9" r="1.7"/>
+      <circle cx="104.6" cy="65.8" r="1.7"/>
+      <circle cx="111.1" cy="64.8" r="1.7"/>
+      <circle cx="117.1" cy="66.5" r="1.7"/>
+      <circle cx="123.3" cy="67.1" r="1.7"/>
+      <circle cx="131.7" cy="64.9" r="1.7"/>
+      <circle cx="136.4" cy="66.1" r="1.7"/>
+      <circle cx="145.3" cy="65.7" r="1.7"/>
+      <circle cx="150.3" cy="65.8" r="1.7"/>
+      <circle cx="156.6" cy="65.3" r="1.7"/>
+      <circle cx="164.4" cy="66.0" r="1.7"/>
+      <circle cx="170.6" cy="65.4" r="1.7"/>
+      <circle cx="177.3" cy="65.9" r="1.7"/>
+      <circle cx="184.2" cy="64.9" r="1.7"/>
+      <circle cx="192.3" cy="66.1" r="1.7"/>
+      <circle cx="198.6" cy="65.2" r="1.7"/>
+      <circle cx="206.2" cy="66.9" r="1.7"/>
+      <circle cx="210.8" cy="65.6" r="1.7"/>
+      <circle cx="219.0" cy="66.5" r="1.7"/>
+      <circle cx="226.3" cy="65.8" r="1.7"/>
+      <circle cx="232.8" cy="66.4" r="1.7"/>
+      <circle cx="231.5" cy="66.2" r="1.7"/>
+      <circle cx="232.9" cy="73.8" r="1.7"/>
+      <circle cx="232.0" cy="80.2" r="1.7"/>
+      <circle cx="230.9" cy="86.4" r="1.7"/>
+      <circle cx="232.7" cy="93.8" r="1.7"/>
+      <circle cx="231.2" cy="101.1" r="1.7"/>
+      <circle cx="232.5" cy="108.4" r="1.7"/>
+      <circle cx="231.7" cy="114.9" r="1.7"/>
+      <circle cx="232.0" cy="122.7" r="1.7"/>
+      <circle cx="232.1" cy="128.7" r="1.7"/>
+      <circle cx="232.0" cy="134.9" r="1.7"/>
+      <circle cx="230.9" cy="143.5" r="1.7"/>
+      <circle cx="233.2" cy="150.2" r="1.7"/>
+      <circle cx="136.7" cy="147.2" r="1.7"/>
+      <circle cx="134.9" cy="154.9" r="1.7"/>
+      <circle cx="130.2" cy="157.0" r="1.7"/>
+      <circle cx="124.4" cy="155.2" r="1.7"/>
+      <circle cx="119.6" cy="152.2" r="1.7"/>
+      <circle cx="119.7" cy="144.8" r="1.7"/>
+      <circle cx="122.9" cy="140.3" r="1.7"/>
+      <circle cx="130.7" cy="138.0" r="1.7"/>
+      <circle cx="135.6" cy="143.0" r="1.7"/>
+      <circle cx="168.9" cy="106.6" r="1.7"/>
+      <circle cx="174.7" cy="106.0" r="1.7"/>
+      <circle cx="180.1" cy="105.8" r="1.7"/>
+      <circle cx="184.9" cy="106.9" r="1.7"/>
+      <circle cx="192.2" cy="105.3" r="1.7"/>
+      <circle cx="192.0" cy="112.0" r="1.7"/>
+      <circle cx="191.7" cy="117.6" r="1.7"/>
+      <circle cx="192.1" cy="124.3" r="1.7"/>
+      <circle cx="186.3" cy="123.9" r="1.7"/>
+      <circle cx="178.9" cy="123.4" r="1.7"/>
+      <circle cx="173.2" cy="124.2" r="1.7"/>
+      <circle cx="168.9" cy="124.7" r="1.7"/>
+      <circle cx="168.7" cy="118.8" r="1.7"/>
+      <circle cx="167.4" cy="112.8" r="1.7"/>
+      <circle cx="20.4" cy="119.0" r="1.7"/>
+      <circle cx="18.8" cy="112.2" r="1.7"/>
+      <circle cx="20.6" cy="106.1" r="1.7"/>
+      <circle cx="19.1" cy="100.3" r="1.7"/>
+      <circle cx="19.6" cy="92.3" r="1.7"/>
+      <circle cx="19.2" cy="86.7" r="1.7"/>
+      <circle cx="19.2" cy="79.5" r="1.7"/>
+      <circle cx="20.5" cy="73.2" r="1.7"/>
+      <circle cx="19.6" cy="66.6" r="1.7"/>
+      <circle cx="18.9" cy="59.7" r="1.7"/>
+      <circle cx="19.8" cy="52.6" r="1.7"/>
+      <circle cx="19.1" cy="47.6" r="1.7"/>
+      <circle cx="20.0" cy="39.3" r="1.7"/>
+  </g>
+
+  <!-- point cloud of the second sensor with its gizmo; the arrows stay aligned with the axes, the points turn about the sensor origin -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0312;0.95;0.9812;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="190.0 215.0;190.0 215.0;193.9 214.4;204.1 212.7;218.5 210.3;235.0 207.5;251.5 204.7;265.9 202.3;276.1 200.6;280.0 200.0;280.0 200.0" keyTimes="0;0.1313;0.1539;0.1766;0.1992;0.2219;0.2445;0.2672;0.2898;0.3125;1" dur="16s" repeatCount="indefinite" calcMode="linear"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="25;25;24.567;23.370;21.562;19.296;16.725;14.000;11.275;8.704;6.438;4.630;3.433;3.000;3;2.941;2.778;2.531;2.222;1.872;1.500;1.128;0.778;0.469;0.222;0.059;0.000;0.000" keyTimes="0;0.5125;0.525;0.5375;0.55;0.5625;0.575;0.5875;0.6;0.6125;0.625;0.6375;0.65;0.6625;0.7625;0.7687;0.775;0.7812;0.7875;0.7937;0.8;0.8063;0.8125;0.8187;0.825;0.8313;0.8375;1" dur="16s" repeatCount="indefinite" calcMode="linear"/>
+        <g fill="#5FB0E6">
+      <circle cx="-158.9" cy="-132.9" r="1.7"/>
+      <circle cx="-154.5" cy="-135.0" r="1.7"/>
+      <circle cx="-146.0" cy="-133.4" r="1.7"/>
+      <circle cx="-139.8" cy="-134.5" r="1.7"/>
+      <circle cx="-133.4" cy="-133.7" r="1.7"/>
+      <circle cx="-126.9" cy="-134.8" r="1.7"/>
+      <circle cx="-120.6" cy="-134.3" r="1.7"/>
+      <circle cx="-113.3" cy="-132.8" r="1.7"/>
+      <circle cx="-106.2" cy="-133.9" r="1.7"/>
+      <circle cx="-100.8" cy="-134.6" r="1.7"/>
+      <circle cx="-95.2" cy="-135.1" r="1.7"/>
+      <circle cx="-87.6" cy="-134.4" r="1.7"/>
+      <circle cx="-81.2" cy="-133.1" r="1.7"/>
+      <circle cx="-74.3" cy="-133.9" r="1.7"/>
+      <circle cx="-68.4" cy="-135.1" r="1.7"/>
+      <circle cx="-61.6" cy="-134.9" r="1.7"/>
+      <circle cx="-54.6" cy="-132.8" r="1.7"/>
+      <circle cx="-47.6" cy="-134.8" r="1.7"/>
+      <circle cx="-47.1" cy="-133.3" r="1.7"/>
+      <circle cx="-47.4" cy="-126.5" r="1.7"/>
+      <circle cx="-47.4" cy="-120.3" r="1.7"/>
+      <circle cx="-48.4" cy="-113.3" r="1.7"/>
+      <circle cx="-46.9" cy="-108.8" r="1.7"/>
+      <circle cx="-47.4" cy="-101.0" r="1.7"/>
+      <circle cx="-48.1" cy="-94.9" r="1.7"/>
+      <circle cx="-48.0" cy="-87.5" r="1.7"/>
+      <circle cx="-48.0" cy="-81.2" r="1.7"/>
+      <circle cx="-48.4" cy="-74.6" r="1.7"/>
+      <circle cx="-47.0" cy="-69.1" r="1.7"/>
+      <circle cx="-47.8" cy="-61.5" r="1.7"/>
+      <circle cx="-47.5" cy="-56.0" r="1.7"/>
+      <circle cx="-48.7" cy="-49.9" r="1.7"/>
+      <circle cx="-47.5" cy="-43.8" r="1.7"/>
+      <circle cx="-47.0" cy="-37.1" r="1.7"/>
+      <circle cx="-47.0" cy="-30.5" r="1.7"/>
+      <circle cx="-46.9" cy="-23.0" r="1.7"/>
+      <circle cx="-48.0" cy="-17.0" r="1.7"/>
+      <circle cx="-47.6" cy="-10.3" r="1.7"/>
+      <circle cx="-48.5" cy="-4.7" r="1.7"/>
+      <circle cx="-143.0" cy="-51.0" r="1.7"/>
+      <circle cx="-144.8" cy="-47.2" r="1.7"/>
+      <circle cx="-149.7" cy="-42.6" r="1.7"/>
+      <circle cx="-155.5" cy="-44.9" r="1.7"/>
+      <circle cx="-159.9" cy="-50.0" r="1.7"/>
+      <circle cx="-160.1" cy="-55.6" r="1.7"/>
+      <circle cx="-157.2" cy="-58.9" r="1.7"/>
+      <circle cx="-151.4" cy="-60.8" r="1.7"/>
+      <circle cx="-144.3" cy="-58.4" r="1.7"/>
+      <circle cx="-112.7" cy="-93.1" r="1.7"/>
+      <circle cx="-106.2" cy="-93.5" r="1.7"/>
+      <circle cx="-101.1" cy="-94.3" r="1.7"/>
+      <circle cx="-94.8" cy="-93.6" r="1.7"/>
+      <circle cx="-89.0" cy="-92.9" r="1.7"/>
+      <circle cx="-89.1" cy="-87.4" r="1.7"/>
+      <circle cx="-89.1" cy="-82.6" r="1.7"/>
+      <circle cx="-87.2" cy="-76.8" r="1.7"/>
+      <circle cx="-94.8" cy="-75.5" r="1.7"/>
+      <circle cx="-100.3" cy="-77.1" r="1.7"/>
+      <circle cx="-104.8" cy="-76.8" r="1.7"/>
+      <circle cx="-113.1" cy="-76.4" r="1.7"/>
+      <circle cx="-111.7" cy="-81.4" r="1.7"/>
+      <circle cx="-112.9" cy="-88.4" r="1.7"/>
+      <circle cx="-49.1" cy="-4.1" r="1.7"/>
+      <circle cx="-40.9" cy="-3.4" r="1.7"/>
+      <circle cx="-34.0" cy="-3.4" r="1.7"/>
+      <circle cx="-27.6" cy="-3.5" r="1.7"/>
+      <circle cx="-22.1" cy="-4.7" r="1.7"/>
+      <circle cx="-15.1" cy="-4.4" r="1.7"/>
+      <circle cx="-10.0" cy="-4.1" r="1.7"/>
+      <circle cx="-1.6" cy="-4.9" r="1.7"/>
+      <circle cx="4.2" cy="-4.3" r="1.7"/>
+      <circle cx="10.5" cy="-4.9" r="1.7"/>
+      <circle cx="18.1" cy="-4.6" r="1.7"/>
+      <circle cx="23.8" cy="-4.2" r="1.7"/>
+      <circle cx="28.8" cy="-3.9" r="1.7"/>
+        </g>
+      </g>
+      <!-- Translate: arrows along x and y, the square between them moves in both -->
+      <g>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.4062;0.4219;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+        <path d="M0 0 L26 0" stroke="#FF5014" stroke-width="2.5"/>
+        <path d="M34 0 L25 -4.5 L25 4.5 Z" fill="#FF5014"/>
+        <path d="M0 0 L0 -26" stroke="#3FAE49" stroke-width="2.5"/>
+        <path d="M0 -34 L-4.5 -25 L4.5 -25 Z" fill="#3FAE49"/>
+        <rect x="4" y="-14" width="10" height="10" fill="#3D6BE0" opacity=".7"/>
+      </g>
+      <!-- Rotate in the 2D view: the ring around the vertical axis only -->
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4062;0.4219;0.95;0.9812;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+        <circle r="22" fill="none" stroke="#3D6BE0" stroke-width="3"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- right panel -->
+  <rect x="340" y="0" width="138" height="152" rx="6" fill="currentColor" opacity=".05"/>
+  <g>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0312;0.95;0.9812;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <!-- Translate and Rotate -->
+    <rect x="344" y="13" width="64" height="22" rx="4" fill="#FFDF63"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.4062;0.4219;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></rect>
+    <rect x="410" y="13" width="64" height="22" rx="4" fill="#FFDF63" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4062;0.4219;0.95;0.9812;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></rect>
+    <rect x="344" y="13" width="130" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+    <path d="M409 13 L409 35" stroke="currentColor" stroke-width="1" opacity=".35"/>
+    <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#33383A" x="376" y="28" text-anchor="middle">Déplacer<animate attributeName="fill" values="#33383A;currentColor" keyTimes="0;0.4062" dur="16s" repeatCount="indefinite" calcMode="discrete"/></text>
+    <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="currentColor" x="442" y="28" text-anchor="middle">Pivoter<animate attributeName="fill" values="currentColor;#33383A" keyTimes="0;0.4062" dur="16s" repeatCount="indefinite" calcMode="discrete"/></text>
+
+    <!-- Translate: position -->
+    <g>
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.4062;0.4219;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="currentColor" x="346" y="58" text-anchor="start">Position</text>
+      <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="346" y="84" text-anchor="start" opacity=".8">x</text>
+    <path d="M356 80 L412 80" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+    <circle cy="80" r="5" fill="#FFDF63" stroke="#33383A" stroke-width="1"><animate attributeName="cx" values="381.3;381.3;391.4;391.4" keyTimes="0;0.1313;0.3125;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <rect x="418" y="71" width="54" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+    <text font-family="system-ui, sans-serif" font-size="11" fill="currentColor" x="467" y="84" text-anchor="end" opacity="1">-2.40 m<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.2094;0.2206;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></text>
+    <text font-family="system-ui, sans-serif" font-size="11" fill="currentColor" x="467" y="84" text-anchor="end" opacity="0">6.60 m<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.2231;0.2344;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></text>
+      <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="346" y="108" text-anchor="start" opacity=".8">y</text>
+    <path d="M356 104 L412 104" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+    <circle cy="104" r="5" fill="#FFDF63" stroke="#33383A" stroke-width="1"><animate attributeName="cx" values="385.5;385.5;387.1;387.1" keyTimes="0;0.1313;0.3125;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <rect x="418" y="95" width="54" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+    <text font-family="system-ui, sans-serif" font-size="11" fill="currentColor" x="467" y="108" text-anchor="end" opacity="1">1.30 m<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.2094;0.2206;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></text>
+    <text font-family="system-ui, sans-serif" font-size="11" fill="currentColor" x="467" y="108" text-anchor="end" opacity="0">2.80 m<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.2231;0.2344;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></text>
+    </g>
+
+    <!-- Rotate: the relative slider springs back to 0 when released, the Euler angle keeps the result -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4062;0.4219;0.95;0.9812;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="currentColor" x="346" y="51" text-anchor="start">Pivoter autour<tspan x="346" dy="13">d'un axe</tspan></text>
+      <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="346" y="84" text-anchor="start" opacity=".8">z</text>
+    <path d="M356 80 L470 80" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+    <circle cy="80" r="5" fill="#FFDF63" stroke="#33383A" stroke-width="1"><animate attributeName="cx" values="413.0;413.0;404.4;404.4;413.0;413.0" keyTimes="0;0.7625;0.8375;0.85;0.8688;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+      <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="currentColor" x="346" y="110" text-anchor="start">Angles d'Euler</text>
+      <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="346" y="132" text-anchor="start" opacity=".8">z</text>
+    <path d="M356 128 L412 128" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+    <circle cy="128" r="5" fill="#FFDF63" stroke="#33383A" stroke-width="1"><animate attributeName="cx" values="410.9;410.9;407.5;407.5;407.0;407.0" keyTimes="0;0.5125;0.6625;0.7625;0.8375;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <rect x="418" y="119" width="54" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+    <text font-family="system-ui, sans-serif" font-size="11" fill="currentColor" x="467" y="132" text-anchor="end" opacity="1">173.0°<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.575;0.5862;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></text>
+    <text font-family="system-ui, sans-serif" font-size="11" fill="currentColor" x="467" y="132" text-anchor="end" opacity="0">151.0°<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5887;0.6;0.7875;0.7988;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></text>
+    <text font-family="system-ui, sans-serif" font-size="11" fill="currentColor" x="467" y="132" text-anchor="end" opacity="0">148.0°<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.8013;0.8125;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></text>
+    </g>
+  </g>
+
+  <!-- legend -->
+  <circle cx="348" cy="176" r="4" fill="#64CDBF"/>
+  <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="358" y="180" text-anchor="start" opacity=".8">Capteur 1</text>
+  <circle cx="348" cy="196" r="4" fill="#5FB0E6"/>
+  <text font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" x="358" y="200" text-anchor="start" opacity=".8">Capteur 2</text>
+
+  <!-- what the mouse does -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0125;0.0312;0.6813;0.7;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="currentColor" x="165" y="252" text-anchor="middle">1  Vue : glissez les flèches, puis l'anneau</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6813;0.7;0.95;0.9688;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="currentColor" x="165" y="252" text-anchor="middle">2  Panneau : affinez avec le curseur</text>
+  </g>
+
+  <!-- mouse pointer -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0312;0.95;0.9812;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="120.0 196.0;120.0 196.0;123.4 196.4;132.3 197.6;145.0 199.2;159.5 201.0;174.0 202.8;186.7 204.4;195.6 205.6;199.0 206.0;199.0 206.0;202.9 205.4;213.1 203.7;227.5 201.3;244.0 198.5;260.5 195.7;274.9 193.3;285.1 191.6;289.0 191.0;289.0 191.0;295.6 183.8;313.1 164.9;337.7 138.2;366.0 107.5;394.3 76.8;418.9 50.1;436.4 31.2;443.0 24.0;443.0 24.0;436.5 30.7;419.2 48.5;394.9 73.6;367.0 102.5;339.1 131.3;314.8 156.4;297.5 174.2;291.0 180.9;291.0 180.9;290.9 180.9;290.5 180.6;289.8 180.3;289.1 179.9;288.1 179.6;287.2 179.2;286.2 178.9;285.2 178.6;284.4 178.4;283.7 178.3;283.2 178.2;283.1 178.2;283.1 178.2;288.7 174.0;303.4 162.9;324.2 147.1;348.1 129.1;371.9 111.1;392.7 95.3;407.4 84.2;413.0 80.0;413.0 80.0;412.6 80.0;411.7 80.0;410.3 80.0;408.7 80.0;407.1 80.0;405.7 80.0;404.8 80.0;404.4 80.0;404.4 80.0" keyTimes="0;0.0437;0.0531;0.0625;0.0719;0.0812;0.0906;0.1;0.1094;0.1187;0.1313;0.1539;0.1766;0.1992;0.2219;0.2445;0.2672;0.2898;0.3125;0.3312;0.3398;0.3484;0.357;0.3656;0.3742;0.3828;0.3914;0.4;0.4313;0.4398;0.4484;0.457;0.4656;0.4742;0.4828;0.4914;0.5;0.5125;0.525;0.5375;0.55;0.5625;0.575;0.5875;0.6;0.6125;0.625;0.6375;0.65;0.6625;0.6813;0.6898;0.6984;0.707;0.7156;0.7242;0.7328;0.7414;0.75;0.7625;0.7719;0.7812;0.7906;0.8;0.8094;0.8187;0.8281;0.8375;1" dur="16s" repeatCount="indefinite" calcMode="linear"/>
+      <circle r="9" fill="#FFDF63" opacity="0"><animate attributeName="opacity" values="0;0;0.8;0.8;0;0" keyTimes="0;0.1306;0.1375;0.3125;0.325;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+      <circle r="9" fill="#FFDF63" opacity="0"><animate attributeName="opacity" values="0;0;0.8;0.8;0;0" keyTimes="0;0.5119;0.5187;0.6625;0.675;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+      <circle r="9" fill="#FFDF63" opacity="0"><animate attributeName="opacity" values="0;0;0.8;0.8;0;0" keyTimes="0;0.7619;0.7687;0.8375;0.85;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+      <circle r="2" fill="none" stroke="#FFDF63" stroke-width="2" opacity="0"><animate attributeName="r" values="2;2;13;13" keyTimes="0;0.4;0.4281;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/><animate attributeName="opacity" values="0;0;0.75;0;0" keyTimes="0;0.4;0.4031;0.4281;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+      <path d="M0 0 L0 16 L4.2 12.3 L7 18.5 L9.6 17.3 L6.9 11.3 L12 11.3 Z" fill="#FFFFFF" stroke="#33383A" stroke-width="1.2" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

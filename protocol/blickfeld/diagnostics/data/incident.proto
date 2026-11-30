@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+import "blickfeld/base/data/health.proto";
+import "blickfeld/base/options.proto";
+import "blickfeld/diagnostics/data/error_flags.proto";
+import "google/protobuf/timestamp.proto";
+package blickfeld.diagnostics.data;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_AUTHORIZED
+};
+
+// An incident of the device, on a swarm leader of the swarm, from its start to its end.
+//  
+// An incident is a module which fails (or has a warning) not because another module does, see
+// `Health.incidents`. It is kept once its module was a cause for 5 s, so a module which is one only for a moment, as
+// its own cause is not reported yet or recovered first, is no incident. It ends as soon as its module is no cause any
+// more, one which is a cause again within a minute after that continues. It is kept with the error flags of the
+// modules, not with their reasons.
+message Incident {
+  // A module which was not OK because of the cause of the incident
+  message Affected {
+    // Serial number of the device of the module
+    string device = 1;
+    // Module, as named in `Health.Module`
+    string module = 2;
+    // Worst state of the module during the incident
+    .blickfeld.base.data.Health.State state = 3;
+    // Number of dependencies between the cause and this module
+    uint32 distance = 4;
+    // Error flags of the module which were set during the incident
+    .blickfeld.diagnostics.data.ErrorFlags error_flags = 5;
+  }
+  // Acknowledgement of the incident by a user
+  message Acknowledgement {
+    // Time of the acknowledgement
+    .google.protobuf.Timestamp time = 1;
+    // Comment of the user
+    string comment = 2;
+  }
+  // Identifier of the incident, unique on the device
+  uint64 id = 1;
+  // Serial number of the device of the cause, empty if the device has no serial number of its own
+  string device = 2;
+  // Module which causes the incident, as named in `Health.Module`, `device` or the software module serving several
+  // modules, see `Health.Incident.module`
+  string module = 3;
+  // Worst state of the module during the incident
+  .blickfeld.base.data.Health.State state = 4;
+  // Start of the incident
+  .google.protobuf.Timestamp start = 5;
+  // End of the incident, the time its module stopped causing it. Not set while it is ongoing.
+  .google.protobuf.Timestamp end = 6;
+  // Modules which were not OK because of it, with the worst state they were in
+  repeated .blickfeld.diagnostics.data.Incident.Affected affected_modules = 7;
+  // Number of times its module was a cause again within a minute after the incident ended
+  uint32 recurrences = 8;
+  // Set once a user acknowledged the incident
+  .blickfeld.diagnostics.data.Incident.Acknowledgement acknowledgement = 9;
+  // Error flags of the cause which were set during the incident
+  .blickfeld.diagnostics.data.ErrorFlags error_flags = 10;
+}
+

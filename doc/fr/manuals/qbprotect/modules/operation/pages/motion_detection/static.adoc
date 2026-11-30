@@ -1,0 +1,83 @@
+= Détection de mouvement statique
+:page-lang: fr
+:page-translation: ai
+:stem: latexmath
+
+La détection de mouvement statique compare chaque image à un modèle fixe de la scène vide, appris une seule fois et conservé jusqu'à ce que vous le réinitialisiez.
+
+[[_application]]
+== Application
+
+Utilisez la détection de mouvement statique pour les scènes intérieures fixes et clairement définies.
+Tout changement dans la scène reste au premier plan.
+
+[[_parameters]]
+== Paramètres
+
+Dans la WebGUI, les paramètres se trouvent sous *Soustraction d'arrière-plan* dans les xref:setup:background.adoc#_choose_static_or_dynamic_motion_detection[*Paramètres de détection*], avec le *Type* *Statique*.
+Pour l'API, voir xref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc#_blickfeld_percept_pipeline_config_BackgroundSubtraction_Static[Static].
+
+[cols="2,5,1,2",options="header"]
+|===
+| Paramètre | Effet | Par défaut | Plage
+
+| *Images d'initialisation*
+| Le nombre d'images utilisées pour construire le modèle d'arrière-plan. Davantage d'images donnent un modèle plus précis de la scène. Dans l'API : `num_initialization_frames`.
+| 10
+| 1 à 30
+
+| *Distance minimale*
+| La distance qui doit séparer un point du modèle d'arrière-plan pour qu'il soit au premier plan. Une distance plus faible rend la détection de mouvement statique plus sensible et peut provoquer du bruit ou de fausses détections. Dans l'API : `min_distance`.
+| 0,15 m
+| 0,05 à 0,5 m
+|===
+
+[[_limitations]]
+== Limites
+
+[cols="1,3",options="header"]
+|===
+| Situation | Conséquence
+
+| Le capteur est déplacé ou pivoté
+| La scène entière est signalée comme premier plan. Réinitialisez l'arrière-plan après un déplacement volontaire du capteur.
+
+| Changements permanents de la scène
+| Un objet placé dans la scène reste au premier plan jusqu'à la réinitialisation de l'arrière-plan.
+
+| Objets retirés
+| Lorsqu'un objet statique faisant partie du modèle est retiré, la zone située derrière lui est signalée comme premier plan. Un objet qui n'est pas là est ainsi signalé jusqu'à la réinitialisation de l'arrière-plan.
+
+| Le xref:setup:scan-pattern.adoc[motif de balayage] actif est plus dense que celui avec lequel le modèle a été appris
+| Des artefacts de premier plan apparaissent dans la scène. Faites apprendre le modèle avec un motif au moins aussi dense que tous les motifs que vous utiliserez.
+|===
+
+[.only-security]
+Dans une xref:setup:zones.adoc#_set_a_security_zone[zone de sécurité], un objet placé dans la scène déclenche une alarme permanente.
+
+[[_how_the_model_works]]
+== Fonctionnement du modèle
+
+[[_background_model]]
+=== Modèle d'arrière-plan
+
+Contrairement à la xref:motion_detection/dynamic.adoc#_background_model[détection de mouvement dynamique], le modèle statique travaille en coordonnées cartésiennes : il s'agit d'un nuage de points de la scène.
+
+[[_lifecycle]]
+==== Cycle de vie
+
+Lorsqu'un modèle d'arrière-plan est enregistré, il est chargé au démarrage du traitement et appliqué immédiatement, sans phase d'initialisation.
+
+Lorsqu'aucun modèle n'est enregistré, il est appris à partir du nuage de points en direct : les premières images, en nombre configuré, construisent le modèle, qui est enregistré dès qu'il est complet.
+La réinitialisation de l'arrière-plan supprime le modèle enregistré et en apprend un nouveau de la même manière.
+
+Le modèle est conservé lorsque le xref:working_principles:scan_pattern.adoc[motif de balayage] du capteur change.
+
+[[_algorithm]]
+=== Algorithme
+
+La détection de mouvement statique compare chaque point du nuage de points d'entrée au point le plus proche du modèle d'arrière-plan.
+Les points plus proches du modèle que la *Distance minimale* appartiennent à l'arrière-plan, tous les autres points au premier plan.
+
+.Les points proches du modèle d'arrière-plan sont supprimés (exemple 2D simplifié)
+image::background-subtraction-static.svg["Une rangée de points le long de deux points du modèle, entourés chacun d'un cercle de la distance minimale : les points à l'intérieur des cercles sont classés comme arrière-plan, les points à l'extérieur comme premier plan"]

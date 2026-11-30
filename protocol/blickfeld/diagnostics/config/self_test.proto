@@ -4,7 +4,7 @@ import "blickfeld/base/options.proto";
 package blickfeld.diagnostics.config;
 
 option (.blickfeld.base.access_control_file) = {
-  level: LEVEL_ADMIN
+  level: LEVEL_AUTHORIZED
 };
 
 // List of available self tests

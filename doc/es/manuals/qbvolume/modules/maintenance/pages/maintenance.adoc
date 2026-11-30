@@ -1,0 +1,182 @@
+= Reiniciar, restablecer y hacer copias de seguridad
+:page-lang: es
+:page-translation: ai
+
+[CAUTION]
+====
+Un restablecimiento de fábrica no se puede deshacer. *Borrar todo* elimina además los ajustes de red y las cuentas de usuario.
+Exporte primero la configuración si es posible que vuelva a necesitarla.
+====
+
+La página *Sistema > Mantenimiento* está disponible para las cuentas con acceso de escritura. Las cuentas de solo lectura no la ven.
+*Restablecimiento de fábrica* y *Licencia* requieren una cuenta con nivel de acceso `ADMIN`.
+
+[[_reboot_the_device]]
+== Reiniciar el dispositivo
+
+. En la barra lateral, haga clic en *Sistema* > *Mantenimiento*.
+. En la fila *Reiniciar*, haga clic en *Reiniciar*.
++
+El dispositivo se reinicia de inmediato, sin confirmación.
+. Espere mientras la WebGUI muestra *Reiniciando el dispositivo*.
++
+La WebGUI se recarga en cuanto el dispositivo vuelve a ser accesible, como máximo al cabo de dos minutos y medio.
+
+.Filas Reiniciar y Restablecimiento de fábrica
+image::ROOT:webgui/maintenance-reboot-factory-reset.png["Filas de la página Mantenimiento: Reiniciar con el botón Reiniciar, Restablecimiento de fábrica con su descripción, el botón Restablecer y la flecha que abre la elección entre Restablecer los ajustes y Borrar todo",800]
+
+[[_reset_to_the_factory_state]]
+== Restablecer al estado de fábrica
+
+Un restablecimiento de fábrica ofrece dos opciones. Ambas reinician el dispositivo.
+
+*Restablecer los ajustes*, la opción predeterminada::
+Restablece la configuración y conserva los ajustes de red, la sincronización horaria, las cuentas de usuario con sus contraseñas y claves de aplicación, los ajustes del cortafuegos[.only-security]##, los xref:manual-qbprotect:operation:onvif/events.adoc#legacy-topics[temas de eventos ONVIF] que utiliza el VMS## y un certificado TLS que haya instalado.
+*Borrar todo*::
+Elimina también todo esto y los archivos de registro. El dispositivo utiliza entonces sus ajustes de red predeterminados y no tiene ninguna cuenta de usuario.
+
+. Inicie sesión con una cuenta con nivel de acceso `ADMIN`. Las demás cuentas no ven la fila *Restablecimiento de fábrica*.
+. Opcional: exporte la configuración.
+. Abra *Sistema > Mantenimiento*.
+. Opcional: para eliminar también los ajustes de red y las cuentas de usuario, haga clic en image:ROOT:icons/chevron-down.svg[Flecha,16] junto a *Restablecer* en la fila *Restablecimiento de fábrica* y seleccione *Borrar todo*.
++
+El botón se vuelve rojo y muestra *Borrar todo*.
++
+.Borrar todo seleccionado
+image::ROOT:webgui/maintenance-factory-reset-erase.png["Fila Restablecimiento de fábrica con la elección abierta debajo del botón rojo Borrar todo: Restablecer los ajustes, que conserva los ajustes de red y las cuentas de usuario, y la opción seleccionada Borrar todo, que también los elimina",800]
+. Mantenga pulsado el botón durante tres segundos, hasta que el progreso del botón se complete.
++
+Un clic breve no tiene ningún efecto. Pase el ratón sobre el botón para ver qué elimina.
++
+.El botón mantenido pulsado, con su información emergente
+image::ROOT:webgui/maintenance-factory-reset-erase-hold.png["Botón rojo Borrar todo con su barra de progreso a la mitad mientras se mantiene pulsado, y la información emergente Mantenga pulsado para borrar todos los ajustes, incluidos los ajustes de red y las cuentas de usuario",800]
+. Espere mientras la WebGUI muestra *Restableciendo los ajustes* o *Borrando todos los ajustes*. El dispositivo se reinicia.
++
+.La WebGUI mientras el dispositivo borra sus ajustes
+image::ROOT:webgui/maintenance-factory-reset-erasing.png["Borrando todos los ajustes con un indicador de carga y Esto puede tardar unos minutos",400]
+. Solo después de *Borrar todo*: conéctese al dispositivo con sus xref:operation:firmware_networking.adoc[ajustes de red predeterminados], con una dirección IP que puede haber cambiado.
+A continuación, xref:operation:authentication.adoc#_set_up_the_device[configure el dispositivo] con una nueva cuenta de administrador.
+
+[[_upload_a_license]]
+== Subir una licencia
+
+La licencia define el producto con el que funciona el dispositivo y, con él, las funciones de la WebGUI.
+Blickfeld emite un archivo de licencia firmado (`.lic`) para el número de serie de un único dispositivo.
+El dispositivo rechaza la licencia de otro dispositivo o un archivo modificado; póngase en contacto con xref:service_and_maintenance:customer_service.adoc[] para obtener el correcto.
+
+. Inicie sesión con una cuenta con nivel de acceso `ADMIN`. Las demás cuentas no ven la fila *Licencia*.
+. Abra *Sistema > Mantenimiento*.
+. Lea el producto actual después de *Licencia activa*.
++
+Una licencia con fecha de fin muestra también su estado, *Válida*, *Vence pronto*, *Período de gracia* o *Vencida*, y las fechas después de *Pagada hasta el* y *se detiene el*.
+. Para instalar una nueva licencia, haga clic en *Subir* y seleccione el archivo `.lic`.
++
+El botón muestra image:ROOT:icons/check.svg[Marca de verificación,16] cuando el dispositivo ha aceptado la licencia, y *Licencia activa* muestra el nuevo producto.
+
+[.only-qb2]
+.Filas Licencia y Blickfeld Services de un Qb2
+image::ROOT:webgui/maintenance-license-services.png["Filas de la página Mantenimiento: Licencia con el texto Licencia activa: Qb2 y el botón Subir, y Blickfeld Services con su descripción y el botón Activar",800]
+
+[.only-security]
+.Filas Licencia y Blickfeld Services de un QbProtect
+image::ROOT:webgui/maintenance-license-services-security.png["Filas de la página Mantenimiento: Licencia con el texto Licencia activa: QbProtect y el botón Subir, y Blickfeld Services con su descripción y el botón Activar",800]
+
+[.only-volume]
+.Filas Licencia y Blickfeld Services de un QbVolume
+image::ROOT:webgui/maintenance-license-services-volume.png["Filas de la página Mantenimiento: Licencia con el texto Licencia activa: QbVolume y el botón Subir, y Blickfeld Services con su descripción y el botón Activar",800]
+
+[.only-basic]
+.Filas Licencia y Blickfeld Services de un QbBasic
+image::ROOT:webgui/maintenance-license-services-basic.png["Filas de la página Mantenimiento: Licencia con el texto Licencia activa: QbBasic y el botón Subir, y Blickfeld Services con su descripción y el botón Activar",800]
+
+[[_allow_remote_access_for_blickfeld_support]]
+== Permitir el acceso remoto del soporte de Blickfeld
+
+Con *Blickfeld Services* activado, el dispositivo abre un túnel saliente a través del cual Blickfeld Services y el soporte de Blickfeld pueden acceder al sensor de forma remota.
+No es necesario abrir ningún puerto entrante.
+Blickfeld Services está [.only-volume]#activado# [.not-volume]#desactivado# de forma predeterminada.
+Un restablecimiento de fábrica vuelve a este valor predeterminado.
+
+[[_enable_blickfeld_services]]
+=== Activar Blickfeld Services
+
+. Asegúrese de que su cortafuegos permita al dispositivo abrir conexiones HTTPS salientes (puerto `443`) hacia `qb2.services.blickfeld.com`.
+. Abra *Sistema > Mantenimiento*.
+. En la fila *Blickfeld Services*, haga clic en *Activar*.
+. Compruebe el icono de estado junto al botón:
++
+* image:state-ok.svg[OK,16]: el túnel está conectado.
+* image:state-busy.svg[En proceso,16]: el túnel se está conectando.
+* image:state-warning.svg[Advertencia,16] o image:state-failed.svg[Fallido,16]: el túnel tiene un problema. Pase el ratón sobre el icono para leer el motivo. Normalmente, el dispositivo no puede acceder a `qb2.services.blickfeld.com`: compruebe su puerta de enlace predeterminada, su servidor DNS y el cortafuegos.
+
+[[_disable_blickfeld_services]]
+=== Desactivar Blickfeld Services
+
+. Abra *Sistema > Mantenimiento*.
+. En la fila *Blickfeld Services*, haga clic en *Desactivar*.
++
+El dispositivo cierra el túnel. El soporte de Blickfeld ya no puede acceder al dispositivo de forma remota.
+
+Para emplazamientos de alta seguridad, la API también puede prohibir de forma permanente el acceso basado en tokens del soporte de Blickfeld, consulte xref:guides:security_hardening.adoc[].
+Un restablecimiento de fábrica no revierte esta acción.
+
+[[_export_and_import_the_configuration]]
+== Exportar e importar la configuración
+
+La exportación es un archivo ZIP con los siguientes grupos:
+
+[cols="1,3",options="header"]
+|===
+| Grupo | Contenido
+
+| *Patrón de escaneo*
+| El patrón de escaneo activo y los patrones de escaneo almacenados
+
+| *Configuración de red*
+| Ajustes de red y sincronización horaria
+
+| [.not-basic]#*Configuración del sensor*#
+| Fuente de datos y sistema de referencia de la configuración del sensor
+
+| [.not-basic]#*Gestión de zonas*#
+| Zonas, ajustes de detección, ajustes de estado de salud del procesamiento principal y filtro de la nube de puntos
+
+| [.not-basic]#*Push*#
+| Configuraciones de Push
+
+| [.not-basic]#*Flow*#
+| Flujos y sus datos
+|===
+
+Las cuentas de usuario no forman parte de la exportación.
+
+[[_export]]
+=== Exportar
+
+. Abra *Sistema > Mantenimiento*.
+. En la fila *Exportar e importar*, haga clic en *Exportar*.
+. El navegador descarga un archivo llamado `export_<host>_<date>_<time>.zip`. Guárdelo en un lugar seguro: contiene, por ejemplo, los ajustes de red del dispositivo.
+
+.Fila Exportar e importar
+image::ROOT:webgui/maintenance-export-import.png["Fila Exportar e importar de la página Mantenimiento con los botones Exportar e Importar",800]
+
+[[_import]]
+=== Importar
+
+. Abra *Sistema > Mantenimiento* en el dispositivo que recibe la configuración.
+. En la fila *Exportar e importar*, haga clic en *Importar* y seleccione el archivo ZIP exportado.
+. La WebGUI enumera los grupos encontrados en el archivo, cada uno con un interruptor. Todos los interruptores están desactivados.
+. Active cada grupo que desee importar o haga clic en *Seleccionar todo*.
++
+.Los grupos de un archivo de exportación, listos para seleccionarlos
+image::ROOT:webgui/maintenance-import-groups.png["Fila Exportar e importar de la página Mantenimiento con los grupos Flow, Patrón de escaneo y Configuración del sensor del archivo seleccionado, cada uno con su contenido y un interruptor desactivado, la advertencia de que las configuraciones existentes se sobrescriben y los botones Aplicar, Seleccionar todo y Cancelar",800]
+. Haga clic en *Aplicar*.
++
+WARNING: Las configuraciones existentes de los grupos seleccionados se sobrescriben.
++
+Una importación con *Configuración de red* aplica los ajustes de red del archivo; déjelo desactivado cuando copie una configuración en un segundo dispositivo.
+Un grupo que no se ha podido importar muestra el error en rojo junto a su interruptor.
+. Haga clic en *Cancelar* para cerrar la lista sin importar.
+
+[.not-basic]
+TIP: También puede importar una grabación realizada con el dispositivo. En ese caso, la WebGUI ofrece la configuración del sensor, los ajustes de detección y el patrón de escaneo almacenados en la grabación.

@@ -1,0 +1,5 @@
+FirmwareInfo(
+    label='HENNING v3.2.4',
+    version=Version(major=3, minor=2, patch=4, revision='d1c2d249'),
+    allowed_downgrade_version=Version(major=3, patch=11)
+)

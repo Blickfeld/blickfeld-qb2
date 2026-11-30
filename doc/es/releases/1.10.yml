@@ -1,0 +1,57 @@
+version: '1.10'
+codename: BENNI
+date: '2023-11-13'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.10
+intro: You can record the point cloud from the WebGUI in one click, and Embedded Percept gains new zone options.
+highlights:
+- title: Point cloud recording in the WebGUI
+  text: ''
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/9c88b06d-ff56-4ce3-8813-9dcc40bfbdfc
+  application: platform
+  qbbasic: false
+  summary: A recording button in the WebGUI viewer records the point cloud in one click. You can open the recording directly with open source tools such as ParaView, CloudCompare or Open3D.
+  see:
+  - guides:recording.adoc
+  - introduction:viewer.adoc
+- title: Cone-shaped volume zones
+  text: ''
+  image:
+  application: volume
+  summary: Embedded Percept supports cone-shaped volume zones, which simplifies the setup on material sites that are not rectangular.
+  see:
+  - setup:zones.adoc#_set_a_volume_zone
+- title: Exclusion zones and percept tuning
+  text: "* Embedded Percept now supports cone-shaped volumes zones for simplified setup in non-rectangular material sites.\n* New zone type, \"exclusion,\" for excluding specific regions from data processing.\n* Percept algorithms can now be tuned with a configuration panel in the WebGUI viewer.\n"
+  image:
+  application: platform
+  qbbasic: false
+  summary: The new exclusion zone type excludes a region from data processing. A configuration panel in the WebGUI viewer lets you tune the percept algorithms.
+  see:
+  - setup:zones.adoc#_exclusion
+  - working_principles:percept/index.adoc
+- title: Maximum frame rate of a scan pattern
+  text: ''
+  image:
+  application: platform
+  summary: The maximum frame rate of a scan pattern is calculated and shown in the WebGUI.
+  see:
+  - guides:system_scan_pattern.adoc
+  - protocol:blickfeld/system/config/scan_pattern.adoc
+- title: Aggregated health service
+  text: ''
+  image:
+  application: platform
+  summary: The diagnostics module has a health service that aggregates the health of the sensor in one place, which simplifies monitoring large sensor setups.
+  see:
+  - protocol:blickfeld/diagnostics/services/health.adoc
+  - guides:diagnostics_health.adoc
+gallery:
+- caption: Point Cloud Recording in WebGUI
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/9c88b06d-ff56-4ce3-8813-9dcc40bfbdfc
+sections:
+- title: Patch Release v1.10.3
+  text: "* Bugfix for aggregated health API: The watch stream showed regularly the false-positive error \"Push: Software module not reachable\".\n* Bugfix for the Point Cloud Type \"Filtered\": The most recent point cloud was not returned in snapshot mode."
+breaking: []
+fixes:
+- 'The watch stream of the aggregated health API no longer reports the false error "Push: Software module not reachable" (1.10.3).'
+- The point cloud type Filtered returns the most recent point cloud in snapshot mode (1.10.3).

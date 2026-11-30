@@ -1,0 +1,273 @@
+= Blickfeld Flowでルールを作成する
+:page-lang: ja
+:page-translation: ai
+
+Blickfeld Flowは、独自のルールをセンサー上で実行します。
+https://nodered.org[Node-RED]をベースにしたローコードエディターで、キャンバス上にノードを配置し、ノード同士を接続して結果をデプロイします。センサーの横にコンピューターを置く必要はありません。
+xref:push.adoc[プッシュ]が対応していない形式やプロトコルでデータを送信する、ゾーンの状態を組み合わせて独自のロジックを作る、センサーのAPIを定期的に呼び出す、といった用途に使用します。
+デプロイしたフローは、ブラウザを閉じてもセンサー上で実行され、再起動後も再び開始します。
+
+[[_the_editor]]
+== エディター
+
+. サイドバーで**設定** > **Flow**をクリックします。
++
+WebGUI内でNode-REDエディターが開き、WebGUIのサイドバーが折りたたまれます。
+
+.WebGUIのBlickfeld Flow
+image::ROOT:webgui/flow-editor.png["上部にフローのタブ、Deployボタン、メインメニュー、左側にエクスプローラーとノードパレット、キャンバス上にフローがあるNode-REDエディター",900]
+
+フローの変更は、デプロイして初めて有効になります。エディター右上の**Deploy**をクリックするか、kbd:[Ctrl+D]を押してください。
+タブの鍵のマークは、ファームウェアの組み込みフローを示します。組み込みフローは読み取り専用で、編集することは想定されていません。
+エディター自体については、 https://nodered.org/docs/user-guide/editor/[Node-REDユーザーガイド]で説明されています。
+
+[[_the_qb2_nodes]]
+== Blickfeldノード
+
+Flowでは、Node-REDの標準ノードに加えて、次を利用できます。
+
+[cols="2,1,4",options="header"]
+|===
+| ノード | カテゴリー | 機能
+
+| *blickfeld-qb2-method*
+| *common*
+| センサーのAPIのメソッドを呼び出します。たとえば、ゾーンの状態をストリーミングする、健康状態を読み取る、設定を変更するといった用途です。ノードが動作しているセンサーにはキーなしで接続し、ネットワーク内の他のセンサーにはアプリケーションキーで接続します。リクエストとレスポンスはJSONです。xref:guides:flow_qb2_method.adoc[メソッドノード]を参照してください。
+
+| *blickfeld-device*
+| 設定ノード
+| 別のセンサーのアドレスとアプリケーションキーを一度だけ保存し、そのセンサーと通信するすべてのメソッドノードで使用します。
+|===
+
+**blickfeld-qb2-method**ノードにはサンプルフローが付属しています。
+インポートするには、エディター右上のメインメニューボタンimage:ROOT:icons/fa-bars.svg[メニュー,16]をクリックし、**Import**をクリックして、**Examples**タブを開き、**flows** > **node-red-contrib-blickfeld-qb2-method**の下にあるサンプルを選択します。
+
+* **events_fetching**は、センサーのイベントを**Debug messages**にストリーミングします。**catch**ノードがストリームのエラーを表示します。
+
+[.not-volume]
+* **pause_alarm_history**は、アラーム履歴を毎日22:00に一時停止し、06:00に再開します。パーセプション設定を読み取り、``history.pause``を設定して、設定を書き戻します。
+
+手順とフローは、xref:guides:flow_qb2_method.adoc#_examples[メソッドノード]のページに記載されています。
+
+[.not-basic]
+[[_build_a_first_flow]]
+== 最初のフローを作成する
+
+例として、センサーのデータを別のシステムに送信するフローを考えます。
+このフローは、**blickfeld-qb2-method**ノードを開始する**inject**ノード、レスポンスをメッセージに変換する**function**ノード、そのメッセージをMQTTブローカーに送信する**mqtt out**ノードで構成されます。
+メソッドノードはレスポンスをJSONで返します。フィールド名はxref:protocol:index.adoc[APIリファレンス]のフィールド名をローワーキャメルケースにしたもので、たとえば``generator_name``は``generatorName``になります。
+
+[.only-security]
+--
+このフローは、各セキュリティゾーンのアラーム状態をMQTTブローカーにパブリッシュします。ゾーンごとに1つのトピックで、状態が変化したときだけパブリッシュします。
+
+. **inject**ノードをキャンバスにドラッグします。ダブルクリックして**Inject once after 0.1 seconds**にチェックを入れ、遅延はデフォルト値のままにして、**Done**をクリックします。
+フローがデプロイされたときにストリームを1回開始します。
+. **blickfeld-qb2-method**ノードをキャンバスにドラッグし、injectノードの出力を接続します。ダブルクリックして次のように設定します。
+* **Connection**は**Local device**のままにします。
+* **Method**で``percept_processing.States/Stream``を選択します。
+* **Response**で``response.``を選択し、``states.states``と入力します。これにより、ノードはすべてのゾーンの状態を、ゾーンのIDをキーとして``msg.payload``に格納します。
+* **Auto reconnect server-side streams on error**はチェックを入れたままにします。
+* **Done**をクリックします。
++
+.ゾーンの状態をストリーミングするように設定したメソッドノード
+image::ROOT:webgui/flow-method-states-stream.png["blickfeld-qb2-methodノードの編集ダイアログ。ConnectionはLocal device、Methodはpercept_processing.States/Stream、リクエストは空、Responseはresponse.states.states、Auto reconnect server-side streams on errorにチェックが入っています",600]
+. **function**ノードをキャンバスにドラッグし、メソッドノードを接続します。ダブルクリックして次のコードを入力し、**Done**をクリックします。
++
+[source,javascript]
+----
+const messages = [];
+for (const state of Object.values(msg.payload)) {
+    const zone = state.security || state.objectBasedSecurity || state.traversalSecurity;
+    if (zone) {
+        messages.push({ topic: "blickfeld/zones/" + state.generatorName, payload: zone.alarm });
+    }
+}
+return [messages];
+----
++
+セキュリティゾーンごとに1つのメッセージを送信します。トピックにはゾーンの名前が入り、ペイロードは``true``または``false``です。
+. **filter**ノードをキャンバスにドラッグし、functionノードを接続します。ダブルクリックして**Mode**を**block unless value changes**に設定し、**Done**をクリックします。センサーはフレームごとにゾーンの状態を送信します。filterノードは、そのトピックのアラーム状態が変化したときだけメッセージを通過させます。
+. **mqtt out**ノードをキャンバスにドラッグし、filterノードを接続します。ダブルクリックしてブローカーのホスト名とポートでサーバーを追加し、各メッセージのトピックが使用されるように**Topic**を空のままにして、**Done**をクリックします。
+. 必要に応じて、**debug**ノードをメソッドノードに接続すると、サイドバーの**Debug messages**でその出力を確認できます。
+. エディター右上の**Deploy**をクリックします。
+
+.デプロイしたフローと、その下に表示されるメソッドノードの状態
+image::ROOT:webgui/flow-first-flow.png["キャンバス上で、injectノードがメソッドノードpercept_processing.States/Streamに接続されています。メソッドノードの下にはreceived last messageが表示され、function、filter、mqtt outの各ノードとdebugノードに接続されています",800]
+
+メソッドノードの下にはその状態が表示されます。ブローカーは、侵入が始まると``true``、終わると``false``を``blickfeld/zones/<zone name>``で受信します。
+--
+
+[.only-volume]
+--
+このフローは、各体積ゾーンの体積をMQTTブローカーにパブリッシュします。ゾーンごとに1つのトピックで、1分ごとにパブリッシュします。
+
+. **inject**ノードをキャンバスにドラッグします。ダブルクリックして**Repeat**を**interval**、間隔を``1``分に設定し、**Done**をクリックします。
+. **blickfeld-qb2-method**ノードをキャンバスにドラッグし、injectノードの出力を接続します。ダブルクリックして次のように設定します。
+* **Connection**は**Local device**のままにします。
+* **Method**で``percept_processing.States/Get``を選択します。
+* **Response**で``response.``を選択し、``states.states``と入力します。これにより、ノードはすべてのゾーンの状態を、ゾーンのIDをキーとして``msg.payload``に格納します。
+* **Done**をクリックします。
+. **function**ノードをキャンバスにドラッグし、メソッドノードを接続します。ダブルクリックして次のコードを入力し、**Done**をクリックします。
++
+[source,javascript]
+----
+const messages = [];
+for (const state of Object.values(msg.payload)) {
+    if (state.volume) {
+        messages.push({ topic: "blickfeld/volumes/" + state.generatorName, payload: state.volume.volume });
+    }
+}
+return [messages];
+----
++
+体積ゾーンごとに1つのメッセージを送信します。トピックにはゾーンの名前が入り、ペイロードはm³単位の体積です。
+. **mqtt out**ノードをキャンバスにドラッグし、functionノードを接続します。ダブルクリックしてブローカーのホスト名とポートでサーバーを追加し、各メッセージのトピックが使用されるように**Topic**を空のままにして、**Done**をクリックします。
+. 必要に応じて、**debug**ノードをメソッドノードに接続すると、サイドバーの**Debug messages**でその出力を確認できます。
+. エディター右上の**Deploy**をクリックします。
+
+ブローカーは、1分ごとに体積を``blickfeld/volumes/<zone name>``で受信します。
+--
+
+[.only-traffic]
+--
+このフローは、車線ゾーンから出た車両ごとに、そのクラスと速度を含むMQTTメッセージを1つパブリッシュします。
+
+. **inject**ノードをキャンバスにドラッグします。ダブルクリックして**Inject once after 0.1 seconds**にチェックを入れ、遅延はデフォルト値のままにして、**Done**をクリックします。
+. **blickfeld-qb2-method**ノードをキャンバスにドラッグし、injectノードの出力を接続します。ダブルクリックして次のように設定します。
+* **Connection**は**Local device**のままにします。
+* **Method**で``percept_processing.Event/Stream``を選択します。
+* **Request**で**JSON**を選択し、``{}``と入力します。これにより、ストリームは次のイベントから開始します。
+* **Response**で``response.``を選択し、開いたリストで``event``を選択します。これにより、ノードは各イベントを``msg.payload``に格納します。
+* **Auto reconnect server-side streams on error**はチェックを入れたままにします。
+* **Done**をクリックします。
+. **function**ノードをキャンバスにドラッグし、メソッドノードを接続します。ダブルクリックして次のコードを入力し、**Done**をクリックします。
++
+[source,javascript]
+----
+const detected = msg.payload.trafficVehicleDetected;
+if (!detected) {
+    return null;
+}
+const vehicle = detected.vehicle;
+msg.topic = "blickfeld/vehicles";
+msg.payload = {
+    zone: detected.zoneUuid,
+    class: vehicle.modelClassification?.predictedClass?.tlsVehicle,
+    speed: Math.abs(vehicle.velocity) * 3.6
+};
+return msg;
+----
++
+車両のイベントだけを通過させ、車線ゾーンのID、車両のクラス（たとえば``TLS_VEHICLE_CAR``）、およびkm/h単位の速度を送信します。
+. **mqtt out**ノードをキャンバスにドラッグし、functionノードを接続します。ダブルクリックしてブローカーのホスト名とポートでサーバーを追加し、各メッセージのトピックが使用されるように**Topic**を空のままにして、**Done**をクリックします。
+. 必要に応じて、**debug**ノードをメソッドノードに接続すると、サイドバーの**Debug messages**でその出力を確認できます。
+. エディター右上の**Deploy**をクリックします。
+
+ブローカーは、車両ごとに1つのメッセージを``blickfeld/vehicles``で受信します。
+--
+
+その他のデータにも同じパターンを使用します。イベントには``percept_processing.Event/Stream``をストリーミングし、健康状態には``diagnostics.Health/Get``を呼び出します。**mqtt out**ノードは、**http request**、**websocket out**、**tcp out**、**udp out**のいずれかのノードに置き換えます。
+
+[[_receive_http_requests]]
+== HTTPリクエストを受け付ける
+
+ほかのシステムは、**http in**ノードへのHTTPSリクエストでフローにデータを送ることができます。たとえば、ゲートが開いていることをフローに伝える場合です。
+このノードはWebGUIのアドレスの``/flow``以下で応答します。URLが``/gate``の**http in**ノードは、``https://qb2-ABC123XYZ.local/flow/gate[]``へのリクエストを受け取ります。
+センサーは、Cookie ``Authorization``に有効なトークンがあるリクエストだけを渡します。トークンがない場合や期限切れの場合は、``401 Unauthorized``を返します。
+
+. **http in**ノードをキャンバスにドラッグします。ダブルクリックして**Method**を**POST**に設定し、**URL**に``/gate``と入力して、**Done**をクリックします。
+. **function**ノードをキャンバスにドラッグし、http inノードを接続します。ダブルクリックして次のコードを入力し、**Done**をクリックします。
++
+[source,javascript]
+----
+flow.set("gateOpen", msg.payload.open === true);
+msg.payload = { gateOpen: flow.get("gateOpen") };
+return msg;
+----
++
+ゲートの状態をフローのコンテキストに保存して、その状態を応答として返します。フローのほかのノードは``flow.get("gateOpen")``でこの状態を読み取ります。
+. **http response**ノードをキャンバスにドラッグし、functionノードを接続します。
+. **Deploy**をクリックします。
+
+.サンプルフロー
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-receive-http.json[]
+----
+====
+
+クライアントは、xref:working_principles:authentication.adoc#_application_key[アプリケーションキー]でサインインして、Authenticationサービスのxref:protocol:blickfeld/secure/services/authentication.adoc#Login[Login]メソッドでトークンを取得し、``Authorization=Bearer <token>``として送信します。
+読み取り専用のキーで十分です。このキーでは、クライアントはセンサーのほかの設定を何も変更できません。
+トークンの有効期間は24時間です。リクエストごとにサインインするか、トークンを保持しておき、センサーが``401``を返したときに再度サインインしてください。
+
+次のPythonスクリプトは、サインインにxref:developer:client_libraries/python.adoc[``blickfeld_qb2``ライブラリ]を使い、``{"open": true}``をフローに送信します。
+ライブラリが自身の接続で行うのと同様に、Blickfeldが署名したセンサーの証明書だけを受け入れます。
+センサーのホスト名とアプリケーションキーのシークレットを指定して実行してください。
+
+[source,console]
+----
+python3 flow_http_request.py qb2-<serial number> <application key>
+----
+
+[source,python]
+.flow_http_request.py
+----
+include::example$flow_http_request.py[]
+----
+
+出力：
+
+[source,console]
+----
+include::example$flow_http_request.out[]
+----
+
+[[_access_over_the_api]]
+== APIによるアクセス
+
+フローはセンサーの設定に保存されます。
+xref:protocol:blickfeld/flow/services/flow.adoc[Flowサービス]は、エディターがインポートおよびエクスポートするNode-REDのJSON形式で、フローの一覧表示、読み取り、保存、削除を行い、Node-REDを再読み込みします。保存と削除は、再読み込みの後に反映されます。
+
+同じフローを複数のセンサーに展開するには、エディターで**Export**を使用してエクスポートし、各センサーでインポートするか、Flowサービスで保存します。
+MQTTブローカーのパスワードなど、ノードに入力したパスワードとキーはフローとは別に保存されます。エクスポートにはこれらは含まれません。インポート後に再度入力してください。
+
+[[_limits]]
+== 制限
+
+[cols="1,3,3",options="header"]
+|===
+| 制限 | 意味 | 対処方法
+
+| 演算能力
+| Flowはセンサーの処理よりも低い優先度で実行され、使用できるのは4つのプロセッサーコアのうち最大1つと、768 MBのメモリーまでです。負荷の高いフローがゾーンやアラームを妨げることはありませんが、フロー自体が遅くなります。
+| フローの早い段階でメッセージレートを下げてください。 https://cookbook.nodered.org/basic/rate-limit-messages[メッセージのレート制限]を参照してください。また、大きなメッセージをフローに流さないようにしてください。 https://nodered.org/docs/user-guide/messages[メッセージの扱い]を参照してください。
+
+| ポイントクラウド
+| Flowの演算能力では、ポイントクラウドをリアルタイムに処理するには不足しています。
+| フロー内でポイントクラウドを処理しないでください。アプリケーションで必要な場合は、xref:service_and_maintenance:customer_service.adoc[]にお問い合わせください。
+
+| ストレージ
+| パレットのパッケージは、容量2 GBのセンサーのデータパーティションにインストールされます。依存関係の多いパッケージは、このパーティションを使い切ることがあります。
+| 必要なパッケージだけをインストールしてください。
+
+| ファイル
+| **file**ノードと**watch**ノードは利用できません。フローはサンドボックス内で実行され、センサー上の自身のデータディレクトリにしかアクセスできません。
+| ネットワーク経由でデータをやり取りしてください。
+
+| 保守性
+| 大きなフローは、作成するのは簡単ですが、保守が困難です。
+| フローが数個のノードを超える規模になる前に、 https://nodered.org/docs/developing-flows/[フローの開発]をお読みください。
+|===
+
+[[_troubleshooting]]
+== トラブルシューティング
+
+メソッドノードにエラーが表示される、または接続できない::
+ノードを開いて**Test method**をクリックすると、デプロイせずにレスポンスまたはエラーを確認できます。別のセンサーの場合は、**blickfeld-device**ノードでそのアドレスとアプリケーションキーを確認してください。**Test**でキーを確認できます。メソッドノードに接続した**catch**ノードは、すべてのエラーを受信します。
+
+**Debug messages**に何も表示されない::
+**Deploy**をクリックしたこと、injectノードが開始後に1回実行されること、debugノードがオンになっていることを確認してください。デバッグサイドバーには、各メッセージの最大1000文字までが表示されます。
+

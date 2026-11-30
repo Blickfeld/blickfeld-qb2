@@ -1,0 +1,155 @@
+= Über die Konfigurationsübersicht einrichten
+:page-lang: de
+:page-translation: ai
+
+Die *Konfigurationsübersicht* fasst die Einrichtung des Sensors auf Karten zusammen, in der Reihenfolge, in der Sie ihn einrichten, und zeigt auf einen Blick, ob jeder Schritt erledigt ist.
+Einige Karten tragen außerdem die Hauptaktion ihres Schritts.
+
+[IMPORTANT]
+====
+Die Bedienelemente auf den Karten wirken sofort auf den Sensor.
+Die Auswahl eines anderen Scanmusters unter *Aktiv* schaltet das Scanmuster des Sensors um.
+====
+
+[[_open_the_configuration_dashboard]]
+== Konfigurationsübersicht öffnen
+
+. Klicken Sie in der Seitenleiste auf *Konfiguration*.
++
+Die *Konfigurationsübersicht* öffnet sich, und die Gruppe *Konfiguration* der Seitenleiste zeigt ihre Ansichten.
+
+[.not-volume.not-basic]
+.Die *Konfigurationsübersicht*
+image::ROOT:webgui/webgui-configuration-dashboard.png["Konfigurationsübersicht eines teilweise eingerichteten Sensors mit Hilfe und den Spalten Einrichtung mit den Karten Scanmuster, deren Ring grün ist, mit dem Schieberegler Zielbildrate auf 4 und der Laserenergie Mittel, und Sensoreinrichtung, nicht konfiguriert, Erkennung mit Zonen, keine konfiguriert, Bewegungserkennung und Objektverfolgung, sowie Ausgabe mit ONVIF und Flow, beide nicht konfiguriert",800]
+
+[.only-volume]
+.Die *Konfigurationsübersicht* eines eingerichteten Sensors
+image::ROOT:webgui/webgui-tour-configuration-volume.png["Konfigurationsübersicht mit den Spalten Einrichtung mit den Karten Scanmuster, mit Bildrate und Laserenergie, und Sensoreinrichtung mit der Höhe des Sensors, Erkennung mit Zonen und einer Volumenzone sowie Ausgabe mit Flow, jede Karte mit grünem Ring",800]
+
+[.only-basic]
+.Die *Konfigurationsübersicht* mit ihrer einzigen Karte
+image::ROOT:webgui/webgui-tour-configuration-basic.png["Konfigurationsübersicht mit der Spalte Einrichtung und der Karte Scanmuster, die kein konfiguriertes Scanmuster hat und den Schieberegler Zielbildrate sowie die Laserenergie Niedrig, Mittel und Hoch anbietet",800]
+
+[[_use_a_card]]
+== Karte verwenden
+
+Jede Karte funktioniert gleich:
+
+* Klicken Sie auf den Kartentitel mit image:ROOT:icons/material-arrow-outward.svg[Pfeil,16], zum Beispiel *Scanmuster*, um die Konfigurationsansicht dahinter zu öffnen.
+* Klicken Sie auf image:ROOT:icons/material-book-5.svg[Buch,16] in der oberen rechten Ecke, um die passende Seite dieser Dokumentation zu öffnen.
+* Der Ring unter dem Symbol der Karte zeigt ihren Zustand: grün, wenn der Schritt erledigt ist, pulsierend gelb, während die Karte arbeitet, rot bei einem Fehler.
+* Stimmt etwas nicht, zeigt die Karte den Fehler in einer roten Zeile am unteren Rand. Die Schaltfläche image:ROOT:icons/wrench.svg[Schraubenschlüssel,16] in dieser Zeile, *Neu konfigurieren*, führt die Aktion der Karte erneut aus.
+
+[.not-basic]
+Die Karten sind in den Spalten *EINRICHTUNG*, *ERKENNUNG* und *AUSGABE* angeordnet.
+
+[[_check_and_switch_the_scan_pattern]]
+== Scanmuster prüfen und umschalten
+
+Hat der Sensor gespeicherte Scanmuster, zeigt die Karte:
+
+[cols="1,4",options="header"]
+|===
+| Feld | Was es zeigt
+
+| *Aktiv*
+| Das Scanmuster, das der Sensor verwendet. Wählen Sie ein anderes gespeichertes Muster in der Liste, um sofort darauf umzuschalten. Die Liste bleibt leer, solange der Sensor ein Muster verwendet, das nicht unter einem Namen gespeichert ist.
+
+| *Aktuelle Bildrate*
+| Die Bildrate, die der Sensor mit dem aktiven Muster erreicht, in Hz.
+|===
+
+.Die Karte Scanmuster
+image::ROOT:webgui/configuration-card-scan-pattern.png["Karte Scanmuster mit grünem Ring, Aktiv Dashboard und Aktuelle Bildrate 4.00 Hz",330]
+
+Hat der Sensor kein gespeichertes Scanmuster, zeigt die Karte *Kein Scanmuster konfiguriert. Passen Sie Bildrate und gewünschte Laserenergie mit den Eingaben unten an.* und bietet zwei Bedienelemente:
+
+[cols="1,4",options="header"]
+|===
+| Bedienelement | Funktion
+
+| *Zielbildrate*
+| Frames pro Sekunde. Eine niedrige Bildrate ergibt eine dichte Punktwolke, eine hohe Bildrate eine grobe. Der Bereich des Schiebereglers ergibt sich aus der Laserenergie.
+
+| *Laserenergie*
+| *Niedrig*, *Mittel* oder *Hoch*, siehe xref:scan-pattern.adoc#_fine_tune[Feinabstimmung].
+|===
+
+Jede Änderung speichert ein Muster vom Typ Gleichmäßig mit dem gesamten Sichtfeld unter dem Namen `Dashboard` und macht es zum aktiven Muster.
+Die Karte bietet die beiden Bedienelemente so lange an, bis Sie unter *Konfiguration* > *Scanmuster* ein eigenes Muster speichern.
+
+[NOTE.only-security]
+====
+Die Karte speichert nicht das Zaunmuster. Erstellen Sie es einmal unter *Konfiguration* > *Scanmuster* mit den Einstellungen aus xref:manual-qbprotect:security:plan-site.adoc#_choose_the_scan_pattern[Sicherheitsinstallation planen].
+====
+
+[.not-basic]
+[[_check_the_sensor_setup]]
+== Sensoreinrichtung prüfen
+
+[cols="1,4",options="header"]
+|===
+| Zeile | Was sie zeigt
+
+| *Höhe*
+| Die Montagehöhe des Sensors über dem Boden, in m.
+
+| *Verdeckt*
+| *Verdeckt* in Rot, wenn der Sensor zu wenige Punkte misst, zum Beispiel weil etwas sein Fenster abdeckt. Sonst *Nicht verdeckt*.
+
+| *Bewegt*
+| *Bewegt* in Rot, wenn die Ausrichtung des Sensors von der mit der Sensoreinrichtung aufgezeichneten Referenz abweicht. Sonst *Nicht bewegt*. [.only-volume]#Ein QbVolume Hemispherical meldet nie *Bewegt*.#
+|===
+
+.Die Karte Sensoreinrichtung
+image::ROOT:webgui/configuration-card-sensor-setup.png["Karte Sensoreinrichtung mit der Meldung Die Sensoreinrichtung ist nicht konfiguriert, der Schaltfläche Einrichten, Verdeckt: Nicht verdeckt und Bewegt: Nicht bewegt",330]
+
+Solange der Sensor nicht ausgerichtet ist, zeigt die Karte *Die Sensoreinrichtung ist nicht konfiguriert*.
+*Einrichten* richtet den Sensor mit der Strategie *Auto* am Boden aus, speichert das Ergebnis und zeichnet die aktuelle Ausrichtung als Referenz für *Bewegt* auf.
+Um das Ergebnis zu prüfen und die Position einzustellen, verwenden Sie die xref:sensor-setup.adoc#_align_a_sensor_to_the_ground[Sensoreinrichtung].
+
+[.not-basic]
+[[_count_the_zones]]
+== Zonen zählen
+
+Die Karte *Zonen* zählt die konfigurierten Zonen nach Typ: [.not-volume]##*Sicherheit*,## [.not-security]##*Volumen*,## *Belegung* und *Ausschluss*.
+
+Ohne Zonen zeigt die Karte *Keine Zonen konfiguriert.* Ihre Schaltfläche *Erstellen* öffnet die *Zonenverwaltung*.
+
+[.not-volume.not-basic]
+[[_reset_the_background_and_watch_the_tracking]]
+== Hintergrund zurücksetzen und die Verfolgung beobachten
+
+Die Spalte *ERKENNUNG* enthält außerdem diese Karten:
+
+[cols="1,4",options="header"]
+|===
+| Karte | Funktion
+
+| *Bewegungserkennung*
+| image:ROOT:icons/refresh.svg[Kreisförmige Pfeile,16] neben *Hintergrund zurücksetzen* baut das xref:background.adoc[Hintergrundmodell] von Grund auf neu auf. Klicken Sie nur dann darauf, wenn die Szene leer ist.
+
+| *Objektverfolgung*
+| *Objekte* zählt die aktuell verfolgten Objekte. Siehe xref:operation:object_tracking/index.adoc[].
+|===
+
+[.not-basic]
+[[_set_up_the_output]]
+== Ausgabe einrichten
+
+Die Spalte *AUSGABE* führt zu den Schnittstellen, die die Ergebnisse an Ihre Systeme senden.
+
+[.not-volume.not-basic]
+*ONVIF*::
+ Zeigt, ob die ONVIF-Schnittstelle für Videomanagementsysteme eingerichtet ist. *Einrichten* erstellt die Zugangsdaten für das VMS. Siehe xref:manual-qbprotect:operation:onvif/quick_setup.adoc[].
+
+//-
+[.not-basic]
+*Flow*:: Öffnet den Blickfeld-Flow-Editor. Solange der Sensor keinen eigenen Flow hat, zeigt die Karte *Keine eigenen Flows konfiguriert*. *Einrichten* speichert dann einen Beispiel-Flow, der die Zonenzustände in die *Debug messages* des Editors streamt, und öffnet den Editor. Siehe xref:operation:blickfeld_flow.adoc[].
+
+[.not-basic]
+[[_troubleshooting]]
+== Fehlerbehebung
+
+Eine Karte fehlt::
+Die Lizenz des Sensors enthält sie nicht. *System* > *Wartung* zeigt die aktive Lizenz.

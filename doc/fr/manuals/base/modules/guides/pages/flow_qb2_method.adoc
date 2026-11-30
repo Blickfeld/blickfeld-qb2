@@ -1,0 +1,204 @@
+= Nœud de méthode Qb
+:page-lang: fr
+:page-translation: ai
+
+Le nœud *Blickfeld Qb Method* de xref:operation:blickfeld_flow.adoc[Blickfeld Flow] appelle des méthodes de l'API gRPC. Il s'adresse soit au capteur sur lequel le flow s'exécute, soit à d'autres capteurs du réseau, et la requête et la réponse sont définies et traitées comme des messages au sein du flow.
+
+[[_the_node_editor]]
+== L'éditeur du nœud
+
+Faites glisser un nœud *blickfeld-qb2-method* dans un flow et double-cliquez dessus pour ouvrir l'éditeur.
+
+.L'éditeur du nœud Blickfeld Qb Method
+image::ROOT:webgui/flow-method-edit.png["Boîte de dialogue d'édition d'un nœud blickfeld-qb2-method nommé Event/Stream avec Connection Local device, Method percept_processing.Event/Stream, Request, Response, Response Format JSON, Timeout, Auto reconnect server-side streams on error et Reconnect interval",520]
+
+[[_connect_to_a_sensor]]
+== Se connecter à un capteur
+
+*Connection* détermine comment le nœud atteint le capteur :
+
+[cols="1,3",options="header"]
+|===
+| Connexion | Fonction
+
+| *Local device*
+| Le choix par défaut. Se connecte au capteur sur lequel le flow s'exécute, sous le nom `qb2.local`, qui n'est résolu que sur le capteur lui-même. Aucune clé n'est requise.
+
+| *Device configuration*
+| Utilise un nœud de configuration *blickfeld-device* partagé. Utilisez-le pour un autre capteur du réseau, ou lorsque plusieurs nœuds de méthode communiquent avec le même capteur.
+
+| *Legacy configuration*
+| Affiche les champs *IP or FQDN* et *Key* directement sur le nœud de méthode, pour les flows plus anciens.
+|===
+
+Avec *Local device* et *Legacy configuration*, le message entrant peut remplacer la connexion :
+
+* `msg.fqdn` s'adresse à un autre capteur que celui sur lequel le flow s'exécute. Avec *Legacy configuration*, il ne s'applique que tant que *IP or FQDN* est vide.
+* `msg.key` définit la clé d'application.
+
+Avec *Device configuration*, le nœud ignore les deux.
+
+TIP: Pour vous adresser à un autre capteur du réseau, fournissez une xref:working_principles:authentication.adoc#_application_key[clé d'application] de ce capteur, dans un nœud *blickfeld-device* ou dans `msg.key`.
+
+[[_the_blickfeld_device_configuration_node]]
+=== Le nœud de configuration blickfeld-device
+
+Un nœud *blickfeld-device* enregistre les informations de connexion d'un capteur, que n'importe quel nombre de nœuds de méthode peut utiliser.
+Ajoutez-en un depuis le champ *Device* d'un nœud de méthode (sélectionnez _Add new blickfeld-device..._ et cliquez sur image:ROOT:icons/fa-pencil.svg[Crayon,16]), ou depuis image:ROOT:icons/fa-bars.svg[Menu,16] > *Configuration nodes*.
+
+.Le nœud de configuration blickfeld-device
+image::ROOT:webgui/flow-device-config.png["Boîte de dialogue d'ajout d'un nœud de configuration blickfeld-device avec Name, IP or FQDN, Serial, Key avec un bouton Test et Auth timeout, et en dessous Username, Password et Generate application key",640]
+
+[cols="1,3,1",options="header"]
+|===
+| Paramètre | Fonction | Par défaut
+
+| *IP or FQDN*
+| L'adresse du capteur. Lorsqu'elle est renseignée, le nœud se connecte et lit le *Serial* du capteur.
+| Vide
+
+| *Serial*
+| Renseigné depuis le capteur dès que *IP or FQDN* est défini ; il n'y a rien à saisir. Le nœud l'utilise pour vérifier l'identité TLS du capteur.
+| Détecté
+
+| *Key*
+| La clé d'application, enregistrée comme identifiant chiffré et jamais écrite dans les flows exportés. Cliquez sur btn:[Test] pour la vérifier ; le nœud la vérifie également à l'ouverture de la boîte de dialogue.
+| Vide
+
+| *Auth timeout*
+| Le délai d'attente de la connexion, en secondes.
+| `10`
+|===
+
+Pour obtenir une clé d'application, voir xref:working_principles:authentication.adoc#_create_an_application_key[Créer une clé d'application].
+
+[[_select_a_method]]
+== Sélectionner une méthode
+
+Choisissez la méthode de l'API dans le champ *Method* (par exemple `diagnostics.Health/Get`).
+Sous le champ, un court résumé indique le style d'appel, la description de la méthode et un lien *View request / response schema* qui ouvre le schéma complet dans une boîte de dialogue.
+Le style d'appel est _Single request / response_, _Server stream (multiple responses)_, _Client stream (multiple requests)_ ou _Bi-directional stream_.
+
+[[_view_the_request_and_response_schema]]
+=== Afficher le schéma de requête et de réponse
+
+Le schéma de la méthode sélectionnée est disponible dans la barre latérale *Help* (l'onglet *Help* de la barre latérale, ou kbd:[Ctrl+H]), sous *API reference* à la fin de l'aide du nœud, ou dans une boîte de dialogue via le lien *View request / response schema*.
+Il liste les champs imbriqués de la requête et de la réponse avec leurs types, les valeurs d'énumération, les marqueurs `repeated`/`oneof` et la documentation de chaque champ issue du protocole.
+
+.Le schéma de la méthode dans la barre latérale Help
+image::ROOT:webgui/flow-method-help-schema.png["Barre latérale Help avec la référence API de diagnostics.Health/Get : la description de la méthode et les champs imbriqués de la réponse avec leurs types et leurs valeurs d'énumération",300]
+
+[[_build_the_request_interactively]]
+== Construire la requête de manière interactive
+
+Lorsque *Request* est réglé sur *JSON*, la référence de l'API devient interactive : chaque champ de requête reçoit une icône *⊕*.
+Cliquez dessus pour insérer le champ à son chemin complet dans le JSON de la requête, avec les objets parents nécessaires et une valeur provisoire. Composez la requête en cliquant sur les champs, puis affinez le JSON.
+L'éditeur JSON plein écran est la vue recommandée pour cela : ouvrez-le avec le bouton btn:[...] du champ *Request*, et chaque champ sur lequel vous cliquez y apparaît aussitôt.
+
+.Constructeur de requête interactif dans la barre latérale Help
+image::ROOT:webgui/flow-method-request-builder.png["Barre latérale Help avec la référence API de percept_processing.Event/Stream : les champs de requête id et reverse, chacun précédé d'une icône plus",300]
+
+[[_map_the_request_and_the_response]]
+== Correspondance de la requête et de la réponse
+
+[cols="1,3,1",options="header"]
+|===
+| Paramètre | Fonction | Par défaut
+
+| *Request*
+a| Ce que le nœud envoie comme requête :
+
+* *Forward complete message* : `msg.payload` comme requête entière.
+* *JSON* : une valeur JSON fixe configurée sur le nœud, voir <<_build_the_request_interactively>>.
+* `request.` suivi d'un chemin de champ : `msg.payload` dans ce champ de la requête.
+
+Une méthode sans champs de requête ne propose que *Empty request*.
+|
+
+| *Response*
+| Ce que le nœud place dans `msg.payload` du message sortant : un champ de la réponse avec `response.` suivi d'un chemin de champ, ou la réponse complète avec *Forward complete message*.
+|
+
+| *Response Format*
+| *JSON*, *Protobuf-ts Object* ou *Protobuf Binary Buffer*.
+| *JSON*
+
+| *Timeout*
+| En secondes, pour les appels qui ne sont pas des flux. Vide pour les flux côté serveur.
+| `10`
+|===
+
+NOTE: Avec le *Response Format* *JSON*, la réponse complète omet chaque champ qui a sa valeur par défaut, comme `false`, `0` ou un texte vide. Un flow qui lit `msg.payload` avec *Forward complete message* doit traiter un champ absent comme cette valeur par défaut. Avec `response.` suivi d'un chemin de champ, le champ est inclus même lorsqu'il a sa valeur par défaut.
+
+[[_test_a_method_in_the_editor]]
+== Tester une méthode dans l'éditeur
+
+Cliquez sur btn:[Test method] pour exécuter l'appel sur le capteur sans déployer le flow. La boîte de dialogue affiche la réponse ou l'erreur.
+Cela fonctionne pour les appels autonomes, dont la requête est vide ou définie ici en JSON ; un appel qui nécessite un `msg` entrant ne peut pas être testé de manière isolée.
+Pour un flux, la boîte de dialogue affiche le premier message.
+
+.Tester une méthode dans l'éditeur
+image::ROOT:webgui/flow-method-test.png["Boîte de dialogue d'édition d'un nœud de méthode avec Method diagnostics.Health/Get, et sous Test method le résultat Success et la réponse en JSON",520]
+
+[[_trigger_with_a_button]]
+== Déclencher avec un bouton
+
+Pour un appel autonome, cochez *Show a trigger button on the node (replaces the input)*.
+Le nœud affiche alors sur le canevas un bouton, comme un nœud inject, qui exécute l'appel déployé, par exemple pour lire l'état de santé ou activer et désactiver un paramètre.
+
+.Un nœud de méthode avec un bouton de déclenchement
+image::ROOT:webgui/flow-method-inject-button.png["Nœud de méthode diagnostics.Health/Get sur le canevas avec un bouton à sa gauche à la place d'une entrée, relié à un nœud debug",470]
+
+[[_streaming_and_auto_reconnect]]
+== Flux et reconnexion automatique
+
+Les méthodes de flux côté serveur (comme `Health/Watch` ou `Event/Stream`) restent ouvertes et émettent un message par élément reçu.
+
+Pour arrêter un flux en cours, envoyez un message dont `msg.reset` vaut `true`, par exemple depuis un nœud inject. Le nœud met fin à l'appel et ne se reconnecte pas.
+
+*Auto reconnect server-side streams on error* maintient un flux actif : après une erreur ou une fin inattendue, le nœud tente de rétablir la connexion à l'intervalle défini dans *Reconnect interval*.
+Il signale néanmoins l'erreur de chaque tentative échouée à un nœud *catch* connecté et dans l'état du nœud.
+Le paramètre est activé par défaut et n'apparaît que lorsqu'une méthode de flux côté serveur est sélectionnée.
+
+[[_examples]]
+== Exemples
+
+Pour importer un flow d'exemple du nœud :
+
+. Ouvrez la boîte de dialogue *Import* : image:ROOT:icons/fa-bars.svg[Menu,16] en haut à droite > *Import*, ou kbd:[Ctrl+I].
+. Sélectionnez l'onglet *Examples* à gauche.
+. Développez *flows* > *node-red-contrib-blickfeld-qb2-method* et choisissez un exemple.
+. Choisissez *current flow* ou *new flow* et cliquez sur btn:[Import].
+
+.Importer un flow d'exemple depuis l'onglet Examples
+image::ROOT:webgui/flow-examples-import.png["Boîte de dialogue Import nodes avec l'onglet Examples ouvert, events_fetching sélectionné sous flows et node-red-contrib-blickfeld-qb2-method, et Import to réglé sur new flow",600]
+
+events_fetching:: Importe le flow *Fetch perception events*, qui diffuse les événements de perception avec reconnexion automatique.
+
+[.not-basic]
+pause_alarm_history:: Importe le flow *Pause alarm history*, qui suspend et reprend l'xref:security:event-history.adoc#_pause_the_event_history[historique des événements] selon un planning quotidien en lisant la configuration actuelle, en basculant `history.pause` et en la réécrivant.
+
+Le flow *Fetch perception events* comprend un nœud inject qui démarre le flux, le nœud de méthode et un nœud catch qui signale les erreurs de reconnexion :
+
+.Le flow d'exemple importé pour la récupération des événements
+image::ROOT:webgui/flow-examples-flow.png["Canevas avec un commentaire Fetch perception events, un nœud inject Start streaming relié au nœud de méthode Event/Stream et à un nœud debug event, et un nœud catch stream errors relié à un nœud debug reconnect error",600]
+
+Son JSON :
+
+[source,json]
+----
+[
+    {"id":"ex_events_inject","type":"inject","z":"f","name":"Start streaming","props":[],"once":true,"onceDelay":0.5,"topic":"events","x":200,"y":120,"wires":[["ex_events_method"]]},
+    {"id":"ex_events_method","type":"blickfeld-qb2-method","z":"f","name":"Event/Stream","device":"","fqdn":"qb2.local","key":"","method":"/blickfeld.percept_processing.services.Event/Stream","request":"","request-type":"*","response":"","response-type":"*","response-format":"json","timeout":"","autoReconnect":true,"reconnectInterval":"5","x":430,"y":120,"wires":[["ex_events_debug"]]},
+    {"id":"ex_events_debug","type":"debug","z":"f","name":"event","active":true,"tosidebar":true,"complete":"payload","x":650,"y":120,"wires":[]},
+    {"id":"ex_events_catch","type":"catch","z":"f","name":"stream errors","scope":["ex_events_method"],"uncaught":false,"x":210,"y":200,"wires":[["ex_events_error"]]},
+    {"id":"ex_events_error","type":"debug","z":"f","name":"reconnect error","active":true,"tosidebar":true,"complete":"error","x":440,"y":200,"wires":[]}
+]
+----
+
+[[_references]]
+== Références
+
+* https://nodered.org/docs/[Documentation Node-RED] et https://nodered.org/docs/tutorials/first-flow[tutoriels]
+* La xref:protocol:index.adoc[référence de l'API] avec tous les services, méthodes et messages gRPC
+* https://github.com/Blickfeld/blickfeld-qb2/tree/main/protocol/blickfeld[Définitions du protocole Blickfeld Qb] sur GitHub

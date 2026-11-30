@@ -1,0 +1,352 @@
+= Push data over MQTT
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The sensor can send its data to an MQTT broker on its own: the events, the zone states, the tracked objects or the health of the sensor.
+Your system subscribes to a topic at the broker, without programming against the API of the sensor.
+The recommended way is a flow in xref:blickfeld_flow.adoc[Blickfeld Flow]; the configurations of <<_push,Push>> do the same without TLS.
+
+[[_publish_with_blickfeld_flow]]
+== Publish with Blickfeld Flow
+
+A flow on the sensor streams the data from the API of the sensor and publishes it with an *mqtt out* node.
+The connection to the broker can use TLS: the data and the credentials are encrypted, and the sensor checks the certificate of the broker.
+
+=== Example flow
+
+The example flow publishes what Push configurations with the sources *EVENT* and *STATES* and the encoding *JSON* send:
+
+* An *inject* node starts both streams once when the flow is deployed.
+* A *blickfeld-qb2-method* node streams `percept_processing.Event/Stream`, another one `percept_processing.States/Stream`. Each passes every response on as JSON.
+* Two *mqtt out* nodes publish the events to `blickfeld/events` and the zone states to `blickfeld/zone-states`, over TLS on port `8883`, with the certificate of the broker checked.
+
+.The example flow
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-publish-to-mqtt.json[]
+----
+====
+
+=== Import and deploy the flow
+
+. In the sidebar, click *Configuration* > *Flow*.
+. In the main menu image:ROOT:icons/fa-bars.svg[Menu,16] at the top right of the editor, click *Import*, paste the example flow and click *Import*. The flow opens on its own tab *Publish to MQTT*.
+. Double-click one of the *mqtt out* nodes and click image:ROOT:icons/fa-pencil.svg[Pencil,16] next to *Server*:
+* On the *Connection* tab, enter the host name of your broker at *Server* and its TLS port at *Port*, usually `8883`.
+* Leave *Use TLS* ticked and click image:ROOT:icons/fa-pencil.svg[Pencil,16] next to *TLS Configuration*. If a certificate authority of your own signed the certificate of the broker, upload the certificate of that authority at *CA Certificate*. Leave *Verify server certificate* ticked and click *Update*.
+* If the broker expects credentials, enter *Username* and *Password* on the *Security* tab.
+* Click *Update*, then *Done*.
+. Click *Deploy*.
+
+Below each *mqtt out* node, the editor shows `connected` once the sensor has reached the broker.
+Both *mqtt out* nodes use the same broker configuration, so the settings apply to both.
+
+The zone states can come with every frame of the sensor. To send fewer messages, wire a *delay* node set to *Rate Limit* or a *filter* node between the method node and the *mqtt out* node, see xref:blickfeld_flow.adoc[].
+For the other sources of Push, stream `percept_processing.Objects/Stream` or `diagnostics.Health/Watch` the same way.
+
+[[_flow_messages]]
+[.not-basic]
+=== What the broker receives
+
+The broker receives each response of the API as one JSON message, with the field names of the encoding *JSON* of Push.
+Unlike Push, the method node leaves out the fields that have their default value, such as `false`, `0` or an empty text, and writes decimal numbers with more digits.
+Long lists and binary data are cut in the examples; a text in their place says how much was left out.
+The examples were recorded on a sensor that watches [.only-qb2]##a street with traffic lane zones##[.only-security]##a fence with security zones##[.only-volume]##two bunkers with volume zones##.
+
+[.only-qb2]
+.A message on `blickfeld/events`
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-events-qb2.json[]
+----
+====
+
+[.only-security]
+.A message on `blickfeld/events`
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-events-security.json[]
+----
+====
+
+[.only-qb2]
+.A message on `blickfeld/zone-states`
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-zone-states-qb2.json[]
+----
+====
+
+[.only-security]
+.A message on `blickfeld/zone-states`
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-zone-states-security.json[]
+----
+====
+
+[.only-volume]
+.A message on `blickfeld/zone-states`
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-zone-states-volume.json[]
+----
+====
+
+[[_push]]
+== Push
+
+[WARNING]
+====
+*Push* is deprecated. For new integrations, use xref:blickfeld_flow.adoc[Blickfeld Flow]: the <<_publish_with_blickfeld_flow,example flow>> above sends the same data and connects to the broker over TLS.
+
+Push connects to the broker over plain MQTT only. It offers no TLS: the data and the credentials are sent unencrypted. Use Push only in a network you trust.
+====
+
+Each push configuration sends one kind of data to one broker. You can set up several, for example events to one broker and health to another.
+Push can also be configured over the API with the xref:protocol:blickfeld/push/services/push.adoc[Push service].
+
+=== Create a configuration
+
+. In the sidebar, click *Configuration* > *Push*.
+. Click image:ROOT:icons/plus.svg[Plus,16] at the top of the list.
+. Fill in the settings:
++
+.A new configuration with its default values
+image::ROOT:webgui/push-new-configuration.png["New push configuration with Name, Source, Output encoding, Output target, Endpoint, User authentication and Topic",500]
++
+[cols="2,4,1",options="header"]
+|===
+| Setting | What it does | Default
+
+| *Name*
+| The name of the configuration. Required, and different from the names of the other configurations.
+| Empty
+
+| Switch next to the name
+| On: the sensor sends data once the configuration is applied. Off: the configuration is kept without sending.
+| On
+
+| *Source*
+| The data to send, see <<_sources>>.
+| *HEALTH*
+
+| *Output encoding*
+| The format of the messages, see <<_output_encodings>>.
+| *JSON*
+
+| *Output target*
+| Where the data goes. *Mqtt* is the only target.
+| *Mqtt*
+
+| *Endpoint* > *Hostname*
+| The hostname or IP address of the MQTT broker, for example `mqtt.example.com`. Required.
+| Empty
+
+| *Endpoint* > *Port*
+| The port of the broker.
+| `1883`
+
+| *Endpoint* > *Client Identifier*
+| The client identifier the sensor uses at the broker. Set it if your broker expects a particular one.
+| Empty
+
+| *User authentication*
+| *None* if the broker accepts clients without credentials. *Credentials* to enter the *Username* and *Password* of the broker account; the button image:ROOT:icons/password-eye.svg[Eye,16] shows the password.
+| *None*
+
+| *Topic*
+| The MQTT topic to publish to. Empty: the <<_topics,default topic>>.
+| Empty
+|===
++
+.The endpoint of the configuration
+image::ROOT:webgui/push-endpoint-reachable.png["Endpoint part of the form with Hostname mqtt.example.com, Port 1883, the tick next to Endpoint, an empty Client Identifier, User authentication None and Topic",400]
+. Click *Apply*. The sensor stores the configuration only now.
++
+*Apply* is only active when you changed something and every required field is valid. Hover over it to see which fields still need attention.
+
+[[_sources]]
+=== Sources
+
+Each message on the selected stream becomes one MQTT message.
+
+[cols="1,3",options="header"]
+|===
+| Source | What it sends
+
+| *EVENT*
+| One message for every event of the processing, at the moment it occurs. An event with a start and an end sends a message for each.
+[.only-security]##The events are intrusions, tampering and motion in the scene, intrusions and tampering in each security zone and the occupancy of each occupancy zone.##[.only-traffic]##The events are rain and the vehicles leaving a traffic lane zone.##[.only-volume]##The events are the occupancy of each occupancy zone.##
+
+| *HEALTH*
+| The health state of the sensor, aggregated over its software modules, with the reason for a warning or an error.
+
+| *OBJECTS*
+| The objects the processing detects and tracks.
+
+| *STATES*
+| The states of the configured zones[.only-security]##, for example whether a security zone is intruded##[.only-volume]##, for example the volume measured in a volume zone##.
+|===
+
+The content of the messages is defined by the xref:protocol:blickfeld/percept_processing/services/event.adoc[Event], xref:protocol:blickfeld/diagnostics/services/health.adoc[Health], xref:protocol:blickfeld/percept_processing/services/objects.adoc[Objects] and xref:protocol:blickfeld/percept_processing/services/states.adoc[States] services of the API.
+
+[[_output_encodings]]
+=== Output encodings
+
+[cols="1,3",options="header"]
+|===
+| Encoding | Format
+
+| *JSON*
+| The message as JSON text.
+
+| *JSON_FLATTENED*
+| The message as JSON text with one level only. Nested fields are joined with dots into one key, for example `states.states.<zone id>.volume.volume`, and the elements of a list are numbered from `0`. Empty lists and maps leave no key.
+
+| *PROTOBUF*
+| The message as binary Protocol Buffers. The most compact encoding; needs the Blickfeld protocol definitions to decode it.
+|===
+
+[[_example_messages]]
+[.not-basic]
+=== Example messages
+
+[.not-volume]
+One message of the source *EVENT*, recorded on a sensor that watches [.only-qb2]##a street with traffic lane zones##[.only-security]##a fence with security zones##, in *JSON* and in *JSON_FLATTENED*: the flattened message holds the same values as the JSON message above it.
+
+[.only-volume]
+One message of the source *STATES*, recorded on a sensor that watches two bunkers with volume zones, in *JSON* and in *JSON_FLATTENED*: the flattened message holds the same values as the JSON message above it.
+
+The other sources send the messages of their services in the same form.
+Long lists are cut after three elements; a text in place of the fourth element says how many were left out.
+A *PROTOBUF* message holds the same fields in binary form.
+
+[.only-qb2]
+.*EVENT* in *JSON*
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-event-json-qb2.json[]
+----
+====
+
+[.only-qb2]
+.*EVENT* in *JSON_FLATTENED*
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-event-flattened-qb2.json[]
+----
+====
+
+[.only-security]
+.*EVENT* in *JSON*
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-event-json-security.json[]
+----
+====
+
+[.only-security]
+.*EVENT* in *JSON_FLATTENED*
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-event-flattened-security.json[]
+----
+====
+
+[.only-volume]
+.*STATES* in *JSON*
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-states-json-volume.json[]
+----
+====
+
+[.only-volume]
+.*STATES* in *JSON_FLATTENED*
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-states-flattened-volume.json[]
+----
+====
+
+[[_topics]]
+=== Topics
+
+If you leave *Topic* empty, the sensor sets a default topic when you apply the configuration: `blickfeld/` followed by the name of the configuration in lower case, with spaces replaced by hyphens and special characters removed.
+A configuration named `Zone events` publishes to `blickfeld/zone-events`.
+
+After you apply, *Topic* shows the topic in use. Click image:ROOT:icons/copy.svg[Copy,16] in the field to copy it.
+
+The sensor also publishes to the subtopic `<topic>/status`: `OK` when it starts sending data, or a description of the problem when sending fails.
+
+=== Change, disable or delete configurations
+
+==== One configuration
+
+. Click the configuration in the list to open it. Click it again to close it.
+. Change the settings and click *Apply*.
+
+*Reset* discards the changes you have not applied yet.
+*Delete* removes the configuration from the sensor immediately.
+
+To stop sending without losing the settings, switch off the switch next to the name and click *Apply*.
+
+==== Several configurations at once
+
+Tick the checkbox at the left of each configuration in the list and click *Delete*, *Disable* or *Enable* below the list. *Disable* stops sending and keeps the settings.
+The *Search* field above the list filters the configurations by name.
+
+.Two configurations ticked in the list
+image::ROOT:webgui/push-list-selected.png["List with the configurations Health, Objects and Zone states, each with its state, Last message sent, Messages and data rate, Health and Zone states ticked, and the buttons Delete, Disable and Enable below the list",500]
+
+=== Read the status of a configuration
+
+Each list entry shows the state of its connection, the number of messages sent (*Messages*) and *Last message sent*.
+
+[cols="1,3",options="header"]
+|===
+| State | Meaning
+
+| `DISABLED` | The configuration is switched off and sends nothing.
+| `CONNECTING` | The sensor is connecting to the broker.
+| `CONNECTED` | The sensor is connected to the broker.
+| `PUSHING` | The sensor is connected to the broker and sends data. The entry also shows the data rate.
+| `DISCONNECTED` | The connection to the broker is lost.
+|===
+
+=== Troubleshooting
+
+The state stays at `CONNECTING` or `DISCONNECTED`::
+The sensor cannot reach the broker or the broker refuses it. Check *Hostname* and *Port*, the credentials under *User authentication*, and that the sensor has a xref:firmware_networking.adoc[route to the broker]. Push cannot connect to a port that expects TLS, such as `8883`. The sensor retries every 5 seconds on its own.
+
+The connection works but no messages arrive::
+Check that your client subscribes to the topic shown in *Topic*, and check `<topic>/status` for an error. With the source *EVENT*, a message is only sent when an event occurs.
+
+The topic did not change after renaming a configuration::
+The sensor sets the default topic once, when the configuration is first applied with an empty *Topic*. To get the default topic for the new name, clear *Topic* and click *Apply*.

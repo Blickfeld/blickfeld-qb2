@@ -1,0 +1,153 @@
+= How QbProtect detects intruders
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The sensor turns the 3D point cloud into alarms on the device itself, without a server or external processing unit.
+Every frame passes through the same chain:
+
+. *Motion detection* separates the static background of the scene from the foreground that moves.
+. *Object tracking* groups the foreground points into objects, measures their size and follows their path.
+. *Security zones* decide from those objects, or from the raw foreground points, whether an alarm is raised.
+. *Events and the event history* record the scene before and after each alarm and pass the alarm on to the connected systems.
+
+The LiDAR measures the distance of every point, so the size of an object is known at any range: a person and a rabbit are told apart at 50 m.
+
+.Object size decides what raises an alarm
+image::shared:explainers/intrusion-detection.svg[Animated plan view of a security zone in which a small animal is ignored and a person raises an alarm,480]
+
+== Applications
+
+What QbProtect reports in its typical applications:
+
+Fences:: A person approaching the fence, climbing over it or crawling under it. Small animals are ignored by their size.
+Perimeters without a fence:: Movement into the site across a virtual fence. Walking along the boundary or leaving the site is not reported.
+Gates and entrances:: Whoever passes into the site. Leaving is not reported.
+Gates where vehicles pass:: People on foot, while passing vehicles are ignored by their size.
+Exit-only doors and passages:: Anyone walking the wrong way.
+Facades and roof edges:: A person coming close to a window or door, or climbing a wall.
+Valuable objects and rooms:: A person coming close to an object or reaching into it.
+Areas that must stay empty:: Anyone in the area, for example on a stage after closing.
+
+== Motion detection
+
+xref:operation:motion_detection/index.adoc[Motion detection] compares every frame with a learned model of the scene, the background.
+Points that match the background, such as the ground, walls and fences, are dropped. The remaining points are the foreground.
+
+[cols="1,2,2",options="header"]
+|===
+| Type | How the background is kept | Use it for
+
+| Dynamic
+| Adapts all the time and takes in permanent changes slowly. Learned anew when the scan pattern changes, and when the processing starts without a stored background from the last five minutes.
+| Outdoor and changing scenes
+
+| Static
+| Learned once and kept until you reset it. Every change to the scene stays foreground.
+| Fixed indoor scenes
+|===
+
+Everything in the scene while the background is learned becomes part of it, so xref:setup:background.adoc[learn the background] with the scene empty.
+
+== Object tracking
+
+xref:operation:object_tracking/index.adoc[Object tracking] runs in three steps:
+
+[cols="1,4",options="header"]
+|===
+| Step | What it does
+
+| Detection
+| Clusters the foreground points of a frame into objects. Each object gets a bounding box.
+
+| Tracking
+| Follows each object from frame to frame under a unique ID. Its lifetime, velocity and path, the track, are derived from its positions.
+
+| Classification
+| Assigns each object a xref:operation:object_tracking/classification.adoc[size class], *Small*, *Medium* or *Large*, from the surface of the larger of the two vertical sides of its bounding box.
+|===
+
+The bounding box only encloses the points the sensor measures on the object.
+A person who is partly hidden, or so far away that few points return, can fall into a smaller class than a person standing free in the open.
+
+== Security zones
+
+A security zone is a box in the scene. Three variants decide in different ways whether something intrudes:
+
+[cols="1,3,2",options="header"]
+|===
+| Variant | Raises an alarm when | Use it for
+
+| xref:setup:zones.adoc#_object[Object]
+| An object of a selected size class is inside the zone. Further conditions, such as the direction of movement, the minimum lifetime or the minimum track length, filter out what should not raise an alarm.
+| Most areas: fences, perimeters, facades, objects, rooms
+
+| xref:setup:zones.adoc#_direction[Direction]
+| An object of a selected size class crosses the zone in the direction of its arrow. Movement in the other direction is ignored.
+| Gates, entrances and passages
+
+| xref:setup:zones.adoc#_points[Points]
+| A number of foreground points is inside the zone, without object tracking. It needs more tuning and causes more false alarms.
+| Scenes where intruders cannot be detected as objects
+|===
+
+.What each variant reacts to
+image::shared:explainers/zone-variants.svg["Three animated plan views: an Object zone ignores a fox of the class Small and raises an alarm for a person of the class Medium, a Direction zone ignores a person crossing against its arrow and raises an alarm for a person crossing with it, and a Points zone ignores a few scattered points and raises an alarm for a dense cluster of points",720]
+
+xref:setup:zones.adoc#_exclusion[Exclusion zones] remove points before any security zone sees them, for example around vegetation.
+
+=== From intrusion to alarm
+
+Every security zone reports three states:
+
+[cols="1,4",options="header"]
+|===
+| State | Meaning
+
+| intrusion
+| Set as soon as the conditions of the zone are met in a frame, before any filter in time. It reacts first and can flicker. A receiving system can show it as a pre-alarm and act only on the alarm.
+
+| alarm
+a| The intrusion after the filters in time:
+
+* *Minimum intruding duration*: the intrusion must last this long before the alarm is raised.
+* *Intrusion confidence*: the share of frames within that duration in which the intrusion must be present. Below 100 %, short gaps are tolerated.
+* *Hold duration*: the alarm stays on for this long after the intrusion has ended.
+
+| tampering
+| The zone cannot be evaluated, because less of it than the *Minimum coverage* is visible to the sensor.
+|===
+
+.The filters in time between intrusion and alarm
+image::shared:explainers/alarm-timeline.svg["Animated timeline: the intrusion starts, drops out briefly and goes on; the alarm is raised once the intrusion has lasted the minimum duration and ends one hold duration after the intrusion has ended",480]
+
+A separate zone on the approach gives a second kind of early warning, see xref:plan-site.adoc#_pre_alarm_and_main_alarm[Pre-alarm and main alarm].
+
+=== Tampering
+
+For each zone with a *Minimum coverage* above 0 %, the sensor counts how many of its laser rays still reach into the zone, so covering the sensor or placing an object between it and the zone is detected.
+When the visible share drops below the minimum coverage, the zone reports tampering.
+
+.An object between the sensor and the zone
+image::shared:explainers/tampering.svg["Animated plan view: a person sets a board down between the lidar and a security zone, the laser rays behind the board no longer reach the zone, the coverage drops from 100 % to 23 %, below the minimum, and the zone reports tampering",480]
+
+In a swarm, every sensor measures its own coverage of the zone. The zone is only tampered when every sensor that observes it is below the minimum coverage.
+
+== Events and the event history
+
+Each intrusion alarm and each tampering of a zone is an event.
+With *Event history* switched on in the detection settings, the sensor records the zone states and tracked objects from 10 seconds before to 10 seconds after each event.
+The xref:event-history.adoc[event history] in the Viewer lists the events and replays them in the point cloud.
+
+.A pinned alarm: the security zone in red, the object that caused it, and the event in the event history
+image::ROOT:webgui/event-history-pinned.png["Viewer showing a pinned security alarm with the zone Pre-Alarm in red, the person who caused it, and its entry in the event history with the duration, the size class Medium and the tracked distance",800]
+
+The LiDAR stores no images of people: it measures distances and reflectivity, and the point cloud shows the shape of a person, not the face or other identifying details.
+With a camera in the sensor setup, the event history also stores the camera video around each event, and that video can show people.
+
+The alarms also leave the sensor:
+
+* To a video management system over xref:operation:onvif/index.adoc[ONVIF].
+* To your own program through the API, see xref:guides:fetch_events.adoc#_stream_alarms[Stream the alarms of all security zones].
+* With a xref:operation:blickfeld_flow.adoc[Blickfeld Flow] over MQTT, HTTP or TCP, with logic of your own.
+* To an MQTT broker with xref:operation:push.adoc[Blickfeld Push].

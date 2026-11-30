@@ -1,0 +1,145 @@
+= Firmware aktualisieren
+:page-lang: de
+:page-translation: ai
+
+[CAUTION]
+====
+Halten Sie die Stromversorgung und die Netzwerkverbindung des Qb-Geräts stabil, bis das Update abgeschlossen ist und das Gerät neu gestartet hat.
+Ein unterbrochenes Firmware-Update versetzt das Gerät in den xref:recovery.adoc[Wiederherstellungsmodus].
+====
+
+Blickfeld veröffentlicht jedes Firmware-Release auf der https://github.com/Blickfeld/blickfeld-qb2/releases[Release-Seite auf GitHub].
+Die Seite *System > Firmware* installiert ein Release aus dem Internet oder aus einem hochgeladenen Bundle.
+Das Update behält die Konfiguration des Geräts bei. Vor einem Major-Update xref:maintenance.adoc#_export_and_import_the_configuration[exportieren Sie die Konfiguration].
+Skripte aktualisieren viele Geräte über die xref:guides:system_firmware_update.adoc[Firmware-Update-API].
+
+Die Seite *Firmware* steht Konten mit Schreibzugriff zur Verfügung. Konten mit Lesezugriff sehen sie nicht.
+
+[[_check_the_installed_firmware]]
+== Installierte Firmware prüfen
+
+. Klicken Sie in der Seitenleiste auf *System* > *Firmware*.
+. Lesen Sie die Firmware-Angabe unter dem Produktnamen, zum Beispiel `Firmware: LOA v3.1.8`.
++
+Ist ein neueres Release verfügbar, zeigt die Karte ein Abzeichen mit der Art des Updates, `Major-Update verfügbar`, `Minor-Update verfügbar` oder `Patch-Update verfügbar`.
+
+[.only-qb2]
+.Firmware-Seite eines Qb2
+image::ROOT:webgui/firmware-update-options.png["Firmware-Seite mit dem Bild des Qb2, dem Produktnamen Qb2 mit der installierten Firmware, dem Schalter Update automatisch installieren, der Zeile … abrufen & installieren mit dem neuesten Release und seiner Schaltfläche und der Zeile Manuelles Update mit der Schaltfläche Hochladen",800]
+
+[.only-security]
+.Firmware-Seite eines QbProtect
+image::ROOT:webgui/firmware-update-options-security.png["Firmware-Seite mit dem Bild des QbProtect, dem Produktnamen QbProtect mit der installierten Firmware, dem Schalter Update automatisch installieren, der Zeile … abrufen & installieren mit dem neuesten Release und seiner Schaltfläche und der Zeile Manuelles Update mit der Schaltfläche Hochladen",800]
+
+[.only-volume]
+.Firmware-Seite eines QbVolume
+image::ROOT:webgui/firmware-update-options-volume.png["Firmware-Seite mit dem Bild des QbVolume, dem Produktnamen QbVolume mit der installierten Firmware, dem Schalter Update automatisch installieren, der Zeile … abrufen & installieren mit dem neuesten Release und seiner Schaltfläche und der Zeile Manuelles Update mit der Schaltfläche Hochladen",800]
+
+[.only-basic]
+.Firmware-Seite eines QbBasic
+image::ROOT:webgui/firmware-update-options-basic.png["Firmware-Seite mit dem Bild des QbBasic, dem Produktnamen QbBasic mit der installierten Firmware, dem Schalter Update automatisch installieren, der Zeile … abrufen & installieren mit dem neuesten Release und seiner Schaltfläche und der Zeile Manuelles Update mit der Schaltfläche Hochladen",800]
+
+[[_update_from_the_internet]]
+== Aus dem Internet aktualisieren
+
+Verwenden Sie diesen Weg, wenn das Qb-Gerät selbst das Internet erreichen kann, nicht nur Ihr Computer.
+Das Gerät lädt das Bundle über HTTPS von GitHub herunter; die Firewall muss dies erlauben.
+
+. Öffnen Sie *System > Firmware*.
+. Prüfen Sie die Version in der Zeile *… abrufen & installieren*, zum Beispiel `v3.1.8 abrufen & installieren`. Es ist die neueste Patch-Version des neuesten Releases.
+. Klicken Sie auf *Auf die neueste Firmware aktualisieren*.
++
+Läuft auf dem Gerät bereits diese oder eine neuere Version, lautet die Schaltfläche stattdessen *Neueste Firmware neu installieren*.
+. Warten Sie, während der Dialog *Installation läuft* den Fortschritt anzeigt.
+. Wenn der Dialog *Installation abgeschlossen.* anzeigt, startet das Gerät neu. Die WebGUI lädt sich nach zwei Minuten von selbst neu.
+. Prüfen Sie die Firmware-Angabe. Melden Sie sich zuerst an, wenn die WebGUI danach fragt.
+
+[[_update_with_a_bundle_file]]
+== Mit einer Bundle-Datei aktualisieren
+
+Verwenden Sie diesen Weg, wenn das Qb-Gerät keinen Internetzugang hat.
+Sie benötigen einen Computer, der sowohl das Internet als auch das Gerät erreichen kann.
+
+. Öffnen Sie die https://github.com/Blickfeld/blickfeld-qb2/releases[Release-Seite auf GitHub] und wählen Sie das Release.
+. Laden Sie unter *Assets* das Bundle herunter, das zur aktuell auf dem Gerät laufenden Firmware passt. Bundles sind Dateien mit der Endung `.raucb`.
++
+[cols="2,3",options="header"]
+|===
+| Installierte Firmware | Herunterzuladendes Bundle
+
+| v2.17.8 oder neuer
+| `qb-family-bundle-v<version>.raucb`
+
+| älter als v2.17.8, Update auf ein 3.x-Release
+| `qb-bundle-legacy-v<version>.raucb`
+
+| älter als v2.17.8, Update auf 2.17
+| `qb2-bundle-v<version>.raucb`
+|===
++
+Ein Gerät mit v2.17.8 oder neuer weist ein `qb2-bundle` oder `qb-bundle-legacy` zurück.
+Nehmen Sie die höchste `<version>` des Releases, zum Beispiel `qb-family-bundle-v3.0.9.raucb`.
+. Öffnen Sie in der WebGUI *System > Firmware*.
+. Klicken Sie in der Zeile *Manuelles Update* auf *Hochladen* und wählen Sie die Bundle-Datei.
++
+Ein Balken am unteren Rand der Zeile zeigt den Upload-Fortschritt. Das Gerät prüft das Bundle nach dem Upload.
++
+.Upload eines Bundles läuft
+image::ROOT:webgui/firmware-upload-progress.png["Zeilen … abrufen & installieren und Manuelles Update mit ihren Schaltflächen und dem gelben Fortschrittsbalken etwa auf halber Länge am unteren Rand von Manuelles Update",800]
+. Eine Karte *Firmware* erscheint mit der Angabe der hochgeladenen Firmware. Prüfen Sie die Angabe und klicken Sie auf *Installieren*.
++
+.Das hochgeladene Bundle, bereit zur Installation
+image::ROOT:webgui/firmware-uploaded-bundle.png["Unter den Zeilen … abrufen & installieren und Manuelles Update mit ausgegrauten Schaltflächen die Karte Firmware mit der Version des hochgeladenen Bundles und den Schaltflächen Abbrechen und Installieren",800]
++
+Klicken Sie stattdessen auf *Abbrechen*, wenn Sie sie nicht installieren möchten. Das Gerät behält das hochgeladene Bundle bis zum Neustart, daher erscheint die Karte wieder, wenn Sie die Seite neu laden.
+. Warten Sie, während der Dialog *Installation läuft* den Fortschritt anzeigt.
+. Wenn der Dialog *Installation abgeschlossen.* anzeigt, startet das Gerät neu. Die WebGUI lädt sich nach zwei Minuten von selbst neu.
+. Prüfen Sie die Firmware-Angabe. Melden Sie sich zuerst an, wenn die WebGUI danach fragt.
+
+[[_install_a_specific_release]]
+== Bestimmtes Release installieren
+
+Die Liste *Versionen* zeigt die Releases der https://github.com/Blickfeld/blickfeld-qb2/releases[Release-Seite], das neueste zuerst.
+Der Computer, auf dem der Browser läuft, lädt diese Liste von GitHub (`api.github.com`), daher erscheinen die Liste, die Versionen und die Release Notes nur, wenn dieser Computer Internetzugang hat.
+Die Installation selbst ist ein Download durch das Gerät, wie bei einem Update aus dem Internet.
+
+. Öffnen Sie *System > Firmware* und scrollen Sie nach unten zu *Versionen*.
+. Klicken Sie auf ein Release, zum Beispiel `LOA v3.1`, um seine Release Notes zu lesen. Klicken Sie erneut darauf, um sie zu schließen.
++
+.Release Notes eines Releases, aufgeklappt in der Liste Versionen
+image::ROOT:webgui/firmware-release-notes.png["Liste Versionen mit dem aufgeklappten Release LOA v3.1, das die Schaltfläche v3.1.8 installieren und die Release Notes mit der Überschrift Highlights und den Punkten ONVIF camera integration und Occupancy zone events in alarm history zeigt",800]
+. Halten Sie *<version> installieren* drei Sekunden lang gedrückt, bis der Fortschritt in der Schaltfläche vollständig ist.
++
+Ein kurzer Klick bewirkt nichts. Der Tooltip lautet *Zum Installieren gedrückt halten*.
+. Warten Sie wie oben auf die Dialoge *Installation läuft* und *Installation abgeschlossen.*.
+
+Ein Release hat nur dann eine Schaltfläche *Installieren*, wenn das Gerät es installieren darf.
+Releases unterhalb der Downgrade-Grenze der installierten Firmware und Releases ohne `qb-family-bundle` haben keine.
+
+.Liste Versionen: Nur v3.1 kann installiert werden, ältere Releases nicht
+image::ROOT:webgui/firmware-releases-list.png["Liste Versionen mit dem Eintrag LOA v3.1 mit der Schaltfläche v3.1.8 installieren sowie AMINA v3.0, MIRIAM v2.17, SILVIO v2.16 und CLEO v2.15 ohne Installationsschaltfläche",800]
+
+[[_downgrade_limits]]
+== Downgrade-Grenzen
+
+Jede Firmware legt die älteste Version fest, auf die sie herabgestuft werden kann.
+Das Gerät weist ein Bundle unterhalb dieser Version zurück, ob Sie es hochladen oder aus der Liste *Versionen* installieren.
+
+* Nach einem Update auf 3.0 können Sie auf v2.17.8 oder neuer herabstufen, nicht weiter.
+* Nach einem Update auf 2.17 können Sie nicht auf ein früheres Release herabstufen.
+
+Der Abschnitt „Vor dem Update“ jedes Releases in den xref:releases:whats-new.adoc[] nennt dessen Grenzen und inkompatible Änderungen.
+
+[[_troubleshooting]]
+== Fehlerbehebung
+
+Auf dem Gerät läuft eine neuere Firmware als das neueste Release::
++
+Der Blickfeld-Support hat ein Vorab-Release installiert. Die Zeile lautet dann zum Beispiel `v3.0.9 abrufen & installieren` mit der Schaltfläche *Neueste Firmware neu installieren*, die diese ältere Firmware installiert.
++
+WARNING: Klicken Sie nur darauf, wenn Sie zu diesem Release zurückkehren möchten.
+
+Der Browser wurde während der Installation geschlossen::
++
+Die Installation läuft auf dem Gerät und benötigt den Browser nicht.
+Öffnen Sie erneut *System > Firmware*: Während die Installation läuft, zeigt die WebGUI den Dialog *Installation läuft* mit dem aktuellen Fortschritt.

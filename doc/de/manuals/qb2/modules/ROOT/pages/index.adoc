@@ -1,0 +1,73 @@
+= Qb2
+:page-lang: de
+:page-translation: ai
+:page-pagination: next
+
+image::qb2.png[Qb2,210,float=right]
+
+Der Qb2 ist der intelligente 3D-LiDAR von Blickfeld. Er liefert hochpräzise 3D-Punktwolkendaten und verwertbare Erkenntnisse wie Objekterkennung und Objektverfolgung sowie das Auslösen von Ereignissen für Anwendungen zum Beispiel in Verkehrsmanagement, intelligenter Infrastruktur und Automatisierung.
+Der Qb2 umfasst alle Funktionen der Qb-Serie, zum Beispiel die Sicherheitszonen von QbProtect und die Volumenmessung von QbVolume.
+Darüber hinaus behandelt dieses Handbuch die Fahrspurerkennung, die Personenzählung und das Crowd-Management.
+Ein Qb2 für Sicherheit oder Volumenmessung ist in den Handbüchern xref:manual-qbprotect::index.adoc[QbProtect] und xref:manual-qbvolume::index.adoc[QbVolume] beschrieben.
+
+[cols="2,3,2",options="header"]
+|===
+| Anwendung | Was der Qb2 meldet | Mehr dazu
+
+| Verkehrszählung pro Fahrspur
+| Ein Ereignis für jedes Fahrzeug, das eine Fahrspur verlässt, sodass Sie die Fahrzeuge pro Fahrspur, pro Klasse und pro Zeitraum zählen können.
+| xref:traffic:how-it-works.adoc#_applications[Verkehrsanwendungen]
+
+| Geschwindigkeit, Größe und Klasse von Fahrzeugen
+| Geschwindigkeit, Länge, Breite und Höhe jedes Fahrzeugs und seine Klasse in der 8+1-Fahrzeugklassifizierung.
+| xref:traffic:how-it-works.adoc[]
+
+| Personenzählung an Eingängen
+| Jede Person, die einzeln eine Tür, ein Tor oder eine Sicherheitskontrolle passiert, in jeder Richtung.
+| xref:people:how-it-works.adoc#_applications[Anwendungen der Personenzählung]
+
+| Belegung von Bereichen
+| Ob ein Bereich wie ein Bahnsteig oder ein Wartebereich belegt oder leer ist, und die darin verfolgten Personen.
+| xref:people:how-it-works.adoc#_applications[Anwendungen der Personenzählung]
+|===
+
+Ein Sensor führt entweder Fahrspuren oder die Personenzählung aus, nicht beides.
+
+[IMPORTANT]
+====
+Die Personenzählung verwendet die Sicherheits- und Belegungszonen, die im Handbuch xref:manual-qbprotect::index.adoc[QbProtect] beschrieben sind. Sie ist kein fertiges Produkt: Sie zählt keine Personen in einer dichten Menschenmenge, verfolgt keine Warteschlangen und schätzt keine Wartezeiten. Siehe xref:people:how-it-works.adoc[].
+====
+
+Dieses Handbuch begleitet einen Qb2 von der Planung des Standorts bis zum ersten Fahrzeug oder Zählwert in Ihrem System.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:traffic:plan-site.adoc[Installieren]*
+
+Planen Sie die Montage über der xref:traffic:plan-site.adoc[Fahrspur] oder dem xref:people:plan-site.adoc[Durchgang] und montieren und verbinden Sie dann den Sensor.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Einrichten]*
+
+Wählen Sie das Scanmuster, richten Sie den Sensor aus, prüfen Sie die Punktwolke in der Ansicht und legen Sie xref:traffic:set-up-lanes.adoc[eine Fahrspurzone pro Fahrspur] oder die xref:setup:zones.adoc[Zonen zum Zählen von Personen] an.
+
+a|
+*xref:operation:push.adoc[Verbinden]*
+
+Senden Sie Fahrzeuge, Ereignisse und Zonenzustände über MQTT, mit Blickfeld Flow oder über die API an Ihr System.
+
+a|
+*xref:traffic:read-vehicles.adoc[Betreiben]*
+
+Lesen Sie die xref:traffic:read-vehicles.adoc[Fahrzeugdaten] ab oder die Ereignisse der Zonen, die Personen zählen, in der xref:security:event-history.adoc[Ereignishistorie].
+|===
+
+Neu beim Sensor? xref:traffic:how-it-works.adoc[] und xref:people:how-it-works.adoc[] erläutern die Verarbeitung hinter den Ergebnissen, und xref:operation:motion_detection/index.adoc[] und xref:operation:object_tracking/index.adoc[] gehen ins Detail. Lesen Sie sie, bevor Sie die Szene einrichten.
+Was sich zuletzt geändert hat, steht in xref:releases:whats-new.adoc[].
+
+
+[IMPORTANT]
+====
+Diese Seiten ergänzen die jedem Gerät beiliegende xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Kurzanleitung]. Ihre Sicherheitshinweise gelten jederzeit und haben Vorrang vor dieser Dokumentation.
+====

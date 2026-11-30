@@ -1,0 +1,298 @@
+= Tour the WebGUI
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The WebGUI is the web interface of the sensor. Everything you set up and check in this manual, you do there.
+Below, each view of the WebGUI appears once, with a link to the page that explains it.
+
+== The window
+
+[.only-qb2]
+.The WebGUI after the sign-in
+image::ROOT:webgui/webgui-tour-dashboard.png["WebGUI window with the sidebar on the left (Dashboard, Viewer, Configuration, System and Documentation, the connection state, the account, the language button and the mode switch) and the Dashboard with the image of the Qb2 and Blickfeld Qb2 on the right, and the status bar at the bottom",800]
+
+[.only-security]
+.The WebGUI after the sign-in
+image::ROOT:webgui/webgui-tour-dashboard-security.png["WebGUI window with the sidebar on the left (Dashboard, Viewer, Configuration, System and Documentation, the connection state, the account, the language button and the mode switch) and the Dashboard with the image of the QbProtect and Blickfeld QbProtect on the right, and the status bar at the bottom",800]
+
+[.only-volume]
+.The WebGUI after the sign-in
+image::ROOT:webgui/webgui-tour-dashboard-volume.png["WebGUI window with the sidebar on the left (Dashboard, Viewer, Configuration, System and Documentation, the connection state, the account, the language button and the mode switch) and the Dashboard with the image of the QbVolume and Blickfeld QbVolume on the right, and the status bar at the bottom",800]
+
+[.only-basic]
+.The WebGUI after the sign-in
+image::ROOT:webgui/webgui-tour-dashboard-basic.png["WebGUI window with the sidebar on the left (Dashboard, Viewer, Configuration, System and Documentation, the connection state, the account, the language button and the mode switch) and the Dashboard with the image of the QbBasic and Blickfeld QbBasic on the right, and the status bar at the bottom",800]
+
+The *sidebar* on the left leads to every view. A click on a group, such as *Configuration* or *System*, shows or hides its entries.
+The *main area* on the right shows the view you opened.
+
+In windows narrower than 1024 pixels, the WebGUI shows a bar at the top instead of the sidebar. The button with the three lines opens the menu.
+
+An account with read-only access does not see *Configuration*, *Firmware* and *Maintenance*. Ask an administrator for write access.
+
+[.not-volume.not-basic]
+On a follower in a swarm, *Sensor Setup*, *Zone Management* and *Scan Pattern* are greyed out, and the tooltip of the entry reads, for example, *Zone Management is managed by the Swarm leader*. Change these settings on the leader.
+
+== The views
+
+The views follow the order of the sidebar. *Documentation*, the last entry, opens this manual in a new browser tab.
+
+=== Dashboard
+
+The start page with the name and the image of the product, shown in the figure above. It opens after the sign-in.
+
+=== Viewer
+
+The live point cloud in 3D, with the zones and the detected objects. The sidebar collapses to its icons to leave room for the scene.
+See xref:introduction:viewer.adoc[].
+
+[.only-security]
+.The *Viewer*
+image::ROOT:webgui/webgui-tour-viewer-security.png["Viewer with the collapsed sidebar, the status bar at the top, the point cloud of a fence line in 3D with the zones Pre-Alarm, Main Alarm and Overclimb Alarm and a detected person in the pre-alarm zone, the minimap, and the event history with the intrusions on the right",800]
+
+[.only-volume]
+.The *Viewer*
+image::ROOT:webgui/webgui-tour-viewer-volume.png["Viewer with the collapsed sidebar, the status bar at the top and the point cloud of two bunkers from above, their volume zones coloured by the height of the material",800]
+
+[.only-qb2]
+.The *Viewer*
+image::ROOT:webgui/webgui-tour-viewer.png["Viewer with the collapsed sidebar, the status bar at the top, the traffic lane of a street seen at a slant from above with a detected car in it, its box and label, and the event history with vehicles, their speed, length and height on the right",800]
+
+[.only-basic]
+.The *Viewer*
+image::ROOT:webgui/webgui-tour-viewer-basic.png["Viewer with the collapsed sidebar, the status bar at the top with QbBasic, the point cloud the sensor sees, from above on the ground grid, without zones or objects, and the bar at the bottom with Malfunction: OK",800]
+
+=== Configuration
+
+*Configuration* opens the *Configuration Dashboard*. Its cards sum up the setup and lead to the views where you change it. The entries below *Configuration* in the sidebar open these views directly.
+See xref:setup:configuration-dashboard.adoc[].
+
+[.not-volume.not-basic]
+.The *Configuration Dashboard*
+image::ROOT:webgui/webgui-tour-configuration.png["Configuration Dashboard with the columns Setup, Detection and Output and the cards Scan Pattern, Sensor Setup, Zones, Motion Detection, Object Tracking, ONVIF and Flow",800]
+
+[.only-volume]
+.The *Configuration Dashboard*
+image::ROOT:webgui/webgui-tour-configuration-volume.png["Configuration Dashboard with the columns Setup, Detection and Output and the cards Scan Pattern with its frame rate and laser energy, Sensor Setup with the height of the sensor, Zones with one volume zone, and Flow, each with a green ring as set up",800]
+
+[.only-basic]
+.The *Configuration Dashboard*
+image::ROOT:webgui/webgui-tour-configuration-basic.png["Configuration Dashboard with the column Setup and the card Scan Pattern",800]
+
+[.not-basic]
+=== Sensor Setup
+
+Aligns the point cloud to the ground grid, adds and registers further sensors, places the scene on a map. It shows a snapshot of the point cloud, not the live point cloud.
+See xref:setup:sensor-setup.adoc[].
+
+[.not-basic.only-security]
+.*Sensor Setup*
+image::ROOT:webgui/webgui-tour-sensor-setup-security.png["Sensor Setup of a swarm with the two sensors qb2-ABC123XYZ and qb2-DEF456UVW in the list on the left, a snapshot of a street from above in the middle, its ground white on the grid and the trees in the colors of the sensors, and the position, alignment and connection of the sensor qb2-ABC123XYZ on the right",800]
+
+[.not-basic.only-volume]
+.*Sensor Setup*
+image::ROOT:webgui/webgui-tour-sensor-setup-volume.png["Sensor Setup with the list of data sources on the left, a snapshot of the point cloud of two bunkers from above with the arrows to move the sensor in the middle, and the position, alignment and connection of the sensor on the right",800]
+
+[.not-basic.not-security.not-volume]
+.*Sensor Setup*
+image::ROOT:webgui/webgui-tour-sensor-setup.png["Sensor Setup with the list of data sources on the left, a snapshot of the whole point cloud of a street from above, the street running along the grid, with the arrows to move the sensor below it in the middle, and the position, alignment and connection of the sensor qb2-ABC123XYZ on the right",800]
+
+[.not-basic]
+=== Zone Management
+
+Creates and edits the zones on top of the live point cloud.
+See xref:setup:zones.adoc[].
+
+[.not-basic.only-security]
+.*Zone Management*
+image::ROOT:webgui/webgui-tour-zone-management-security.png["Zone Management with the buttons to create a zone, the List of Zones with Pre-Alarm, Main Alarm, Overclimb Alarm and Exclusion Zone 1 and Detection on the left, and the live point cloud of a fence line with the zones on the right",800]
+
+[.not-basic.only-volume]
+.*Zone Management*
+image::ROOT:webgui/webgui-tour-zone-management-volume.png["Zone Management with the buttons to create a zone and the List of Zones with Bunker 1 and Bunker 2 on the left, and the live point cloud of the two bunkers with their volume zones and volumes on the right",800]
+
+[.not-basic.not-security.not-volume]
+.*Zone Management*
+image::ROOT:webgui/webgui-tour-zone-management.png["Zone Management with the buttons to create a zone, the List of Zones with Traffic Lane 1 and the disabled haltebereich and anmeldebereich, and Detection on the left, and on the right the live point cloud of a street seen at a slant from behind the sensor, with the zone Traffic Lane 1 and a car in it",800]
+
+=== Scan Pattern
+
+The active and the stored scan patterns. Creates new ones.
+See xref:setup:scan-pattern.adoc[].
+
+[.not-basic]
+.*Scan Pattern*
+image::ROOT:webgui/webgui-tour-scan-pattern.png["Scan Pattern with the active scan pattern Dashboard and the list of available scan patterns, Dashboard and the selected Indoor, on the left and the settings of Indoor on the right: name, type, target frame rate, laser energy and advanced settings",800]
+
+[.only-basic]
+.*Scan Pattern*
+image::ROOT:webgui/webgui-tour-scan-pattern-basic.png["Scan Pattern with the active scan pattern Dashboard and the list of available scan patterns, Dashboard and the selected Indoor, on the left and the settings of Indoor on the right: name, type, target frame rate, laser energy and advanced settings; below Configuration the sidebar lists Scan Pattern and Network Setup",800]
+
+=== Network Setup
+
+The *Network* panel on the left holds the device name and the IP settings, see xref:firmware_networking.adoc[].
+The *Time synchronization* panel on the right holds the time zone and the time servers, see xref:time_synchronization.adoc[].
+
+[.not-security.not-basic]
+.*Network Setup*
+image::ROOT:webgui/webgui-tour-network-setup.png["Network Setup with the Network panel on the left (device name, DHCP, link local address, IPv4, IPv6 and wireless settings) and the Time synchronization panel on the right (time zone, method, time servers and the status tiles)",800]
+
+[.only-security]
+.*Network Setup*
+image::ROOT:webgui/webgui-tour-network-setup-security.png["Network Setup with the Network panel on the left (device name, DHCP, link local address, IPv4 and IPv6 settings) and the Time synchronization panel on the right (time zone, method, time servers and the status tiles)",800]
+
+[.only-basic]
+.*Network Setup*
+image::ROOT:webgui/webgui-tour-network-setup-basic.png["Network Setup with the Network panel on the left (device name, DHCP, link local address, IPv4, IPv6 and wireless settings) and the Time synchronization panel on the right (time zone, method, time servers and the status tiles); below Configuration the sidebar lists Scan Pattern and Network Setup",800]
+
+[.not-basic]
+=== Push
+
+Sends the health, the zone states, the objects or the events to an MQTT broker, without programming.
+See xref:push.adoc[].
+
+[.not-basic]
+.*Push*
+image::ROOT:webgui/webgui-tour-push.png["Push with the configuration Zone states in the list on the left, in the state PUSHING with its messages and data rate, and its settings on the right: source STATES, encoding JSON, target Mqtt, the broker mqtt.example.com at port 1883 without authentication, and the topic blickfeld/zone-states",800]
+
+[.not-basic]
+=== Flow
+
+Blickfeld Flow, a low-code editor based on Node-RED that runs your own rules on the sensor. The sidebar collapses to its icons to leave room for the editor.
+See xref:blickfeld_flow.adoc[].
+
+[.only-qb2]
+.*Flow*
+image::ROOT:webgui/webgui-tour-flow.png["Blickfeld Flow with the list of flows and the palette of nodes on the left, the deployed flow Zone alarms in the middle, which streams the zone states into a function, a filter and a connected mqtt out node and into a debug node, and the information on the flow and the debug messages with the zone states on the right",800]
+
+[.not-qb2.not-basic.not-volume]
+.*Flow*
+image::ROOT:webgui/webgui-tour-flow-security.png["Blickfeld Flow with the list of flows and the palette of nodes on the left, the deployed flow Zone alarms in the middle, which streams the zone states into a function, a filter and a connected mqtt out node and into a debug node, and the information on the flow and the debug messages with the zone states on the right",800]
+
+[.only-volume]
+.*Flow*
+image::ROOT:webgui/webgui-tour-flow-volume.png["Blickfeld Flow with the list of flows and the palette of nodes on the left, the deployed flow Zone alarms in the middle, which streams the zone states into a function, a filter and a connected mqtt out node and into a debug node, and the information on the flow and the zone states of the two bunkers in the debug messages on the right",800]
+
+=== Firmware
+
+*System* > *Firmware* shows the installed firmware, installs updates and lists the release notes.
+See xref:maintenance:firmware.adoc[].
+
+[.only-qb2]
+.*Firmware*
+image::ROOT:webgui/webgui-tour-firmware.png["Firmware with the image of the Qb2, the name Qb2 and the installed firmware HENNING v3.2.4, the switch Install update automatically, Fetch & install with Reinstall latest firmware, Manual update with Upload and the list of releases",800]
+
+[.only-security]
+.*Firmware*
+image::ROOT:webgui/webgui-tour-firmware-security.png["Firmware with the image of the QbProtect, the name QbProtect and the installed firmware HENNING v3.2.4, the switch Install update automatically, Fetch & install with Reinstall latest firmware, Manual update with Upload and the list of releases",800]
+
+[.only-volume]
+.*Firmware*
+image::ROOT:webgui/webgui-tour-firmware-volume.png["Firmware with the image of the QbVolume, the name QbVolume and the installed firmware HENNING v3.2.4, the switch Install update automatically, Fetch & install with Reinstall latest firmware, Manual update with Upload and the list of releases",800]
+
+[.only-basic]
+.*Firmware*
+image::ROOT:webgui/webgui-tour-firmware-basic.png["Firmware with the image of the QbBasic, the name QbBasic and the installed firmware HENNING v3.2.4, the switch Install update automatically, Fetch & install with Reinstall latest firmware, Manual update with Upload and the list of releases",800]
+
+=== Diagnostics
+
+*System* > *Diagnostics* shows the health of every part of the sensor and its incidents, and downloads the diagnostics report for Blickfeld Support.
+See xref:maintenance:diagnostics.adoc[].
+
+[.not-basic]
+.*Diagnostics*
+image::ROOT:webgui/webgui-tour-diagnostics.png["Diagnostics with the buttons Diagnostics report and Run self test, Active incidents with All components are healthy, the Incident log button and the boxes This device, Sensor and Processing",800]
+
+[.only-basic]
+.*Diagnostics*
+image::ROOT:webgui/webgui-tour-diagnostics-basic.png["Diagnostics with the buttons Diagnostics report and Run self test, Active incidents with All components are healthy, the Incident log button and the boxes This device and Sensor",800]
+
+=== Maintenance
+
+*System* > *Maintenance* holds reboot, factory reset, license, remote access for Blickfeld Support, and export and import of the configuration.
+See xref:maintenance:maintenance.adoc[].
+
+[.only-qb2]
+.*Maintenance*
+image::ROOT:webgui/webgui-tour-maintenance.png["Maintenance with the rows Reboot, Factory reset, License with the active license Qb2, Blickfeld Services and Export & import",800]
+
+[.only-security]
+.*Maintenance*
+image::ROOT:webgui/webgui-tour-maintenance-security.png["Maintenance with the rows Reboot, Factory reset, License with the active license QbProtect, Blickfeld Services and Export & import",800]
+
+[.only-volume]
+.*Maintenance*
+image::ROOT:webgui/webgui-tour-maintenance-volume.png["Maintenance with the rows Reboot, Factory reset, License with the active license QbVolume, Blickfeld Services enabled with the note on the outbound HTTPS access they need and Export & import",800]
+
+[.only-basic]
+.*Maintenance*
+image::ROOT:webgui/webgui-tour-maintenance-basic.png["Maintenance with the rows Reboot, Factory reset, License with the active license QbBasic, Blickfeld Services and Export & import",800]
+
+=== User Account
+
+Your password, your user name and your application keys. Click your user name at the bottom of the sidebar to open it.
+See xref:working_principles:authentication.adoc[].
+
+[.not-basic.not-volume]
+.*User Account*
+image::ROOT:webgui/webgui-tour-user-account.png["User Account with the Profile panel (user name, access level, account state, update password) on the left and the Application keys panel on the right",800]
+
+[.not-qb2.not-security]
+.*User Account*
+image::ROOT:webgui/webgui-tour-user-account-volume.png["User Account with the Profile panel (user name, access level, account state, update password) on the left and the Application keys panel on the right",800]
+
+=== User management
+
+An administrator creates and manages the accounts of other people here. The wrench next to your user name opens it.
+See xref:working_principles:user-management.adoc[].
+
+.*User management*
+image::ROOT:webgui/webgui-tour-user-management.png["User management with the list of accounts on the left and the prompt to select a user or create a new one on the right",800]
+
+== Your account
+
+The bottom of the sidebar shows the account you are signed in with:
+
+* Click your user name to open xref:working_principles:authentication.adoc[*User Account*]: your password, your user name and your application keys.
+* The button image:ROOT:icons/wrench.svg[Wrench,16] next to it opens xref:working_principles:user-management.adoc[*User management*], where an administrator creates and manages the accounts of other people.
+* The button image:ROOT:icons/logout.svg[Door with an arrow,16] signs you out.
+
+.The account in the sidebar of an administrator
+image::ROOT:webgui/user-account-indicator.png["Account in the sidebar with the user name admin, a wrench button and a logout button",290]
+
+== Keyboard shortcuts
+
+The Viewer and Zone Management can be operated with the keyboard, for example kbd:[M] for the minimap and kbd:[G] for the ground grid. All keys are listed under xref:introduction:viewer.adoc#_keyboard_shortcuts[Keyboard shortcuts].
+
+[[_help_and_documentation]]
+== Help and documentation
+
+* image:ROOT:icons/question-mark-circle.svg[Question mark,16] *Help* in the header of a view opens the page of this manual that explains the view in a new tab.
+* image:ROOT:icons/question-mark-circle.svg[Question mark,16] next to a setting shows what the setting does. A click on it opens its description in a new tab.
+* *Documentation* in the sidebar opens this manual in a new browser tab. It is stored on the sensor, so it also works without internet access.
+
+== The bottom of the window
+
+.Connection indicator, account, language button, light and dark mode switch, collapse button and status bar
+image::ROOT:webgui/webgui-sidebar-footer.png["Bottom of the sidebar with Connected, the account admin with the wrench and logout buttons, Blickfeld GmbH, the language button, the mode switch, the collapse button and the status bar with the firmware HENNING v3.2.5 and the serial number",800]
+
+[cols="1,3",options="header"]
+|===
+| Element | What it shows or does
+
+| Connection indicator
+| *Connected* while the WebGUI receives live data. *Connecting* or *Re-connecting* while it sets up the connection, for example after a reboot; it retries on its own. *Failed to connect* when the connection could not be established: check the network and reload the page. If the sensor does not answer any more, see xref:maintenance:troubleshooting.adoc[].
+
+| Language
+| image:ROOT:icons/material-translate.svg[Translate,16] next to *Blickfeld GmbH* selects the language of the WebGUI: English, German, French, Spanish or Japanese. French, Spanish and Japanese are marked *AI translated*.
+
+| Light and dark mode
+| The switch with image:ROOT:icons/sun.svg[Sun,16]. The browser remembers the choice; it changes nothing on the sensor.
+
+| Collapse button
+| The yellow button image:ROOT:icons/chevron-double-left.svg[Double arrow,16] narrows the sidebar to its icons and widens it again. The *Viewer* collapses it on its own[.not-basic]##, and so does *Flow*##.
+
+| Status bar
+| The grey bar at the bottom centre shows the installed firmware (*Firmware:*) and the serial number (*S/N:*). Have both at hand when you contact xref:service_and_maintenance:customer_service.adoc[].
+|===

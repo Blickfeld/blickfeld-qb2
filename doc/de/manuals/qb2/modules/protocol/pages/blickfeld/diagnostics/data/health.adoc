@@ -1,0 +1,197 @@
+[#_blickfeld_diagnostics_data_Health]
+= Health
+
+Qb2 modules
+
+.Available fields in blickfeld.diagnostics.data.Health
+|===
+| Field | Type | Default | Unit
+
+.2+| *state* | xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| High-level aggregated health state of the device (if one of the modules reports FAILED -> aggregated state is also FAILED). 
+On a swarm leader this also covers all devices of the swarm.
+
+.2+| *state_reason* | string| - | - 
+3+| Reason for given state (user-friendly). Is not set if state is STATE_OK. Aggregated string from modules state reasons
+
+.2+| *module* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module[Module] | - | - 
+3+| Qb2 modules
+
+.2+| *device* | repeated xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_DeviceEntry[DeviceEntry] | - | - 
+3+| Health of every device of the swarm, including the leader itself. The key is the serial number of the device, 
+or its host name in the sensor setup if that names no serial number. 
+The health of a device does not list devices itself. 
+ 
+[NOTE] 
+This is only set on a swarm leader.
+
+.2+| *incidents* | repeated xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Incident[Incident] | - | - 
+3+| Incidents of the device, on a swarm leader of the swarm, the worst first. A module which fails because a 
+module it depends on fails is not an incident of its own, it is listed as affected by it.
+
+.2+| *error_flags* | xref:blickfeld/diagnostics/data/error_flags.adoc[ErrorFlags] | - | - 
+3+| Error flags of the device as a whole, only those of the diagnostics: `self_test_running` with its modules, else 
+set while it reports no modules: `device_unreachable`, `device_waiting`, `device_shutting_down` or `device_starting` on a 
+swarm leader, and `device_shutting_down` or `module_stopping` in the last health the diagnostics send as they 
+stop, with the device or on their own. A swarm leader lists a device which restarts as FAILED from its shutdown 
+until its modules started again. It keeps a device whose diagnostics alone stop BUSY with `module_stopping` for 
+up to 5 minutes, before it is `device_unreachable`.
+
+|===
+
+[#_blickfeld_diagnostics_data_Health_Module]
+== Module
+
+Qb2 modules
+
+.Available fields in blickfeld.diagnostics.data.Health.Module
+|===
+| Field | Type | Default | Unit
+
+.2+| *laser* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| health of laser module
+
+.2+| *detector* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| health of detector module
+
+.2+| *beam_deflection_control_vertical* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| health of beam deflection control module (vertical)
+
+.2+| *beam_deflection_control_horizontal* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| health of beam deflection control module (horizontal)
+
+.2+| *system* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| health of the Blickfeld system module
+
+.2+| *core_processing* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| health of the Blickfeld core processing module
+
+.2+| *percept_pipeline* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| health of percept pipeline
+
+.2+| *push* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| Health of the Blickfeld Push module
+
+.2+| *secure* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| Health of the Blickfeld Secure module
+
+.2+| *video* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| Health of the Blickfeld Video module
+
+.2+| *compute_module* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| Health of the Blickfeld Compute module
+
+.2+| *onvif* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| Health of the Blickfeld onvif module
+
+.2+| *hemispherical* | xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Module_Health[Health] | - | - 
+3+| Health of the hemispherical capture and its rotation stage
+
+|===
+
+[#_blickfeld_diagnostics_data_Health_Module_Health]
+=== Health
+
+Message representing health of a Qb2 module
+
+.Available fields in blickfeld.diagnostics.data.Health.Module.Health
+|===
+| Field | Type | Default | Unit
+
+.2+| *state* | xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| High-level health state of the module
+
+.2+| *state_reason* | string| - | - 
+3+| Reason for given state (user-friendly). Is not set if state is STATE_OK.
+
+.2+| *state_since* | https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp[google.protobuf.Timestamp] | - | - 
+3+| Since when the module is OK, or since when it is not OK. Not set while it is not known.
+
+.2+| *ignored* | bool| - | - 
+3+| Whether the state is ignored as configured, it then neither changes the aggregated state nor causes 
+an incident
+
+.2+| *error_flags* | xref:blickfeld/diagnostics/data/error_flags.adoc[ErrorFlags] | - | - 
+3+| Error flags of the module which are set. Only set while the module is not OK.
+
+|===
+
+[#_blickfeld_diagnostics_data_Health_Incident]
+== Incident
+
+A failing module (or one with a warning) which does not fail because of another module, and what fails 
+because of it.
+
+.Available fields in blickfeld.diagnostics.data.Health.Incident
+|===
+| Field | Type | Default | Unit
+
+.2+| *device* | string| - | - 
+3+| Serial number of the device of the cause, empty if the device has no serial number of its own
+
+.2+| *module* | string| - | - 
+3+| Module which causes the incident, as named in `Module`. `device` if the device as a whole is the cause, 
+e.g. as it is not reachable, and the software module serving several modules if it is not reachable, e.g. 
+`hardware` for the laser, the detector and the beam deflection controls. `self_test` while devices run a 
+self test, which stops and restarts their modules: every module of those devices which is not OK is 
+affected by it, and it is on the swarm leader, else on the device.
+
+.2+| *state* | xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| State of the module
+
+.2+| *state_reason* | string| - | - 
+3+| Reason for the state
+
+.2+| *start* | https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp[google.protobuf.Timestamp] | - | - 
+3+| Since when the module is not OK. Not set while it is not known.
+
+.2+| *affected_modules* | repeated xref:blickfeld/diagnostics/data/health.adoc#_blickfeld_diagnostics_data_Health_Incident_Affected[Affected] | - | - 
+3+| Modules which are not OK because of it, the nearest first
+
+.2+| *error_flags* | xref:blickfeld/diagnostics/data/error_flags.adoc[ErrorFlags] | - | - 
+3+| Error flags of the module which are set
+
+|===
+
+[#_blickfeld_diagnostics_data_Health_Incident_Affected]
+=== Affected
+
+A module which is not OK because of the cause of the incident
+
+.Available fields in blickfeld.diagnostics.data.Health.Incident.Affected
+|===
+| Field | Type | Default | Unit
+
+.2+| *device* | string| - | - 
+3+| Serial number of the device of the module
+
+.2+| *module* | string| - | - 
+3+| Module, as named in `Module`
+
+.2+| *state* | xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| State of the module
+
+.2+| *state_reason* | string| - | - 
+3+| Reason for the state
+
+.2+| *distance* | uint32| - | - 
+3+| Number of dependencies between the cause and this module
+
+.2+| *error_flags* | xref:blickfeld/diagnostics/data/error_flags.adoc[ErrorFlags] | - | - 
+3+| Error flags of the module which are set
+
+|===
+
+[#_blickfeld_diagnostics_data_Health_DeviceEntry]
+== Device Entry
+
+
+
+.Available fields in blickfeld.diagnostics.data.Health.DeviceEntry
+|===
+| Field | Type | Default | Unit
+
+| *key* | string| - | - 
+| *value* | xref:blickfeld/diagnostics/data/health.adoc[] | - | - 
+|===
+

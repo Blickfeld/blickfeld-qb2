@@ -1,0 +1,58 @@
+[
+  {
+    "id": "b1f10a0e00000101",
+    "type": "tab",
+    "label": "Receive HTTP requests",
+    "disabled": false,
+    "info": "Answers a POST request to /flow/gate: remembers whether the gate is open and returns it.",
+    "env": []
+  },
+  {
+    "id": "b1f10a0e00000111",
+    "type": "http in",
+    "z": "b1f10a0e00000101",
+    "name": "",
+    "url": "/gate",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 110,
+    "y": 80,
+    "wires": [
+      [
+        "b1f10a0e00000112"
+      ]
+    ]
+  },
+  {
+    "id": "b1f10a0e00000112",
+    "type": "function",
+    "z": "b1f10a0e00000101",
+    "name": "Remember the gate",
+    "func": "flow.set(\"gateOpen\", msg.payload.open === true);\nmsg.payload = { gateOpen: flow.get(\"gateOpen\") };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 310,
+    "y": 80,
+    "wires": [
+      [
+        "b1f10a0e00000113"
+      ]
+    ]
+  },
+  {
+    "id": "b1f10a0e00000113",
+    "type": "http response",
+    "z": "b1f10a0e00000101",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 500,
+    "y": 80,
+    "wires": []
+  }
+]

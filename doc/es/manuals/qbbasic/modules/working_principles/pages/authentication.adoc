@@ -1,0 +1,189 @@
+= Cuentas y claves de aplicación
+:page-lang: es
+:page-translation: ai
+
+Toda persona que trabaja con el sensor inicia sesión con una cuenta: un nombre de usuario, una contraseña y un nivel de acceso.
+Los programas inician sesión con una clave de aplicación, un secreto que pertenece a una cuenta.
+Los administradores gestionan las cuentas de otras personas en xref:user-management.adoc[Gestión de usuarios].
+
+[[_open_your_account]]
+== Abrir su cuenta
+
+. Observe la parte inferior de la barra lateral. Cuando ha iniciado sesión, muestra su cuenta: un icono, su nombre de usuario y uno o dos botones.
++
+.La cuenta en la barra lateral de un administrador
+image::ROOT:webgui/user-account-indicator.png["Cuenta en la barra lateral con el nombre de usuario admin, un botón con una llave inglesa y un botón para cerrar sesión",290]
+. Haga clic en su nombre de usuario. Se abre la vista *Cuenta de usuario*.
+
+Los botones junto al nombre:
+
+image:ROOT:icons/wrench.svg[Llave inglesa,16]:: *Gestión de usuarios*, solo para cuentas con el nivel de acceso `ADMIN`.
+image:ROOT:icons/logout.svg[Puerta con una flecha,16]:: *Cerrar sesión*.
+
+El nombre de usuario y los botones solo se muestran mientras la barra lateral está desplegada. Con la barra lateral contraída, haga clic en el icono de su cuenta, image:ROOT:icons/user.svg[Cuenta,16], o image:ROOT:icons/admin.svg[Cuenta de administrador,16] en el caso de un administrador, para abrir la vista *Cuenta de usuario*.
+
+[[_account]]
+== Consultar su cuenta
+
+La vista *Cuenta de usuario* tiene dos paneles: *Perfil* con su cuenta y *Claves de aplicación* con sus claves.
+
+[.not-basic.not-volume]
+.La vista Cuenta de usuario
+image::ROOT:webgui/user-account.png["Vista Cuenta de usuario con el botón Ayuda, el panel Perfil, que muestra Nombre de usuario admin, Nivel de acceso ADMIN, Estado de la cuenta Activa y los campos Cambiar contraseña, y el panel Claves de aplicación con el formulario Crear clave de aplicación y las tres claves Video management system, Data logger y Control room display",800]
+
+[.not-qb2.not-security]
+.La vista Cuenta de usuario
+image::ROOT:webgui/user-account-volume.png["Vista Cuenta de usuario con el botón Ayuda, el panel Perfil, que muestra Nombre de usuario admin, Nivel de acceso ADMIN, Estado de la cuenta Activa y los campos Cambiar contraseña, y el panel Claves de aplicación con el formulario Crear clave de aplicación y las tres claves Integration, Data logger y Control room display",800]
+
+*Perfil* muestra:
+
+Nombre de usuario:: El nombre con el que inicia sesión.
+Nivel de acceso:: `AUTHORIZED` o `ADMIN`. Solo un administrador puede cambiarlo.
+Estado de la cuenta:: `Activa` para una cuenta en uso. Los demás estados se explican en xref:user-management.adoc#block_reset[Bloquear o restablecer una cuenta].
+
+[[_change_your_user_name]]
+== Cambiar su nombre de usuario
+
+. En *Perfil*, haga clic en el campo *Nombre de usuario* y escriba el nuevo nombre.
++
+El nombre no debe contener espacios; de lo contrario, el campo indica *No se permiten espacios*. Utilice letras, cifras, `.`, `_` y `-`, hasta 100 caracteres.
+. Haga clic en *Aplicar*.
+
+A partir de ese momento, inicie sesión con el nuevo nombre.
+*Restablecer* descarta un cambio que todavía no ha aplicado.
+
+[[_change_your_password]]
+== Cambiar su contraseña
+
+. En *Perfil* > *Cambiar contraseña*, introduzca su *Contraseña actual*.
+. Introduzca la nueva contraseña en *Nueva contraseña* y de nuevo en *Confirmar contraseña*.
++
+El botón image:ROOT:icons/password-eye.svg[Ojo,16] muestra las contraseñas mientras las escribe.
++
+El marco de *Nueva contraseña* se vuelve verde para una contraseña segura, naranja para una contraseña de seguridad media y rojo para una que el sensor no acepta:
++
+* *La contraseña es demasiado corta (mínimo 8 caracteres).*
+* *La contraseña es demasiado débil. Evite usar palabras sencillas del diccionario.*
+* *La contraseña es igual a la actual.*
+. Haga clic en *Aplicar*.
+
+La WebGUI vuelve a iniciar su sesión con la nueva contraseña.
+
+[WARNING]
+====
+Guarde la contraseña en un lugar seguro.
+Si la olvida, un administrador puede restablecerla.
+Si ya ningún administrador puede iniciar sesión, utilice xref:operation:authentication.adoc#_forgot_password[¿Ha olvidado su contraseña?] en la página de inicio de sesión.
+====
+
+[[_access_level]]
+== Niveles de acceso
+
+Cada cuenta tiene uno de dos niveles de acceso, que establece un administrador.
+
+`AUTHORIZED`:: Utilizar todas las funciones que ofrece la licencia del sensor, como el Visor, el patrón de escaneo y las demás vistas de configuración. Cambiar la propia cuenta y crear claves de aplicación.
+`ADMIN`:: Todo lo que permite `AUTHORIZED`, más la *Gestión de usuarios* para crear y gestionar otras cuentas, y las funciones reservadas a los administradores, como *Restablecimiento de fábrica* y *Licencia* en *Sistema* > *Mantenimiento* y los ajustes del xref:protocol:blickfeld/secure/services/firewall.adoc[cortafuegos] en la API.
+
+Sin iniciar sesión, un cliente solo tiene el nivel de acceso `PUBLIC`: puede leer información básica del dispositivo, como la versión del firmware y el número de serie, iniciar sesión y recuperar una contraseña perdida.
+
+.Funciones disponibles con cada nivel de acceso
+image::access-levels.svg["Niveles de acceso anidados: PUBLIC con inicio de sesión e información del dispositivo, AUTHORIZED añade la nube de puntos, las zonas, el patrón de escaneo, la red, Flow, los algoritmos, la cuenta y las claves de aplicación, ADMIN añade la gestión de usuarios y el cortafuegos",480]
+
+[[_read_only_mode]]
+=== Acceso de solo lectura
+
+Un administrador también puede conceder a una cuenta acceso de solo lectura, por ejemplo para pantallas que solo observan la escena.
+Una cuenta de solo lectura ve todo lo que permite su nivel de acceso, pero no puede cambiar la configuración.
+La barra lateral oculta todo el menú *Configuración*, *Firmware* y *Mantenimiento*.
+
+[[_application_key]]
+== Claves de aplicación
+
+Una clave de aplicación permite a un programa iniciar sesión sin su contraseña.
+Pertenece a su cuenta y tiene sus propios permisos, que pueden ser más restringidos que los de su cuenta:
+
+[.not-basic.not-volume]
+* Su nivel de acceso, `AUTHORIZED` o, para administradores, `ADMIN`.
+* Acceso de solo lectura.
+* Acceso ONVIF / RTSP.
+
+[.not-qb2.not-security]
+* Su nivel de acceso, `AUTHORIZED` o, para administradores, `ADMIN`.
+* Acceso de solo lectura.
+
+[.only-security]
+Los sistemas de gestión de vídeo y los reproductores de vídeo necesitan una clave con acceso ONVIF / RTSP para ONVIF y RTSP. Una clave de este tipo solo sirve para ONVIF y RTSP, no para iniciar sesión en la WebGUI ni en la API, y una cuenta tiene como máximo una propia.
+
+Asigne a cada programa su propia clave, para poder retirar el acceso de un programa eliminando su clave sin cambiar su contraseña.
+
+[[_create_an_application_key]]
+=== Crear una clave de aplicación
+
+. En el panel *Claves de aplicación*, en *Crear clave de aplicación*, introduzca una *Finalidad*, por ejemplo el nombre del programa o del sistema que utilizará la clave. La finalidad es opcional.
+. Seleccione el *Nivel de acceso*. Solo se ofrecen los niveles hasta el suyo propio.
+. Active *Solo lectura* para una clave que no debe cambiar nada.
++
+En una cuenta de solo lectura, el interruptor aparece en gris: todas las claves de la cuenta son de solo lectura.
++
+[.not-basic.not-volume]
+Deje *Acceso ONVIF / RTSP* desactivado. Una clave con este acceso solo sirve para iniciar sesión en clientes ONVIF y RTSP; la WebGUI y las bibliotecas cliente la rechazan.
++
+[.only-security]
+Actívelo para una clave que un sistema de gestión de vídeo o un reproductor de vídeo utiliza para ONVIF o RTSP. El nivel de acceso determina xref:manual-qbprotect:operation:onvif/authentication.adoc#_user_levels[lo que puede hacer el VMS].
+. Haga clic en *Generar*.
+. Copie la clave con el botón de copiar situado junto a ella y guárdela en un lugar seguro.
++
+La clave se muestra solo una vez, como indica el aviso *La clave secreta solo se muestra una vez*. Si la pierde, cree una nueva clave, introdúzcala en el programa y elimine la antigua.
+
+La nueva clave aparece en la lista inferior con su finalidad, su nivel de acceso y la insignia *Solo lectura* para una clave de solo lectura[.not-basic.not-volume]##, *ONVIF* para una clave con acceso ONVIF / RTSP##.
+
+[.only-security]
+Un usuario ONVIF que un sistema de gestión de vídeo ha creado a través de ONVIF aparece en la lista como una clave con la insignia *ONVIF* y la línea *Usuario ONVIF:* seguida de su nombre de usuario.
+
+[.not-basic.not-volume]
+.Creación de una clave de aplicación y lista de claves
+image::ROOT:webgui/user-account-application-keys.png["Formulario Crear clave de aplicación con Finalidad, Nivel de acceso AUTHORIZED, los interruptores Solo lectura y Acceso ONVIF / RTSP y el botón Generar, y debajo tres claves con el nivel de acceso AUTHORIZED: Video management system con la insignia ONVIF, Data logger y Control room display con la insignia Solo lectura",500]
+
+[.not-qb2.not-security]
+.Creación de una clave de aplicación y lista de claves
+image::ROOT:webgui/user-account-application-keys-volume.png["Formulario Crear clave de aplicación con Finalidad, Nivel de acceso AUTHORIZED, el interruptor Solo lectura y el botón Generar, y debajo tres claves con el nivel de acceso AUTHORIZED: Integration, Data logger y Control room display con la insignia Solo lectura",500]
+
+[[_use_an_application_key]]
+=== Utilizar una clave de aplicación
+
+Su propio software:: Pase la clave a la biblioteca cliente para xref:developer:client_libraries/python.adoc[Python] o xref:developer:client_libraries/cpp.adoc[C++].
+
+[.not-basic]
+Otro sensor en la configuración del sensor:: Introduzca una clave de ese sensor en su campo *Clave de aplicación* cuando xref:setup:sensor-setup.adoc#_add_another_sensor[añada otro sensor].
+
+[.only-security]
+Sistema de gestión de vídeo o reproductor de vídeo:: Introduzca su nombre de usuario como usuario de inicio de sesión y la clave con acceso ONVIF / RTSP como contraseña.
+
+[[_delete_an_application_key]]
+=== Eliminar una clave de aplicación
+
+. En la lista de claves, busque la clave por su finalidad.
+. Haga clic en la image:ROOT:icons/delete.svg[Papelera,16] roja situada junto a ella.
+
+WARNING: La clave se elimina de inmediato, sin confirmación, y ningún programa que la utilice podrá volver a iniciar sesión.
+
+[[_remember_me]]
+== Solución de problemas
+
+*Aplicar* permanece en gris::
+*Aplicar* solo está activo cuando ha cambiado algo y todos los campos son válidos. Para una nueva contraseña, compruebe que ha introducido la *Contraseña actual*, que ambas contraseñas nuevas coinciden y que el marco de *Nueva contraseña* no es rojo.
+
+[.not-basic.not-volume]
+No se puede activar *Acceso ONVIF / RTSP*::
+Requiere una clave con el nivel de acceso `AUTHORIZED` o `ADMIN`, y una cuenta tiene solo una clave ONVIF propia. La información emergente del interruptor indica el motivo. Si la cuenta ya tiene su clave ONVIF, elimínela primero.
+
+La lista contiene claves que usted no ha creado::
+Algunas claves se crean automáticamente, por ejemplo *Login renewal key (<browser>)*, que mantiene la sesión iniciada en un navegador.
+Elimine una clave solo cuando sepa que ningún programa la sigue utilizando.
++
+[.only-security]
+El preajuste ONVIF de la WebGUI crea la clave *ONVIF / RTSP-Video Streaming*, y la configuración del dispositivo la clave *ONVIF*. Ambas se utilizan con el nombre de la cuenta como nombre de usuario.
++
+[.not-basic]
+En otro sensor, la clave *Sensor Setup on <host name>* se crea cuando introdujo su contraseña en lugar de una clave de aplicación en la configuración del sensor.
+

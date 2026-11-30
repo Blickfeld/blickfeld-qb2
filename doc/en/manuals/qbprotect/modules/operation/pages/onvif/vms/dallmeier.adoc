@@ -1,0 +1,65 @@
+= Dallmeier SeMSy Compact
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+Add the sensor to Dallmeier Hemisphere SeMSy Compact over ONVIF, through a VideoNetBox (MK4) recorder, and show its video.
+You need the username and the password from the xref:onvif/quick_setup.adoc[ONVIF setup] of the sensor.
+
+[NOTE]
+====
+The steps were tested with:
+
+* Dallmeier VideoNetBox MK4
+* Dallmeier Hemisphere SeMSy Compact 5.6.11.354
+* Dallmeier NetConfig3 11.11.2
+====
+
+[[add-device]]
+== Add the sensor
+
+[IMPORTANT]
+====
+SeMSy Compact receives ONVIF events through the RTSP metadata stream, which the sensor does not serve: it shows the video of the sensor but no events.
+To pass the events to another system, send them over MQTT with xref:push.adoc#_publish_with_blickfeld_flow[Blickfeld Flow].
+====
+
+. Start NetConfig3 and sign in to the VideoNetBox (MK4) recorder with the credentials of the recorder.
++
+.Signing in to the recorder in NetConfig3
+image::operation:onvif/vms/dallmeier/add/netconf3.png["Dallmeier NetConfig3 with the connection to the VideoNetBox and the login fields",400]
+. On the *Recording* tab, click *Cameras / Tracks*.
++
+.Cameras and tracks of the recorder
+image::operation:onvif/vms/dallmeier/add/cameras_tracks.png["NetConfig3 with the Recording tab and the Cameras / Tracks button",800]
+. Click a free slot in the *Camera Name* column and give the device a name such as `QbProtect`.
++
+.The name of the camera
+image::operation:onvif/vms/dallmeier/add/give_name.png["Recording settings in NetConfig3 with the camera QbProtect in the first slot",800]
+. Click the slot in the *LP-Track* column. Select *3rd Party* as the category and *ONVIF Camera* as the camera type, and click *OK*.
++
+.A third-party ONVIF camera
+image::operation:onvif/vms/dallmeier/add/third_party.png["Select camera type dialog with the category 3rd Party and the camera type ONVIF Camera",200]
+. Check that *Recording active* and *NAT* are switched on.
+. Check that *Port* is set to `80` and *Protocol* to *http*.
+. Enter the hostname or the IP address of the sensor in the *IP Adress* field and the ONVIF username and password. Click *Check Camera*.
++
+.The login settings of the camera
+image::operation:onvif/vms/dallmeier/add/add_device.png["Login tab of the camera QbProtect with the hostname, port 80, the credentials, protocol http and NAT switched on",800]
+. The sensor is found as a third-party ONVIF camera, and a message shows its firmware version. Click *OK*.
++
+.The camera check succeeded
+image::operation:onvif/vms/dallmeier/add/add_general.png["Message Camera check successful with manufacturer Blickfeld GmbH, model QbProtect and the firmware version",800]
+. Check that the media profile appears under *Profile* and click *OK*.
++
+.The media profile of the sensor
+image::operation:onvif/vms/dallmeier/add/media_profile.png["Login tab of the camera with the profile media_profile_token and the name media_profile",800]
+. Start Hemisphere SeMSy Compact and check that the VideoNetBox is added, in this example under the name `VNB`.
++
+.The VideoNetBox in SeMSy Compact
+image::operation:onvif/vms/dallmeier/add/add_vnb.png["Edit Device dialog of SeMSy Compact with the device VNB and its login",600]
+. Right-click `VNB` and click *Update all devices*. `QbProtect` appears among the devices connected through the VideoNetBox.
+. Drag the device into the viewer. The viewer shows the video of the point cloud.
++
+.The video of the sensor in SeMSy Compact
+image::operation:onvif/vms/dallmeier/add/add_result.png["SeMSy Compact with the live video of the sensor through the VideoNetBox",800]

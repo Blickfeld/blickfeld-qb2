@@ -1,0 +1,108 @@
+= Comment le Qb2 compte les personnes
+:page-lang: fr
+:page-translation: ai
+
+Le Qb2 compte les personnes avec ses fonctions de sécurité : le suivi d'objets suit chaque personne, les zones de sécurité transforment en événements les personnes qui les traversent, et les zones d'occupation signalent si une zone est occupée.
+
+[IMPORTANT]
+====
+Le comptage de personnes avec ces fonctions est actuellement expérimental et n'a pas été validé sur un appareil. Comparez les résultats avec un comptage indépendant avant de vous y fier.
+====
+
+[[_applications]]
+== Applications
+
+Compter les personnes qui passent une entrée:: Un événement lorsqu'une personne traverse la zone dans le sens de sa flèche.
+Compter les entrées et les sorties:: La même chose, une fois pour chaque sens.
+Voir qui se trouve dans une zone:: Un événement lorsque la première personne entre, et les personnes suivies à l'intérieur.
+Savoir si une zone est occupée:: Occupée ou libre, et un événement à chaque changement, y compris pour les personnes immobiles et les foules denses.
+Transmettre les comptages:: Les événements et les états des zones, dans votre propre système. L'historique des événements du Visualiseur ne fait pas le total des événements.
+
+[[_the_processing_behind_the_counts]]
+== Le traitement derrière les comptages
+
+Le comptage de personnes utilise le traitement de sécurité : la détection de mouvement sépare le premier plan qui bouge de l'arrière-plan statique, le suivi d'objets suit les objets du premier plan, et les zones les évaluent à chaque image.
+
+[[_one_processing_per_sensor]]
+=== Un traitement par capteur
+
+Un capteur exécute un seul traitement à la fois. Sur un Qb2, ses zones activées déterminent lequel :
+
+. Tant qu'une zone de volume est activée, le capteur mesure le volume. Les zones de sécurité ne sont pas évaluées. L'état de santé le signale par un avertissement uniquement pour une zone de sécurité basée sur les points, pas pour les zones avec la stratégie *Objet* ou *Direction*.
+. Tant qu'une zone de voie de circulation est activée, le capteur exécute le traitement du trafic. Il évalue uniquement les zones de voie de circulation et les zones d'exclusion. Les zones de sécurité et d'occupation ne sont pas évaluées, et aucun avertissement ne le signale.
+. Sinon, le capteur exécute le traitement de sécurité, qui évalue les zones de sécurité, d'occupation et d'exclusion et compte les personnes.
+
+Prévoyez un capteur pour compter les personnes et un autre pour les véhicules sur les voies de circulation.
+
+[[_object_tracking_detects_and_follows_people]]
+== Le suivi d'objets détecte et suit les personnes
+
+La xref:operation:object_tracking/detection.adoc[détection] regroupe en un seul objet les points distants de moins de 0,2 m, plus 0,025 m par mètre de distance au capteur.
+Le xref:operation:object_tracking/tracking.adoc[suivi] suit chaque objet avec un identifiant unique et ajoute un point à sa trajectoire environ tous les 1 m.
+La xref:operation:object_tracking/classification.adoc[classification] lui attribue une classe de taille à partir du plus grand côté vertical de sa boîte englobante : une personne seule, debout et dégagée est *Moyen*, un groupe de personnes forme généralement un seul objet *Grand*.
+
+.Seuls les objets des tailles sélectionnées sont comptés
+image::shared:explainers/intrusion-detection.svg[Vue en plan animée d'une zone dans laquelle un petit animal est ignoré et une personne est détectée,480]
+
+* La boîte englobante n'entoure que les points mesurés. Vu de dessus sous un angle prononcé, ce sont principalement la tête et les épaules ; la personne peut donc tomber dans une classe inférieure. Une personne partiellement masquée, un enfant, ou une personne avec des bagages ou une poussette peut aussi tomber dans une autre classe. Vérifiez les classes sur site.
+* Avec la détection de mouvement dynamique, une personne qui reste immobile suffisamment longtemps devient partie de l'arrière-plan et n'est plus suivie. *Prise en compte des objets* dans les paramètres de détection retarde ce phénomène, voir xref:setup:background.adoc#_dynamic[Dynamique]. Avec la xref:operation:motion_detection/static.adoc[détection de mouvement statique], destinée aux scènes intérieures fixes, la personne reste au premier plan.
+
+[[_count_crossings_with_a_directional_zone]]
+== Compter les passages avec une zone directionnelle
+
+Une zone de sécurité avec la stratégie xref:setup:zones.adoc#_direction[*Direction*] réagit à chaque objet suivi d'une taille sélectionnée dont la trajectoire traverse le plan médian de la boîte dans le sens de sa flèche, dans les limites de la largeur et de la hauteur de la boîte.
+
+* La zone évalue chaque trajectoire par segments d'environ 1 m. Une personne doit être suivie sur environ 1 m avant la ligne et est comptée une fois qu'elle s'est avancée jusqu'à environ 1 m au-delà. Une personne qui retraverse en sens inverse de la flèche est retirée du comptage de la zone.
+* L'état d'*alarme* est activé dès que la première personne traverse, et reste activé tant qu'une personne ayant traversé est encore suivie et vue, puis pendant la *Durée de maintien*.
+* Chaque fois que l'alarme est déclenchée, l'historique des événements enregistre un événement *Intrusion dans « Zone »*, ainsi que son heure de fin lorsque l'alarme retombe.
+* L'état de la zone liste l'identifiant de piste de chaque personne qui a traversé et qui est encore suivie.
+
+[cols="1,2,2",options="header"]
+|===
+| Façon dont les personnes passent | Événements | État de la zone
+
+| Une personne à la fois
+| Un événement par personne qui traverse après que la précédente a quitté le champ de vision et que la durée de maintien est écoulée.
+| Un identifiant par personne.
+
+| Deux personnes en succession rapide
+| L'alarme est toujours active depuis la première, donc aucun second événement.
+| Deux identifiants, tant que le suivi les distingue.
+
+| Deux personnes côte à côte
+| Plus proches l'une de l'autre que la distance de regroupement, elles forment un seul objet et traversent une seule fois. Si cet objet est *Grand* et que la zone ne compte que les *Objets moyens*, rien n'est compté.
+| Un identifiant, ou aucun si l'objet n'est pas d'une taille sélectionnée.
+|===
+
+Compter les nouveaux identifiants dans l'état de la zone est plus précis que compter les événements.
+
+[[_see_who_is_in_an_area_with_an_object_zone]]
+== Voir qui se trouve dans une zone avec une zone d'objets
+
+Une zone de sécurité avec la stratégie xref:setup:zones.adoc#_object[*Objet*] réagit à chaque objet suivi d'une taille sélectionnée dont le centre se trouve à l'intérieur de sa boîte. Des conditions comme une durée de vie minimale ou une longueur de piste minimale retardent l'alarme.
+
+* L'alarme est activée tant qu'au moins une personne se trouve à l'intérieur. Ses événements comptent le nombre de fois où l'on est entré dans la zone alors qu'elle était vide, et non le nombre de personnes entrées.
+* L'état liste, à chaque image, les objets suivis des tailles sélectionnées situés à l'intérieur de la boîte.
+
+Le xref:protocol:blickfeld/percept_processing/services/objects.adoc[service Objects] de l'API fournit chaque objet suivi avec sa classe de taille, sa position et ses zones basées sur les objets, pour compter dans n'importe quelle zone.
+
+[[_know_whether_an_area_is_occupied_with_an_occupancy_zone]]
+== Savoir si une zone est occupée avec une zone d'occupation
+
+Une xref:setup:zones.adoc#_occupancy[zone d'occupation] compte les points à l'intérieur de sa boîte, qu'ils bougent ou non, réduits à un point par cube de 5 cm, et est occupée à partir de ses *Points minimum*.
+Elle n'a besoin ni de la détection de mouvement ni du suivi ; les personnes immobiles et les foules denses sont donc couvertes.
+
+* Elle signale occupée ou libre, et non un nombre de personnes. Les éléments fixes à l'intérieur de la boîte sont également comptés.
+* *Inverser l'état* signale l'état occupé tant qu'elle contient moins de points, par exemple pour un quai vide.
+* *Générer des événements* liste chaque changement dans l'historique des événements sous la forme *« Zone » occupée*, avec sa durée.
+* Une zone de sécurité liée sous *Lier des zones d'occupation* est désactivée tant que la zone d'occupation est occupée.
+
+[[_limits]]
+== Limites
+
+* Un comptage d'événements n'est exact que tant que les personnes passent l'une après l'autre, la personne précédente étant hors du champ de vision.
+* Les personnes plus proches les unes des autres que la distance de regroupement, environ 0,2 m à 0,3 m, forment un seul objet. Dans une foule dense, ni une zone directionnelle ni une zone d'objets ne peut les compter, et un second capteur ne les sépare pas. Une zone d'occupation signale néanmoins l'occupation.
+* La fiche technique indique une plage d'application à partir de 1 m. Maintenez la tête des personnes les plus grandes à au moins 1 m du capteur.
+* Pas de prévisions, de files d'attente ni de temps d'attente. Le capteur signale les passages, les personnes présentes dans une zone et l'occupation au moment où ils se produisent.
+* Les zones basées sur les objets et directionnelles couvrant plusieurs capteurs nécessitent un xref:setup:sensor-setup.adoc[essaim]. Sinon, l'état de santé signale que ces zones à plusieurs appareils ne sont prises en charge qu'en mode essaim.
+* Le LiDAR montre la silhouette d'une personne, pas son visage ni d'autres détails permettant de l'identifier. Si une caméra fait partie de la configuration du capteur, l'historique des événements enregistre également la vidéo de la caméra autour de chaque événement, et cette vidéo peut montrer des personnes.

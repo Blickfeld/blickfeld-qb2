@@ -1,0 +1,54 @@
+= Système de coordonnées
+:page-lang: fr
+:page-translation: ai
+
+Chaque point mesuré par le capteur possède des coordonnées cartésiennes x, y et z en mètres.
+
+[.not-basic]
+Deux systèmes de coordonnées interviennent : le système de coordonnées du capteur, lié au boîtier, et le système de coordonnées global de la scène, dans lequel la WebGUI affiche le nuage de points et place les zones une fois le capteur orienté.
+
+[.only-basic]
+Le capteur fournit son nuage de points dans le système de coordonnées du capteur, qui est lié au boîtier.
+
+[[_sensor_coordinate_system]]
+== Système de coordonnées du capteur
+
+Le système de coordonnées du capteur est lié au boîtier du capteur. Ses axes sont :
+
+y:: Sort de la fenêtre avant, dans l'axe de visée du capteur.
+z:: Pointe vers le haut, à travers le dessus du boîtier lorsque le capteur est droit comme sur le dessin.
+x:: Pointe vers la droite lorsque vous regardez dans l'axe de visée. Les axes forment un système direct.
+
+L'origine se trouve à l'intérieur du boîtier, derrière la fenêtre avant. Sa distance par rapport à l'arrière et au dessous du boîtier diffère entre le boîtier standard et le boîtier ETR et est indiquée sur le dessin.
+[.not-volume.not-qb2]#Le capteur possède le boîtier ETR, à droite du dessin.#
+Le centre du champ de vision se situe 5° sous l'axe y.
+
+.Système de coordonnées du capteur standard (à gauche) et de la variante ETR (à droite), vu de côté (en haut) et de dessus (en bas)
+image::working_principles:coordinate-system.svg["Vues de côté et de dessus du boîtier standard et du boîtier ETR avec l'origine des axes x, y et z, sa distance par rapport à l'arrière et au dessous du boîtier, le décalage de 5° du centre du champ de vision et les champs de vision vertical et horizontal"]
+
+Le nuage de points brut d'un capteur est exprimé dans ce système de coordonnées. L'API l'appelle le système de coordonnées local, voir xref:protocol:blickfeld/percept_pipeline/data/coordinate_system.adoc[].
+
+[.not-basic]
+[[_world_coordinate_system_after_alignment]]
+== Système de coordonnées global après orientation
+
+Un capteur est rarement monté parfaitement à l'horizontale ; ses propres axes ne correspondent donc pas à la scène.
+xref:setup:sensor-setup.adoc[Configuration du capteur] enregistre, pour chaque capteur, une transformation du système de coordonnées du capteur vers le système de coordonnées global de la scène : sa position et sa rotation.
+
+Une fois le capteur orienté par rapport au sol :
+
+* Le sol se trouve dans le plan x-y, sur la grille de la WebGUI.
+* L'axe z pointe vers le haut, à l'opposé du sol. La position z d'un capteur est sa hauteur au-dessus du sol.
+* Les axes x et y sont horizontaux. Leur direction dans la scène découle de la rotation du capteur autour de l'axe vertical et de la position que vous avez définie dans Configuration du capteur.
+
+Tous les capteurs d'une configuration partagent ce système de coordonnées global, ce qui permet à leurs nuages de points de concorder.
+L'API l'appelle le système de coordonnées de la carte, et la transformation de chaque capteur `map_from_lidar`, voir xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+Les zones sont définies dans le système de coordonnées global : les valeurs *x*, *y* et *z* de leur position, de leur rotation et de leur taille dans xref:setup:zones.adoc#_place_the_zone[Gestion des zones] se rapportent à ces axes, en mètres et en degrés.
+Une zone possède également ses propres axes, qui tournent avec elle.
+
+[.only-security]
+Le sens d'une xref:setup:zones.adoc#_direction[zone de sécurité directionnelle] est défini le long de l'axe y de la zone.
+
+[.only-traffic]
+Le sens de circulation dans une xref:manual-qb2:traffic:set-up-lanes.adoc[zone de voie de circulation] est défini le long de l'axe y de la zone.

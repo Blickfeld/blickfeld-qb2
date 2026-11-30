@@ -1,0 +1,104 @@
+[#_blickfeld_hemispherical_data_Health]
+= Health
+
+Health of the hemispherical capture
+
+.Available fields in blickfeld.hemispherical.data.Health
+|===
+| Field | Type | Default | Unit
+
+.2+| *state* | xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| High-level state of the module
+
+.2+| *state_reason* | string| - | - 
+3+| Reason for the state. Only set if the state is not STATE_OK.
+
+.2+| *stage* | xref:blickfeld/hemispherical/data/health.adoc#_blickfeld_hemispherical_data_Health_Stage[Stage] | - | - 
+3+| Rotation stage
+
+.2+| *error_flags* | xref:blickfeld/hemispherical/data/health.adoc#_blickfeld_hemispherical_data_Health_ErrorFlags[ErrorFlags] | - | - 
+3+| Error flags which name the conditions behind the state
+
+.2+| *status_flags* | xref:blickfeld/hemispherical/data/health.adoc#_blickfeld_hemispherical_data_Health_StatusFlags[StatusFlags] | - | - 
+3+| Status flags which name the phase behind a BUSY state
+
+|===
+
+[#_blickfeld_hemispherical_data_Health_StatusFlags]
+== Status Flags
+
+Status flags, each naming a phase of normal operation in which the module is BUSY
+
+.Available fields in blickfeld.hemispherical.data.Health.StatusFlags
+|===
+| Field | Type | Default | Unit
+
+.2+| *starting* | bool| - | - 
+3+| The stage is searched, the laser warms up or the first hemispherical point cloud is captured. Causes 
+STATE_BUSY.
+
+.2+| *updating_stage_firmware* | bool| - | - 
+3+| The firmware of the rotation stage is updated to the version shipped with this firmware. Causes STATE_BUSY.
+
+|===
+
+[#_blickfeld_hemispherical_data_Health_ErrorFlags]
+== Error Flags
+
+Error flags, each naming one condition that makes the module not OK
+
+.Available fields in blickfeld.hemispherical.data.Health.ErrorFlags
+|===
+| Field | Type | Default | Unit
+
+.2+| *stage_unreachable* | bool| - | - 
+3+| The rotation stage answers neither mDNS nor requests. Causes STATE_FAILED while it is searched again. Check 
+its power supply and its ethernet cable.
+
+.2+| *stage_alarm* | bool| - | - 
+3+| The motor driver of the rotation stage reports an alarm. Causes STATE_FAILED, the motor is released.
+
+.2+| *stage_homing_failed* | bool| - | - 
+3+| Homing of the rotation stage failed. Causes STATE_FAILED, the motor is released.
+
+.2+| *point_cloud_fetch_failed* | bool| - | - 
+3+| Frames could not be fetched from core processing. Causes STATE_FAILED. Check the health of core processing.
+
+.2+| *hardware_request_failed* | bool| - | - 
+3+| A request to the hardware service failed: starting the QbVolume or reading the health of its laser. Causes 
+STATE_FAILED. Check the health of the laser and of the hardware service.
+
+|===
+
+[#_blickfeld_hemispherical_data_Health_Stage]
+== Stage
+
+Rotation stage
+
+.Available fields in blickfeld.hemispherical.data.Health.Stage
+|===
+| Field | Type | Default | Unit
+
+.2+| *serial_number* | string| - | - 
+3+| Serial number of the stage
+
+.2+| *firmware_version* | string| - | - 
+3+| Firmware version of the stage
+
+.2+| *address* | string| - | - 
+3+| IPv4 address of the stage
+
+.2+| *state* | xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| State of the stage. Not set while no capture is requested.
+
+.2+| *position* | uint32| - | - 
+3+| Position currently captured, counted from 1
+
+.2+| *position_count* | uint32| - | - 
+3+| Number of positions of a capture
+
+.2+| *last_capture_duration* | float| - | s 
+3+| Duration of the last complete capture
+
+|===
+

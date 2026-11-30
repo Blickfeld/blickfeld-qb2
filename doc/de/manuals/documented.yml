@@ -1,0 +1,3 @@
+# The firmware release the manuals describe. The release run (.claude/commands/doc-release.md)
+# adapts the manuals from this release to the next and updates it.
+documented: 3.2.5

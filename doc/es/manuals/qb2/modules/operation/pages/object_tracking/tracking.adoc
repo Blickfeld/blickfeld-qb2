@@ -1,0 +1,61 @@
+= Seguimiento
+:page-lang: es
+:page-translation: ai
+
+El seguimiento es el segundo paso del xref:object_tracking/index.adoc[seguimiento de objetos]. Sigue los objetos detectados a lo largo del tiempo, de modo que cada objeto conserva una identidad mientras está en la escena.
+El seguimiento no tiene ajustes en la WebGUI.
+
+Gracias al seguimiento, cada objeto obtiene:
+
+* Un ID único que conserva de un fotograma a otro.
+* Su tiempo de vida, su velocidad y su orientación.
+* La distancia que ha recorrido y su trayectoria.
+
+[.only-security]
+Las zonas de seguridad basadas en objetos y las direccionales utilizan estos atributos, por ejemplo un xref:setup:zones.adoc#_object[tiempo de vida mínimo o un recorrido mínimo] antes de una alarma.
+
+[.only-qb2]
+Las zonas de seguridad que cuentan personas utilizan este seguimiento: el ID distingue a las personas y la trayectoria indica si una persona ha cruzado la línea de conteo.
+
+[NOTE.only-traffic]
+====
+Los carriles de tráfico no utilizan este seguimiento. Cada carril sigue sus vehículos con un rastreador propio, consulte el xref:manual-qb2:traffic:how-it-works.adoc#_tracking[seguimiento de los carriles de tráfico].
+====
+
+[[_parameters]]
+== Parámetros
+
+Todos los parámetros y sus valores predeterminados figuran en la xref:protocol:blickfeld/percept_pipeline/config/tracking.adoc[definición de la API].
+
+[[_limitations]]
+== Limitaciones
+
+Difícil de parametrizar:: El seguimiento tiene muchos parámetros, y se influyen mutuamente. Los valores modificados pueden amplificar comportamientos no deseados. Mantenga los valores predeterminados salvo que el soporte de Blickfeld indique otra cosa.
+
+[[_algorithm]]
+== Algoritmo
+
+El seguimiento identifica cada objeto de forma coherente durante todo su tiempo de vida, con un modelo de movimiento que supone velocidad constante. Funciona en tres etapas por fotograma.
+
+[[_predict_tracks]]
+=== Predecir las trayectorias
+
+La posición de cada objeto seguido en el siguiente fotograma se predice a partir de su posición, orientación y velocidad.
+El modelo de velocidad constante, junto con el ruido de aceleración configurado, da predicciones dispersas a lo largo de la trayectoria del objeto.
+
+Durante la predicción, la probabilidad de existencia de cada trayectoria se multiplica por la probabilidad de supervivencia configurada.
+
+[[_update_tracks]]
+=== Actualizar las trayectorias
+
+Los objetos detectados se asignan a los estados predichos de todas las trayectorias.
+Cuando una detección encaja con una predicción y con el modelo de movimiento, la trayectoria se actualiza: adopta la posición medida, una velocidad estimada de nuevo y una orientación derivada de la diferencia entre sus últimas posiciones.
+
+Cada trayectoria actualizada con una nueva detección gana probabilidad de existencia.
+
+[[_create_and_delete_tracks]]
+=== Crear y eliminar trayectorias
+
+Cada objeto detectado que no coincide con ninguna trayectoria inicia una nueva trayectoria con un ID único. La nueva trayectoria comienza en la posición de la detección con una probabilidad de existencia predeterminada.
+
+Una trayectoria que no coincide con ningún objeto detectado pierde probabilidad de existencia con cada fotograma. La trayectoria se elimina cuando su probabilidad de existencia cae por debajo de la probabilidad de existencia mínima.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 370" width="360" height="370" data-i18n="true"
+     role="img" aria-label="Vue de côté d&#x27;un capteur sur un support mural dont le câble descend du connecteur, forme une boucle sous le capteur puis remonte ; l&#x27;eau qui coule le long du câble s&#x27;égoutte au point le plus bas de la boucle.">
+  <title>Principe d&#x27;une boucle d&#x27;égouttement</title>
+  <desc>
+    Vue de côté. Un capteur est monté sur un support contre un mur. Son câble sort du connecteur coudé vers le bas, forme une boucle en U sous la hauteur du capteur et remonte le long du mur. Une flèche bleue en pointillés montre l&#x27;eau qui descend le long du câble depuis le connecteur ; elle s&#x27;accumule au point le plus bas de la boucle et s&#x27;égoutte là, loin du connecteur.
+  </desc>
+
+  <defs><marker id="dl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker><marker id="dl-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#3A8FD8"/></marker></defs>
+  <rect x="20" y="20" width="16" height="300" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M36 81 H122 M36 103 H122" stroke="currentColor" stroke-width="3"/>
+  <rect x="122" y="66" width="8" height="51" rx="2" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.6"/>
+  <g data-device="side" data-plug="angled" data-x="176.2" data-y="102.5" data-scale="1.4" data-rotate="0">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M130 121.05 L118.38 121.05 L118.38 119.44 L79.88 119.44 L79.88 141.84 L81.28 141.84 L82.68 170.54 L99.62 170.54 L100.88 141.84 L118.38 141.84 L118.38 139.95 L130 139.95 Z" fill="#33383A" stroke="currentColor" stroke-width="0.99" stroke-linejoin="round"/>
+    <path d="M130 74.29 L123.98 74.29 L123.98 83.11 L130 83.11 Z" fill="#33383A" stroke="currentColor" stroke-width="0.99" stroke-linejoin="round"/>
+    <path d="M130 51.61 L141.34 51.61 L141.34 50 L148.34 50 C150.3 50 151.98 50.98 151.98 52.24 L199.44 53.08 Q203.64 53.08 203.64 57.28 L203.64 147.72 Q203.64 151.92 199.44 151.92 L151.98 152.76 C151.98 154.02 150.3 155 148.34 155 L141.34 155 L141.34 153.39 L130 153.39 Z" fill="#33383A" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M141.34 51.61 L141.34 153.39" fill="none" stroke="#CDD2D5" opacity=".45" stroke-width="0.99"/>
+    <path d="M148.34 50 L148.34 155" fill="none" stroke="#CDD2D5" opacity=".45" stroke-width="0.99"/>
+    <path d="M200.56 67.5 L203.64 67.5 L203.64 145.2 L200.56 145.2 Z" fill="#CDD2D5"/>
+  </g>
+  <path d="M91.15 170 V252 Q91.15 296 73.6 296 Q56 296 56 252 V20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+  <path d="M112 180 V258 Q112 298 84 310" fill="none" stroke="#3A8FD8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#dl-w)"/>
+  <path d="M73.5 312 Q67.5 322 67.5 328 A6 6 0 0 0 79.5 328 Q79.5 322 73.5 312 Z" fill="#3A8FD8" opacity=".85"/>
+  <path d="M73.5 340 V356" stroke="#3A8FD8" stroke-width="2" marker-end="url(#dl-w)"/>
+  <path d="M176 290 L96 294" stroke="currentColor" stroke-width="1.2"/>
+  <text font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="currentColor" x="182" y="294" text-anchor="start">Boucle d&#x27;égouttement</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="182" y="312" text-anchor="start">l&#x27;eau s&#x27;égoutte ici</text>
+</svg>

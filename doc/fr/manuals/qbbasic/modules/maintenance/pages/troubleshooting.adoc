@@ -1,0 +1,330 @@
+= Dépannage
+:page-lang: fr
+:page-translation: ai
+
+[[_the_sensor_is_not_reachable]]
+== Le capteur n'est pas accessible
+
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| Le capteur ne répond pas deux minutes après la mise sous tension.
+| Le capteur n'est pas alimenté, ou la liaison réseau est interrompue.
+| Vérifiez que le port du switch fournit le PoE selon IEEE 802.3af ou 802.3at et affiche une liaison, et que la bague du connecteur M12 est serrée.
+
+| Le capteur ne démarre pas sur un injecteur PoE qui fonctionne avec d'autres appareils.
+| L'injecteur est un injecteur PoE passif.
+| Utilisez un injecteur ou un switch conforme à xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_power_over_ethernet[IEEE 802.3af ou 802.3at].
+
+| Plusieurs capteurs raccordés à un même switch s'arrêtent ou redémarrent de manière aléatoire.
+| Le budget PoE du switch est insuffisant.
+| Vérifiez le budget PoE total du switch. Chaque capteur consomme jusqu'à 13 W.
+
+| Le nom d'hôte `qb2-<serial number>.local` n'est pas résolu.
+| Le DNS ou le mDNS du réseau, ou le système d'exploitation de l'ordinateur, ne résout pas le nom.
+| Ouvrez la WebGUI avec l'adresse IP que le serveur DHCP a attribuée au capteur, par exemple `https://192.168.1.42/`.
+
+| Le réseau ne dispose pas de serveur DHCP, ou l'adresse du capteur est inconnue.
+| Sans adresse du DHCP, le capteur n'a qu'une adresse de lien local dans la plage `169.254.0.0/16`.
+| Connectez-vous via l'xref:operation:firmware_networking.adoc#_fall_back_ip_address[adresse IP de secours] `192.168.26.26`.
+
+| Le capteur n'est plus accessible après l'application de nouveaux paramètres réseau.
+| Les nouveaux paramètres ne correspondent pas au réseau.
+| Connectez-vous via l'adresse IP de secours et corrigez les paramètres.
+
+| L'adresse IP de secours ne répond pas.
+| L'ordinateur n'est pas dans le sous-réseau `192.168.26.0/24`, ou n'est pas connecté en Ethernet.
+| Attribuez à l'ordinateur l'adresse `192.168.26.25` avec le masque de sous-réseau `255.255.255.0` et connectez-le par Ethernet directement au capteur ou au même switch. [.not-security]#L'adresse IP de secours n'est pas disponible par WiFi.#
+
+| Le navigateur avertit que la connexion n'est pas privée.
+| Le certificat du capteur est signé par Blickfeld, que le navigateur ne connaît pas.
+| xref:operation:authentication.adoc#_accept_the_certificate[Acceptez le certificat]. La connexion est tout de même chiffrée.
+
+| La WebGUI affiche *Échec de la connexion* en bas de la barre latérale.
+| Le navigateur a perdu la connexion au capteur.
+| Vérifiez le réseau, puis rechargez la page.
+
+| [.not-security]#*Valider* échoue avec le WiFi.#
+| Le point d'accès n'accepte pas les identifiants, ou le serveur DHCP ne répond pas.
+| Vérifiez le *SSID*, le mot de passe, le point d'accès et le serveur DHCP.
+
+| [.not-security]#Le capteur n'est plus accessible après l'application des paramètres WiFi.#
+| La connexion WiFi ne fonctionne pas.
+| L'adresse IP de secours reste accessible en Ethernet. Utilisez-la pour corriger les paramètres.
+
+| [.not-security]#Le réseau WiFi est introuvable.#
+| Le capteur utilise uniquement la bande 2,4 GHz.
+| Connectez le capteur à un réseau 2,4 GHz.
+|===
+
+[[_signing_in_fails]]
+== La connexion échoue
+
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| L'étiquette portant le mot de passe initial est absente ou illisible.
+| L'étiquette se trouve sous le boîtier, difficile d'accès une fois le capteur monté.
+| Lisez le code QR de l'étiquette du carton d'expédition, qui contient le numéro de série et le mot de passe initial. Pour configurer un appareil sans administrateur, tapez plutôt sur l'appareil.
+
+| La page indique `Exceeded maximum number of login attempts`.
+| Un mot de passe erroné a été saisi cinq fois.
+| Attendez la durée affichée, cinq minutes au maximum, puis connectez-vous avec le bon mot de passe.
+
+| Une personne a oublié son mot de passe.
+|
+| Un administrateur xref:working_principles:user-management.adoc#_reset[le réinitialise].
+
+| Le mot de passe de `admin` est perdu.
+|
+| Un autre compte disposant du niveau d'accès `ADMIN` le réinitialise. S'il n'en existe aucun, cliquez sur *Mot de passe oublié ?* sur la page *Se connecter*.
+
+| Chaque page mène à *Configurer l'appareil*.
+| L'appareil n'a aucun compte administrateur, par exemple après une réinitialisation d'usine.
+| Créez le compte administrateur lors de la configuration.
+
+| Le compte affiche *Bloqué*.
+| Un administrateur l'a bloqué.
+| Un administrateur le débloque en réinitialisant son mot de passe.
+
+| La connexion échoue avec *Authentication over insecure channel not allowed.*
+| La WebGUI a été ouverte avec `http://`.
+| Ouvrez-la avec `https://`.
+
+| *Se connecter* ou *Activer* reste grisé.
+| Un champ est vide, les nouveaux mots de passe ne correspondent pas, ou le nouveau mot de passe est trop faible.
+| Remplissez tous les champs et choisissez un mot de passe conforme aux xref:operation:authentication.adoc#_initial_login[règles de mot de passe].
+|===
+
+[[_the_time_is_wrong]]
+== L'heure est fausse
+
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| Les heures affichées dans la WebGUI diffèrent de l'horloge de l'ordinateur.
+| La WebGUI affiche les heures dans le fuseau horaire du capteur.
+| xref:operation:time_synchronization.adoc#_select_the_time_zone[Sélectionnez le fuseau horaire] du site.
+
+| *Synchronisé* reste à `False`.
+| Le capteur n'atteint aucun serveur de temps.
+| Vérifiez l'adresse du serveur, la passerelle et le serveur DNS du capteur ainsi que le pare-feu.
+
+| L'heure est fausse après une coupure d'alimentation.
+| L'heure a été réglée manuellement, et le capteur n'a pas de pile pour maintenir son horloge.
+| Utilisez un serveur de temps (NTP).
+
+| Les serveurs de temps configurés ont disparu.
+| Un clic sur *NTP* réinitialise la liste des serveurs de temps.
+| Ajoutez à nouveau les serveurs de temps.
+
+| [.not-basic]#Les paramètres de l'heure sont grisés avec *Géré par le leader du Swarm*.#
+| Le capteur est un suiveur dans un essaim.
+| Modifiez-les sur le leader.
+|===
+
+[[_a_firmware_update_fails]]
+== Une mise à jour du micrologiciel échoue
+
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| La ligne *Récupérer et installer* n'affiche aucune version, et la liste *Versions* est absente.
+| L'ordinateur sur lequel s'exécute le navigateur n'a pas accès à Internet.
+| xref:firmware.adoc#_update_with_a_bundle_file[Effectuez la mise à jour avec un fichier de paquet].
+
+| *Mettre à jour vers le dernier micrologiciel* échoue.
+| Le capteur lui-même ne peut pas accéder à Internet.
+| Vérifiez la passerelle par défaut, le serveur DNS et le pare-feu, ou effectuez la mise à jour avec un fichier de paquet.
+
+| Le chargement d'un paquet échoue.
+| Le paquet ne correspond pas au micrologiciel installé, ou le fichier est incomplet.
+| Téléchargez à nouveau le `qb-family-bundle`.
+
+| Le capteur refuse une version.
+| La version se situe sous la limite de rétrogradation du micrologiciel installé.
+| Installez une version égale ou supérieure à la limite de rétrogradation.
+
+| Le capteur ne revient pas après la mise à jour.
+| Le capteur est encore en train de redémarrer, ou la mise à jour a été interrompue.
+| Patientez quelques minutes et rechargez la page. Si la WebGUI affiche la page du mode de récupération, voir ci-dessous.
+|===
+
+[[_the_diagnostics_show_a_warning_or_an_error]]
+== Le diagnostic affiche un avertissement ou une erreur
+
+Ouvrez *Système* > *Diagnostic*, cliquez sur la case présentant l'avertissement et lisez sa xref:diagnostics.adoc[condition] dans les détails.
+
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| *Secure* avertit `Device is unprotected`.
+| Le compte `admin` n'a pas été activé.
+| Activez-le lors de la connexion initiale.
+
+| Une case affiche *Échec* avec la raison `Unavailable`.
+| La WebGUI ne peut pas joindre le service de la case. C'est normal pendant quelques secondes après un redémarrage.
+| Patientez. Si l'état persiste, générez un rapport de diagnostic et contactez le support Blickfeld.
+
+| *Système* affiche `Network connectivity might be limited.` ou un avertissement concernant la synchronisation de l'heure.
+| Les paramètres réseau ou les paramètres de l'heure ne correspondent pas au réseau.
+| Corrigez les paramètres réseau ou les paramètres de l'heure.
+
+| *Laser*, *Détecteur* ou un miroir affiche une erreur.
+| Un problème matériel.
+| Exécutez l'autotest, générez un rapport de diagnostic et contactez le support Blickfeld.
+
+| [.not-volume.not-basic]#*Traitement* signale la défaillance d'un capteur de la configuration.#
+| L'un des capteurs de la configuration n'est pas disponible.
+| xref:operation:sensor_setup.adoc#_when_a_sensor_drops_out[Vérifiez ce capteur].
+
+| [.only-volume]#*Traitement* signale la défaillance d'un capteur de la configuration.#
+| L'un des capteurs de la configuration n'est pas disponible.
+| Vérifiez ce capteur, ou maintenez la configuration en fonctionnement sans lui avec xref:setup:sensor-setup.adoc#_add_another_sensor[*Tolérer les défaillances*].
+|===
+
+[[_there_is_no_point_cloud]]
+== Il n'y a pas de nuage de points
+
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| Le Visualiseur affiche *Chargement du nuage de points* pendant longtemps.
+| Le capteur est encore en train de démarrer, ou la connexion avec lui est interrompue.
+| Patientez jusqu'à 120 secondes après la mise sous tension ; en dessous de -30 °C, le démarrage peut prendre jusqu'à 30 minutes. Vérifiez l'indicateur de connexion et l'état de santé de *Nuage de points* dans *Système* > *Diagnostic*.
+
+| Le Visualiseur n'affiche aucun point, et rien n'est en cours de chargement.
+| Le nuage de points est désactivé dans le Visualiseur.
+| Activez-le dans *Configuration du visualiseur* > *Nuage de points*.
+
+| La WebGUI affiche la page *Mode de récupération*.
+| Le micrologiciel n'a pas pu démarrer ou n'a pas été installé complètement.
+| Suivez les étapes du xref:recovery.adoc[mode de récupération].
+
+| [.not-volume.not-basic]#Le Visualiseur n'affiche que les points en mouvement, ou rien dans une scène immobile.#
+| Le *Mode* du Visualiseur est *Premier plan*.
+| Appuyez sur kbd:[R] ou choisissez *Standard* dans *Configuration du visualiseur* > *Nuage de points*.
+|===
+
+[[_the_point_cloud_is_poor]]
+== Le nuage de points est de mauvaise qualité
+
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| Le nuage de points contient moins de points que d'habitude, ou des lacunes qu'aucun objet n'explique.
+| La fenêtre est sale, ou un élément proche du capteur obstrue la vue.
+| xref:service_and_maintenance:cleaning.adoc[Nettoyez la fenêtre]. Retirez ce qui obstrue la vue, par exemple un câble, une branche ou le support.
+
+| Le nuage de points reste faible après le nettoyage.
+| La fenêtre est rayée ou endommagée.
+| N'utilisez pas le capteur ; contactez le support Blickfeld.
+
+| Les objets éloignés renvoient trop peu de points.
+| Le motif de balayage est trop grossier ou l'énergie laser trop faible pour la taille de la zone.
+| xref:setup:scan-pattern.adoc#_fine_tune[Ajustez finement le motif de balayage].
+
+| Le nuage de points se décale ou tremble.
+| Le support est desserré ou la structure vibre.
+| Serrez toutes les vis et tous les leviers du support. Montez le capteur sur une structure qui ne vibre pas.
+
+| Une partie de la scène manque ou se dégrade à certaines heures de la journée.
+| La lumière directe du soleil ou ses reflets atteignent la fenêtre.
+| Tournez le capteur de sorte que la fenêtre ne soit pas orientée vers la course du soleil.
+
+| Le capteur ne voit pas les objets proches de son mât.
+| Le capteur est monté en hauteur et n'atteint pas la zone située en dessous de lui.
+| Abaissez-le, inclinez-le davantage vers le bas, ou couvrez la zone avec un second capteur.
+
+| [.not-basic]#Le nuage de points ne repose pas à plat sur la grille du sol.#
+| Le capteur n'est pas aligné, ou il a été déplacé.
+| Alignez-le à nouveau dans xref:setup:sensor-setup.adoc[].
+|===
+
+[[_reset_and_recovery]]
+== Réinitialisation et récupération
+
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| Le capteur passe sans cesse en mode de récupération, ou redémarre sans cesse.
+| Une alimentation instable interrompt le démarrage.
+| Vérifiez la source PoE et le câble, et n'éteignez pas le capteur pendant son démarrage. Démarrez ensuite le micrologiciel existant.
+
+| La WebGUI continue d'afficher *Redémarrage de l'appareil*.
+| Le capteur n'est pas accessible après le redémarrage, par exemple parce qu'une réinitialisation d'usine avec *Tout effacer* a rétabli les paramètres réseau par défaut.
+| Essayez le nom d'hôte figurant sur l'étiquette de l'appareil ou l'adresse IP de secours.
+
+| Le capteur a perdu sa connexion réseau après une importation.
+| L'importation a appliqué les paramètres réseau d'un autre appareil.
+| Utilisez l'adresse IP de secours pour les corriger. Laissez *Configuration réseau* désactivé lorsque vous copiez une configuration sur un second appareil.
+
+| La configuration ne peut plus être réparée.
+|
+| xref:maintenance.adoc#_reset_to_the_factory_state[Réinitialisez le capteur à l'état d'usine]. Exportez d'abord la configuration si vous risquez d'en avoir à nouveau besoin.
+|===
+
+[.only-security]
+[[_alarms_and_the_video_management_system]]
+== Alarmes et système de gestion vidéo
+
+[.only-security]
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| Fausses alarmes, alarmes manquées ou tardives, sabotage, alarmes par mauvais temps.
+|
+| Suivez pas à pas xref:manual-qbprotect:security:understand-alarm.adoc[].
+
+| Le système de gestion vidéo ne trouve pas le capteur, ne reçoit aucun événement ou n'affiche aucune vidéo.
+|
+| Voir le xref:manual-qbprotect:operation:onvif/index.adoc#_troubleshooting[dépannage ONVIF].
+|===
+
+[.only-volume]
+[[_volume_measurements]]
+== Mesures de volume
+
+[.only-volume]
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| Un volume semble faux, saute ou ne se met pas à jour.
+|
+| Voir le xref:manual-qbvolume:volume:read-measurements.adoc#_troubleshooting[dépannage des mesures de volume].
+|===
+
+[.only-qb2]
+[[_vehicles_and_people_counting]]
+== Comptage des véhicules et des personnes
+
+[.only-qb2]
+[cols="2,2,3",options="header"]
+|===
+| Problème | Cause | Que faire
+
+| Des véhicules manquent, sont scindés ou mal classés.
+|
+| Voir le xref:manual-qb2:traffic:read-vehicles.adoc#_troubleshooting[dépannage des données de véhicules].
+
+| Les comptages d'une entrée sont inexacts.
+|
+| Voir les xref:manual-qb2:people:how-it-works.adoc#_limits[limites du comptage de personnes] et xref:manual-qb2:people:plan-site.adoc#_check_the_installation[Vérifier l'installation].
+|===
+
+[[_if_nothing_helps]]
+== Si rien ne fonctionne
+
+. Redémarrez le capteur dans *Système* > *Maintenance*.
+. Générez un rapport de diagnostic pendant que le problème est présent.
+. Contactez le support Blickfeld avec les xref:service_and_maintenance:customer_service.adoc#_what_to_include_in_a_request[informations dont il a besoin].

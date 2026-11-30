@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="480" height="330" data-i18n="true"
+     role="img" aria-label="Vista en planta de una zona de seguridad delante de un LiDAR: un zorro la cruza como objeto pequeño y no ocurre nada; después entra una persona como objeto mediano y la zona activa una alarma.">
+  <title>El tamaño del objeto decide qué activa una alarma</title>
+  <desc>
+    Plan view. The lidar at the bottom covers the dotted wedge with a dashed security zone inside it. A fox crosses the zone; it is tracked with the class Small and the zone reports no alarm. Then a person walks in from outside along a dotted track; it is tracked with the class Medium, and when its centre enters the zone, the zone turns red, a bell appears and the zone reports an alarm.
+  </desc>
+
+  <!-- WebGUI bf colours: yellow #FFDF63, green #64CDBF, red #FF5014, dark #33383A, greys #CDD2D5 and #F4F5F6 -->
+
+  <!-- field of view of the lidar -->
+  <g transform="translate(240 292)">
+    <path fill="currentColor" opacity=".08" d="M0 0 L-220 -180 A284.2534 284.2534 0 0 1 220 -180 Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity=".55" d="M0 0 L-220 -180 A284.2534 284.2534 0 0 1 220 -180 Z"/>
+  </g>
+
+  <!-- security zone, turning red on alarm -->
+  <g>
+    <rect x="150" y="72" width="180" height="100" rx="10" fill="#FF5014" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.24;0.24;0;0" keyTimes="0;0.6327;0.6677;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+    <rect x="150" y="72" width="180" height="100" rx="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" opacity=".8"/>
+    <rect x="150" y="72" width="180" height="100" rx="10" fill="none" stroke="#FF5014" stroke-width="2" stroke-dasharray="6 4" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6327;0.6677;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+    <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="240" y="63" text-anchor="middle" opacity=".8">Zona de seguridad</text>
+  </g>
+
+  <!-- lidar housing with its window facing the field of view -->
+  <g data-device="top" data-x="240" data-y="292" data-scale="0.36" data-rotate="-90">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M246.21 303.88 L246.21 306.87 L251.07 306.87 L251.07 303.88 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M249.67 303.88 L249.67 305.43 L251.93 305.43 L251.93 303.88 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M217.14 303.88 L217.14 300.96 L216.24 300.96 L216.24 299.16 C216.24 298.66 216.49 298.23 216.82 298.23 L217.03 286.02 Q217.03 284.94 218.11 284.94 L254.33 284.94 Q255.41 284.94 255.41 286.02 L255.62 298.23 C255.95 298.23 256.2 298.66 256.2 299.16 L256.2 300.96 L255.3 300.96 L255.3 303.88 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M226.32 287.34 L226.32 284.94 L253.68 284.94 L253.68 287.34 Z" fill="#CDD2D5"/>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="240" y="322" text-anchor="middle">Qb2</text>
+
+  <!-- fox, a small object, trotting through the zone -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.01;0.03;0.375;0.4;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="28 150;28 150;452 150;452 150" keyTimes="0;0.01;0.4;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.3 0 .7 1;.4 0 .2 1"/>
+      <!-- tracking box with its class -->
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0788;0.0938;0.3163;0.3313;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+        <rect x="-40" y="-35" width="75" height="40" rx="1" fill="#FFDF63" fill-opacity=".14" stroke="#FFDF63" stroke-width="1.4"/>
+        <rect x="-40.7" y="-51" width="58" height="16" rx="3" fill="#FFDF63"/>
+        <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="-11.7" y="-38.8" text-anchor="middle">Pequeño</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="scale(1.35)">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 0" keyTimes="0;0.5;1" dur=".3s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+          <path d="M-12 -13 C-5 -16.5 5 -16.5 10 -13.5 C12.5 -11 11 -8 7 -8 L-9 -8 C-13 -8 -14.5 -11 -12 -13 Z"/>
+          <path d="M8.5 -14 L12 -17 L13 -22.5 L15.5 -18 L17.5 -20.5 L17.8 -16.5 L24.5 -13.2 L16.5 -10.8 L10 -9"/>
+          <path d="M-11.5 -12.5 C-18 -16.5 -25 -14.5 -28.5 -8.5 C-26 -5.5 -19 -5.5 -11.5 -9.5"/>
+          <path d="M-25 -13 C-23.8 -10.5 -24.2 -8 -26.2 -6.3"/>
+          <circle cx="16.6" cy="-14.6" r=".7" fill="currentColor"/>
+        </g>
+        <g transform="translate(8 -8)"><path d="M0 0 L0 8"><animateTransform attributeName="transform" type="rotate" values="-24 0 0;24 0 0;-24 0 0" keyTimes="0;0.5;1" dur=".6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></g>
+        <g transform="translate(5 -8)"><path d="M0 0 L0 8"><animateTransform attributeName="transform" type="rotate" values="24 0 0;-24 0 0;24 0 0" keyTimes="0;0.5;1" dur=".6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></g>
+        <g transform="translate(-6 -8)"><path d="M0 0 L0 8"><animateTransform attributeName="transform" type="rotate" values="24 0 0;-24 0 0;24 0 0" keyTimes="0;0.5;1" dur=".6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></g>
+        <g transform="translate(-9 -8)"><path d="M0 0 L0 8"><animateTransform attributeName="transform" type="rotate" values="-24 0 0;24 0 0;-24 0 0" keyTimes="0;0.5;1" dur=".6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></g>
+      </g>
+    </g>
+  </g>
+
+  <!-- dotted track the person leaves once the lidar sees them -->
+  <g fill="currentColor" opacity=".5">
+    <circle cx="191.3053" cy="246.4267" r="1.7" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5967;0.6067;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <circle cx="200.4001" cy="240.337" r="1.7" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6038;0.6138;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <circle cx="208.8466" cy="233.2952" r="1.7" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6115;0.6215;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <circle cx="216.4374" cy="225.403" r="1.7" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6199;0.6299;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <circle cx="223.1741" cy="216.6407" r="1.7" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6292;0.6392;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <circle cx="228.8741" cy="207.3335" r="1.7" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6396;0.6496;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <circle cx="233.7265" cy="197.3193" r="1.7" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.652;0.662;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <circle cx="237.6283" cy="187.0325" r="1.7" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6674;0.6774;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+    <circle cx="240.6874" cy="176.6028" r="1.7" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6898;0.6998;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></circle>
+  </g>
+
+  <!-- person, a medium object, walking into the zone -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.43;0.45;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateMotion path="M30 258 C150 262 236 250 246 132" keyPoints="0;0;1;1" keyTimes="0;0.45;0.73;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.35 0 .45 1;.4 0 .2 1"/>
+      <!-- tracking box with its class -->
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5752;0.5902;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+        <rect x="-15" y="-31" width="30" height="50" rx="1" fill="#FFDF63" fill-opacity=".14" stroke="#FFDF63" stroke-width="1.4"/>
+        <rect x="-17.7" y="-47" width="60" height="16" rx="3" fill="#FFDF63"/>
+        <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="12.3" y="-34.8" text-anchor="middle">Mediano</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="-20" r="6.5"/>
+        <path d="M0 -13 L0 2"/>
+        <path d="M-8 -6 L8 -6"/>
+        <path d="M0 2 L-7 14 M0 2 L7 14"><animate attributeName="d" values="M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14" keyTimes="0;0.45;0.475;0.5;0.525;0.55;0.575;0.6;0.625;0.65;0.675;0.7;0.725;0.73;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/></path>
+      </g>
+    </g>
+  </g>
+
+  <!-- zone status at its corner: no alarm for the fox, bell and alarm for the person -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1584;0.1834;0.4;0.42;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <circle cx="330" cy="72" r="11" fill="#64CDBF"/>
+    <path fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M325 72 L328.5 76 L335 68"/>
+    <rect x="345" y="62" width="84" height="20" rx="10" fill="#64CDBF"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="387" y="76.32" text-anchor="middle">Sin alarma</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6327;0.6577;0.92;0.96;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <circle cx="330" cy="72" r="11" fill="#FF5014"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 330 66;0 330 66;16 330 66;-14 330 66;10 330 66;-6 330 66;0 330 66;0 330 66" keyTimes="0;0.6527;0.6677;0.6827;0.6977;0.7127;0.7277;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/>
+      <path fill="#FFFFFF" d="M324.5 75 L335.5 75 C333.5 73 333.5 71 333.5 69.5 C333.5 66.5 332 65 330 65 C328 65 326.5 66.5 326.5 69.5 C326.5 71 326.5 73 324.5 75 Z"/>
+      <circle cx="330" cy="77" r="1.6" fill="#FFFFFF"/>
+    </g>
+    <rect x="345" y="62" width="84" height="20" rx="10" fill="#FF5014"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" x="387" y="76.32" text-anchor="middle">Alarma</text>
+  </g>
+</svg>

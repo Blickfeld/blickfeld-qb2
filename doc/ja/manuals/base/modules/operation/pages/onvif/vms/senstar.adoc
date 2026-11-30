@@ -1,0 +1,102 @@
+= Senstar Symphony
+:page-lang: ja
+:page-translation: ai
+
+ONVIF経由でセンサーをSenstar Symphonyに追加し、セキュリティゾーンへの侵入が発生したときにSymphony Clientでアラームを作動させます。
+センサーのxref:onvif/quick_setup.adoc[ONVIF設定]のユーザー名とパスワードが必要です。
+
+[NOTE]
+====
+手順は次の環境でテストされています。
+
+* Senstar Symphony Analytics Pack 8.6.2.9
+* Senstar Symphony Server 8.6.2.9
+* Senstar Symphony Server Device Pack 3.6.1.16
+====
+
+[[add-device]]
+== センサーを追加する
+
+[IMPORTANT]
+====
+Symphonyは、センサーを追加したときにセキュリティゾーンのイベントトピックを読み込みます。先にWebGUIですべてのセキュリティゾーンを作成してください。ゾーンを追加または名前変更した場合は、センサーをSymphonyサーバーに再度追加してください。
+====
+
+. WebブラウザでSenstar Symphony ServerのIPアドレスを開きます。
+. *Devices* > *Cameras* > *Add Camera Manually* に移動します。
+. アドレスフィールドにセンサーのホスト名またはIPアドレスを入力します。
+. ドライバー *ONVIF_Legacy* を選択します。
+. ONVIFのユーザー名とパスワードを入力します。
+. *Connect* をクリックします。
++
+.Senstar Symphonyへのセンサーの追加
+image::operation:onvif/vms/senstar/add/add.png["Senstar SymphonyのAdd Camera Manually。センサーのアドレス、ONVIF_Legacyドライバー、認証情報が入力されている",800]
+. センサーがステータス *OK* で検出されることを確認します。
++
+.検出されたセンサー
+image::operation:onvif/vms/senstar/add/added.png["検出されたカメラの一覧に表示された、ステータスOKのセンサー",800]
+. *Next* をクリックし、デバイスに `QbProtect` などの名前を付け、**Add 1 Selected Camera** をクリックして、デバイスが追加されるまで待ちます。
+
+.Senstar Symphonyに表示されたセンサーとそのビデオのプレビュー
+image::operation:onvif/vms/senstar/add/preview.png["Senstar SymphonyのセンサーのGeneralビュー。デバイス情報、ストリーム設定、ビデオプレビューが表示されている",800]
+
+これで、Symphony ClientとそのWeb版にポイントクラウドのビデオが表示されます。
+
+[[_use_the_events]]
+== イベントを使用する
+
+この例では、WebGUIで `Security Zone 1` という名前のセキュリティゾーンが1つ設定されています。Senstar Symphonyのデバイスの *Events* ビューには、xref:onvif/events.adoc[センサーのイベント]が一覧表示されます。
+
+.Senstar Symphonyのセンサーのイベントと、その横のWebGUIのビューア
+image::operation:onvif/vms/senstar/events/exposed.png["Senstar Symphonyのセンサーのイベントビューと、その横のSecurity Zone 1が表示されたWebGUIのビューア",800]
+
+[[configure-events]]
+=== イベント処理を設定する
+
+. *Devices* > *Cameras* に移動し、``QbProtect`` を選択して *Edit* をクリックし、**Events** に移動します。
+. イベント *Blickfeld IntrusionZoneSecurityZone1 activated* をオンにし、``SecurityZone1`` などのエイリアスを付けて *Save* をクリックし、イベントをサブスクライブします。
++
+.セキュリティゾーンのイベントのサブスクライブ
+image::operation:onvif/vms/senstar/events/subscribe.png["Senstar Symphonyのセンサーのイベント。イベントBlickfeld IntrusionZoneSecurityZone1 activatedがオンになり、エイリアスが設定されている",800]
+. *Rules* > *Events* に移動し、**New Event** をクリックします。
++
+.Senstar Symphonyの新しいイベント
+image::operation:onvif/vms/senstar/events/new_event.png["Senstar Symphonyの空のイベント一覧とNew Eventボタン",800]
+. *Add Sources* > *Camera Events* > *Devices* をクリックし、``QbProtect`` をオンにして *Ok* をクリックします。
+. エイリアス `SecurityZone1` をオンにし、イベントに `Security Zone 1 Event` という名前を付けて *Save* をクリックします。
++
+.イベントのソース
+image::operation:onvif/vms/senstar/events/new_event_alias.png["Senstar Symphonyの新しいイベント。センサーのエイリアスSecurityZone1がソースとして選択されている",800]
+. イベントが一覧に表示されることを確認します。
++
+.Senstar Symphonyのイベント `Security Zone 1 Event`
+image::operation:onvif/vms/senstar/events/created_event.png["Security Zone 1 Eventが表示されたSenstar Symphonyのイベント一覧",800]
+
+[[configure-alarms]]
+=== アラームのルールチェーンを設定する
+
+. *Rules* > *Rules* に移動し、**Add** をクリックします。
++
+.Senstar Symphonyの新しいルールチェーン
+image::operation:onvif/vms/senstar/events/new_rule.png["Senstar SymphonyのRulesとAddボタン",800]
+. *Properties* で、ルールチェーンに `Zone Intrusion` などの名前を付けます。
+. *Events* で、``Security Zone 1 Event`` を追加します。
+. *Actions* で、**Manual Alarm Action** を選択します。
+. 手動アクションの *Edit* をクリックし、**Alarm** > *Devices* に移動します。``QbProtect`` と *Raise Alarm* をオンにし、**Choose a Camera** で `QbProtect` を選択して *Save* をクリックします。
++
+.手動アラームアクション
+image::operation:onvif/vms/senstar/events/configuration_action.png["カメラQbProtectでアラームを作動させる、Senstar Symphonyの手動アラームアクション",800]
+. *Schedule* で、**Manual Alarm Schedule** を選択します。
+. *Save* をクリックします。
++
+.完成したルールチェーン
+image::operation:onvif/vms/senstar/events/configuration_rule.png["イベント、アクション、スケジュールが設定されたSenstar SymphonyのルールチェーンZone Intrusion",800]
+. ルールチェーン `Zone Intrusion` が *Rules* に一覧表示され、有効になっていることを確認します。
++
+.Senstar Symphonyのルールチェーン `Zone Intrusion`
+image::operation:onvif/vms/senstar/events/configured_rule.png["有効なルールチェーンZone Intrusionが表示されたSenstar Symphonyのルール一覧",800]
+
+これで、``Security Zone 1`` への侵入が発生すると、Senstar Symphony Clientでアラームが作動します。
+
+.セキュリティゾーンへの侵入によりSenstar Symphony Clientでアラームが作動
+image::operation:onvif/vms/senstar/events/zone_intrusion.png["ポイントクラウドのビデオとセンサーの侵入アラームが表示されたSenstar Symphony Client",800]

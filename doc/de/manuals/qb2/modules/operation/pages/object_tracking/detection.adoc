@@ -1,0 +1,75 @@
+= Erkennung
+:page-lang: de
+:page-translation: ai
+include::partial$blickfeld_urls.adoc[]
+:stem: latexmath
+
+Die Erkennung ist der erste Schritt der xref:object_tracking/index.adoc[Objektverfolgung]. Sie findet die Objekte in jedem Frame der Vordergrundpunktwolke.
+Ihren Filter stellen Sie unter *Vordergrund-Nachbarfilter* in den xref:setup:background.adoc#_further_settings_in_the_same_panel[Erkennungseinstellungen] ein.
+
+. Ein Filter https://www.open3d.org/docs/latest/tutorial/geometry/pointcloud_outlier_removal.html#Point-cloud-outlier-removal[entfernt Ausreißerpunkte], etwa Rauschen.
+. Eine Variante des https://ieeexplore.ieee.org/document/9356727[DBSCAN-Clustering-Algorithmus] teilt die verbleibenden Punkte in zusammenhängende Cluster auf, die erkannten Objekte.
+
+[.only-traffic]
+Fahrspuren verwenden denselben Filter und dasselbe Clustering, jeweils auf den Vordergrundpunkten innerhalb ihrer Fahrspur.
+
+[[_parameters]]
+== Parameter
+
+[[_foreground_neighbor_filter]]
+=== Vordergrund-Nachbarfilter
+
+Für die API siehe xref:protocol:blickfeld/percept_pipeline/config/point_cloud_filter.adoc#_blickfeld_percept_pipeline_config_PointCloudFilter_RadiusOutlier[RadiusOutlier].
+
+[cols="2,5,1,2",options="header"]
+|===
+| Einstellung | Wirkung | Standard | Bereich
+
+| *Mindestpunktzahl*
+| Die Anzahl der Nachbarn, die ein Punkt innerhalb von *Nachbarradius* benötigt, um erhalten zu bleiben. Punkte mit weniger Nachbarn werden als Rauschen entfernt. Eine höhere Anzahl entfernt mehr Rauschpunkte. In der API: `min_neighbor_points`.
+| 3
+| 1 bis 30
+
+| *Nachbarradius*
+| Der Radius, innerhalb dessen die Nachbarn gezählt werden. Ein kleinerer Radius entfernt mehr Rauschpunkte. In der API: `neighbor_radius`.
+| 0,5 m
+| 0,1 bis 3,0 m
+|===
+
+[[_dbscan_clustering]]
+=== DBSCAN-Clustering
+
+Das Clustering hat in der WebGUI keine Einstellungen.
+Für fortgeschrittene Anwendungen siehe xref:protocol:blickfeld/percept_pipeline/config/clustering.adoc#_blickfeld_percept_pipeline_config_Clustering_DBScan[DBScan] in der API.
+
+[[_limitations]]
+== Einschränkungen
+
+[cols="1,3",options="header"]
+|===
+| Einschränkung | Bedeutung
+
+| Objekte erscheinen zusammengeführt
+| Liegen Objekte nahe beieinander oder überlappen sie sich, zum Beispiel eine Person, die vor einem fahrenden Auto geht, können sie als ein einzelnes Objekt erscheinen. Zwei nebeneinander gehende Personen oder eine Personengruppe sind dann ein Objekt.
+|===
+
+[[_algorithm]]
+== Algorithmus
+
+[[_foreground_neighbor_filter_2]]
+=== Vordergrund-Nachbarfilter
+
+Vor dem Filter wird der Vordergrund auf einen Punkt pro 5-cm-Voxel reduziert.
+Der https://www.open3d.org/docs/latest/tutorial/geometry/pointcloud_outlier_removal.html#Radius-outlier-removal[Radius-Ausreißerfilter] entfernt dann die Punkte, die innerhalb von *Nachbarradius* weniger Nachbarn haben als *Mindestpunktzahl*.
+
+[[_clustering]]
+=== Clustering
+
+DBSCAN ist ein dichtebasierter Clustering-Algorithmus, der den euklidischen Abstand zwischen Punkten verwendet.
+Zwei Punkte gehören zum selben Cluster, wenn sie näher beieinander liegen als ein Radius von 0,2 m, der für jeden Meter Entfernung vom Sensor um 0,025 m wächst. Ein Cluster benötigt mindestens 10 Punkte; Punkte, die zu keinem Cluster gehören, werden verworfen.
+Dies sind die Standardwerte der API-Parameter `radius`, `distance_dependent_radius` und `min_points`.
+
+[[_post_processing]]
+=== Nachverarbeitung
+
+Jeder Cluster wird zu einem erkannten Objekt mit seiner Punktwolke und einem Begrenzungsquader. Die für die xref:object_tracking/classification.adoc[Klassifizierung] verwendete Größe wird aus dem Begrenzungsquader berechnet.

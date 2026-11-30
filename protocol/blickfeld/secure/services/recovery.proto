@@ -1,0 +1,126 @@
+syntax = "proto3";
+
+import "blickfeld/base/options.proto";
+import "google/protobuf/empty.proto";
+package blickfeld.secure.services;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_PUBLIC
+};
+
+// Response with the recovery options of the device
+message RecoveryGetOptionsResponse {
+  // Whether an admin account can be recovered by Blickfeld support.
+  bool support_recovery_available = 1;
+  // Code to hand to Blickfeld support: `<serial>.<session nonce>.<checksum>`.
+  // Empty if support recovery is not available.
+  string recovery_code = 2;
+  // Whether a factory reset recovery can be requested.
+  bool factory_reset_recovery_available = 3;
+}
+
+// A step of a recovery
+message RecoveryRecoverRequest {
+  // Set a new password for an admin account
+  message Support {
+    // Support token issued by Blickfeld support for the recovery code. A support recovery ends the session it was
+    // issued in, so it recovers once.
+    string token = 1 [(.blickfeld.base.validate) = {
+      string {
+        maximum: 4096
+      }
+    }];
+    // Name of the admin account to recover, `admin` if empty.
+    string name = 2 [(.blickfeld.base.validate) = {
+      string {
+        maximum: 100
+      }
+      optional: true
+    }];
+    // the new password
+    string new_password = 3 [(.blickfeld.base.validate) = {
+      string {
+        maximum: 100
+      }
+    }];
+  }
+  // Request a factory reset recovery
+  message StartFactoryReset {
+  }
+  // Reset the device, once it has been tapped
+  message ConfirmFactoryReset {
+  }
+  // the step
+  oneof step {
+    // support recovery
+    .blickfeld.secure.services.RecoveryRecoverRequest.Support support = 1;
+    // start of a factory reset recovery
+    .blickfeld.secure.services.RecoveryRecoverRequest.StartFactoryReset start_factory_reset = 2;
+    // confirmation of the factory reset recovery started on this stream
+    .blickfeld.secure.services.RecoveryRecoverRequest.ConfirmFactoryReset confirm_factory_reset = 3;
+  }
+}
+
+// State of a recovery
+message RecoveryRecoverResponse {
+  // States of a recovery
+  enum State {
+    // not set
+    STATE_UNSPECIFIED = 0;
+    // waiting for the device to be tapped three times
+    STATE_REQUESTED = 1;
+    // waiting for confirm_factory_reset
+    STATE_PHYSICALLY_CONFIRMED = 2;
+    // the factory reset has been started, the device reboots
+    STATE_CONFIRMED = 3;
+    // the deadline passed
+    STATE_EXPIRED = 4;
+    // cancelled, or replaced by a newer request
+    STATE_CANCELLED = 5;
+    // the admin account has a new password
+    STATE_ADMIN_RECOVERED = 6;
+  }
+  // current state
+  .blickfeld.secure.services.RecoveryRecoverResponse.State state = 1;
+  // time left for the factory reset recovery to reach STATE_CONFIRMED when this message was sent, unset once it ended
+  uint32 time_left = 2 [(.blickfeld.base.unit) = "s"];
+  // Token for Diagnostics Report/Generate, nothing else.
+  // Set from STATE_PHYSICALLY_CONFIRMED until the factory reset recovery ends.
+  string token = 3;
+}
+
+// Recovery of a device whose admin password is lost, without logging in.
+//  
+// There are two ways, each taken on one Recover stream:
+//  
+// * Support recovery: Blickfeld support turns the recovery code into a support token, with which the stream sets a
+//   new password for an admin account. The configuration is kept.
+//   Not available once AccessControl/ProhibitSupportAccess was called.
+// * Factory reset recovery: the device is tapped three times to prove physical access, after which the factory reset
+//   is confirmed on the same stream. A token handed out after the taps downloads the diagnostics report before.
+//   Not available while disabled with AccessControl/SetFactoryResetRecovery.
+service Recovery {
+  option (.blickfeld.base.access_control_service) = {
+    level: LEVEL_PUBLIC
+  };
+  option (.blickfeld.base.protocol_maturity_service) = {
+    level: LEVEL_EXPERIMENTAL
+  };
+  // Get the recovery options of the device.
+  rpc GetOptions(.google.protobuf.Empty) returns (.blickfeld.secure.services.RecoveryGetOptionsResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+  // 
+  // Recover the device step by step.
+  //  
+  // The first request is `support` or `start_factory_reset`. A support recovery answers STATE_ADMIN_RECOVERED and
+  // ends. A factory reset recovery answers on every change of its state, and takes `confirm_factory_reset` once the
+  // device has been tapped. Closing the stream before cancels it.
+  //  
+  // A factory reset recovery that waits for the device to be tapped is replaced by a new one. Starting one fails with
+  // `FAILED_PRECONDITION` while the device of another has been tapped already.
+  rpc Recover(stream .blickfeld.secure.services.RecoveryRecoverRequest) returns (stream .blickfeld.secure.services.RecoveryRecoverResponse);
+}
+

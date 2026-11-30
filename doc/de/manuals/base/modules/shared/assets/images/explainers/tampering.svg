@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="480" height="330" data-i18n="true"
+     role="img" aria-label="Draufsicht auf eine Sicherheitszone vor einem LiDAR: Jemand stellt ein Brett zwischen den LiDAR und die Zone, die Laserstrahlen dahinter erreichen die Zone nicht mehr, die Abdeckung sinkt von 100 % auf 23 %, unter die Mindestabdeckung, und die Zone meldet Sabotage.">
+  <title>Ein Objekt vor der Zone</title>
+  <desc>
+    Draufsicht. Laserstrahlen verlaufen vom LiDAR in die gestrichelte Sicherheitszone; ein Balken oben zeigt ihre Abdeckung bei 100 % und eine Marke bei der Mindestabdeckung von 50 %. Eine Person trägt ein Brett von links herein und stellt es zwischen dem LiDAR und der Zone ab. Die Strahlen hinter dem Brett enden daran, und der Schatten hinter dem Brett verdeckt den größten Teil der Zone. Die Abdeckung sinkt auf 23 %; sobald sie unter dem Minimum liegt, wird die Zone orange und meldet Sabotage. Die Person geht weg, das Brett bleibt.
+  </desc>
+
+  <!-- WebGUI bf colours: yellow #FFDF63, green #64CDBF, red #FF5014, orange #FC8843, dark #33383A, greys #CDD2D5 and #F4F5F6 -->
+
+
+  <!-- field of view of the lidar -->
+  <g transform="translate(240 292)">
+    <path fill="currentColor" opacity=".08" d="M0 0 L-220 -180 A284.2534 284.2534 0 0 1 220 -180 Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity=".55" d="M0 0 L-220 -180 A284.2534 284.2534 0 0 1 220 -180 Z"/>
+  </g>
+
+  <!-- security zone, turning orange on tampering -->
+  <g>
+    <rect x="150" y="72" width="180" height="100" rx="10" fill="#FC8843" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.3;0.3;0;0" keyTimes="0;0.3467;0.3758;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+    <rect x="150" y="72" width="180" height="100" rx="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" opacity=".8"/>
+    <rect x="150" y="72" width="180" height="100" rx="10" fill="none" stroke="#FC8843" stroke-width="2" stroke-dasharray="6 4" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3467;0.3758;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    </rect>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="240" y="63" text-anchor="middle" opacity=".8">Sicherheitszone</text>
+
+  <!-- shadow of the board, within the field of view -->
+  <defs>
+    <clipPath id="tp-fov"><path transform="translate(240 292)" d="M0 0 L-220 -180 A284.2534 284.2534 0 0 1 220 -180 Z"/></clipPath>
+  </defs>
+  <path clip-path="url(#tp-fov)" fill="currentColor" opacity="0" d="M199 214 L86.51 0 L311.13 0 L259 214 Z"><animate attributeName="opacity" values="0;0;0.08;0.08;0;0" keyTimes="0;0.3417;0.3917;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/></path>
+
+  <!-- laser rays into the zone; the part behind the board goes out when the board covers it -->
+  <g stroke="#FFDF63" stroke-width="1.4" stroke-linecap="round">
+    <path d="M240 282 L208.09 214" opacity=".9"/>
+    <path d="M208.09 214 L150 72" opacity=".9"><animate attributeName="opacity" values="0.9;0.9;0;0;0.9;0.9" keyTimes="0;0.313;0.3255;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></path>
+    <path d="M240 282 L213.41 214" opacity=".9"/>
+    <path d="M213.41 214 L165 72" opacity=".9"><animate attributeName="opacity" values="0.9;0.9;0;0;0.9;0.9" keyTimes="0;0.3186;0.3311;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></path>
+    <path d="M240 282 L218.73 214" opacity=".9"/>
+    <path d="M218.73 214 L180 72" opacity=".9"><animate attributeName="opacity" values="0.9;0.9;0;0;0.9;0.9" keyTimes="0;0.3242;0.3367;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></path>
+    <path d="M240 282 L224.05 214" opacity=".9"/>
+    <path d="M224.05 214 L195 72" opacity=".9"><animate attributeName="opacity" values="0.9;0.9;0;0;0.9;0.9" keyTimes="0;0.3298;0.3423;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></path>
+    <path d="M240 282 L229.36 214" opacity=".9"/>
+    <path d="M229.36 214 L210 72" opacity=".9"><animate attributeName="opacity" values="0.9;0.9;0;0;0.9;0.9" keyTimes="0;0.3355;0.348;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></path>
+    <path d="M240 282 L234.68 214" opacity=".9"/>
+    <path d="M234.68 214 L225 72" opacity=".9"><animate attributeName="opacity" values="0.9;0.9;0;0;0.9;0.9" keyTimes="0;0.3411;0.3536;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></path>
+    <path d="M240 282 L240 214" opacity=".9"/>
+    <path d="M240 214 L240 72" opacity=".9"><animate attributeName="opacity" values="0.9;0.9;0;0;0.9;0.9" keyTimes="0;0.3467;0.3592;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></path>
+    <path d="M240 282 L245.32 214" opacity=".9"/>
+    <path d="M245.32 214 L255 72" opacity=".9"><animate attributeName="opacity" values="0.9;0.9;0;0;0.9;0.9" keyTimes="0;0.3523;0.3648;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></path>
+    <path d="M240 282 L250.64 214" opacity=".9"/>
+    <path d="M250.64 214 L270 72" opacity=".9"><animate attributeName="opacity" values="0.9;0.9;0;0;0.9;0.9" keyTimes="0;0.3579;0.3704;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></path>
+    <path d="M240 282 L255.95 214" opacity=".9"/>
+    <path d="M255.95 214 L285 72" opacity=".9"><animate attributeName="opacity" values="0.9;0.9;0;0;0.9;0.9" keyTimes="0;0.3635;0.376;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></path>
+    <path d="M240 282 L261.27 214" opacity=".9"/>
+    <path d="M261.27 214 L300 72" opacity=".9"/>
+    <path d="M240 282 L266.59 214" opacity=".9"/>
+    <path d="M266.59 214 L315 72" opacity=".9"/>
+    <path d="M240 282 L271.91 214" opacity=".9"/>
+    <path d="M271.91 214 L330 72" opacity=".9"/>
+  </g>
+
+  <!-- coverage of the zone with its minimum -->
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="346" y="10" text-anchor="start">Abdeckung</text>
+  <g opacity="1"><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.313;0.3139;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">100 %</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.313;0.3139;0.3186;0.3195;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">92 %</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3186;0.3195;0.3242;0.3251;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">85 %</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3242;0.3251;0.3298;0.3307;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">77 %</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3298;0.3307;0.3355;0.3363;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">69 %</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3355;0.3363;0.3411;0.3419;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">62 %</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3411;0.3419;0.3467;0.3475;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">54 %</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3467;0.3475;0.3523;0.3531;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">46 %</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3523;0.3531;0.3579;0.3587;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">38 %</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3579;0.3587;0.3635;0.3643;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">31 %</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3635;0.3643;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="466" y="10" text-anchor="end">23 %</text></g>
+  <rect x="346" y="18" width="120" height="10" rx="2" fill="currentColor" opacity=".1"/>
+  <rect x="346" y="18" width="120" height="10" rx="2" fill="#64CDBF"><animate attributeName="width" values="120;120;110.77;101.54;110.77;92.31;101.54;83.08;92.31;73.85;83.08;64.62;73.85;55.38;64.62;46.15;55.38;36.92;46.15;36.92;27.69;27.69;120;120" keyTimes="0;0.313;0.3186;0.3242;0.3255;0.3298;0.3311;0.3355;0.3367;0.3411;0.3423;0.3467;0.348;0.3523;0.3536;0.3579;0.3592;0.3635;0.3648;0.3704;0.376;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animate attributeName="fill" values="#64CDBF;#64CDBF;#FC8843;#FC8843;#64CDBF;#64CDBF" keyTimes="0;0.3458;0.3467;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></rect>
+  <path stroke="currentColor" stroke-width="1.6" d="M406.0 15 L406.0 31"/>
+  <text font-family="system-ui, sans-serif" font-size="11" font-weight="400" fill="currentColor" x="406" y="44" text-anchor="middle">Minimum</text>
+
+  <!-- board, carried in and set down -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.05;0.0708;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-40 214;-40 214;229 214;229 214" keyTimes="0;0.0833;0.3667;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/>
+      <rect x="-30" y="-3" width="60" height="6" rx="1.5" fill="#CDD2D5" stroke="currentColor" stroke-width="1.6"/>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.05;0.0708;0.6833;0.7167;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-40 238;-40 238;229 238;229 238;-20 238;-20 238" keyTimes="0;0.0833;0.3667;0.4167;0.7;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="-20" r="6.5"/>
+        <path d="M0 -13 L0 2"/>
+        <path d="M-8 -6 L8 -6"/>
+        <path d="M0 2 L-7 14 M0 2 L7 14"><animate attributeName="d" values="M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-2 14 M0 2 L2 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14;M0 2 L-7 14 M0 2 L7 14" keyTimes="0;0.0833;0.1083;0.1333;0.1583;0.1833;0.2083;0.2333;0.2583;0.2833;0.3083;0.3333;0.3667;0.4167;0.4417;0.4667;0.4917;0.5167;0.5417;0.5667;0.5917;0.6167;0.6417;0.6667;0.7;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/></path>
+      </g>
+    </g>
+  </g>
+
+  <!-- lidar housing with its window facing the field of view -->
+  <g data-device="top" data-x="240" data-y="292" data-scale="0.36" data-rotate="-90">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M246.21 303.88 L246.21 306.87 L251.07 306.87 L251.07 303.88 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M249.67 303.88 L249.67 305.43 L251.93 305.43 L251.93 303.88 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M217.14 303.88 L217.14 300.96 L216.24 300.96 L216.24 299.16 C216.24 298.66 216.49 298.23 216.82 298.23 L217.03 286.02 Q217.03 284.94 218.11 284.94 L254.33 284.94 Q255.41 284.94 255.41 286.02 L255.62 298.23 C255.95 298.23 256.2 298.66 256.2 299.16 L256.2 300.96 L255.3 300.96 L255.3 303.88 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M226.32 287.34 L226.32 284.94 L253.68 284.94 L253.68 287.34 Z" fill="#CDD2D5"/>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="240" y="322" text-anchor="middle">Qb2</text>
+
+  <!-- zone status at its corner -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3467;0.3675;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <circle cx="330" cy="72" r="11" fill="#FC8843"/>
+    <path fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" d="M330 66 L330 73.5 M330 78 L330 78.2"/>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3467;0.3675;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <rect x="345" y="62" width="90" height="20" rx="10" fill="#FC8843"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#33383A" x="390" y="76.32" text-anchor="middle">Sabotage</text>
+  </g>
+</svg>

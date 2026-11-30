@@ -1,0 +1,15 @@
+{{#with page.attributes.translation}}
+{{#if (eq this 'ai')}}
+<div class="translation-notice is-machine" lang="{{@root.site.keys.lang}}">{{t 'machine'}} <a href="{{{@root.siteRootPath}}}/../en{{{@root.page.url}}}" lang="en" dir="ltr">{{t 'original'}}</a></div>
+{{else if (eq this 'human')}}
+<div class="translation-notice is-reviewed" lang="{{@root.site.keys.lang}}">{{t 'reviewed'}} <a href="{{{@root.siteRootPath}}}/../en{{{@root.page.url}}}" lang="en" dir="ltr">{{t 'original'}}</a></div>
+{{else if (eq this 'stale')}}
+<div class="translation-notice is-fallback" lang="{{@root.site.keys.lang}}" dir="{{@root.site.keys.dir}}">{{t 'outdated'}}</div>
+{{else if (eq this 'source')}}
+{{#if (eq @root.page.attributes.review 'unreviewed')}}
+<div class="translation-notice is-machine">{{t 'unreviewed'}}</div>
+{{/if}}
+{{else}}
+<div class="translation-notice is-fallback" lang="{{@root.site.keys.lang}}" dir="{{@root.site.keys.dir}}">{{t 'fallback'}}</div>
+{{/if}}
+{{/with}}

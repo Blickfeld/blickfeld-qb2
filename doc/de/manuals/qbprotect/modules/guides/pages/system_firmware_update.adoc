@@ -1,0 +1,51 @@
+= Firmware aktualisieren
+:page-lang: de
+:page-translation: ai
+
+Lesen Sie den Firmware-Status und aktualisieren Sie die Firmware über die API. Zur WebGUI siehe xref:maintenance:firmware.adoc[].
+Die Beispiele verwenden die xref:developer:client_libraries/python.adoc[Python-Bibliothek] und melden sich mit einem xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssel] an. Ersetzen Sie `qb2-xxxxxxxxx` durch den Hostnamen oder die IP-Adresse Ihres Sensors und `application-key-for-qb2-xxxxxxxxx` durch das Geheimnis Ihres Schlüssels.
+
+[[_get_the_firmware_status]]
+== Firmware-Status abrufen
+
+Die Methode xref:protocol:blickfeld/system/services/firmware.adoc#GetStatus[GetStatus] liefert die installierte Firmware sowie eine Installation, die gerade läuft oder fehlgeschlagen ist.
+
+[source,python]
+----
+include::example$firmware_status.py[]
+----
+
+Ausgabe, ein Feld pro Zeile:
+
+[,console]
+----
+include::example$firmware_status.out[]
+----
+
+[[_fetch_and_install_a_firmware]]
+== Firmware abrufen und installieren
+
+Die Methode xref:protocol:blickfeld/system/services/firmware.adoc#FetchAndInstall[FetchAndInstall] lädt ein Firmware-Bundle herunter und installiert es auf dem Sensor, anschließend startet der Sensor neu.
+Ohne Quelle, wie im Beispiel, ruft sie das neueste Release ab. Übergeben Sie `url` mit der Adresse eines Firmware-Bundles oder `version`, um ein anderes zu installieren.
+Der Sensor muss den Server erreichen können, auf dem das Bundle liegt.
+
+[source,python]
+----
+include::example$firmware_fetch_and_install.py[]
+----
+
+Ausgabe:
+
+[,console]
+----
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(message='Installing')))
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(message='Determining slot states')))
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(percent=20, message='Determining slot states done.')))
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(percent=20, message='Checking bundle')))
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(percent=20, message='Verifying signature')))
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(percent=40, message='Verifying signature done.')))
+
+...
+FirmwareStatus(installation=FirmwareStatusInstallation(progress=FirmwareStatusInstallationProgress(percent=99, message='Updating slots done.')))
+FirmwareStatus(reboot=FirmwareStatusReboot())
+----

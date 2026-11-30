@@ -1,0 +1,330 @@
+= Solución de problemas
+:page-lang: es
+:page-translation: ai
+
+[[_the_sensor_is_not_reachable]]
+== No se puede acceder al sensor
+
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| El sensor no responde dos minutos después del encendido.
+| El sensor no recibe alimentación o el enlace de red está caído.
+| Compruebe que el puerto del switch suministra PoE según IEEE 802.3af o 802.3at y muestra un enlace, y que el anillo del conector M12 está apretado.
+
+| El sensor no arranca con un inyector PoE que funciona con otros dispositivos.
+| El inyector es un inyector PoE pasivo.
+| Utilice un inyector o un switch según xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_power_over_ethernet[IEEE 802.3af o 802.3at].
+
+| Varios sensores conectados a un mismo switch se detienen o se reinician de forma aleatoria.
+| El presupuesto PoE del switch es demasiado pequeño.
+| Compruebe el presupuesto PoE total del switch. Cada sensor consume hasta 13 W.
+
+| El nombre de host `qb2-<serial number>.local` no se resuelve.
+| El DNS o el mDNS de la red, o el sistema operativo del ordenador, no resuelve el nombre.
+| Abra la WebGUI con la dirección IP que el servidor DHCP ha asignado al sensor, por ejemplo `https://192.168.1.42/`.
+
+| La red no tiene servidor DHCP o se desconoce la dirección del sensor.
+| Sin una dirección por DHCP, el sensor solo tiene una dirección de enlace local del rango `169.254.0.0/16`.
+| Conéctese a través de la xref:operation:firmware_networking.adoc#_fall_back_ip_address[dirección IP de respaldo] `192.168.26.26`.
+
+| No se puede acceder al sensor después de aplicar nuevos ajustes de red.
+| Los nuevos ajustes no se corresponden con la red.
+| Conéctese a través de la dirección IP de respaldo y corrija los ajustes.
+
+| La dirección IP de respaldo no responde.
+| El ordenador no está en la subred `192.168.26.0/24` o no está conectado por Ethernet.
+| Asigne al ordenador la dirección `192.168.26.25` con la máscara de subred `255.255.255.0` y conéctelo por Ethernet directamente al sensor o al mismo switch. [.not-security]#La dirección IP de respaldo no está disponible por wifi.#
+
+| El navegador advierte de que la conexión no es privada.
+| El certificado del sensor está firmado por Blickfeld, que el navegador no conoce.
+| xref:operation:authentication.adoc#_accept_the_certificate[Acepte el certificado]. La conexión está cifrada de todos modos.
+
+| La WebGUI muestra *Error de conexión* en la parte inferior de la barra lateral.
+| El navegador ha perdido la conexión con el sensor.
+| Compruebe la red y, a continuación, recargue la página.
+
+| [.not-security]#*Validar* falla con wifi.#
+| El punto de acceso no acepta las credenciales o el servidor DHCP no responde.
+| Compruebe el *SSID*, la contraseña, el punto de acceso y el servidor DHCP.
+
+| [.not-security]#No se puede acceder al sensor después de aplicar los ajustes de wifi.#
+| La conexión wifi no funciona.
+| La dirección IP de respaldo sigue siendo accesible por Ethernet. Utilícela para corregir los ajustes.
+
+| [.not-security]#No se encuentra la red wifi.#
+| El sensor solo utiliza la banda de 2,4 GHz.
+| Conecte el sensor a una red de 2,4 GHz.
+|===
+
+[[_signing_in_fails]]
+== No se puede iniciar sesión
+
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| Falta la etiqueta con la contraseña inicial o no se puede leer.
+| La etiqueta está en la parte inferior de la carcasa, a la que es difícil acceder una vez montado el sensor.
+| Lea el código QR de la etiqueta de la caja de envío, que contiene el número de serie y la contraseña inicial. Para configurar un dispositivo sin administrador, puede tocarlo en su lugar.
+
+| La página indica `Exceeded maximum number of login attempts`.
+| Se ha introducido una contraseña incorrecta cinco veces.
+| Espere el tiempo indicado, como máximo cinco minutos, y luego inicie sesión con la contraseña correcta.
+
+| Una persona ha olvidado la contraseña.
+|
+| Un administrador xref:working_principles:user-management.adoc#_reset[la restablece].
+
+| Se ha perdido la contraseña de `admin`.
+|
+| Otra cuenta con el nivel de acceso `ADMIN` la restablece. Si no hay ninguna, haga clic en *¿Ha olvidado su contraseña?* en la página *Iniciar sesión*.
+
+| Todas las páginas llevan a *Configurar el dispositivo*.
+| El dispositivo no tiene ninguna cuenta de administrador, por ejemplo después de un restablecimiento de fábrica.
+| Cree la cuenta de administrador en la configuración inicial.
+
+| La cuenta muestra *Bloqueada*.
+| Un administrador la ha bloqueado.
+| Un administrador la desbloquea restableciendo su contraseña.
+
+| El inicio de sesión falla con *Authentication over insecure channel not allowed.*
+| La WebGUI se ha abierto con `http://`.
+| Ábrala con `https://`.
+
+| *Iniciar sesión* o *Activar* permanece atenuado.
+| Un campo está vacío, las contraseñas nuevas no coinciden o la contraseña nueva es demasiado débil.
+| Rellene todos los campos y elija una contraseña que cumpla las xref:operation:authentication.adoc#_initial_login[reglas de contraseña].
+|===
+
+[[_the_time_is_wrong]]
+== La hora es incorrecta
+
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| Las horas de la WebGUI difieren del reloj del ordenador.
+| La WebGUI muestra las horas en la zona horaria del sensor.
+| xref:operation:time_synchronization.adoc#_select_the_time_zone[Seleccione la zona horaria] del emplazamiento.
+
+| *Sincronizado* permanece en `False`.
+| El sensor no llega a ningún servidor de hora.
+| Compruebe la dirección del servidor, la puerta de enlace y el servidor DNS del sensor, y el cortafuegos.
+
+| La hora es incorrecta después de un ciclo de alimentación.
+| La hora se ajustó a mano y el sensor no tiene batería para mantener su reloj en marcha.
+| Utilice un servidor de hora (NTP).
+
+| Los servidores de hora configurados han desaparecido.
+| Al hacer clic en *NTP* se restablece la lista de servidores de hora.
+| Vuelva a añadir los servidores de hora.
+
+| [.not-basic]#Los ajustes de hora aparecen atenuados con *Gestionado por el líder del enjambre*.#
+| El sensor es un seguidor en un enjambre.
+| Cámbielos en el líder.
+|===
+
+[[_a_firmware_update_fails]]
+== Falla una actualización de firmware
+
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| La fila *Obtener e instalar* no muestra ninguna versión y no hay ninguna lista *Versiones*.
+| El ordenador en el que se ejecuta el navegador no tiene acceso a internet.
+| xref:firmware.adoc#_update_with_a_bundle_file[Actualice con un archivo de paquete].
+
+| *Actualizar al firmware más reciente* falla.
+| El propio sensor no puede acceder a internet.
+| Compruebe la puerta de enlace predeterminada, el servidor DNS y el cortafuegos, o actualice con un archivo de paquete.
+
+| Falla la subida de un paquete.
+| El paquete no corresponde al firmware instalado o el archivo está incompleto.
+| Vuelva a descargar el `qb-family-bundle`.
+
+| El sensor rechaza una versión.
+| La versión está por debajo del límite de degradación del firmware instalado.
+| Instale una versión igual o superior al límite de degradación.
+
+| El sensor no vuelve a estar disponible después de la actualización.
+| El sensor todavía se está reiniciando o la actualización se ha interrumpido.
+| Espere unos minutos y recargue la página. Si la WebGUI muestra la página del modo de recuperación, consulte más abajo.
+|===
+
+[[_the_diagnostics_show_a_warning_or_an_error]]
+== El diagnóstico muestra una advertencia o un error
+
+Abra *Sistema* > *Diagnóstico*, haga clic en la caja con la advertencia y lea su xref:diagnostics.adoc[condición] en los detalles.
+
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| *Secure* advierte `Device is unprotected`.
+| La cuenta `admin` no se ha activado.
+| Actívela con el primer inicio de sesión.
+
+| Una caja muestra *Fallido* con el motivo `Unavailable`.
+| La WebGUI no puede acceder al servicio de la caja. Esto es normal durante unos segundos después de un reinicio.
+| Espere. Si el estado persiste, genere un informe de diagnóstico y póngase en contacto con el soporte de Blickfeld.
+
+| *Sistema* muestra `Network connectivity might be limited.` o una advertencia sobre la sincronización horaria.
+| Los ajustes de red o de hora no se corresponden con la red.
+| Corrija los ajustes de red o de hora.
+
+| *Láser*, *Detector* o un espejo muestran un error.
+| Un problema de hardware.
+| Ejecute la autoprueba, genere un informe de diagnóstico y póngase en contacto con el soporte de Blickfeld.
+
+| [.not-volume.not-basic]#*Procesamiento* advierte de que ha fallado un sensor de la configuración.#
+| Uno de los sensores de la configuración no está disponible.
+| xref:operation:sensor_setup.adoc#_when_a_sensor_drops_out[Compruebe ese sensor].
+
+| [.only-volume]#*Procesamiento* advierte de que ha fallado un sensor de la configuración.#
+| Uno de los sensores de la configuración no está disponible.
+| Compruebe ese sensor o mantenga la configuración en funcionamiento sin él con xref:setup:sensor-setup.adoc#_add_another_sensor[*Permitir fallos*].
+|===
+
+[[_there_is_no_point_cloud]]
+== No hay nube de puntos
+
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| El visor muestra *Cargando la nube de puntos* durante mucho tiempo.
+| El sensor todavía se está iniciando o la conexión con él se ha interrumpido.
+| Espere hasta 120 segundos después del encendido; por debajo de -30 °C el arranque puede tardar hasta 30 minutos. Compruebe el indicador de conexión y el estado de salud de *Nube de puntos* en *Sistema* > *Diagnóstico*.
+
+| El visor no muestra puntos y no se está cargando nada.
+| La nube de puntos está desactivada en el visor.
+| Actívela en *Configuración del visor* > *Nube de puntos*.
+
+| La WebGUI muestra la página *Modo de recuperación*.
+| El firmware no ha podido arrancar o no se ha instalado por completo.
+| Siga los pasos del xref:recovery.adoc[modo de recuperación].
+
+| [.not-volume.not-basic]#El visor solo muestra puntos en movimiento, o nada en una escena inmóvil.#
+| El *Modo* del visor es *Primer plano*.
+| Pulse kbd:[R] o elija *Estándar* en *Configuración del visor* > *Nube de puntos*.
+|===
+
+[[_the_point_cloud_is_poor]]
+== La nube de puntos es deficiente
+
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| La nube de puntos tiene menos puntos de lo habitual, o huecos que ningún objeto explica.
+| La ventana está sucia o algo cercano al sensor bloquea la vista.
+| xref:service_and_maintenance:cleaning.adoc[Limpie la ventana]. Retire lo que bloquea la vista, por ejemplo un cable, una rama o el soporte.
+
+| La nube de puntos sigue siendo débil después de la limpieza.
+| La ventana está rayada o dañada.
+| No utilice el sensor; póngase en contacto con el soporte de Blickfeld.
+
+| Los objetos lejanos devuelven muy pocos puntos.
+| El patrón de escaneo es demasiado grueso o la energía del láser demasiado baja para el tamaño del área.
+| xref:setup:scan-pattern.adoc#_fine_tune[Ajuste con precisión el patrón de escaneo].
+
+| La nube de puntos se desplaza o tiembla.
+| El soporte está suelto o la estructura vibra.
+| Apriete todos los tornillos y palancas del soporte. Monte el sensor en una estructura que no vibre.
+
+| Falta una parte de la escena o se degrada a determinadas horas del día.
+| La luz solar directa o sus reflejos inciden en la ventana.
+| Gire el sensor de modo que la ventana quede orientada en sentido contrario a la trayectoria del sol.
+
+| El sensor no ve los objetos cercanos a su poste.
+| El sensor está montado a gran altura y no alcanza el área situada debajo de él.
+| Bájelo, inclínelo más hacia abajo o cubra el área con un segundo sensor.
+
+| [.not-basic]#La nube de puntos no queda plana sobre la cuadrícula del suelo.#
+| El sensor no está alineado o se ha movido.
+| Vuelva a alinearlo en xref:setup:sensor-setup.adoc[].
+|===
+
+[[_reset_and_recovery]]
+== Restablecimiento y recuperación
+
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| El sensor entra una y otra vez en el modo de recuperación, o se reinicia una y otra vez.
+| Una alimentación inestable interrumpe el arranque.
+| Compruebe la fuente PoE y el cable, y no apague el sensor mientras arranca. A continuación, arranque el firmware existente.
+
+| La WebGUI sigue mostrando *Reiniciando el dispositivo*.
+| No se puede acceder al sensor después del reinicio, por ejemplo porque un restablecimiento de fábrica con *Borrar todo* ha restaurado los ajustes de red predeterminados.
+| Pruebe el nombre de host de la etiqueta del dispositivo o la dirección IP de respaldo.
+
+| El sensor ha perdido su conexión de red después de una importación.
+| La importación ha aplicado los ajustes de red de otro dispositivo.
+| Utilice la dirección IP de respaldo para corregirlos. Deje *Configuración de red* desactivado cuando copie una configuración en un segundo dispositivo.
+
+| La configuración no tiene arreglo.
+|
+| xref:maintenance.adoc#_reset_to_the_factory_state[Restablezca el sensor al estado de fábrica]. Exporte primero la configuración si es posible que vuelva a necesitarla.
+|===
+
+[.only-security]
+[[_alarms_and_the_video_management_system]]
+== Alarmas y sistema de gestión de vídeo
+
+[.only-security]
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| Alarmas falsas, no detectadas o tardías, sabotaje, alarmas con mal tiempo.
+|
+| Siga paso a paso xref:manual-qbprotect:security:understand-alarm.adoc[].
+
+| El sistema de gestión de vídeo no encuentra el sensor, no recibe eventos o no muestra vídeo.
+|
+| Consulte la xref:manual-qbprotect:operation:onvif/index.adoc#_troubleshooting[solución de problemas de ONVIF].
+|===
+
+[.only-volume]
+[[_volume_measurements]]
+== Mediciones de volumen
+
+[.only-volume]
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| Un volumen parece incorrecto, salta o no se actualiza.
+|
+| Consulte la xref:manual-qbvolume:volume:read-measurements.adoc#_troubleshooting[solución de problemas de las mediciones de volumen].
+|===
+
+[.only-qb2]
+[[_vehicles_and_people_counting]]
+== Recuento de vehículos y personas
+
+[.only-qb2]
+[cols="2,2,3",options="header"]
+|===
+| Problema | Causa | Qué hacer
+
+| Faltan vehículos, aparecen divididos o se clasifican de forma incorrecta.
+|
+| Consulte la xref:manual-qb2:traffic:read-vehicles.adoc#_troubleshooting[solución de problemas de los datos de vehículos].
+
+| Los recuentos de una entrada no cuadran.
+|
+| Consulte los xref:manual-qb2:people:how-it-works.adoc#_limits[límites del conteo de personas] y xref:manual-qb2:people:plan-site.adoc#_check_the_installation[Comprobar la instalación].
+|===
+
+[[_if_nothing_helps]]
+== Si nada funciona
+
+. Reinicie el sensor en *Sistema* > *Mantenimiento*.
+. Genere un informe de diagnóstico mientras el problema esté presente.
+. Póngase en contacto con el soporte de Blickfeld con la xref:service_and_maintenance:customer_service.adoc#_what_to_include_in_a_request[información que necesita].

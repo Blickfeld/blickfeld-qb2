@@ -1,0 +1,188 @@
+= Konten und Anwendungsschlüssel
+:page-lang: de
+:page-translation: ai
+
+Jede Person, die mit dem Sensor arbeitet, meldet sich mit einem Konto an: einem Benutzernamen, einem Passwort und einer Zugriffsstufe.
+Programme melden sich stattdessen mit einem Anwendungsschlüssel an, einem Geheimnis, das zu einem Konto gehört.
+Administratoren verwalten die Konten anderer Personen in der xref:user-management.adoc[Benutzerverwaltung].
+
+[[_open_your_account]]
+== Ihr Konto öffnen
+
+. Sehen Sie auf den unteren Rand der Seitenleiste. Wenn Sie angemeldet sind, zeigt sie Ihr Konto: ein Symbol, Ihren Benutzernamen und eine oder zwei Schaltflächen.
++
+.Das Konto in der Seitenleiste eines Administrators
+image::ROOT:webgui/user-account-indicator.png["Konto in der Seitenleiste mit dem Benutzernamen admin, einer Schraubenschlüssel-Schaltfläche und einer Abmelde-Schaltfläche",290]
+. Klicken Sie auf Ihren Benutzernamen. Die Ansicht *Benutzerkonto* öffnet sich.
+
+Die Schaltflächen neben dem Namen:
+
+image:ROOT:icons/wrench.svg[Schraubenschlüssel,16]:: *Benutzerverwaltung*, nur für Konten mit der Zugriffsstufe `ADMIN`.
+image:ROOT:icons/logout.svg[Tür mit Pfeil,16]:: *Abmelden*.
+
+Benutzername und Schaltflächen werden nur angezeigt, solange die Seitenleiste ausgeklappt ist. Klicken Sie bei eingeklappter Seitenleiste auf das Symbol Ihres Kontos, image:ROOT:icons/user.svg[Konto,16], oder bei einem Administrator auf image:ROOT:icons/admin.svg[Administratorkonto,16], um die Ansicht *Benutzerkonto* zu öffnen.
+
+[[_account]]
+== Ihr Konto lesen
+
+Die Ansicht *Benutzerkonto* hat zwei Bereiche: *Profil* mit Ihrem Konto und *Anwendungsschlüssel* mit seinen Schlüsseln.
+
+[.not-basic.not-volume]
+.Die Ansicht Benutzerkonto
+image::ROOT:webgui/user-account.png["Ansicht Benutzerkonto mit der Schaltfläche Hilfe, dem Bereich Profil, der Benutzername admin, Zugriffsstufe ADMIN, Kontostatus Aktiv und die Felder unter Passwort ändern zeigt, und dem Bereich Anwendungsschlüssel mit dem Formular Anwendungsschlüssel erstellen und den drei Schlüsseln Video management system, Data logger und Control room display",800]
+
+[.not-qb2.not-security]
+.Die Ansicht Benutzerkonto
+image::ROOT:webgui/user-account-volume.png["Ansicht Benutzerkonto mit der Schaltfläche Hilfe, dem Bereich Profil, der Benutzername admin, Zugriffsstufe ADMIN, Kontostatus Aktiv und die Felder unter Passwort ändern zeigt, und dem Bereich Anwendungsschlüssel mit dem Formular Anwendungsschlüssel erstellen und den drei Schlüsseln Integration, Data logger und Control room display",800]
+
+*Profil* zeigt:
+
+Benutzername:: Der Name, mit dem Sie sich anmelden.
+Zugriffsstufe:: `AUTHORIZED` oder `ADMIN`. Nur ein Administrator kann sie ändern.
+Kontostatus:: `Aktiv` für ein verwendetes Konto. Die anderen Zustände sind in xref:user-management.adoc#block_reset[Konto sperren oder zurücksetzen] erklärt.
+
+[[_change_your_user_name]]
+== Benutzernamen ändern
+
+. Klicken Sie in *Profil* in das Feld *Benutzername* und geben Sie den neuen Namen ein.
++
+Der Name darf keine Leerzeichen enthalten; andernfalls zeigt das Feld *Keine Leerzeichen erlaubt*. Verwenden Sie Buchstaben, Ziffern, `.`, `_` und `-`, bis zu 100 Zeichen.
+. Klicken Sie auf *Übernehmen*.
+
+Melden Sie sich ab sofort mit dem neuen Namen an.
+*Zurücksetzen* verwirft eine noch nicht übernommene Änderung.
+
+[[_change_your_password]]
+== Passwort ändern
+
+. Geben Sie in *Profil* > *Passwort ändern* Ihr *Aktuelles Passwort* ein.
+. Geben Sie das neue Passwort in *Neues Passwort* und erneut in *Passwort wiederholen* ein.
++
+Die Schaltfläche image:ROOT:icons/password-eye.svg[Auge,16] zeigt die Passwörter während der Eingabe an.
++
+Der Rahmen von *Neues Passwort* wird grün bei einem starken Passwort, orange bei einem Passwort mittlerer Stärke und rot bei einem, das der Sensor nicht akzeptiert:
++
+* *Das Passwort ist zu kurz (mindestens 8 Zeichen).*
+* *Das Passwort ist zu schwach. Vermeiden Sie einfache Wörter aus dem Wörterbuch.*
+* *Das Passwort entspricht dem aktuellen.*
+. Klicken Sie auf *Übernehmen*.
+
+Die WebGUI meldet Sie mit dem neuen Passwort erneut an.
+
+[WARNING]
+====
+Bewahren Sie das Passwort an einem sicheren Ort auf.
+Wenn Sie es vergessen, kann ein Administrator es für Sie zurücksetzen.
+Kann sich kein Administrator mehr anmelden, nutzen Sie auf der Anmeldeseite xref:operation:authentication.adoc#_forgot_password[Passwort vergessen?].
+====
+
+[[_access_level]]
+== Zugriffsstufen
+
+Jedes Konto hat eine von zwei Zugriffsstufen, die ein Administrator festlegt.
+
+`AUTHORIZED`:: Jede Funktion nutzen, die die Lizenz des Sensors bietet, etwa die Ansicht, das Scanmuster und die übrigen Konfigurationsansichten. Das eigene Konto ändern und Anwendungsschlüssel erstellen.
+`ADMIN`:: Alles, was `AUTHORIZED` darf, dazu die *Benutzerverwaltung*, um andere Konten anzulegen und zu verwalten, und die Administratoren vorbehaltenen Funktionen, etwa *Werkseinstellungen* und *Lizenz* unter *System* > *Wartung* sowie die Einstellungen der xref:protocol:blickfeld/secure/services/firewall.adoc[Firewall] in der API.
+
+Ohne Anmeldung hat ein Client nur die Zugriffsstufe `PUBLIC`: Er darf grundlegende Geräteinformationen lesen, etwa die Firmware-Version und die Seriennummer, sich anmelden und ein verlorenes Passwort wiederherstellen.
+
+.Funktionen, die mit jeder Zugriffsstufe verfügbar sind
+image::access-levels.svg["Verschachtelte Zugriffsstufen: PUBLIC mit Anmeldung und Geräteinformationen, AUTHORIZED ergänzt Punktwolke, Zonen, Scanmuster, Netzwerk, Flow, Algorithmen, Konto und Anwendungsschlüssel, ADMIN ergänzt Benutzerverwaltung und Firewall",480]
+
+[[_read_only_mode]]
+=== Lesezugriff
+
+Ein Administrator kann einem Konto auch nur Lesezugriff geben, zum Beispiel für Bildschirme, die nur die Szene beobachten.
+Ein Konto mit Lesezugriff sieht alles, was seine Zugriffsstufe erlaubt, kann aber die Konfiguration nicht ändern.
+Die Seitenleiste blendet das ganze Menü *Konfiguration*, *Firmware* und *Wartung* aus.
+
+[[_application_key]]
+== Anwendungsschlüssel
+
+Ein Anwendungsschlüssel lässt ein Programm sich ohne Ihr Passwort anmelden.
+Er gehört zu Ihrem Konto und trägt eigene Berechtigungen, die enger sein können als die Ihres Kontos:
+
+[.not-basic.not-volume]
+* Seine Zugriffsstufe, `AUTHORIZED` oder, für Administratoren, `ADMIN`.
+* Lesezugriff.
+* ONVIF-/RTSP-Zugriff.
+
+[.not-qb2.not-security]
+* Seine Zugriffsstufe, `AUTHORIZED` oder, für Administratoren, `ADMIN`.
+* Lesezugriff.
+
+[.only-security]
+Videomanagementsysteme und Videoplayer benötigen für ONVIF und RTSP einen Schlüssel mit ONVIF-/RTSP-Zugriff. Ein solcher Schlüssel gilt nur für ONVIF und RTSP, nicht für die Anmeldung an der WebGUI oder der API, und ein Konto hat höchstens einen eigenen.
+
+Geben Sie jedem Programm einen eigenen Schlüssel, um den Zugriff eines Programms durch Löschen seines Schlüssels zu entziehen, ohne Ihr Passwort zu ändern.
+
+[[_create_an_application_key]]
+=== Anwendungsschlüssel erstellen
+
+. Geben Sie im Bereich *Anwendungsschlüssel* unter *Anwendungsschlüssel erstellen* einen *Zweck* ein, zum Beispiel den Namen des Programms oder des Systems, das den Schlüssel verwenden wird. Der Zweck ist optional.
+. Wählen Sie die *Zugriffsstufe*. Es werden nur die Stufen bis zu Ihrer eigenen angeboten.
+. Schalten Sie *Nur Lesezugriff* für einen Schlüssel ein, der nichts ändern darf.
++
+Bei einem Konto mit Lesezugriff ist der Schalter ausgegraut: Jeder Schlüssel des Kontos hat nur Lesezugriff.
++
+[.not-basic.not-volume]
+Lassen Sie *ONVIF/RTSP-Zugriff* ausgeschaltet. Ein Schlüssel damit meldet nur ONVIF- und RTSP-Clients an; die WebGUI und die Client-Bibliotheken lehnen ihn ab.
++
+[.only-security]
+Schalten Sie ihn für einen Schlüssel ein, den ein Videomanagementsystem oder ein Videoplayer für ONVIF oder RTSP verwendet. Die Zugriffsstufe bestimmt, xref:manual-qbprotect:operation:onvif/authentication.adoc#_user_levels[was das VMS darf].
+. Klicken Sie auf *Erstellen*.
+. Kopieren Sie den Schlüssel mit der Kopierschaltfläche daneben und bewahren Sie ihn an einem sicheren Ort auf.
++
+Der Schlüssel wird nur einmal angezeigt, wie der Hinweis *Der geheime Schlüssel wird nur einmal angezeigt* besagt. Wenn Sie ihn verlieren, erstellen Sie einen neuen Schlüssel, geben Sie ihn im Programm ein und löschen Sie den alten.
+
+Der neue Schlüssel erscheint in der Liste darunter mit seinem Zweck, seiner Zugriffsstufe und dem Abzeichen *Nur Lesen* für einen Schlüssel mit Lesezugriff[.not-basic.not-volume]##, *ONVIF* für einen Schlüssel mit ONVIF-/RTSP-Zugriff##.
+
+[.only-security]
+Ein ONVIF-Benutzer, den ein Videomanagementsystem über ONVIF angelegt hat, erscheint in der Liste als Schlüssel mit dem Abzeichen *ONVIF* und der Zeile *ONVIF-Benutzer:*, gefolgt von seinem Benutzernamen.
+
+[.not-basic.not-volume]
+.Erstellen eines Anwendungsschlüssels und die Liste der Schlüssel
+image::ROOT:webgui/user-account-application-keys.png["Formular Anwendungsschlüssel erstellen mit Zweck, Zugriffsstufe AUTHORIZED, den Schaltern Nur Lesezugriff und ONVIF/RTSP-Zugriff und der Schaltfläche Erstellen, darunter drei Schlüssel mit der Zugriffsstufe AUTHORIZED: Video management system mit dem Abzeichen ONVIF, Data logger und Control room display mit dem Abzeichen Nur Lesen",500]
+
+[.not-qb2.not-security]
+.Erstellen eines Anwendungsschlüssels und die Liste der Schlüssel
+image::ROOT:webgui/user-account-application-keys-volume.png["Formular Anwendungsschlüssel erstellen mit Zweck, Zugriffsstufe AUTHORIZED, dem Schalter Nur Lesezugriff und der Schaltfläche Erstellen, darunter drei Schlüssel mit der Zugriffsstufe AUTHORIZED: Integration, Data logger und Control room display mit dem Abzeichen Nur Lesen",500]
+
+[[_use_an_application_key]]
+=== Anwendungsschlüssel verwenden
+
+Ihre eigene Software:: Übergeben Sie den Schlüssel an die Client-Bibliothek für xref:developer:client_libraries/python.adoc[Python] oder xref:developer:client_libraries/cpp.adoc[C++].
+
+[.not-basic]
+Ein weiterer Sensor in der Sensoreinrichtung:: Geben Sie einen Schlüssel dieses Sensors in sein Feld *Anwendungsschlüssel* ein, wenn Sie xref:setup:sensor-setup.adoc#_add_another_sensor[einen weiteren Sensor hinzufügen].
+
+[.only-security]
+Videomanagementsystem oder Videoplayer:: Geben Sie Ihren Benutzernamen als Login und den Schlüssel mit ONVIF-/RTSP-Zugriff als Passwort ein.
+
+[[_delete_an_application_key]]
+=== Anwendungsschlüssel löschen
+
+. Suchen Sie den Schlüssel in der Liste anhand seines Zwecks.
+. Klicken Sie auf den roten image:ROOT:icons/delete.svg[Papierkorb,16] daneben.
+
+WARNING: Der Schlüssel wird sofort und ohne Rückfrage gelöscht, und jedes Programm, das ihn verwendet, kann sich nicht mehr anmelden.
+
+[[_remember_me]]
+== Fehlerbehebung
+
+*Übernehmen* bleibt ausgegraut::
+*Übernehmen* ist nur aktiv, wenn Sie etwas geändert haben und jedes Feld gültig ist. Prüfen Sie bei einem neuen Passwort, ob Sie Ihr *Aktuelles Passwort* eingegeben haben, ob beide neuen Passwörter übereinstimmen und ob der Rahmen von *Neues Passwort* nicht rot ist.
+
+[.not-basic.not-volume]
+*ONVIF/RTSP-Zugriff* lässt sich nicht einschalten::
+Er erfordert einen Schlüssel mit der Zugriffsstufe `AUTHORIZED` oder `ADMIN`, und ein Konto hat nur einen eigenen ONVIF-Schlüssel. Der Tooltip des Schalters nennt den Grund. Wenn das Konto bereits seinen ONVIF-Schlüssel hat, löschen Sie diesen zuerst.
+
+Die Liste enthält Schlüssel, die Sie nicht erstellt haben::
+Einige Schlüssel werden für Sie erstellt, zum Beispiel *Login renewal key (<browser>)*, der einen Browser angemeldet hält.
+Löschen Sie einen Schlüssel nur, wenn Sie wissen, dass kein Programm ihn mehr verwendet.
++
+[.only-security]
+Die ONVIF-Voreinstellung der WebGUI erstellt den Schlüssel *ONVIF / RTSP-Video Streaming*, die Geräteeinrichtung den Schlüssel *ONVIF*. Beide werden mit dem Namen des Kontos als Benutzername verwendet.
++
+[.not-basic]
+Auf einem anderen Sensor wird der Schlüssel *Sensor Setup on <host name>* erstellt, wenn Sie in der Sensoreinrichtung dessen Passwort statt eines Anwendungsschlüssels eingegeben haben.

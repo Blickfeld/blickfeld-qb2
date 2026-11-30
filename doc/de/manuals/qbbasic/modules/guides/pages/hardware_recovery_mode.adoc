@@ -1,0 +1,49 @@
+= Wiederherstellungsmodus
+:page-lang: de
+:page-translation: ai
+
+Prüfen Sie, ob sich der Sensor im Wiederherstellungsmodus befindet und warum, und starten Sie die installierte Firmware erneut. Zur WebGUI siehe xref:maintenance:recovery.adoc[].
+
+Die Beispiele verwenden die xref:developer:client_libraries/python.adoc[Python-Bibliothek] und melden sich mit einem xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssel] an. Ersetzen Sie `qb2-xxxxxxxxx` durch den Hostnamen oder die IP-Adresse Ihres Sensors und `application-key-for-qb2-xxxxxxxxx` durch das Geheimnis Ihres Schlüssels.
+
+[[_check_if_qb2_is_in_recovery_mode]]
+== Prüfen, ob sich der Sensor im Wiederherstellungsmodus befindet
+
+Die Methode xref:protocol:blickfeld/hardware/services/recovery.adoc#Get[Get] gibt an, ob sich der Sensor im Wiederherstellungsmodus befindet und warum.
+
+[source,python]
+----
+include::example$recovery_get.py[]
+----
+
+Ausgabe eines Sensors, der sich nicht im Wiederherstellungsmodus befindet und daher keinen Grund hat:
+
+[,console]
+----
+include::example$recovery_get.out[]
+----
+
+Im Wiederherstellungsmodus ist `reason` einer der im Objekt xref:protocol:blickfeld/hardware/data/recovery.adoc[Recovery] definierten Gründe, zum Beispiel `Recovery(reason=2)`:
+
+[cols="1,1,3",options="header"]
+|===
+| Wert | Grund | Nächster Schritt
+
+| `1`
+| `REASON_BOOT_ATTEMPTS_EXCEEDED`
+| Versuchen Sie, die installierte Firmware erneut zu starten, siehe <<_reboot_into_existing_firmware>>.
+
+| `2`
+| `REASON_FIRMWARE_UPDATE_FAILED`
+| xref:maintenance:recovery.adoc#_install_firmware_from_recovery_mode[Installieren Sie eine Firmware aus dem Wiederherstellungsmodus].
+|===
+
+[[_reboot_into_existing_firmware]]
+== Installierte Firmware erneut starten
+
+Beim Grund `REASON_BOOT_ATTEMPTS_EXCEEDED` versucht die Methode xref:protocol:blickfeld/hardware/services/recovery.adoc#AttemptBoot[AttemptBoot], die installierte Firmware erneut zu starten. Bei jedem anderen Grund lehnt der Sensor den Aufruf mit `FAILED_PRECONDITION` ab; installieren Sie stattdessen eine Firmware.
+
+[source,python]
+----
+include::example$recovery_attempt_boot.py[]
+----

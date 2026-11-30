@@ -1,0 +1,50 @@
+= Recovery mode
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+Check whether the sensor is in recovery mode and why, and boot the installed firmware again. In the WebGUI, see xref:maintenance:recovery.adoc[].
+
+The examples use the xref:developer:client_libraries/python.adoc[Python library] and sign in with an xref:working_principles:authentication.adoc#_application_key[application key]. Replace `qb2-xxxxxxxxx` with the hostname or IP address of your sensor and `application-key-for-qb2-xxxxxxxxx` with the secret of your key.
+
+[[_check_if_qb2_is_in_recovery_mode]]
+== Check if the sensor is in recovery mode
+
+The method xref:protocol:blickfeld/hardware/services/recovery.adoc#Get[Get] tells whether the sensor is in recovery mode, and why.
+
+[source,python]
+----
+include::example$recovery_get.py[]
+----
+
+Output of a sensor that is not in recovery mode, which has no reason:
+
+[,console]
+----
+include::example$recovery_get.out[]
+----
+
+In recovery mode, `reason` is one of the reasons defined in the xref:protocol:blickfeld/hardware/data/recovery.adoc[Recovery] object, for example `Recovery(reason=2)`:
+
+[cols="1,1,3",options="header"]
+|===
+| Value | Reason | Next step
+
+| `1`
+| `REASON_BOOT_ATTEMPTS_EXCEEDED`
+| Try to boot the installed firmware again, see <<_reboot_into_existing_firmware>>.
+
+| `2`
+| `REASON_FIRMWARE_UPDATE_FAILED`
+| xref:maintenance:recovery.adoc#_install_firmware_from_recovery_mode[Install a firmware from recovery mode].
+|===
+
+[[_reboot_into_existing_firmware]]
+== Boot the installed firmware again
+
+With the reason `REASON_BOOT_ATTEMPTS_EXCEEDED`, the method xref:protocol:blickfeld/hardware/services/recovery.adoc#AttemptBoot[AttemptBoot] tries to boot the installed firmware again. With any other reason, the sensor refuses the call with `FAILED_PRECONDITION`; install a firmware instead.
+
+[source,python]
+----
+include::example$recovery_attempt_boot.py[]
+----

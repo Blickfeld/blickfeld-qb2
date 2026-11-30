@@ -1,0 +1,99 @@
+{
+  "states": {
+    "timestamp": "1794519568348010271",
+    "states": {
+      "692360bf-37cb-4cce-ab4a-45cf7b9a3c26": {
+        "generatorName": "Traffic Lane 1",
+        "trafficLane": {
+          "vehicles": {
+            "1255": {
+              "timestamp": "1794519555925195557",
+              "position": {
+                "x": -1.7069135904312134,
+                "y": 1.381290078163147
+              },
+              "dimensions": {
+                "x": 0.44942712783813477,
+                "y": 1.7069766521453857,
+                "z": 1.7137458324432373
+              },
+              "velocity": 0.014202075079083443,
+              "pointCloud": {
+                "binary": {
+                  "length": 43,
+                  "cartesian": "IJz1vzfDD0AF3QU/DzDtv0wKA0ASL+E+V53kvx7O... (cut for the example: 648 more characters)",
+                  "photonCount": "0wWyCQsBvQFQANEFOQLtAWcC4QHsAbkERAF1EaAA... (cut for the example: 76 more characters)",
+                  "directionId": "EQsAAA8LAAAKCwAAMgkAAGgGAABmBgAADAsAAB4K... (cut for the example: 192 more characters)",
+                  "timestamp": "AEmLAgAAAABY94oCAAAAAEgsigIAAAAA0NAbAgAA... (cut for the example: 420 more characters)"
+                }
+              },
+              "modelClassification": {
+                "predictedClass": {
+                  "tlsVehicle": "TLS_VEHICLE_MOTORBIKE"
+                },
+                "confidenceScore": 0.9839228987693787
+              }
+            },
+            "1256": {
+              "timestamp": "1794519555925195557",
+              "position": {
+                "x": 0.16127580404281616,
+                "y": 5.875404357910156
+              },
+              "dimensions": {
+                "x": 1.8232264518737793,
+                "y": 3.491121292114258,
+                "z": 1.4979352951049805
+              },
+              "velocity": 0.04404027760028839,
+              "pointCloud": {
+                "binary": {
+                  "length": 796,
+                  "cartesian": "79t7PosTzUCG2Wk/WKdcP6Qv1EBd62E/AVmMPrGx... (cut for the example: 12696 more characters)",
+                  "photonCount": "3gBkAGsA0ABeAeMAfwFGAA8BLQFPAOcAaACnAHQA... (cut for the example: 2084 more characters)",
+                  "directionId": "wwUAAJUIAACNCAAArQIAAKYHAAClBwAAnwcAAJsH... (cut for the example: 4208 more characters)",
+                  "timestamp": "aG5TAQAAAAA4+/oBAAAAABjk+QEAAAAAkAeXAAAA... (cut for the example: 8452 more characters)"
+                }
+              },
+              "modelClassification": {
+                "predictedClass": {
+                  "tlsVehicle": "TLS_VEHICLE_CAR"
+                },
+                "confidenceScore": 0.9830772280693054
+              }
+            },
+            "1257": {
+              "timestamp": "1794519558906671088",
+              "position": {
+                "x": -0.5305571556091309,
+                "y": 7.5132856369018555
+              },
+              "dimensions": {
+                "x": 2.7931437492370605,
+                "y": 4.183861255645752,
+                "z": 1.810731053352356
+              },
+              "velocity": 2.639580726623535,
+              "pointCloud": {
+                "binary": {
+                  "length": 676,
+                  "cartesian": "kPrzv1dk/EAI8GU/mejjvwpM+UBlFLQ/OkrmvyOO... (cut for the example: 10776 more characters)",
+                  "photonCount": "LwsFCacLNgyrDj4CCQJDBNwJ5wEofCMHNQ1PBWQG... (cut for the example: 1764 more characters)",
+                  "directionId": "RwkAAHgGAABoBwAAaQcAAHkGAACxAwAADAAAAOAB... (cut for the example: 3568 more characters)",
+                  "timestamp": "gC0fAgAAAADo8HcBAAAAAGCmrwEAAAAAANKvAQAA... (cut for the example: 7172 more characters)"
+                }
+              },
+              "modelClassification": {
+                "predictedClass": {
+                  "tlsVehicle": "TLS_VEHICLE_CAR"
+                },
+                "confidenceScore": 0.9949240684509277
+              }
+            },
+            "(cut for the example)": "(cut for the example: 2 more elements)"
+          }
+        }
+      }
+    }
+  }
+}

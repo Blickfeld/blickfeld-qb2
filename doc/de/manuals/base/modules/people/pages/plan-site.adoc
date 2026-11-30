@@ -1,0 +1,94 @@
+= Personenzählung planen
+:page-lang: de
+:page-translation: ai
+
+Wie gut ein Qb2 Personen zählt, wird vor der Montage entschieden: wo der Sensor sitzt, wie er auf den Durchgang blickt, sein Scanmuster und seine Zonen.
+Die Anwendungen sind in xref:how-it-works.adoc#_applications[Wie der Qb2 Personen zählt] aufgeführt.
+
+[IMPORTANT]
+====
+Ein Sensor mit einer aktivierten Fahrspurzone oder Volumenzone zählt keine Personen. Planen Sie für die Personenzählung einen eigenen Sensor.
+====
+
+[[_collect_the_facts_of_the_site]]
+== Gegebenheiten des Standorts erfassen
+
+* Was gezählt werden soll: Eintritte, Austritte oder beides, durch welche Türen, Tore oder Sicherheitskontrollen, und welche Bereiche eine Belegung melden sollen.
+* Wie Personen passieren: hintereinander, wie durch ein Drehkreuz, oder in Gruppen nebeneinander.
+* Die Breite jedes Durchgangs und die Höhe der Decke oder Struktur darüber.
+* Was dort sonst noch passiert oder steht: Wagen, Kinderwagen, Reinigungsmaschinen, Bänke, Schilder.
+* Woher Netzwerk und Power over Ethernet kommen und die Kabellänge.
+* Welches System die Zählungen empfängt: Blickfeld Flow, ein MQTT-Broker oder Ihr eigenes Programm.
+
+[[_choose_the_mounting]]
+== Montage wählen
+
+Montieren Sie den Sensor hoch über dem Durchgang, mit Blick nach unten. Von der Seite verdecken sich hintereinander gehende Personen gegenseitig und werden häufiger zu einem Objekt.
+
+[cols="1,4",options="header"]
+|===
+| Aspekt | Was Sie planen
+
+| Abstand zu den Köpfen
+| Mindestens 1 m von den Köpfen der größten Personen. Das Datenblatt nennt einen Einsatzbereich ab 1 m, mit verringerter Genauigkeit nahe am Sensor.
+
+| Montagehöhe
+| 0,5 bis 25 m für das gesamte Sichtfeld, laut Datenblatt. Höher sieht mehr Boden, aber jede Person liefert weniger Punkte. Prüfen Sie in der Ansicht, dass jede Person als ein Objekt der erwarteten Klasse verfolgt wird.
+
+| Boden vor und hinter der Linie
+| Mindestens 1 m sichtbarer Boden auf beiden Seiten der Zähllinie, besser mehr. Eine Überquerung benötigt etwa 1 m Track vor der Linie und bis zu etwa 1 m danach.
+
+| Ausrichtung
+a| Das Sichtfeld beträgt 90° × 50°. Drehen Sie die 90°-Seite entlang der Gehrichtung.
+
+Bei Blick senkrecht nach unten, mit den Köpfen im Abstand _d_ unter dem Sensor, deckt es auf Kopfhöhe etwa 2 × _d_ entlang der 90°-Seite und 0,9 × _d_ entlang der 50°-Seite ab. Mit dem Sensor 4 m über dem Boden und 1,9 m großen Personen beträgt _d_ 2,1 m: etwa 4,2 m entlang der Gehrichtung und 2 m quer dazu.
+
+| Breite des Durchgangs
+| Ist der Durchgang breiter als das Sichtfeld, montieren Sie höher oder planen Sie einen zweiten Sensor. Mehrere Sensoren, die in einer Zone zählen, müssen als Schwarm arbeiten, siehe xref:setup:sensor-setup.adoc[].
+|===
+
+Die Sensoreinrichtung richtet die Punktwolke am Boden aus, unabhängig davon, wie der Sensor gedreht ist.
+
+[[_choose_the_scan_pattern]]
+== Scanmuster wählen
+
+Verwenden Sie *Gleichmäßig* über das gesamte Sichtfeld mit *Foveation* aus. Wählen Sie in Innenräumen und auf kurze Entfernung *Laserenergie* *Niedrig*.
+Siehe xref:setup:scan-pattern.adoc#_which_pattern_to_choose[Nach Anwendung wählen].
+
+[[_lay_out_the_zones]]
+== Zonen anordnen
+
+[cols="1,4",options="header"]
+|===
+| Was gezählt wird | Anordnung
+
+| Ein Eingang
+| Eine Richtungszone pro Durchgang, so breit wie der Durchgang. Personen, die daneben vorbeigehen, werden nicht gezählt. Zonen benachbarter Durchgänge dürfen sich nicht überlappen. Ein Sensor kann jede Tür in seinem Sichtfeld zählen.
+
+| Eintritte und Austritte
+| Zwei Richtungszonen über demselben Durchgang, mit entgegengesetzten Pfeilen.
+
+| Die Zähllinie
+| Die Mittelebene der Richtungszone. Legen Sie sie dorthin, wo Personen geradeaus hindurchgehen, nicht dorthin, wo sie anhalten, umdrehen oder Schlange stehen.
+
+| Bereiche
+| Eine Belegungszone pro Bereich, der eine Belegung meldet, etwa ein Bahnsteigabschnitt. Halten Sie Bänke, Schilder und andere feste Objekte aus dem Quader heraus und lassen Sie ihn oberhalb des Bodens beginnen. Verwenden Sie Belegungszonen für dichte Bereiche; ein zweiter Sensor trennt Personen in einer Menschenmenge nicht.
+|===
+
+[[_cabling_and_mounting]]
+== Verkabelung und Montage
+
+* Halten Sie jedes PoE-Kabel unter 80 m und verwenden Sie PoE-Switches mit Gbit-Bandbreite nach IEEE 802.3af oder 802.3at.
+* Drehen Sie den Ring des M12-Steckverbinders fest. Drehen Sie nur den Ring, nicht den Steckverbinder selbst. Der Sensor erreicht IP67 nur bei ordnungsgemäß angeschlossenem Kabel.
+* Halten Sie um den Sensor einen Abstand von mindestens 20 cm für den Luftstrom am Kühlkörper ein und montieren Sie ihn an einer Struktur, die nicht vibriert.
+* Halten Sie den Sensor für Reinigung und Service erreichbar, und zwar nur für geschultes und autorisiertes Personal.
+
+Die vollständige Liste finden Sie in xref:installation_and_integration:mounting.adoc[].
+
+[[_check_the_installation]]
+== Installation prüfen
+
+. Gehen Sie einzeln in beiden Richtungen durch jeden Durchgang und vergleichen Sie die Ereignisse mit Ihrer eigenen Zählung.
+. Gehen Sie zu zweit hindurch, dicht hintereinander und nebeneinander, und notieren Sie, wie sie gezählt werden.
+. Prüfen Sie die *Größenklasse* der Personen in der Ereignishistorie. Sind Personen *Klein* oder *Groß*, schalten Sie unter *Eindringbedingungen* der Zone *Kleine Objekte* oder *Große Objekte* ein, oder passen Sie die Montage an.
+. Vergleichen Sie erneut zu einer belebten Zeit.

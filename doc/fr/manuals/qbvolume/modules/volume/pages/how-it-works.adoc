@@ -1,0 +1,54 @@
+= Comment QbVolume mesure le volume
+:page-lang: fr
+:page-translation: ai
+
+QbVolume mesure le volume de matériaux en vrac, comme le sable, le gravier, les aliments pour animaux ou les déchets, à partir de la surface que voient les capteurs.
+
+Le capteur ne mesure pas à chaque image. À intervalle fixe, il prend un nuage de points et calcule à partir de celui-ci le volume de chaque zone de volume :
+
+. *Nuage de points.* Le capteur acquiert un nuage de points. Plusieurs capteurs fusionnent les leurs en un seul.
+. *Découpage.* Chaque zone ne conserve que les points situés à l'intérieur de sa boîte ou de son cône.
+. *Carte de volume.* Chaque tuile du sol de la zone prend la hauteur des points situés au-dessus d'elle.
+. *Calcul des lacunes de volume.* Les tuiles que le matériau masque au capteur sont interpolées à partir de leurs voisines ou extrapolées à l'aide de l'angle de talus naturel du matériau.
+. *Résultat.* Le volume de la zone en m³ et la couverture : la part de la zone qui a été mesurée plutôt qu'estimée.
+
+.La carte de volume : les tuiles mesurées, et le côté masqué complété avec l'angle de talus naturel
+image::shared:explainers/volume-map.svg[Coupe animée d'un tas de matériau et de sa carte de volume,480]
+
+[[_applications]]
+== Applications
+
+QbVolume mesure un matériau stocké à un endroit fixe et visible d'en haut par le capteur.
+
+Stocks en vrac dans un hall ou sur une aire extérieure:: Le volume de chaque tas de matériau en vrac.
+Trémies et box:: Le volume du matériau dans chaque trémie ou box.
+Silos et tas ronds:: Le volume du matériau dans un silo rond, ou d'un tas rond sur une base verticale.
+Grandes aires de stockage:: Le volume de chaque zone dans une aire trop grande pour un seul capteur, à partir des nuages de points fusionnés de plusieurs capteurs.
+Aires de stockage avec chargeuses et camions:: Le volume du stock, sans les véhicules qui le chargent ou le déchargent.
+Chargement de camions:: Le volume du chargement d'un camion à l'arrêt dans une baie de chargement.
+Inventaire et stock minimum:: Le volume de chaque zone, transmis à un système de gestion des matériaux ou à un ERP.
+// TODO verify: truck load measurement with volume zones (zone placement on varying trucks, interval vs. dwell time, whether Blickfeld uses another solution for trucks driving through).
+
+[[_measurement_interval]]
+== Intervalle de mesure
+
+Par défaut, le capteur mesure toutes les 10 secondes, à partir d'un seul nuage de points.
+*Déclenchement* définit un intervalle plus long, pouvant aller jusqu'à plusieurs jours, voir xref:setup:sensor-setup.adoc#_process_at_an_interval[Traiter à intervalles réguliers].
+
+[[_the_volume_map]]
+== La carte de volume
+
+Le sol de la zone est divisé en tuiles carrées. La longueur de côté d'une tuile est la *Résolution* de la carte de volume, 0,2 m par défaut.
+La hauteur de chaque tuile est la hauteur moyenne des points situés au-dessus d'elle.
+Une résolution plus fine suit la surface de plus près ; une résolution plus grossière donne une surface plus approximative.
+
+.Cartes de volume de deux trémies dans des zones en forme de boîte, vues d'en haut, colorées selon la hauteur
+image::ROOT:webgui/volume-how-top.png["Vue de dessus de deux zones de volume en forme de boîte côte à côte, Bunker 1 et Bunker 2, avec des cartes de volume colorées du bleu à l'avant, en passant par le vert et le jaune, jusqu'à l'orange et au rouge vers la paroi du fond",420]
+
+[[_volume_and_coverage]]
+== Volume et couverture
+
+Une faible couverture signifie qu'une grande partie du résultat est estimée.
+Une *Couverture minimale* sur la zone empêche que de telles mesures soient signalées, par exemple pendant qu'une chargeuse sur pneus se trouve devant le tas.
+Une zone d'occupation liée a le même effet tant qu'un véhicule se trouve dans un espace donné.
+Les deux sont décrits dans xref:setup:zones.adoc#_suppress_disturbed_measurements[Ignorer les mesures perturbées].

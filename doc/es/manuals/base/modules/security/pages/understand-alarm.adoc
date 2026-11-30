@@ -1,0 +1,181 @@
+= Entender una alarma
+:page-lang: es
+:page-translation: ai
+
+Una zona de seguridad notifica tres estados:
+
+* *Intrusión*, la prealarma: se activa en el primer fotograma en el que un objeto ha entrado en la zona.
+* *Alarma*: la intrusión después de los filtros de la zona. La *Duración de retención* la mantiene activa después de que termine la intrusión.
+* *Sabotaje*: el sensor ve una parte de la zona inferior a su *Cobertura mínima*.
+
+Cada alarma y cada sabotaje aparecen en el xref:event-history.adoc[historial de eventos] del visor, donde se pueden mostrar y reproducir.
+
+// TODO verify: whether security events ever carry the Fog or Rain mark. In blickfeld-percept-pythonic the fog check is switched off (modules/common/disqualification.py) and rain is only set by the traffic processing.
+
+[[_when_an_alarm_is_false]]
+== Cuando una alarma es falsa
+
+Cambie un solo ajuste cada vez y vuelva a recorrer la zona después de cada cambio: un filtro que elimina una falsa alarma también hace que la zona sea menos sensible a los intrusos reales.
+Cuanto más sensibles sean las zonas, más falsas alarmas cabe esperar.
+Los ajustes se encuentran en la xref:setup:zones.adoc#_set_a_security_zone[zona de seguridad]; lo que hace cada uno se describe en xref:setup:zones.adoc#_object[Objeto].
+
+[[_something_other_than_an_intruder_moved]]
+=== Se ha movido algo que no es un intruso
+
+Vegetación::
+La reproducción muestra objetos que aparecen dentro de la zona junto a árboles, setos o hierba alta.
+Coloque una xref:setup:zones.adoc#_exclusion[zona de exclusión] alrededor de la vegetación o aleje la zona de ella. En exteriores, utilice la xref:setup:background.adoc[detección de movimiento] dinámica.
+
+Animales pequeños::
+La entrada tiene la clase de tamaño *Pequeño* y la reproducción muestra un animal.
+Desactive *Objetos pequeños* en la zona. Una persona parcialmente oculta también puede ser *Pequeño*.
+
+Vehículos::
+La entrada tiene la clase de tamaño *Grande* y la reproducción muestra un vehículo.
+Desactive *Objetos grandes* o vincule una xref:setup:zones.adoc#_occupancy[zona de ocupación] que desactive la zona mientras pasan vehículos, por ejemplo en un acceso.
+
+Paso en una dirección permitida::
+La reproducción muestra personas o vehículos que cruzan la zona en una dirección permitida, por ejemplo al salir del recinto.
+Active *Dirección del movimiento*, para que solo la dirección hacia el interior del recinto genere una alarma, o utilice una xref:setup:zones.adoc#_direction[zona direccional].
+
+[[_the_background_is_out_of_date]]
+=== El fondo está desactualizado
+
+La reproducción muestra un objeto que no se mueve, donde había algo mientras se aprendía el fondo o donde la escena ha cambiado desde entonces.
+Con la xref:setup:background.adoc[detección de movimiento] dinámica, el fondo incorpora estos cambios con el tiempo; con la detección de movimiento estática, vuelva a aprender el fondo con la escena vacía. Consulte <<_when_the_scene_has_changed>>.
+
+[[_the_zones_are_too_sensitive]]
+=== Las zonas son demasiado sensibles
+
+Alarmas muy cortas::
+Las entradas duran aproximadamente un fotograma, a menudo sin un objeto claro en la reproducción.
+Establezca una *Duración mínima de intrusión* de uno o dos segundos.
+
+Ruido::
+La distancia recorrida es cercana a 0 m, o el tiempo de vida cercano a 0 s.
+Establezca un *Recorrido mínimo* o un *Tiempo de vida mínimo*.
+
+Objetos junto a la zona::
+La reproducción muestra objetos que solo tocan el borde de la zona.
+Ajuste *Punto de intrusión* en *Centro* o reduzca la zona.
+
+Alarmas que duran demasiado::
+La entrada dura más que la intrusión en la reproducción.
+Reduzca la *Duración de retención*. Con una *Cobertura mínima*, es de al menos 3 s.
+
+[[_when_an_alarm_is_missed]]
+== Cuando no se genera una alarma
+
+En un sistema que se ha configurado y recorrido, que no se genere una alarma es muy poco frecuente.
+Utilice esta sección para ajustar con precisión una zona mientras la configura, o cuando una intrusión de prueba no haya generado ninguna alarma: observe la zona en el visor en directo mientras alguien la recorre como lo haría un intruso.
+
+[[_the_zone_was_not_evaluated]]
+=== La zona no se ha evaluado
+
+* Una zona de exclusión cubre parte de la zona, de modo que sus puntos nunca llegan a ella: reduzca o desplace la zona de exclusión.
+* La zona aparece atenuada en la *Lista de zonas*: actívela y haga clic en *Aplicar*.
+* Una zona de ocupación vinculada ha desactivado la zona: elimine el vínculo o haga que la zona de ocupación cubra solo el área prevista.
+* *Sistema* > *Diagnóstico* muestra una advertencia o un fallo de *Percept*. El mensaje indica el motivo, consulte xref:maintenance:diagnostics.adoc[Diagnóstico].
+
+[[_the_sensor_did_not_see_the_person_in_the_zone]]
+=== El sensor no ha visto a la persona en la zona
+
+Muy pocos puntos::
+La persona se divide en partes o no se sigue de forma continua a grandes distancias.
+Aumente la *Energía del láser*, reduzca la *Frecuencia de fotogramas objetivo* o utilice un xref:setup:scan-pattern.adoc#_fine_tune[patrón de escaneo] foveado. Acerque la zona o añada un sensor en el otro extremo.
+
+Zona oculta::
+Partes de la zona no tienen puntos porque hay un objeto en medio.
+Retire el obstáculo, cambie la forma de la zona o añada un sensor que vea la parte oculta. Con una *Cobertura mínima*, la zona notifica un sabotaje cuando su vista está bloqueada.
+
+Forma o posición incorrectas::
+La zona no cubre el espacio por el que pasa una persona: es demasiado baja, demasiado alta, demasiado estrecha o está en el lugar equivocado.
+Cambie la forma de la zona. Ajuste *Punto de intrusión* en *Cualquiera* donde solo entre una parte de la persona.
+
+Sensor desplazado::
+*Desplazado* en rojo en el *Panel de configuración*, o la nube de puntos ya no queda sobre la cuadrícula del suelo.
+Vuelva a alinear el sensor en Configuración del sensor y compruebe todas las zonas.
+
+[[_a_filter_of_the_zone_rejected_the_person]]
+=== Un filtro de la zona ha rechazado a la persona
+
+Clase de tamaño::
+La persona se sigue, pero con una clase de tamaño que la zona no acepta. Una persona suele ser *Mediano*.
+Compruebe que *Objetos medianos* está activado en la zona.
+
+Duración y trayectoria::
+La zona parpadea pero no genera ninguna alarma: la persona ha cruzado más rápido que la *Duración mínima de intrusión*, o se ha seguido durante menos tiempo que el *Tiempo de vida mínimo* o en menos distancia que el *Recorrido mínimo*.
+Reduzca estos valores o reduzca la *Confianza de intrusión* para tolerar interrupciones breves.
+
+Dirección::
+*Dirección del movimiento* está activado y la flecha de la zona apunta en sentido contrario.
+Gire la zona hasta que la flecha apunte hacia el área protegida.
+
+Intensidad::
+La persona se sigue dentro de la zona, pero no genera ninguna intrusión.
+Una *Intensidad mínima* típica es de unos 300, y una persona devuelve normalmente unos 2000. Reduzca el valor o ajústelo en 0.
+
+[[_when_an_alarm_does_not_arrive]]
+== Cuando una alarma no llega
+
+El historial de eventos enumera la alarma, pero el sistema de gestión de vídeo (VMS), el broker MQTT o su programa no la ha recibido.
+
+[[_onvif]]
+=== ONVIF
+
+* *Suscripción de eventos* en la tarjeta *ONVIF* del *Panel de configuración* indica *Inactivo*: añada el sensor con el controlador ONVIF del VMS y suscríbase a los eventos, como se describe en la xref:operation:onvif/vms/index.adoc[guía de su VMS].
+* La zona se creó o se renombró después de añadir el sensor al VMS: vuelva a añadir el sensor o haga que el VMS vuelva a leer los temas.
+* El VMS no enumera ningún tema que empiece por `tns1:Blickfeld/`: utilice `tns1:RuleEngine/FieldDetector/ObjectsInside`, consulte xref:operation:onvif/events.adoc[Eventos ONVIF].
+* Para las causas del lado del VMS, como un cortafuegos, consulte xref:operation:onvif/index.adoc#_troubleshooting[Solución de problemas de ONVIF].
+
+[[_mqtt]]
+=== MQTT
+
+En *Configuración* > *Push*, el estado de la configuración no es `PUSHING` ni `CONNECTED`, o su *Origen* no es *Evento*: corrija la configuración de xref:operation:push.adoc[Push].
+
+[[_when_a_tampering_alarm_is_raised]]
+== Cuando se genera una alarma de sabotaje
+
+Para un sabotaje, el historial de eventos muestra qué parte de la zona seguía viendo el sensor, junto a la *Cobertura mínima* que requiere la zona.
+
+* Hay algo entre el sensor y la zona, como un vehículo aparcado o mercancías apiladas: retírelo o mantenga libre esa área.
+* *Cubierto* o *Desplazado* en rojo en el *Panel de configuración*: compruebe el sensor in situ y vuelva a alinearlo en Configuración del sensor si se ha girado.
+* La nube de puntos tiene menos puntos de lo habitual, o huecos que ningún objeto explica: xref:service_and_maintenance:cleaning.adoc[limpie la ventana].
+* La zona llega detrás de una pared, más allá del alcance del patrón de escaneo o a una sombra: cambie la forma de la zona o reduzca su *Cobertura mínima*.
+* El sabotaje empieza justo antes de una intrusión en la misma zona: no hay nada que hacer, el intruso ha bloqueado la vista al entrar. Una vez detectada la intrusión, una caída de la cobertura no genera ningún xref:setup:zones.adoc#_how_tampering_is_detected[sabotaje].
+
+En un enjambre, una zona solo notifica un sabotaje cuando todos los sensores que la ven están bloqueados.
+El sabotaje del sensor completo, cubierto o desplazado, llega a un VMS como eventos ONVIF propios.
+
+[[_when_the_scene_has_changed]]
+== Cuando la escena ha cambiado
+
+Un cambio de la propia escena es primer plano hasta que el fondo lo incorpora. Puede generar alarmas u ocultar intrusos.
+
+* Hay algo nuevo en la escena, o se ha retirado algo que estaba en ella: con la detección de movimiento dinámica, espere hasta que se incorpore. Con la detección de movimiento estática, restablezca el fondo con la escena vacía.
+* El patrón de escaneo ha cambiado: la detección de movimiento dinámica vuelve a aprender el fondo por sí sola; mantenga la escena vacía mientras tanto. Con la detección de movimiento estática, restablezca el fondo.
+* La vegetación ha crecido dentro de una zona: córtela o coloque una zona de exclusión a su alrededor.
+* El sensor se ha desplazado o se ha vuelto a montar: vuelva a alinearlo en Configuración del sensor, restablezca el fondo y compruebe todas las zonas.
+
+[[_at_night_and_in_bad_weather]]
+== De noche y con mal tiempo
+
+El sensor mide de la misma manera de día y de noche.
+La lluvia, la nieve, la niebla y el polvo acortan el alcance al que una persona aún devuelve suficientes puntos, y las gotas o los copos pueden aparecer como puntos del primer plano.
+
+* Con lluvia, nieve o niebla no se detecta a los intrusos en el extremo lejano de una zona: recorra la zona con ese tiempo, compruebe hasta qué distancia se sigue a una persona como un solo objeto y planifique las zonas dentro de ese alcance.
+* La lluvia o la nieve generan puntos u objetos de vida corta: el *Filtro de vecinos de primer plano* y el *Filtro de ruido adaptativo 🚧* de los ajustes de detección los eliminan, y un *Tiempo de vida mínimo* o un *Recorrido mínimo* en la zona impiden que generen una alarma.
+* La nube de puntos es débil después de la lluvia, la nieve o el polvo: limpie la ventana.
+
+// TODO verify: whether the security processing reports fog or rain, and what the sensor does then. The disqualification flags exist in the API, but the fog check is switched off in blickfeld-percept-pythonic.
+
+[[_collect_evidence]]
+== Reunir pruebas
+
+Para una alarma que no pueda explicar, reúna las pruebas mientras estén recientes:
+
+. Anote la zona, la fecha y la hora de la alarma, y lo que se vio in situ.
+. xref:event-history.adoc#_export_events[Exporte los eventos] de ese momento. El archivo se puede volver a abrir en el visor en cualquier ordenador.
+. Genere un xref:maintenance:diagnostics.adoc#_download_a_diagnostics_report[informe de diagnóstico] mientras el problema esté presente o lo antes posible después.
+. xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Exporte la configuración].
+. Envíelo todo junto con una descripción del problema al xref:service_and_maintenance:customer_service.adoc#_what_to_include_in_a_request[soporte de Blickfeld].

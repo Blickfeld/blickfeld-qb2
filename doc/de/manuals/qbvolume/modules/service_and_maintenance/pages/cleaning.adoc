@@ -1,0 +1,49 @@
+= Fenster reinigen
+:page-lang: de
+:page-translation: ai
+
+Das Qb-Gerät misst durch sein optisches Fenster auf der Vorderseite.
+Staub, Schmutz, Wasserflecken oder Fingerabdrücke auf dem Fenster beeinträchtigen die Messung.
+
+[[_when_to_clean]]
+== Wann reinigen
+
+* Prüfen Sie das Fenster regelmäßig auf Verschmutzung. An staubigen Standorten, zum Beispiel in Schüttgutlagern, prüfen Sie es häufiger und planen Sie dafür den Zugang zum Sensor ein.
+* Prüfen Sie es, wenn die Punktwolke weniger Punkte als üblich hat oder Lücken aufweist, die kein Objekt erklärt.
+
+//-
+[.only-security]
+* Prüfen Sie es, wenn eine Sicherheitszone einen xref:manual-qbprotect:security:understand-alarm.adoc#_when_a_tampering_alarm_is_raised[Sabotagealarm] auslöst.
+
+[[_what_you_need]]
+== Was Sie benötigen
+
+* Ein sauberes Mikrofasertuch.
+* Einen milden Glasreiniger.
+
+Reinigen Sie das Fenster nur damit.
+
+CAUTION: Verwenden Sie keine aggressiven Reinigungsmittel oder Lösungsmittel und keine Papiertücher: Sie können das Fenster verkratzen.
+
+[[_clean_the_window]]
+== Fenster reinigen
+
+. Befeuchten Sie das Mikrofasertuch mit dem milden Glasreiniger.
+. Wischen Sie das Fenster sanft ab, ohne zu kratzen oder zu reiben und ohne es mit den Fingern zu berühren.
+. Reinigen Sie bei Bedarf das Gehäuse auf dieselbe Weise.
+. Prüfen Sie die Punktwolke in der *Ansicht* der WebGUI.
+
+[CAUTION]
+====
+Heiße Oberfläche.
+Während und kurz nach dem Betrieb können das Gehäuse und die Montagefläche so heiß sein, dass sie Verbrennungen der Haut verursachen.
+Lassen Sie den Sensor abkühlen, bevor Sie ihn reinigen, oder vermeiden Sie den Kontakt mit dem Gehäuse.
+====
+
+WARNING: Blicken Sie nicht aus geringer Entfernung in das Fenster, während der Sensor eingeschaltet ist.
+
+[.not-basic]
+Wurde der Sensor beim Reinigen gedreht oder bewegt, prüfen Sie seine Ausrichtung in xref:setup:sensor-setup.adoc[].
+
+[.only-basic]
+Wurde der Sensor beim Reinigen gedreht oder bewegt, prüfen Sie seine Ausrichtung in der xref:introduction:viewer.adoc[Ansicht].

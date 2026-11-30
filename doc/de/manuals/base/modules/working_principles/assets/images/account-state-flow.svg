@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" data-i18n="true"
+     role="img" aria-label="Create führt zu WAITING FOR ACTIVATION, Login zu ACTIVE, Block zu BLOCKED, und Reset führt aus jedem Zustand zurück zu WAITING FOR ACTIVATION.">
+  <title>Wie sich der Zustand eines Kontos ändert</title>
+  <desc>
+    Zustandsdiagramm. Create versetzt ein neues Konto in WAITING FOR ACTIVATION. Login versetzt es in ACTIVE. Block versetzt ein Konto aus WAITING FOR ACTIVATION oder ACTIVE in BLOCKED. Reset versetzt ein Konto aus ACTIVE, aus BLOCKED oder aus WAITING FOR ACTIVATION selbst zurück in WAITING FOR ACTIVATION.
+  </desc>
+
+  <defs><marker id="sf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+  <circle cx="40" cy="150" r="14" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M54 150 H118" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#sf-a)"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="86" y="142" text-anchor="middle">Create</text>
+  <rect x="120" y="120" width="170" height="60" rx="8" fill="#FFDF63" stroke="currentColor" stroke-width="1.6"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#33383A" x="205" y="146.5" text-anchor="middle">WAITING FOR</text>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#33383A" x="205" y="162.5" text-anchor="middle">ACTIVATION</text>
+  <rect x="470" y="30" width="170" height="56" rx="8" fill="#64CDBF" stroke="currentColor" stroke-width="1.6"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#33383A" x="555" y="62.5" text-anchor="middle">ACTIVE</text>
+  <rect x="470" y="214" width="170" height="56" rx="8" fill="#FF5014" stroke="currentColor" stroke-width="1.6"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" x="555" y="246.5" text-anchor="middle">BLOCKED</text>
+  <path d="M290 150 H555 V88" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#sf-a)"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="420" y="142" text-anchor="middle">Login</text>
+  <path d="M470 44 H230 V118" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#sf-a)"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="350" y="36" text-anchor="middle">Reset</text>
+  <path d="M175 120 V92 H145 V118" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#sf-a)"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="160" y="84" text-anchor="middle">Reset</text>
+  <path d="M640 58 H684 V242 H642" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#sf-a)"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="676" y="154" text-anchor="end">Block</text>
+  <path d="M470 228 H230 V182" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#sf-a)"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="350" y="220" text-anchor="middle">Reset</text>
+  <path d="M180 180 V258 H468" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#sf-a)"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="350" y="252" text-anchor="middle">Block</text>
+</svg>

@@ -1,0 +1,47 @@
+= Clean the window
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The Qb device measures through its optical window on the front.
+Dust, dirt, water stains or fingerprints on the window degrade the measurement.
+
+== When to clean
+
+* Check the window for contamination regularly. On dusty sites, for example in bulk material storage, check it more often, and plan access to the sensor for this.
+* Check it when the point cloud has fewer points than usual, or has gaps that no object explains.
+
+//-
+[.only-security]
+* Check it when a security zone raises a xref:manual-qbprotect:security:understand-alarm.adoc#_when_a_tampering_alarm_is_raised[tampering alarm].
+
+== What you need
+
+* A clean microfiber cloth.
+* A mild window cleaner.
+
+Clean the window only with these.
+
+CAUTION: Do not use aggressive cleaning agents or solvents, and no paper towels: they can scratch the window.
+
+== Clean the window
+
+. Dampen the microfiber cloth with the mild window cleaner.
+. Wipe the window gently, without scratching or rubbing, and without touching it with your fingers.
+. Clean the housing in the same way if necessary.
+. Check the point cloud in the *Viewer* of the WebGUI.
+
+[CAUTION]
+====
+Hot surface.
+During and shortly after operation, the housing and the mounting surface can be hot enough to burn the skin.
+Let the sensor cool down before you clean it, or avoid contact with the housing.
+====
+
+WARNING: Do not look into the window from close distance while the sensor is switched on.
+
+[.not-basic]
+If the sensor was turned or moved during cleaning, check its alignment in xref:setup:sensor-setup.adoc[].
+
+[.only-basic]
+If the sensor was turned or moved during cleaning, check its orientation in the xref:introduction:viewer.adoc[Viewer].

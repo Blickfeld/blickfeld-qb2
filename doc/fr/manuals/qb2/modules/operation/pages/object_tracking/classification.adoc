@@ -1,0 +1,77 @@
+= Classification
+:page-lang: fr
+:page-translation: ai
+:stem: latexmath
+
+La classification est la troisième étape du xref:object_tracking/index.adoc[suivi d'objets]. Elle attribue une classe à chaque objet détecté et suivi, selon l'un des deux modes suivants :
+
+. *Classification basée sur la taille*, le mode par défaut : les objets sont triés selon la taille de leur boîte englobante.
+. *Classification basée sur un modèle* : un modèle d'apprentissage automatique attribue la classe.
+
+Pour l'API, voir xref:protocol:blickfeld/percept_pipeline/config/classification.adoc[Classification].
+
+[.only-security]
+Les zones de sécurité ne déclenchent des alarmes que pour les classes qui y sont activées, par exemple uniquement pour les objets moyens et grands dans une xref:setup:zones.adoc#_how_the_object_zone_decides[zone de sécurité basée sur les objets].
+
+[.only-security]
+.Seuls les objets des tailles sélectionnées déclenchent une alarme
+image::shared:explainers/intrusion-detection.svg[Vue de dessus animée d'une zone de sécurité dans laquelle un petit animal est ignoré et une personne déclenche une alarme,480]
+
+[.only-traffic]
+Les voies de circulation classent des véhicules avec un modèle, et non selon la surface : le modèle de trafic par défaut du capteur, ou un modèle configuré via l'API qui le remplace. La *Surface minimale des objets* des paramètres de détection ne les affecte pas. Voir <<_vehicles_in_traffic_lanes>>.
+
+[[_size_based_classification]]
+== Classification basée sur la taille
+
+Sans modèle de classification, chaque objet se voit attribuer une catégorie de taille d'après la surface de sa boîte englobante.
+La surface utilisée est la plus grande des deux faces verticales de la boîte englobante.
+
+Les limites se règlent sous *Surface minimale des objets* dans les xref:setup:background.adoc#_further_settings_in_the_same_panel[Paramètres de détection] : la surface de la boîte englobante, en m², à partir de laquelle un objet compte comme *Petit*, *Moyen* ou *Grand*. Chaque limite doit être supérieure à la précédente ; la WebGUI relève une limite qui ne l'est pas.
+
+[cols="1,1,2,3",options="header"]
+|===
+| Paramètre | Par défaut | Plage | Effet
+
+| *Petit*
+| 0,01 m²
+| 0 à 0,05 m²
+| Limite inférieure des petits objets. Les objets plus petits sont écartés. Dans l'API : `small_min_size`.
+
+| *Moyen*
+| 0,16 m²
+| 0 à 0,5 m²
+| Limite inférieure des objets moyens. Dans l'API : `medium_min_size`.
+
+| *Grand*
+| 1,6 m²
+| 0,02 à 5 m²
+| Limite inférieure des grands objets. Dans l'API : `large_min_size`.
+|===
+
+.Limites
+* Seule la plus grande face verticale de la boîte englobante compte. La forme et l'orientation de l'objet sont ignorées.
+* Des limites fixes peuvent ne pas convenir à toutes les installations de capteurs ni à tous les environnements.
+
+[[_model_based_classification]]
+== Classification basée sur un modèle
+
+Lorsqu'un modèle de classification est configuré, il remplace la classification basée sur la taille.
+
+* Le modèle est une https://scikit-learn.org/stable/modules/svm.html[machine à vecteurs de support (SVM)] pré-entraînée.
+* Pour chaque objet suivi, un xref:protocol:blickfeld/percept_pipeline/config/classification.adoc#_blickfeld_percept_pipeline_config_Classification_Model_FeatureGenerator[vecteur de caractéristiques] est calculé à partir de propriétés telles que les dimensions de l'objet et la répartition de ses points.
+* Le vecteur de caractéristiques est transmis au modèle.
+* Le résultat est enregistré dans l'xref:protocol:blickfeld/percept_processing/data/detected_object.adoc#_blickfeld_percept_processing_data_DetectedObject_Properties[objet détecté].
+
+.Limites
+* Nécessite un modèle pré-entraîné. Les modèles ne peuvent pas être entraînés sur l'appareil.
+* La qualité de la classification dépend fortement des caractéristiques et des données d'entraînement.
+* Seules les xref:protocol:blickfeld/percept_pipeline/config/object_class.adoc[classes d'objets] prédéfinies sont prises en charge.
+
+[.only-traffic]
+[[_vehicles_in_traffic_lanes]]
+=== Véhicules dans les voies de circulation
+
+Les voies de circulation n'utilisent pas cette classification. Chaque voie classe ses véhicules avec son propre modèle : le modèle de trafic par défaut installé avec le micrologiciel attribue l'une des classes de véhicule, et un modèle configuré via l'API le remplace, voir la xref:manual-qb2:traffic:how-it-works.adoc#_classification[classification de la voie de circulation].
+
+.Chaque véhicule quitte la voie avec sa classe
+image::shared:explainers/traffic-lane.svg["Vue de dessus animée d'une zone de voie de circulation dans laquelle une voiture et un camion sont signalés avec leur classe, leur vitesse et leur longueur",480]

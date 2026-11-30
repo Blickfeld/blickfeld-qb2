@@ -1,0 +1,103 @@
+= Milestone XProtect
+:page-lang: ja
+:page-translation: ai
+
+ONVIF経由でセンサーをMilestone XProtectに追加し、セキュリティゾーンへの侵入時にログエントリーを書き込みます。
+センサーのxref:onvif/quick_setup.adoc[ONVIFセットアップ]で得たユーザー名とパスワードが必要です。
+
+[NOTE]
+====
+手順は以下の環境でテストされています。
+
+* Milestone XProtect VMS 2025 R1
+* Milestone XProtect VMS Device Pack 13.5a
+====
+
+[[add-device]]
+== センサーの追加
+
+[IMPORTANT]
+====
+XProtectは、センサーの追加時にセキュリティゾーンのイベントトピックを読み込みます。先にWebGUIですべてのセキュリティゾーンを作成してください。後からゾーンを追加した場合は、XProtect Management Clientでセンサーを再度追加するか、置き換えてください。
+====
+
+. XProtect Management Clientを起動し、稼働中のXProtect Recording Serverにサインインします。
+. *Servers* > *Recording Servers* に移動します。
+. レコーディングサーバーを右クリックし、**Add Hardware** をクリックして *Manual* を選択します。
++
+.ハードウェアの手動追加
+image::operation:onvif/vms/milestone/add/manual.png["オプションManualを表示したXProtect Management ClientのAdd Hardwareウィザード",800]
+. ONVIFのユーザー名とパスワードを入力します。それらの *Include* をオンにし、**Add** をクリックしてから *Next* をクリックします。
++
+.センサーのONVIF認証情報
+image::operation:onvif/vms/milestone/add/credentials.png["ONVIFのユーザー名とパスワードを含めたAdd Hardwareウィザードの認証情報ページ",800]
+. *Other* > *ONVIF Conformant device* を選択し、**Next** をクリックします。
++
+.ONVIF準拠ドライバー
+image::operation:onvif/vms/milestone/add/driver.png["ONVIF Conformant deviceを選択したAdd Hardwareウィザードのドライバー選択",800]
+. アドレスフィールドにセンサーのホスト名またはIPアドレスを入力し、暗号化されたONVIF接続を使用する場合は *Use HTTPS* をオンにして、**Next** をクリックします。
++
+.センサーがレコーディングサーバーに追加された状態
+image::operation:onvif/vms/milestone/add/added.png["センサーの追加に成功したことを示すAdd Hardwareウィザード",800]
+. デバイスが追加されるまで待ち、**Next** をクリックします。**Hardware** はそのままにして *Next* をクリックします。デフォルトのグループもそのままにして *Finish* をクリックします。
++
+.追加するハードウェア
+image::operation:onvif/vms/milestone/add/enabled_hw.png["センサーのハードウェアを有効にしたAdd Hardwareウィザード",800]
+. センサーの *Settings* で、**Streaming method** を映像のxref:onvif/rtsp.adoc#_transports[トランスポート]に設定し、左上の *Save* アイコンをクリックします。HTTP経由でトンネリングされたRTSPである *RTP/RTSP/HTTP/TCP* でテストされています。
+
+*Properties* ビューでは、**Info** にデバイス情報、**Settings** に映像ストリームの設定、**Preview** ウィンドウに映像が表示されます。
+
+.XProtect Management Clientに表示されたセンサーの映像
+image::operation:onvif/vms/milestone/add/preview.png["センサーのプロパティとその映像のプレビューを表示したXProtect Management Client",800]
+
+[[_use_the_events]]
+== イベントの使用
+
+この例では、WebGUIで `Security Zone 1` という名前のセキュリティゾーンが1つ設定されています。センサーのxref:onvif/events.adoc[イベント]は、XProtectでは https://doc.milestonesys.com/latest/en-US/onvifdriver/overview_of_dynamic_events.htm[ダイナミックイベント]として表示されます。
+
+.WebGUIのビューアとXProtect Management Client
+image::operation:onvif/vms/milestone/events/zone.png["Security Zone 1を表示したWebGUIのビューアと、その横のXProtect Management Client",800]
+
+[[configure-events]]
+=== イベント処理の設定
+
+. *Properties* ビューで *Events* タブを開き、**Add** をクリックします。
+. イベントの一覧で、``Security Zone 1`` のトピック `Blickfeld/IntrusionZoneSecurityZone1` を探します。
++
+.XProtect Management Clientに表示されたセンサーのイベント
+image::operation:onvif/vms/milestone/events/exposed.png["Blickfeld/IntrusionZoneSecurityZone1を含む、センサーが提供するイベントのXProtect Management Clientでの一覧",800]
+. トピックを選択して *Next* をクリックし、左上の *Save* アイコンをクリックしてトピックをサブスクライブします。
++
+.セキュリティゾーンのイベントのサブスクリプション
+image::operation:onvif/vms/milestone/events/enabled.png["サブスクライブしたトピックを表示した、XProtect Management ClientのセンサーのEventsタブ",800]
+
+[[configure-alarms]]
+=== アラームルールチェーンの設定
+
+. 左側の *Site Navigation* で *Rules and Events* に移動します。**Rules** を右クリックし、**Add Rule** をクリックして、ルールに名前（例：``Intrusion``）を付けます。
++
+.XProtect Management Clientの侵入ルール
+image::operation:onvif/vms/milestone/events/rule.png["名前Intrusionを入力したXProtect Management ClientのManage Ruleダイアログ",800]
+. *Events* > *Devices* > *Configurable Events* で、イベント *(Dynamic) Blickfeld/IntrusionZoneSecurityZone1 Rising* を選択し、**Ok** をクリックします。
++
+.トリガーとしてのセキュリティゾーンのイベント
+image::operation:onvif/vms/milestone/events/select_zone.png["(Dynamic) Blickfeld/IntrusionZoneSecurityZone1 Risingを選択したXProtect Management Clientのイベント選択",800]
+. イベントソースとしてセンサーを選択し、**Add** をクリックしてから *Ok* をクリックします。
++
+.イベントソースとしてのセンサー
+image::operation:onvif/vms/milestone/events/select_source.png["センサーをイベントソースとしたXProtect Management Clientのデバイス選択",800]
+. *Next* をクリックします。**Select Actions to perform** で *Make new log entry* を選択し、ログに記録するテキストを入力して *Ok* をクリックします。**Next** と *Finish* をクリックします。
++
+.アクションとしてのログエントリー
+image::operation:onvif/vms/milestone/events/log_entry.png["Make new log entryとそのテキストを指定したXProtect Management Clientのアクション選択",800]
+
+.XProtect Management Clientの完成したルール
+image::operation:onvif/vms/milestone/events/chain.png["イベント、ソース、アクションを設定したXProtect Management ClientのルールIntrusion",800]
+
+これで、``Security Zone 1`` への侵入により、XProtectのログにエントリーが作成されます。
+
+.XProtect Management Clientのプレビューで確認したセキュリティゾーンへの侵入
+image::operation:onvif/vms/milestone/events/raised_event.png["Security Zone 1に侵入する物体を表示した、XProtect Management Clientのセンサーのプレビュー",800]
+
+.XProtect Management Clientに記録された侵入のログエントリー
+image::operation:onvif/vms/milestone/events/raised_log.png["侵入に対して書き込まれたエントリーを表示したXProtect Management Clientのログ",800]

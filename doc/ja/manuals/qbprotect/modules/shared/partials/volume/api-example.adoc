@@ -1,0 +1,21 @@
+すべての体積ゾーンの現在の体積を、Pythonクライアントで読み取ります。xref:developer:client_libraries/python.adoc[``blickfeld_qb2``ライブラリ]をインストールし、下のスクリプトを``read_volumes.py``として保存し、センサーのホスト名とWebGUIで作成したxref:working_principles:authentication.adoc#_application_key[アプリケーションキー]のシークレットを指定して実行してください。
+
+[source,console]
+----
+pip install -U blickfeld_qb2
+python3 read_volumes.py qb2-<serial number> <application key>
+----
+
+[source,python]
+.read_volumes.py
+----
+include::shared:attachment$read_volumes.py[]
+----
+
+出力（例）：
+
+[source,console]
+----
+include::shared:example$read_volumes.out[]
+----
+

@@ -1,0 +1,5 @@
+= Fahrzeuge streamen
+:page-lang: de
+:page-translation: ai
+
+include::shared:partial$traffic/api-example.adoc[]

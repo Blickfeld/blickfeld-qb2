@@ -1,0 +1,71 @@
+= Die Punktwolke in Ihrem System nutzen
+:page-lang: de
+:page-translation: ai
+
+// tag::body[]
+// tag::lead[]
+QbBasic liefert die 3D-Punktwolke des Sensors an Ihre eigene Software, die die Punkte verarbeitet.
+Er wird in OEM- und Integratorsysteme, Roboter und Forschungsaufbauten eingebaut.
+Sie konfigurieren den Sensor in der WebGUI und rufen die Punktwolke über die API ab.
+// end::lead[]
+
+// tag::details[]
+[[_applications]]
+== Anwendungen
+
+Die Punktwolke dient jeder Anwendung, in der Ihre eigene Software die Szene auswertet, zum Beispiel:
+
+[cols="2,3,3",options="header"]
+|===
+| Anwendung | Was Ihre Software erhält | Hinweis zur Einrichtung
+
+| Roboter und mobile Plattformen
+| Eine 3D-Punktwolke der Umgebung, um Hindernisse zu erkennen und die Umgebung zu kartieren.
+| Rufen Sie die Punktwolke mit dem ROS-2-Treiber oder einer Client-Bibliothek ab. Wählen Sie eine Bildrate, die zur Geschwindigkeit der Plattform passt.
+
+| Kartierung und räumliche Überwachung
+| Kartesische Koordinaten und Intensität jeder Reflexion, mit Zeitstempeln, um ein 3D-Modell der Szene zu erstellen.
+| Eine niedrige Bildrate ergibt die dichteste Punktwolke pro Bild.
+
+| OEM- und Integratorsysteme, etwa zur Personenstromanalyse oder für intelligente Infrastruktur
+| Die Rohdaten für eigene Auswertungen auf Ihrer eigenen Hardware.
+| Erstellen Sie einen Anwendungsschlüssel für Ihre Software und stellen Sie das Scanmuster aus ihr heraus ein, wenn Ihr System es wechseln muss.
+
+| Forschung und Entwicklung
+| Bis zu drei Reflexionen je Laserpuls und die Daten der eingebauten inertialen Messeinheit.
+| Beginnen Sie mit den Anleitungen, die die Punktwolke abrufen.
+|===
+
+[[_what_qbbasic_delivers]]
+== Was QbBasic bietet
+
+* Kartesische Koordinaten und Intensität für jede Reflexion, bis zu drei Reflexionen je Laserpuls, mit Zeitstempeln.
+* Beschleunigungsdaten der eingebauten inertialen Messeinheit.
+* Die *Ansicht* in der WebGUI, um die Punktwolke live zu prüfen.
+* Scanmuster, die Sie selbst konfigurieren: 1 bis 50 Bilder pro Sekunde, 2 bis 400 Scanlinien pro Bild, ein horizontaler Abstand von 0,25°, 0,5° oder 0,75°.
+* Eine per TLS gesicherte gRPC-API mit Client-Bibliotheken für Python und C++ und einem ROS-2-Treiber.
+* Benutzerverwaltung und Anwendungsschlüssel.
+
+Alle Produkte vergleicht xref:manuals::index.adoc#_product_comparison[Produktvergleich].
+
+[[_set_it_up]]
+== Einrichten
+
+. Montieren Sie den Sensor und schließen Sie ihn an, siehe xref:installation_and_integration:mounting.adoc[] und xref:installation_and_integration:power_and_network_ethernet_interface.adoc[].
+. Melden Sie sich zum ersten Mal an und sichern Sie den Sensor ab, siehe xref:operation:authentication.adoc[].
+. Erstellen Sie das Scanmuster, das Ihre Software braucht, siehe xref:setup:scan-pattern.adoc#_create_a_custom_pattern[Eigenes Muster erstellen].
+. Prüfen Sie die Punktwolke in der *Ansicht*, siehe xref:introduction:viewer.adoc[].
+. Erstellen Sie einen Anwendungsschlüssel für Ihre Software, siehe xref:working_principles:authentication.adoc[].
+
+[[_fetch_the_point_cloud]]
+== Die Punktwolke abrufen
+
+Installieren Sie eine Client-Bibliothek und rufen Sie die ersten Bilder ab:
+
+* xref:developer:client_libraries/index.adoc[Client-Bibliotheken] für Python, C++ und ROS 2.
+* xref:guides:core_processing_point_cloud.adoc[] und xref:guides:core_processing_point_cloud_o3d.adoc[].
+* xref:guides:system_scan_pattern.adoc[] aus Ihrer Software.
+
+Die Koordinaten sind im Koordinatensystem des Sensors angegeben, siehe xref:working_principles:coordinate_system.adoc[].
+// end::details[]
+// end::body[]

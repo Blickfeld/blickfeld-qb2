@@ -1,0 +1,35 @@
+= QbBasic
+:page-lang: de
+:page-translation: ai
+:page-pagination: next
+
+image::qbbasic.png[QbBasic,210,float=right]
+
+include::basic:page$index.adoc[tag=lead]
+
+[.cards,cols="1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:installation_and_integration:mounting.adoc[Installieren]*
+
+Montieren Sie den Sensor, verbinden Sie ihn und melden Sie sich zum ersten Mal an.
+
+a|
+*xref:setup:scan-pattern.adoc[Einrichten]*
+
+Legen Sie das Scanmuster an, das Ihre Software benötigt, und prüfen Sie die Punktwolke in der Ansicht.
+
+a|
+*xref:developer:client_libraries/index.adoc[Verbinden]*
+
+Rufen Sie die Punktwolke mit den Client-Bibliotheken für Python und C++ oder mit dem ROS-2-Treiber ab.
+|===
+
+include::basic:page$index.adoc[tag=details]
+
+Was sich zuletzt geändert hat, steht in xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+Diese Seiten ergänzen die jedem Gerät beiliegende xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Kurzanleitung]. Ihre Sicherheitshinweise gelten jederzeit und haben Vorrang vor dieser Dokumentation.
+====

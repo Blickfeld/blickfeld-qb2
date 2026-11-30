@@ -1,0 +1,39 @@
+= Suivi d'objets
+:page-lang: fr
+:page-translation: ai
+include::partial$blickfeld_urls.adoc[]
+:stem: latexmath
+
+Le suivi d'objets transforme les points de premier plan en objets et suit chaque objet d'image en image.
+Vous réglez ses paramètres dans les xref:setup:background.adoc#_further_settings_in_the_same_panel[Paramètres de détection].
+
+[.only-security]
+Les zones de sécurité basées sur les objets et directionnelles déclenchent leurs alarmes à partir de ces objets, ce qui maintient leur taux de fausses alarmes à un niveau bas.
+
+[.only-traffic]
+Les voies de circulation partagent la détection : dans chaque voie, le filtre de voisinage de premier plan et le regroupement DBSCAN repèrent les véhicules. Chaque voie suit et classe elle-même ses véhicules, voir la xref:manual-qb2:traffic:how-it-works.adoc#_processing_chain[chaîne de traitement d'une voie de circulation].
+
+[.only-qb2]
+Pour le xref:manual-qb2:people:how-it-works.adoc[comptage de personnes], les zones de sécurité directionnelles et basées sur les objets comptent les personnes à partir des objets suivis.
+
+.Vue d'ensemble du processus de suivi d'objets
+image::object-tracking.svg["Le nuage de points de premier plan est regroupé en trois objets lors de l'étape de détection, et l'étape de suivi liste chaque objet avec son ID, sa position, son orientation, sa durée de vie et la distance parcourue"]
+
+[cols="1,3,2",options="header"]
+|===
+| Étape | Effet | Où la régler
+
+| xref:object_tracking/detection.adoc[Détection]
+| Le xref:motion_detection/index.adoc[nuage de points de premier plan] est filtré et divisé en clusters cohérents, les objets détectés. Un objet détecté existe dans une seule image.
+| *Filtre de voisinage de premier plan* dans les *Paramètres de détection*
+
+| xref:object_tracking/tracking.adoc[Suivi]
+| Les objets détectés sont suivis d'une image à l'autre. Chaque objet conserve un ID unique et reçoit des attributs tels que la durée de vie, la vitesse et la distance parcourue, que les zones de sécurité basées sur les objets et directionnelles utilisent.
+| Aucun paramètre dans la WebGUI
+
+| xref:object_tracking/classification.adoc[Classification]
+| Chaque objet est classé, par défaut selon sa taille en petit, moyen et grand. Avec un modèle pré-entraîné, c'est le modèle qui attribue la classe.
+| *Surface minimale des objets* dans les *Paramètres de détection*
+|===
+
+Les développeurs peuvent diffuser les objets suivis via l'xref:protocol:blickfeld/percept_processing/services/objects.adoc#Stream[API des objets], par exemple pour la visualisation.

@@ -1,0 +1,137 @@
+= Cómo los carriles siguen a los vehículos
+:page-lang: es
+:page-translation: ai
+
+Un Qb2 con zonas de carril detecta cada vehículo que circula por el carril, mide su velocidad y su tamaño y lo clasifica.
+
+Cada carril necesita una *zona de carril*, y cada fotograma pasa por la misma cadena:
+
+. La *detección de movimiento* separa los puntos en movimiento de la calzada.
+. La *detección* agrupa los puntos dentro de la zona en clústeres.
+. El *seguimiento* sigue cada vehículo a través de la zona, fotograma a fotograma, y estima su velocidad.
+. *Corrección de movimiento y agregación.* Un vehículo rápido aparece distorsionado porque se mueve mientras se escanea; conociendo su velocidad, se corrige la distorsión. A continuación se combinan los puntos de todas las detecciones, de modo que incluso los vehículos largos están completos cuando salen de la zona.
+. La *clasificación* asigna una clase a cada vehículo.
+. *Evento.* Cuando un vehículo sale de la zona, un evento lo notifica con su clase, velocidad, dimensiones y su nube de puntos.
+
+.Un vehículo atraviesa el carril y se notifica cuando sale
+image::shared:explainers/traffic-lane.svg[Vista en planta animada de una zona de carril,480]
+
+IMPORTANT: La zona de carril no se puede combinar con zonas de seguridad o de volumen en el mismo sensor.
+
+[[_applications]]
+== Aplicaciones
+
+Un carril es adecuado para el tráfico fluido en carreteras, autopistas y accesos a intersecciones, donde los vehículos circulan hacia el sensor. No está pensado para vehículos estacionados.
+
+Conteo de vehículos:: Un evento por cada vehículo que sale del carril, contado por carril, clase o periodo.
+Medición de velocidad:: La velocidad de cada vehículo; se marcan los vehículos que circulan más rápido que la velocidad esperada del carril.
+Clasificación de vehículos:: La clase de cada vehículo según la clasificación 8+1 de la norma alemana TLS 2012.
+Medición de las dimensiones de los vehículos:: La longitud, la anchura y la altura de cada vehículo.
+Intersecciones:: Los vehículos de cada carril de acceso, contados y clasificados.
+
+[[_processing_chain]]
+== Cadena de procesamiento
+
+[[_input]]
+=== Entrada
+
+La zona trabaja con la nube de puntos del primer plano: los puntos que la xref:operation:motion_detection/index.adoc[detección de movimiento] ha separado del fondo, dentro de la caja de la zona, expresados en los ejes de la zona.
+La superficie de la calzada, las barreras y otras partes estáticas de la escena son fondo y no llegan a la zona.
+Dentro de la zona, los puntos del primer plano se agrupan en objetos, como se describe en xref:operation:object_tracking/detection.adoc[].
+El seguimiento, la corrección de movimiento, la agregación y la clasificación los realiza la propia zona.
+
+[[_tracking]]
+=== Seguimiento
+
+En cada fotograma, la zona realiza estos pasos:
+
+. Dividir los clústeres que contienen más de un vehículo. Una bicicleta que circula junto a un coche, o dos bicicletas que circulan muy juntas una detrás de otra, pueden acabar en un mismo clúster; cada una recibe su propia trayectoria.
+. Predecir la siguiente posición de cada vehículo que ya se está siguiendo.
+. Combinar los clústeres detectados que pertenecen al mismo vehículo. Un camión y su remolque, por ejemplo, pueden aparecer como dos clústeres.
+. Asignar los vehículos seguidos a los detectados.
+. Actualizar la posición y la velocidad de cada vehículo, corregir su distorsión aplicando la corrección de movimiento y añadir sus puntos a la nube de puntos agregada.
+. Iniciar una nueva trayectoria para cada vehículo que se ve por primera vez. No se inicia ninguna trayectoria en los últimos 2 m de la zona.
+. Eliminar las trayectorias de los vehículos que han salido de la zona.
+. Enviar el estado actual del carril y un evento por cada vehículo que ha salido.
+
+La *Velocidad esperada* de la zona es la velocidad que se supone que tiene un vehículo cuando se inicia su trayectoria.
+Después, la velocidad se estima a partir de las posiciones del vehículo en los fotogramas siguientes: primero a partir del movimiento de su parte delantera.
+Cuando la parte delantera se acerca al final de la zona y sale de ella, la velocidad se promedia en los últimos fotogramas sobre el movimiento de la parte trasera del vehículo, la parte que sigue dentro de la zona.
+Ajuste la *Velocidad esperada* a la velocidad habitual a la que circulan los vehículos dentro del carril, consulte xref:set-up-lanes.adoc[].
+
+Un filtro de lluvia elimina los retornos de lluvia detrás de un vehículo, que de otro modo lo alargarían. Puede acortar vehículos; está activado salvo que la API lo desactive en todas las zonas de carril.
+
+[[_motion_correction]]
+=== Corrección de movimiento
+
+Un LiDAR de escaneo no captura todos los puntos de un fotograma en el mismo instante.
+Un vehículo a velocidad se mueve mientras se escanea, por lo que sus puntos se extienden en la dirección de circulación.
+Con la velocidad estimada del vehículo, cada punto se devuelve a donde estaba en un instante común, y el vehículo recupera su forma real.
+
+[cols="a,a",frame=none,grid=none]
+|===
+| .Vehículo distorsionado por el movimiento
+image::operation:motion-distortion.svg[Nube de puntos de un vehículo extendida en la dirección de circulación]
+| .Vehículo con corrección de movimiento
+image::operation:motion-correction.svg[Nube de puntos de un vehículo después de la corrección de movimiento]
+|===
+
+[[_aggregation]]
+=== Agregación
+
+A medida que un vehículo atraviesa la zona y se acerca al sensor, se hacen visibles cada vez más partes de él.
+En vehículos largos, como camiones, autobuses o coches con remolque, no todas las partes son visibles al mismo tiempo.
+Como la posición del vehículo se conoce en cada fotograma, las detecciones de todos los fotogramas se combinan en una única nube de puntos densa.
+La longitud, la anchura y la altura se miden sobre esta nube de puntos agregada.
+
+[[_classification]]
+=== Clasificación
+
+A cada vehículo se le asigna una clase de la xref:protocol:blickfeld/percept_pipeline/config/object_class.adoc#_blickfeld_percept_pipeline_config_ObjectClass_TlsVehicle[clasificación de vehículos 8+1] de la norma alemana TLS 2012.
+
+[cols="1,1",options="header"]
+|===
+| Clase | Nombre TLS
+
+| Motocicleta | Krad
+| Coche | Pkw
+| Coche con remolque | PkwA
+| Furgoneta | Lfw
+| Camión | Lkw
+| Camión con remolque | LkwA
+| Semirremolque | Sattel-Kfz
+| Autobús | Bus
+| Otro | nk Kfz
+|===
+
+La clasificación no tiene una clase propia para las bicicletas: una bicicleta se notifica como motocicleta.
+
+El modelo de clasificación, una máquina de vectores de soporte (SVM), asigna la clase a partir de características del vehículo, como su volumen, su intensidad y la distribución de sus puntos.
+El sensor utiliza el modelo de tráfico predeterminado instalado con el firmware. Un modelo configurado a través de la API lo sustituye.
+Cuando el modelo no está suficientemente seguro sobre un vehículo, o el vehículo no encaja en ninguna de las ocho clases, el vehículo se clasifica como Otro.
+Consulte xref:operation:object_tracking/classification.adoc[].
+
+[[_output]]
+=== Salida
+
+[cols="1,3,1",options="header"]
+|===
+| Salida | Qué contiene | Cuándo
+
+| Estado
+| Los vehículos que se encuentran actualmente dentro de la zona, cada uno con su posición, dimensiones, velocidad, nube de puntos y clase.
+| En cada fotograma
+
+| Evento
+| Un evento por cada vehículo que sale de la zona, con el UUID de la zona, el identificador del vehículo y su posición, dimensiones, velocidad, nube de puntos agregada y clase.
+| Cuando el vehículo sale de la zona
+|===
+
+Las posiciones de los vehículos se indican en el sistema de coordenadas local de su zona, no en el sistema de coordenadas del sensor, y la coordenada y de un vehículo corresponde a su parte delantera, no a su centro.
+En la API, la salida de un carril es xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_TrafficLane[State.TrafficLane] y xref:protocol:blickfeld/percept_processing/data/event.adoc#_blickfeld_percept_processing_data_Event_Traffic[Event.Traffic].
+
+En el visor, los vehículos seguidos se dibujan como cajas azules dentro de los carriles, y el historial de eventos enumera cada vehículo que ha salido con su clase, velocidad, longitud y altura.
+Una velocidad superior a la velocidad esperada del carril se marca.
+
+.Un carril con un vehículo seguido y los eventos de vehículos en el historial de eventos
+image::ROOT:webgui/traffic-how-3d.png["Vista en perspectiva de una zona de carril con un vehículo seguido dibujado como una caja azul, junto al historial de eventos con un camión, coches, una furgoneta y una motocicleta a distintas velocidades",800]

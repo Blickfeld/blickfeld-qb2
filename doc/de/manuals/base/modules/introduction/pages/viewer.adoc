@@ -1,0 +1,163 @@
+= Die Szene in der Ansicht betrachten
+:page-lang: de
+:page-translation: ai
+
+Die *Ansicht* zeigt, was der Sensor sieht: die Live-Punktwolke in 3D, die Sie drehen, zoomen und von oben betrachten können.
+[.not-basic]##Die Zonen und die Ergebnisse der Verarbeitung sind darin eingezeichnet.##
+
+[[_the_viewer]]
+== Die Ansicht öffnen
+
+. Klicken Sie in der Seitenleiste auf image:ROOT:icons/material-visibility.svg[Auge,16] *Ansicht*.
+. Ziehen Sie mit der linken Maustaste, um die Szene zu drehen, ziehen Sie mit der rechten Maustaste, um sie zu verschieben, und drehen Sie das Mausrad, um zu zoomen.
+
+[.not-volume.not-basic]
+.Die *Ansicht* mit der Ereignishistorie rechts
+image::ROOT:webgui/webgui-viewer.png["Ansicht mit der Punktwolke eines Zauns, einer Person in der rot gezeichneten Sicherheitszone Pre-Alarm, der Leiste mit Ansicht, dem Fragezeichen und Aufzeichnen, der Minikarte und der Ereignishistorie mit dem laufenden Eindringen und früheren Ereignissen",800]
+
+[.only-volume]
+.Die *Ansicht* mit den Volumenkarten zweier Volumenzonen
+image::ROOT:webgui/webgui-viewer-volume.png["Ansicht eines QbVolume mit eingeklappter Seitenleiste, den Statusleisten oben und unten, der Punktwolke eines Bunkers und den Volumenzonen Bunker 1 und Bunker 2 mit ihren farbigen Volumenkarten und ihren Volumina in den Beschriftungen",800]
+
+[.only-basic]
+.Die *Ansicht* mit der Punktwolke eines Raums
+image::ROOT:webgui/webgui-tour-viewer-basic.png["Ansicht eines QbBasic mit eingeklappter Seitenleiste, der Statusleiste oben mit QbBasic, der Seriennummer, der Firmware und der Uhrzeit, der Punktwolke eines Raums von oben auf dem Bodenraster und der Leiste unten mit Störung: OK",800]
+
+Die Ansicht besteht aus diesen Teilen:
+
+* Die 3D-Szene in der Mitte zeigt die Punktwolke[.only-volume]## und die Zonen##[.not-volume.not-basic]##, die Zonen und die verfolgten Objekte##.
+* Die gelbe Leiste oben zeigt links das Produkt, die Seriennummer und die Firmware und rechts die Zeit der angezeigten Daten in der xref:operation:time_synchronization.adoc[Zeitzone des Sensors]. Ganz rechts schaltet image:ROOT:icons/fullscreen.svg[Vollbild,16] auf Vollbild um.
+
+//-
+[.not-basic]
+* Die gelbe Leiste unten zeigt den Zustand der Erkennung (*Erkennung: EIN*) und nach *Störung:* den Gesamtzustand des Sensors: *OK*, *WARNUNG*, *ALARM* oder *BESCHÄFTIGT*. Klicken Sie auf den Zustand, um *Diagnose* zu öffnen; fahren Sie mit der Maus darüber, um den Grund zu sehen.
+
+
+[.not-basic]
+Die Ansicht zeigt Daten nur an. Zonen bearbeiten Sie in xref:setup:zones.adoc[*Konfiguration* > *Zonenverwaltung*].
+
+
+[[_change_the_view]]
+== Die Darstellung ändern
+
+. Bewegen Sie die Maus über die 3D-Szene. Oben rechts erscheint eine kleine Leiste mit image:ROOT:icons/cog.svg[Zahnrad,16] *Ansicht*, image:ROOT:icons/question-mark-circle.svg[Fragezeichen,16] für die Hilfe und *Aufzeichnen*.
+. Klicken Sie auf *Ansicht*, um das Fenster *Ansichtskonfiguration* zu öffnen.
++
+.Das Fenster *Ansichtskonfiguration*
+image::ROOT:webgui/webgui-viewer-configuration.png["Leiste mit Ansicht, dem Fragezeichen für die Hilfe und Aufzeichnen über dem Fenster Ansichtskonfiguration, das links Punktwolke, Zonen, Kamera und Allgemein auflistet und Sichtbarkeit, Modus, Farbe, Graustufen und Farbbereich der Punktwolke zeigt",500]
+. Wählen Sie links einen Bereich:
++
+* *Punktwolke*: Punktwolke ein- oder ausblenden, die *Farbe* (*Intensität*, *Entfernung*, *Höhe*) und den *Farbbereich* wählen. [.not-volume.not-basic]##Außerdem den *Modus* (*Standard*, *Roh*, *Vordergrund*, *Gefiltert*), der gilt, bis der Browser-Tab geschlossen wird; ein neuer Tab öffnet mit *Standard*. Ein vergangenes Ereignis wird immer im Modus *Standard* dargestellt.##
+* *Zonen*: Zonen, ihre Beschriftungen und die deaktivierten Zonen ein- oder ausblenden.
+* *Kamera*: die Kamera in eine voreingestellte *Ansicht* bewegen oder *Freie Bewegung* erlauben.
+* *Allgemein*: das Bodenraster (*Gitter*) und die *Minikarte* ein- oder ausblenden.
+
+Das Fenster lässt sich an eine beliebige Stelle über der Szene ziehen.
+Die Schaltfläche image:ROOT:icons/reset.svg[Pfeil,16] in seiner Titelleiste setzt alle Einstellungen der Ansicht und die Kamera auf ihre Standardwerte zurück.
+Diese Einstellungen ändern nur die Darstellung in Ihrem Browser, nicht den Sensor.
+
+Hat die dargestellte Punktwolke keine Punkte, zeigt die Szene *Die Punktwolke ist leer*, im Modus *Vordergrund* *Nichts bewegt sich*.
+
+[.not-basic]
+[[_minimap]]
+== Minikarte
+
+Schalten Sie unter *Allgemein* die *Minikarte* ein, oder drücken Sie kbd:[M]. Die Minikarte ist eine 2D-Karte von oben in der linken unteren Ecke der Szene. Sie zeigt mit einem Maßstabsbalken, wo der Sensor steht[.not-basic]##, und, sofern vorhanden, die Zonen und Objekte##.
+
+[.only-qb2]
+.Die Minikarte über einer Straße
+image::ROOT:webgui/webgui-viewer-minimap.png["Minikarte von oben mit der vom Sensor erfassten Straße in Grau, der Fahrspur als schmales gelbes Rechteck entlang der Straße, der Position des Sensors als gelber Punkt unten und einem Maßstabsbalken von 20 m",340]
+
+[.only-security]
+.Die Minikarte über einem Zaun
+image::ROOT:webgui/webgui-viewer-minimap-security.png["Minikarte von oben mit dem vom Sensor erfassten Bereich in Grau, der Sicherheitszone als schmales rotes Rechteck entlang des Zauns, einem Objekt darin als orangefarbener Punkt mit seinem Track, der Position des Sensors als gelber Punkt unten und einem Maßstabsbalken von 20 m",340]
+
+[.only-volume]
+.Die Minikarte über zwei Bunkern
+image::ROOT:webgui/webgui-viewer-minimap-volume.png["Minikarte von oben mit den vom Sensor erfassten Bunkern, den Volumenzonen Bunker 1 und Bunker 2 als gelbe Rechtecke darüber, der Position des Sensors als gelber Punkt unten und einem Maßstabsbalken von 10 m",340]
+
+[[_keyboard_shortcuts]]
+== Tastenkürzel
+
+[cols="1,3"]
+|===
+| Taste | Aktion
+
+| kbd:[M] | Minikarte ein- oder ausblenden
+| kbd:[G] | Bodenraster ein- oder ausblenden
+| kbd:[C] | Zum nächsten Farbmodus wechseln
+| kbd:[U] | Freie Kamerabewegung ein- oder ausschalten
+| kbd:[+] / kbd:[-] | Punkte vergrößern oder verkleinern
+| kbd:[F11] | Vollbild
+|===
+
+[.not-basic]
+kbd:[Z] blendet die Zonen ein oder aus.
+Während eine Wiedergabe angezeigt wird, startet oder pausiert kbd:[Space] sie, und kbd:[←] und kbd:[→] gehen einen Frame zurück oder vor.
+
+[.not-volume.not-basic]
+[cols="1,3"]
+|===
+| Taste | Aktion
+
+| kbd:[R] | Zum nächsten *Modus* der Punktwolke wechseln: *Standard*, *Roh*, *Vordergrund*, *Gefiltert*
+| kbd:[F] | Vordergrundpunkte ein- oder ausblenden
+| kbd:[B] | Begrenzungsquader der Objekte ein- oder ausblenden
+| kbd:[L] | Objektbeschriftungen ein- oder ausblenden
+| kbd:[Shift+T] | Bewegungsspuren der Objekte ein- oder ausblenden
+| kbd:[Shift+V] | Die aktuelle Darstellung in den xref:manual-qbprotect:operation:onvif/rtsp.adoc[RTSP-Videostream] kopieren
+|===
+
+[.not-basic]
+[[_follow_the_events]]
+== Die Ereignisse verfolgen
+
+Der Bereich *Ereignishistorie* rechts listet die Ereignisse des Sensors auf, die neuesten zuerst, gruppiert danach, wie lange sie zurückliegen.
+Er wird für [.only-security]##Sicherheitszonen und für## [.only-qb2]##Sicherheit und Verkehr sowie für## Belegungszonen angezeigt, die Ereignisse erzeugen.
+
+Jeder Eintrag zeigt, was geschehen ist, zum Beispiel [.not-volume]##*«Security Zone 1» ausgelöst*##[.only-volume]##*«Bay 1» belegt*##, und die Uhrzeit.
+Darunter stehen Details wie die Dauer des Ereignisses; fahren Sie mit der Maus über ein Detail, um seine Bedeutung zu sehen.
+
+. Fahren Sie mit der Maus über ein Ereignis, um es in der Szene zu zeigen. Die Statusleisten werden grau, solange die Szene ein vergangenes Ereignis statt Live-Daten zeigt.
+. Klicken Sie auf das Ereignis, damit es angezeigt bleibt. Klicken Sie erneut darauf, um zu den Live-Daten zurückzukehren. Bei einem fixierten Ereignis wechseln die Pfeiltasten *Nach oben* und *Nach unten* zum vorherigen oder nächsten Ereignis.
+. [.not-volume]##Spielen Sie die Bewegung, die das Ereignis ausgelöst hat, in der Wiedergabeleiste unter der Szene ab.##[.only-volume]##Eine Volumeneinrichtung hat keine Bewegungswiedergabe: Der Eintrag zeigt image:ROOT:icons/eye-slash.svg[Durchgestrichenes Auge,16] mit dem Tooltip *Keine Bewegungswiedergabe für dieses Ereignis*.##
+. Klicken Sie auf *Mehr laden*, um ältere Ereignisse zu laden.
++
+[.not-volume]
+.Ein angezeigtes Eindringereignis
+image::ROOT:webgui/webgui-viewer-event.png["Ansicht mit einem fixierten Ereignis, grauen Statusleisten, der Zone Pre-Alarm in Rot, der Wiedergabeleiste unter der Szene und dem hervorgehobenen Eintrag in der Ereignishistorie",800]
+
+Die Schaltfläche image:ROOT:icons/chevron-down.svg[Pfeil,16] oben rechts im Bereich zeigt weitere Werkzeuge, etwa den Export von Ereignissen.
+Die Schaltfläche image:ROOT:icons/chevron-double-left.svg[Doppelpfeil,16] unten links im Bereich blendet den Bereich aus und wieder ein.
+[.not-volume]##Die Seite xref:security:event-history.adoc[Ereignishistorie] erklärt jeden Eintrag und wie Sie Ereignisse exportieren und abspielen.##
+
+[.only-security]
+xref:manual-qbprotect:security:understand-alarm.adoc[] erklärt, was Ihnen ein Alarmereignis sagt.
+
+[.not-basic]
+[[_record_the_point_cloud]]
+== Die Punktwolke aufzeichnen
+
+Die Ansicht zeichnet die Punktwolke in ein ZIP-Archiv auf, das Ihr Browser herunterlädt.
+
+. Bewegen Sie die Maus über die 3D-Szene.
+. Klicken Sie optional auf image:ROOT:icons/chevron-down.svg[Pfeil,16] neben *Aufzeichnen*, um die Aufzeichnung einzurichten:
++
+* *Dauer*: wie viele Minuten die Aufzeichnung läuft, bevor sie von selbst stoppt; 1, sofern Sie den Wert nicht ändern.
+* *Nur Vordergrund*: zeichnet nur die Vordergrundpunkte auf.
+* *Zustände deaktivieren*: lässt die Zustände weg.
+* *Objekte deaktivieren*: lässt die verfolgten Objekte weg.
+. Klicken Sie auf *Aufzeichnen*.
++
+Die Leiste zählt die verbleibende Zeit herunter und zeigt die Größe der Aufzeichnung in MB.
++
+image::ROOT:webgui/viewer-record-menu.png["Leiste der Ansicht mit Ansicht, dem Fragezeichen für die Hilfe und Aufzeichnen, darunter das Menü Aufzeichnen mit Dauer 1 min, Nur Vordergrund, Zustände deaktivieren, Objekte deaktivieren und Aufzeichnung wiedergeben",260]
+
+. Warten Sie das Ende der Dauer ab, oder klicken Sie auf *Stoppen*.
++
+Die Leiste zeigt *ZIP-Archiv wird fertiggestellt...*, und der Browser speichert eine Datei, die nach dem Sensor mit Datum und Uhrzeit benannt ist, zum Beispiel `qb2-ABC123XYZ.local_2026-10-14_09-30-00.zip`.
+
+Um eine Aufzeichnung wiederzugeben, klicken Sie im selben Menü auf *Aufzeichnung wiedergeben* und wählen ihr `.zip`-Archiv. Sie läuft in der Wiedergabeleiste unter der Szene, im *Modus* der Punktwolke, in dem sie aufgenommen wurde. Die Zonenverwaltung bietet keine Wiedergabe.
+
+Die Ansicht blendet *Aufzeichnen* in schmalen Browserfenstern aus; vergrößern Sie die Fensterbreite.
+Den Inhalt des Archivs und das Aufzeichnen aus einem Programm heraus beschreibt xref:guides:recording.adoc[].

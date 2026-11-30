@@ -21,6 +21,8 @@ message RecordStreamRequest {
   bool disable_states = 2;
   // Reduce the amount of data by not recording vtu and pcd files
   bool disable_vtu_and_pcd = 3;
+  // Reduce the amount of data by not recording the tracked objects
+  bool disable_objects = 4;
 }
 
 // Response for getting a stream of record messages
@@ -33,7 +35,7 @@ message RecordStreamResponse {
 
 // The record service allows streaming of recording data to a client.
 // It requests and combines all the required recording data
-// (metadata, raw, states, vtu, pcd) into one stream.
+// (metadata, raw, states, objects, vtu, pcd) into one stream.
 // A message in the stream consists of a file-path and the corresponding data.
 // That means that one message represents one file in a recording archive.
 //  

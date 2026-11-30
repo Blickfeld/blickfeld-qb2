@@ -1,0 +1,37 @@
+= Nuages de points avec Open3D
+:page-lang: fr
+:page-translation: ai
+:imagesdir: ../assets/images
+
+Affichez un nuage de points du capteur dans https://www.open3d.org/[Open3D].
+Les exemples utilisent la xref:developer:client_libraries/python.adoc[bibliothèque Python] et se connectent avec une xref:working_principles:authentication.adoc#_application_key[clé d'application]. Remplacez `qb2-xxxxxxxxx` par le nom d'hôte ou l'adresse IP de votre capteur et `application-key-for-qb2-xxxxxxxxx` par le secret de votre clé.
+
+Installez d'abord Open3D :
+
+[,console]
+----
+pip install open3d
+----
+
+Récupérez une image du nuage de points :
+
+[source,python]
+----
+include::example$point_cloud_get.py[]
+----
+
+Prenez les coordonnées cartésiennes et l'intensité de chaque point de cette `frame`. L'intensité devient une valeur de gris de 0 à 1 :
+
+[source,python]
+----
+include::example$open3d_points.py[]
+----
+
+Enregistrez le nuage de points `pcd` dans un fichier et affichez-le :
+
+[source,python]
+----
+include::example$open3d_show.py[]
+----
+
+Faites pivoter la vue dans la fenêtre avec la souris. Les paramètres `front`, `lookat`, `up` et `zoom` de `draw_geometries` définissent la caméra avant l'ouverture de la fenêtre.

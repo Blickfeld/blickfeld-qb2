@@ -1,0 +1,82 @@
+= Scanmuster festlegen
+:page-lang: de
+:page-translation: ai
+
+Der Dienst `ScanPattern` legt das Sichtfeld, die Anzahl der Scanlinien und den Winkelabstand fest, also die Dichte der Punkte auf einer Scanlinie. Wie Sie ein Scanmuster wählen und es in der WebGUI einstellen, siehe xref:setup:scan-pattern.adoc[].
+Die Beispiele verwenden die xref:developer:client_libraries/python.adoc[Python-Bibliothek] und melden sich mit einem xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssel] an. Ersetzen Sie `qb2-xxxxxxxxx` durch den Hostnamen oder die IP-Adresse Ihres Sensors und `application-key-for-qb2-xxxxxxxxx` durch das Geheimnis Ihres Schlüssels.
+
+[[_set_the_scan_pattern]]
+== Scanmuster festlegen
+
+Die Methode xref:protocol:blickfeld/system/services/scan_pattern.adoc#Set[Set] wendet ein Scanmuster an. Das Beispiel legt ein vertikales Sichtfeld von 50°, je 36 Scanlinien nach oben und nach unten und einen horizontalen Winkelabstand von 0,5° fest.
+
+NOTE: Das Scanmuster bestimmt die maximale Bildrate des Punktwolken-Streams.
+
+[source,python]
+----
+include::example$scan_pattern_set.py[]
+----
+
+[[_store_a_scan_pattern]]
+== Ein Scanmuster speichern
+
+Die Methode xref:protocol:blickfeld/system/services/scan_pattern.adoc#Store[Store] speichert das Scanmuster unter einem Namen auf dem Sensor, ohne es anzuwenden, um es später über die API, siehe <<_apply_a_stored_scan_pattern>>, oder in der WebGUI anzuwenden. Das Beispiel setzt das vorherige fort und speichert dessen `scan_pattern`.
+
+[source,python]
+----
+include::example$scan_pattern_store.py[]
+----
+
+[[_get_the_active_scan_pattern]]
+== Das aktive Scanmuster abrufen
+
+Die Methode xref:protocol:blickfeld/system/services/scan_pattern.adoc#Get[Get] liefert das Scanmuster, mit dem der Sensor läuft.
+
+[source,python]
+----
+include::example$scan_pattern_get.py[]
+----
+
+Ausgabe nach den obigen Beispielen, ein Feld pro Zeile:
+
+[,console]
+----
+include::example$scan_pattern_get.out[]
+----
+
+[[_list_the_stored_scan_patterns]]
+== Die gespeicherten Scanmuster auflisten
+
+Die Methode xref:protocol:blickfeld/system/services/scan_pattern.adoc#List[List] liefert die gespeicherten Scanmuster.
+
+[source,python]
+----
+include::example$scan_pattern_list.py[]
+----
+
+Ausgabe nach den obigen Beispielen, ein Feld pro Zeile:
+
+[,console]
+----
+include::example$scan_pattern_list.out[]
+----
+
+[[_apply_a_stored_scan_pattern]]
+== Gespeichertes Scanmuster anwenden
+
+Die Methode xref:protocol:blickfeld/system/services/scan_pattern.adoc#Set[Set] wendet auch ein gespeichertes Scanmuster über seinen `name` an. Das Beispiel wendet das oben gespeicherte Scanmuster an.
+
+[source,python]
+----
+include::example$scan_pattern_set_stored.py[]
+----
+
+[[_delete_a_stored_scan_pattern]]
+== Gespeichertes Scanmuster löschen
+
+Die Methode xref:protocol:blickfeld/system/services/scan_pattern.adoc#Delete[Delete] entfernt ein gespeichertes Scanmuster. Das Beispiel entfernt das oben gespeicherte. Das Scanmuster, mit dem der Sensor läuft, bleibt unverändert: Da das Beispiel oben das gelöschte angewendet hat, gibt `get` weiterhin dessen `name` zurück, obwohl kein gespeichertes Scanmuster mehr diesen Namen trägt.
+
+[source,python]
+----
+include::example$scan_pattern_delete.py[]
+----

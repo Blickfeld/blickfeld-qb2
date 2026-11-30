@@ -1,0 +1,85 @@
+= Set up traffic lanes
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+A traffic lane is a zone that tracks and classifies the vehicles driving through it.
+You can create one traffic lane for each lane of the road in *Configuration* > xref:setup:zones.adoc[*Zone Management*].
+For each vehicle that leaves a traffic lane, the sensor reports its class, speed, length and height, see xref:read-vehicles.adoc[].
+
+== Before you start
+
+* The sensor is mounted as planned in xref:plan-site.adoc[] and aligned to the ground in xref:setup:sensor-setup.adoc[Sensor Setup]. Until then the *Create Zone* buttons are greyed out with *Sensor setup not completed*.
+* No security zone and no volume zone is enabled on the sensor. Traffic lanes cannot be combined with them, see xref:manual-qb2:people:how-it-works.adoc#_one_processing_per_sensor[One processing per sensor].
+* *Event history* is switched on in the xref:setup:background.adoc#_further_settings_in_the_same_panel[detection settings], or the Viewer shows none.
+
+== Create a traffic lane
+
+. In the sidebar, click *Configuration* > *Zone Management*.
+. Under *Create Zone*, click image:ROOT:icons/truck.svg[Truck,16] *Traffic Lane*. Its description reads *Tracks and classifies vehicles in the specified area.*
++
+A zone named `Traffic Lane 1` is added to the *List of Zones* and its settings open on the right.
+It starts as a box of 1 × 1 × 1 m standing on the ground at the origin.
+. Enter a name for the lane in the field at the top, for example `Northbound right`.
+. Place the zone along the lane.
+. Under *Tracking*, set the *Expected Velocity*.
+. Click *Apply*.
+. Repeat for every further lane. Each lane needs its own zone.
+
+.Zone Management with a traffic lane
+image::ROOT:webgui/traffic-zone-list.png["Create Zone with the mouse over the truck button, the description Traffic Lane, Tracks and classifies vehicles in the specified area below the buttons, and the List of Zones with Traffic Lane 1 selected",400]
+
+== Place the zone along the lane
+
+The sensor looks along the road, and the vehicles drive towards it.
+Each zone should cover one lane, from as far away as the sensor sees vehicles up to the point where its field of view ends.
+
+.A traffic lane seen from above. The label marks the end near the sensor.
+image::ROOT:webgui/traffic-lanes-top.png["Top view of a long, narrow traffic lane zone over the point cloud of a road, with its label at the lower end, near the sensor",320]
+
+. Under *Transformation*, click *Scale*:
++
+* *x*: the width of the lane.
+* *y*: the length of the lane section the sensor sees, along the direction of travel.
+* *z*: higher than the highest vehicle, for example 4.5 m.
+. Click *Rotate* and turn the zone around *z* until its long side follows the lane and its label is at the end closest to the sensor.
++
+The label of a zone sits at a bottom corner of one of its short ends. The vehicles must drive through the zone towards this end.
+. Click *Translate* and move the zone over the lane. Let it stand on the ground.
+. Let the end with the label stop where the field of view of the sensor ends on the road.
++
+A vehicle is reported when it leaves the zone at this end. If the zone ends earlier, the vehicle is reported before the sensor has seen all of it. If the zone reaches further than the sensor sees, the vehicle can disappear before it leaves the zone and is then not reported.
+
+With a single lane, aim the sensor so that the centre of its field of view lies in the middle of the lane.
+With several lanes, place the zones side by side, one per lane.
+
+The *Translate* sliders cover -25 to 25 m. Type larger values into the field next to them, for example a *y* of 30 m for a lane that starts far from the sensor.
+The axes follow the xref:working_principles:coordinate_system.adoc[coordinate system].
+
+== Set the expected velocity
+
+[cols="2,5,1",options="header"]
+|===
+| Setting | What it does | Default
+
+| [[help-traffic-lane-expected-velocity]]*Expected Velocity*
+| Under *Tracking*. The speed at which vehicles usually drive on this lane, in km/h. The tracking starts every new vehicle with this speed until it has measured the real one. It does not limit the speeds that are measured. The event history marks every vehicle that drives more than about 3 % faster than this speed, see xref:read-vehicles.adoc[].
+| 0 km/h
+|===
+
+In the API, the settings of a traffic lane are the message xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc#_blickfeld_percept_pipeline_config_ZoneAlgorithm_TrafficLane[TrafficLane].
+
+.Settings of a traffic lane
+image::ROOT:webgui/traffic-lane-settings.png["Traffic lane settings with the name Traffic Lane 1, Transformation Translate with x 0.98, y 30.54 and z 2.3, and Tracking with Expected Velocity 40 km/h",383]
+
+== Test the lanes
+
+. In the sidebar, click image:ROOT:icons/material-visibility.svg[Eye,16] *Viewer*.
+. Drive a vehicle through each lane, or wait for traffic.
++
+While the vehicle is in a lane, the Viewer shows its points in blue. Press kbd:[B] to draw a box around each vehicle.
+. Check the *Event history* on the right. Each vehicle that leaves a lane adds exactly one entry with its class, speed, length and height.
+. Click the entry to show the vehicle in the point cloud, and check that it is drawn in the right lane.
+. Compare speed and size with what you know of the vehicle.
+
+If one vehicle produces several entries, or none, see xref:read-vehicles.adoc#_troubleshooting[Troubleshooting] in Read vehicle data.

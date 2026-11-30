@@ -1,0 +1,27 @@
+* xref:index.adoc[Bienvenida]
+* Conocer el QbBasic
+** xref:working_principles:operating_principle.adoc[]
+** xref:working_principles:scan_pattern.adoc[]
+** xref:working_principles:coordinate_system.adoc[]
+include::ROOT:partial$nav-install.adoc[]
+include::ROOT:partial$nav-connect.adoc[]
+* Configurar el sensor
+** xref:setup:configuration-dashboard.adoc[]
+** xref:setup:scan-pattern.adoc[]
+** xref:introduction:viewer.adoc[]
+include::ROOT:partial$nav-maintain.adoc[]
+* Desarrollar
+include::protocol:partial$nav.adoc[]
+** xref:developer:client_libraries/index.adoc[]
+*** xref:developer:client_libraries/python.adoc[]
+*** xref:developer:client_libraries/cpp.adoc[]
+** Guías
+*** xref:guides:core_processing_point_cloud.adoc[]
+*** xref:guides:core_processing_point_cloud_o3d.adoc[]
+*** xref:guides:system_network_configuration.adoc[]
+*** xref:guides:system_scan_pattern.adoc[]
+*** xref:guides:system_firmware_update.adoc[]
+*** xref:guides:diagnostics_health.adoc[]
+*** xref:guides:hardware_recovery_mode.adoc[]
+** xref:guides:security_hardening.adoc[]
+* xref:releases:whats-new.adoc[]

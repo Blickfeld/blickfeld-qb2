@@ -1,0 +1,124 @@
+syntax = "proto3";
+
+import "blickfeld/base/options.proto";
+import "google/protobuf/empty.proto";
+package blickfeld.secure.services;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_PUBLIC
+};
+
+// Response with what setting up the device takes
+message SetupGetOptionsResponse {
+  // Whether the device has no admin account and waits to be set up.
+  bool needs_setup = 1;
+  // Whether this client has to prove to have the device at hand: always, unless the device offers no proof and the
+  // client is on one of its subnets.
+  bool proof_required = 2;
+  // Whether tapping the device three times proves it.
+  bool taps_available = 3;
+  // Whether the initial password on the label of the device proves it.
+  bool label_password_available = 4;
+}
+
+// A step of setting the device up
+message SetupClaimRequest {
+  // Wait for the device to be tapped three times
+  message WaitForTaps {
+  }
+  // Create the admin account
+  message Admin {
+    // Name of the admin account, `admin` if empty.
+    string name = 1 [(.blickfeld.base.validate) = {
+      string {
+        maximum: 100
+      }
+      optional: true
+    }];
+    // its password
+    string password = 2 [(.blickfeld.base.validate) = {
+      string {
+        maximum: 100
+      }
+    }];
+    // The initial password on the label of the device, if that is the proof.
+    string label_password = 3 [(.blickfeld.base.validate) = {
+      string {
+        maximum: 100
+      }
+      optional: true
+    }];
+  }
+  // the step
+  oneof step {
+    // wait for the taps
+    .blickfeld.secure.services.SetupClaimRequest.WaitForTaps wait_for_taps = 1;
+    // create the admin account
+    .blickfeld.secure.services.SetupClaimRequest.Admin admin = 2;
+  }
+}
+
+// State of setting the device up
+message SetupClaimResponse {
+  // Why a step was refused
+  message Refusal {
+    // gRPC status code: PERMISSION_DENIED without a proof, INVALID_ARGUMENT for the admin account,
+    // FAILED_PRECONDITION when the step can not be taken now
+    uint32 code = 1;
+    // what to tell the user
+    string message = 2;
+  }
+  // States of a claim
+  enum State {
+    // not set
+    STATE_UNSPECIFIED = 0;
+    // waiting for the device to be tapped three times
+    STATE_WAITING_FOR_TAPS = 1;
+    // the device has been tapped, waiting for the admin account
+    STATE_TAPPED = 2;
+    // the deadline passed
+    STATE_EXPIRED = 3;
+    // the admin account has been created
+    STATE_SET_UP = 4;
+  }
+  // current state
+  .blickfeld.secure.services.SetupClaimResponse.State state = 1;
+  // time left in STATE_WAITING_FOR_TAPS or STATE_TAPPED when this message was sent
+  uint32 time_left = 2 [(.blickfeld.base.unit) = "s"];
+  // Token of the admin account, set in STATE_SET_UP.
+  string token = 3;
+  // Set if the last step was refused. The state is the one the claim kept.
+  .blickfeld.secure.services.SetupClaimResponse.Refusal refusal = 5;
+}
+
+// Setting up a device which has no admin account yet: as delivered without one, or after a factory reset.
+//  
+// The admin account is created on a Claim stream, by a client which proves to have the device at hand, by one of:
+//  
+// * tapping the device three times, after `wait_for_taps` on the same stream
+// * the initial password on the label of the device, sent with the admin account
+//  
+// A device which offers neither, e.g. QbOS without an initial password, takes a client on one of its own subnets.
+service Setup {
+  option (.blickfeld.base.access_control_service) = {
+    level: LEVEL_PUBLIC
+  };
+  option (.blickfeld.base.protocol_maturity_service) = {
+    level: LEVEL_EXPERIMENTAL
+  };
+  // Get whether the device waits to be set up, and what this client has to prove.
+  rpc GetOptions(.google.protobuf.Empty) returns (.blickfeld.secure.services.SetupGetOptionsResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+  // 
+  // Set the device up step by step. Only permitted over a secure channel.
+  //  
+  // A request is `wait_for_taps` or `admin`. `wait_for_taps` answers STATE_WAITING_FOR_TAPS, then STATE_TAPPED once
+  // the device has been tapped, or STATE_EXPIRED. It is refused while another stream waits for the taps or has been
+  // tapped. `admin` creates the admin account and answers STATE_SET_UP with a token of it, which ends the stream.
+  // A refused step is answered with `refusal` on the stream, which stays open for the next step.
+  rpc Claim(stream .blickfeld.secure.services.SetupClaimRequest) returns (stream .blickfeld.secure.services.SetupClaimResponse);
+}
+

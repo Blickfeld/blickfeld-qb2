@@ -1,0 +1,170 @@
+= Aprender el fondo
+:page-lang: es
+:page-translation: ai
+
+La detección de movimiento compara cada fotograma con un modelo aprendido de la escena, el fondo.
+Los puntos que coinciden con él son fondo, como el suelo, las paredes y las vallas. Todo lo demás es primer plano.
+
+[.not-volume.not-basic]
+El seguimiento de objetos[.not-qb2]## y las zonas de seguridad##[.only-qb2]##, las zonas de seguridad y los carriles## trabajan sobre el primer plano.
+[.only-qb2]#Las zonas de ocupación cuentan todos los puntos que contienen y no dependen del fondo.#
+
+[.not-volume.not-basic]
+[cols="1,3,2",options="header"]
+|===
+| Tipo | Cómo se mantiene el fondo | Uso
+
+| xref:operation:motion_detection/dynamic.adoc[*Dinámica*]
+| Se adapta continuamente y asimila lentamente los cambios permanentes.
+| Escenas exteriores y cambiantes
+
+| xref:operation:motion_detection/static.adoc[*Estática*]
+| Se aprende una vez y se conserva hasta que usted lo restablece. Todo cambio en la escena permanece en primer plano.
+| Escenas interiores fijas
+|===
+
+[IMPORTANT.not-volume.not-basic]
+====
+Restablezca el fondo solo mientras la escena esté vacía.
+Todo lo que se encuentre en la escena mientras se aprende el fondo pasa a formar parte de él, y después no se puede detectar nada en ese lugar.
+Con la detección de movimiento estática, aprenda el fondo con un patrón de escaneo al menos tan denso como cualquier patrón que vaya a utilizar.
+====
+
+[[_reset_the_background_from_the_configuration_dashboard]]
+[.not-volume.not-basic]
+== Restablecer el fondo
+
+. Asegúrese de que nada se mueva en el campo de visión del sensor.
+. Haga clic en image:ROOT:icons/refresh.svg[Flechas circulares,16] en uno de estos dos lugares:
++
+* En la barra lateral, haga clic en *Configuración*. En la tarjeta *Detección de movimiento*, haga clic en image:ROOT:icons/refresh.svg[Flechas circulares,16] junto a *Restablecer el fondo*. Su información sobre herramientas indica *reconstruir el modelo de fondo*. La tarjeta muestra *restableciendo el fondo* hasta que el sensor ha aceptado la solicitud.
++
+.Tarjeta Detección de movimiento en el panel de configuración
+image::ROOT:webgui/configuration-motion-detection.png[Tarjeta Detección de movimiento con el botón Restablecer el fondo,340]
+* En la barra lateral, haga clic en *Configuración* > *Gestión de zonas*. En la fila *Detección* de la parte inferior del panel izquierdo, haga clic en image:ROOT:icons/refresh.svg[Flechas circulares,16], *Restablecer/reconstruir fondo*. Aquí ve el resultado de inmediato en la nube de puntos en directo.
++
+.Configuración > Gestión de zonas: el botón de restablecimiento en la fila Detección de la parte inferior del panel izquierdo
+image::ROOT:webgui/zone-management-reset-background.png["Gestión de zonas con la barra lateral, el panel izquierdo y la nube de puntos en directo: en la parte inferior del panel izquierdo, en la fila Detección, las flechas circulares están resaltadas y muestran la información sobre herramientas Restablecer/reconstruir fondo",800]
+. Mantenga la escena vacía mientras el sensor registra los fotogramas de inicialización. Según la frecuencia de fotogramas y el número de *Fotogramas de inicialización*, esto puede tardar hasta 60 segundos.
+
+[[_choose_static_or_dynamic_motion_detection]]
+[.not-volume.not-basic]
+== Elegir la detección de movimiento estática o dinámica
+
+. En *Configuración* > *Gestión de zonas*, cierre cualquier zona abierta.
+. En la fila *Detección*, haga clic en image:ROOT:icons/cog.svg[Engranaje,16], *Ajustes de detección*.
++
+El panel *Ajustes de detección* se abre a la derecha.
+. En *Sustracción de fondo*, elija el *Tipo*: *Dinámica* o *Estática*.
++
+.Sustracción de fondo con el *Tipo* *Estática*
+image::ROOT:webgui/perception-configuration-static.png["Panel Ajustes de detección con Sustracción de fondo, Tipo Estática seleccionado, Fotogramas de inicialización 10 y Distancia mínima 0,15 m",384]
+. Ajuste los parámetros de ese tipo, consulte más abajo.
+. Haga clic en *Aplicar*.
+. Restablezca el fondo con la escena vacía.
+
+.Ajustes de detección con sustracción de fondo dinámica
+image::ROOT:webgui/perception-configuration.png["Panel Ajustes de detección con Sustracción de fondo de Tipo Dinámica, Fotogramas de inicialización, Modelo de fondo con Pendiente de confianza y Confianza mínima, Percepción de objetos con Duración de fusión automática de objetos, Filtro de vecinos de primer plano con Mínimo de puntos y Radio de vecindad, el interruptor Filtro de ruido adaptativo y los botones Cerrar y Aplicar",384]
+
+[[_static]]
+=== Estática
+
+[cols="2,5,1,1",options="header"]
+|===
+| Parámetro | Qué hace | Rango | Valor predeterminado
+
+| *Fotogramas de inicialización*
+| Fotogramas utilizados para aprender el fondo. Más fotogramas dan un modelo más preciso, y la escena debe permanecer vacía durante más tiempo.
+| 1 a 30
+| 10
+
+| *Distancia mínima*
+| Distancia que debe tener un punto respecto al fondo para contar como primer plano. Un valor menor es más sensible y puede provocar ruido o detecciones falsas.
+| 0,05 a 0,5 m
+| 0,15 m
+|===
+
+[[_dynamic]]
+=== Dinámica
+
+[cols="2,5,1,1",options="header"]
+|===
+| Parámetro | Qué hace | Rango | Valor predeterminado
+
+| *Fotogramas de inicialización*
+| Fotogramas utilizados para aprender el primer fondo.
+| 1 a 30
+| 10
+
+| *Pendiente de confianza*
+| Rapidez con la que se actualiza el fondo. Un valor más alto asimila más rápido el ruido, como la vegetación en movimiento, pero también puede asimilar objetos que deberían activar una alarma.
+| 0,0001 a 0,01
+| 0,005
+
+| *Confianza mínima*
+| Cuánto ruido se espera en el fondo y en el primer plano.
+| 0,1 a 0,5
+| 0,25
+
+| *Percepción de objetos*
+| Si está activada, el fondo no se actualiza alrededor de los objetos detectados. Así se evita que los objetos que permanecen inmóviles durante un tiempo, o que siguen los mismos recorridos, pasen a formar parte del fondo.
+| Activado o desactivado
+| Activado
+
+| *Duración de fusión automática de objetos*
+| Con *Percepción de objetos* activada: una vez que un objeto se ha seguido durante este tiempo, su área se aprende de nuevo y el objeto pasa a formar parte del fondo. 0 desactiva la fusión automática.
+| 0 a 20 min
+| 10 min
+|===
+
+Debajo de estos dos parámetros, *La integración del fondo tardará ... fotogramas* indica cuántos fotogramas tarda algo nuevo que permanece en su sitio en pasar a formar parte del fondo. Se calcula a partir de la *Pendiente de confianza* y la *Confianza mínima*.
+
+[[_further_settings_in_the_same_panel]]
+=== Otros parámetros del mismo panel
+
+[cols="1,4",options="header"]
+|===
+| Parámetro | Qué hace
+
+| *Filtro de vecinos de primer plano*
+| Elimina los puntos de primer plano con muy pocos vecinos: menos que el *Mínimo de puntos* dentro del *Radio de vecindad*. Consulte xref:operation:object_tracking/detection.adoc[].
+
+| *Filtro de ruido adaptativo 🚧*
+| Elimina los puntos de primer plano con baja reflectividad. Solo disponible con el filtro de vecinos de primer plano activado.
+
+| *Historial de eventos*
+| Registra los estados y objetos 10 segundos antes y después de cada evento para el xref:security:event-history.adoc[historial de eventos].
+|===
+
+[.not-volume.not-basic]
+*Superficie mínima del objeto* define la superficie del cuadro delimitador en m² a partir de la cual un objeto cuenta como *Pequeño*, *Mediano* o *Grande*, consulte xref:operation:object_tracking/classification.adoc[].
+[.only-traffic]##Las zonas de seguridad que cuentan personas utilizan estas clases. Los carriles, en cambio, clasifican los vehículos por su altura o mediante un modelo e ignoran estos límites, consulte xref:manual-qb2:traffic:how-it-works.adoc#_classification[Clasificación].##
+
+Los botones de la parte inferior:
+
+[cols="1,4",options="header"]
+|===
+| Botón | Qué hace
+
+| *Aplicar*
+| Guarda los parámetros. Aparece en gris hasta que se modifica algo.
+
+| *Cerrar*
+| Cierra el panel. Pasa a indicar *Restablecer* en cuanto usted modifica algo, y entonces restaura los parámetros guardados.
+
+| *Valores de fábrica*
+| Mantenga pulsado *Cerrar* o *Restablecer*. Restaura los ajustes de detección de fábrica.
+|===
+
+[[_troubleshooting]]
+[.not-volume.not-basic]
+== Solución de problemas
+
+Después de cambiar el patrón de escaneo, toda la escena es primer plano::
+Con la detección de movimiento dinámica, espere a los fotogramas de inicialización; el fondo se vuelve a aprender por sí solo. Con la detección de movimiento estática, restablezca el fondo con la escena vacía.
+
+La vegetación en movimiento sigue apareciendo como primer plano::
+Utilice la detección de movimiento dinámica, aumente ligeramente la *Pendiente de confianza* o, si la aplicación lo permite, coloque una xref:zones.adoc#_exclusion[zona de exclusión] alrededor de la vegetación.
+
+Un objeto retirado deja un objeto fantasma::
+El suelo detrás de él estaba oculto mientras se aprendía el fondo. La detección de movimiento dinámica lo asimila con el tiempo. Con la detección de movimiento estática, restablezca el fondo.

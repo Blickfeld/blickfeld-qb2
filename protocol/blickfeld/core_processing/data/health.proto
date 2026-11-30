@@ -206,9 +206,12 @@ message Health {
     bool exhausted_horizontal_beam_deflection_control_buffers = 7;
     // Dropping data because magnetic field buffers are exhausted
     bool exhausted_magnetic_field_buffers = 8;
-    // One or multiple clients are loosing frames because they are reading too slow
+    // One or more point cloud clients lost frames in the last second because they read them too slowly.
+    // Causes STATE_WARNING. Reduce the load on the client or its network connection, or the number of open streams.
     bool client_loosing_frames = 9;
-    // The point cloud stream is not active
+    // The device delivers no point cloud frames although a client requested them: no frame arrived for 10 seconds
+    // after frames had flowed, or the device operation could not be started. Causes STATE_WARNING while a client is
+    // connected. Check the health of the hardware module for the reason.
     bool point_cloud_stream_not_active = 10;
     // The number of points in the point cloud is too low. One of the reasons is that the device is covered.
     // The point rate limit that is used to trigger this flag can be configured with Health.SetConfig API method.
@@ -217,6 +220,12 @@ message Health {
     // This might have an impact on the point cloud processing as e.g. the ground alignment got incorrect.
     // If this is expected, the alignment can be reconfigured with the Health.SetConfig API method.
     bool point_cloud_alignment_changed = 12;
+  }
+  // Status flags which indicate operation
+  message StatusFlags {
+    // A client requested the point cloud and the device is starting its operation, no frame has arrived yet.
+    // Causes STATE_BUSY while no error flag is set, until the first frame arrives or the start fails.
+    bool point_cloud_stream_starting = 1;
   }
   // High-level state of module
   .blickfeld.base.data.Health.State state = 1;
@@ -228,5 +237,7 @@ message Health {
   .blickfeld.core_processing.data.Health.ServerStatus server_status = 4;
   // Error flags which give insight in fine-grained errors
   .blickfeld.core_processing.data.Health.ErrorFlags error_flags = 5;
+  // Status flags which indicate operation
+  .blickfeld.core_processing.data.Health.StatusFlags status_flags = 6;
 }
 

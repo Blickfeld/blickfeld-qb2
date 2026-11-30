@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+import "blickfeld/base/options.proto";
+import "blickfeld/compute_module/data/health.proto";
+import "blickfeld/core_processing/data/health.proto";
+import "blickfeld/hemispherical/data/health.proto";
+import "blickfeld/percept_pipeline/data/health.proto";
+import "blickfeld/push/data/status.proto";
+import "blickfeld/secure/data/health.proto";
+import "blickfeld/system/data/health.proto";
+import "blickfeld/video/data/health.proto";
+package blickfeld.diagnostics.data;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_AUTHORIZED
+};
+
+// Error flags of a module, an incident or a device: the conditions the diagnostics find themselves and the ones the
+// module reports in the `error_flags` of its own health. Only set while the state is not OK.
+//  
+// The names of the flags are part of the API: the history stores them.
+message ErrorFlags {
+  // Conditions the diagnostics find themselves
+  message Diagnostics {
+    // The software module does not answer although it is running. The state is FAILED. Restart the device if it
+    // persists.
+    bool module_unreachable = 1;
+    // The software module is not running: it stopped unexpectedly or could not be started, and is restarted if
+    // possible. The state is FAILED. Restart the device if it persists.
+    bool module_not_running = 2;
+    // The software module is starting, e.g. after the device started. The state is BUSY.
+    bool module_starting = 3;
+    // The software module is stopping, e.g. as it is restarted. The state is BUSY. Of the device as a whole, the
+    // diagnostics themselves are stopping.
+    bool module_stopping = 4;
+    // The diagnostics wait for the first health of the software module after they started. The state is BUSY.
+    bool module_waiting = 5;
+    // The device is shutting down, e.g. for a restart or a firmware update. Every module is BUSY. On a swarm
+    // leader, a device of the swarm which shuts down is FAILED, as it is missing in the swarm, and keeps the flag
+    // next to `device_unreachable` while it does not answer afterwards.
+    bool device_shutting_down = 6;
+    // A device of the swarm does not answer, or its health can not be read, as it may run another firmware
+    // version. The state is FAILED. Check that it is powered and connected.
+    bool device_unreachable = 7;
+    // The diagnostics wait for the first health of a device of the swarm. The state is BUSY.
+    bool device_waiting = 8;
+    // The device runs a self test, or its modules did not settle yet after one: until none of them was WARNING or
+    // FAILED for 10 s, at most for a minute. The device keeps its modules and state. Its modules which are not OK
+    // are affected by the `self_test` incident.
+    bool self_test_running = 9;
+    // A device of the swarm answers again after it shut down or was not reachable, and at least one of its
+    // modules which is not ignored is still BUSY. The state is FAILED on the swarm leader, for at most 5 minutes.
+    bool device_starting = 10;
+  }
+  // Conditions the diagnostics find themselves
+  .blickfeld.diagnostics.data.ErrorFlags.Diagnostics diagnostics = 1;
+  // Conditions the module reports itself
+  oneof module {
+    // Error flags of the system module
+    .blickfeld.system.data.Health.ErrorFlags system = 2;
+    // Error flags of the core processing module
+    .blickfeld.core_processing.data.Health.ErrorFlags core_processing = 3;
+    // Error flags of the percept pipeline
+    .blickfeld.percept_pipeline.data.Health.ErrorFlags percept_pipeline = 4;
+    // Error flags of the push module
+    .blickfeld.push.data.ErrorFlags push = 5;
+    // Error flags of the secure module
+    .blickfeld.secure.data.Health.ErrorFlags secure = 6;
+    // Error flags of the video module
+    .blickfeld.video.data.Health.ErrorFlags video = 7;
+    // Error flags of the compute module
+    .blickfeld.compute_module.data.Health.ErrorFlags compute_module = 8;
+    // Error flags of the hemispherical capture
+    .blickfeld.hemispherical.data.Health.ErrorFlags hemispherical = 10;
+  }
+}
+

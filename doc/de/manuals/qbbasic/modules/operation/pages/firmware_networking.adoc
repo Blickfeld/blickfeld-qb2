@@ -1,0 +1,200 @@
+= Netzwerkeinstellungen
+:page-lang: de
+:page-translation: ai
+
+Im Auslieferungszustand bezieht ein Qb-Gerät seine Adresse von einem DHCP-Server und ist unter dem Hostnamen `qb2-ABC123XYZ` erreichbar, wobei `ABC123XYZ` die auf seinem Etikett aufgedruckte Seriennummer ist.
+Das Gerät unterstützt IPv4 und IPv6 und stellt die WebGUI, ONVIF und den RTSP-Stream über beide bereit. Setzen Sie eine IPv6-Adresse im Browser in eckige Klammern, zum Beispiel `https://[fd00::42]/`.
+
+Sie ändern die Netzwerkeinstellungen in der WebGUI unter *Konfiguration* > *Netzwerkeinrichtung* im Bereich *Netzwerk* auf der linken Seite. Der Bereich rechts ist xref:time_synchronization.adoc[*Zeitsynchronisation*].
+
+WARNING: Eine falsche Netzwerkeinstellung kann das Gerät unerreichbar machen. Validieren Sie jede Änderung, bevor Sie sie anwenden.
+
+[.not-security]
+.Der Bereich Netzwerk
+image::ROOT:webgui/network-setup-panel.png["Bereich Netzwerk mit Gerätename, den Schaltern Automatische IP-Adresse (DHCP) und Link-Local-Adresse eingeschaltet, IPv4-Einstellungen, IPv6-Einstellungen und WLAN ausgeschaltet, und den Schaltflächen Prüfen und Prüfen & übernehmen",500]
+
+[.only-security]
+.Der Bereich Netzwerk
+image::ROOT:webgui/network-setup-without-wireless.png["Bereich Netzwerk mit Gerätename, Automatische IP-Adresse (DHCP), Link-Local-Adresse, IPv4-Einstellungen und IPv6-Einstellungen und den Schaltflächen Prüfen und Prüfen & übernehmen",500]
+
+[[_change_the_network_settings]]
+== Netzwerkeinstellungen ändern
+
+. Klicken Sie in der Seitenleiste auf *Konfiguration* > *Netzwerkeinrichtung*.
+. Ändern Sie die Einstellungen im Bereich *Netzwerk*.
+. Klicken Sie auf *Prüfen*.
++
+Das Gerät probiert die neuen Einstellungen kurz aus.
+Erhält es eine Adresse, zeigt eine Leiste über den Schaltflächen *Erhaltene IP-Adresse:* mit der Adresse, *Prüfen* wird zu *Geprüft* und *Prüfen & übernehmen* wird zu *Übernehmen*.
+Schlägt die Validierung fehl, zeigt die WebGUI den Fehler an, und die zweite Schaltfläche wird zu einem roten *Trotzdem übernehmen*.
++
+.Nach einer erfolgreichen Validierung
+image::ROOT:webgui/network-setup-validated.png["Unterer Teil des Bereichs Netzwerk mit der Leiste Erhaltene IP-Adresse: 192.168.1.42/16 über den Schaltflächen Geprüft und Übernehmen",500]
+. Klicken Sie auf *Übernehmen*, um die Einstellungen zu speichern.
+
+*Prüfen & übernehmen* erledigt beide Schritte mit einem Klick: Es validiert die Einstellungen und wendet sie nur an, wenn die Validierung erfolgreich ist.
+
+Die angewendeten Einstellungen werden auf dem Gerät gespeichert und bleiben nach einem Neustart aktiv.
+Erhält das Gerät durch die neuen Einstellungen eine andere Adresse oder einen anderen Hostnamen, verliert der Browser die Verbindung. Öffnen Sie die WebGUI unter der neuen Adresse erneut.
+
+Jede Änderung im Bereich verwirft das Ergebnis einer früheren Validierung.
+Die Schaltflächen bleiben deaktiviert, solange ein Feld einen ungültigen Wert enthält, zum Beispiel eine IP-Adresse im falschen Format.
+
+[NOTE]
+====
+Die Validierung kann nur einen Teil der Einstellungen prüfen.
+Bei DHCP prüft sie, ob das Gerät eine IPv4-Adresse erhält.
+
+[.only-security]
+Eine statische IP-Adresse lässt sich nicht validieren. Prüfen Sie sie, bevor Sie sie anwenden.
+
+[.not-security]
+Eine statische IP-Adresse lässt sich nur zusammen mit einer WLAN-Verbindung validieren. Prüfen Sie sie über Ethernet, bevor Sie sie anwenden.
+====
+
+[[_device_name]]
+== Gerätename
+
+*Gerätename* ist der Hostname des Geräts im Netzwerk.
+Klicken Sie auf den Namen, um ihn zu bearbeiten.
+Ist das Feld leer, verwendet das Gerät `qb2-` gefolgt von seiner Seriennummer.
+
+Der Name darf Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche enthalten.
+
+Nachdem Sie einen neuen Namen angewendet haben, ist das Gerät unter dem neuen Namen erreichbar, zum Beispiel `+https://<new name>.local/+`, sofern Ihr Netzwerk ihn auflöst.
+Das Gerät übermittelt seinen Hostnamen an den DHCP-Server und gibt ihn über mDNS bekannt. Ob ein Computer ihn auflösen kann, hängt von DNS oder mDNS im Netzwerk und von seinem Betriebssystem ab. Wo das nicht möglich ist, öffnen Sie die WebGUI mit der IP-Adresse, die der DHCP-Server zugewiesen hat, zum Beispiel `https://192.168.1.42/`.
+
+[[_network_modes]]
+== Netzwerkmodi
+
+Das Gerät bezieht seine Adresse auf eine von drei Arten. Jede hat ihren eigenen Schalter im Bereich *Netzwerk*.
+
+[cols="1,1,2",options="header"]
+|===
+| Modus | Schalter | Verwenden Sie ihn, wenn
+
+| DHCP
+| *Automatische IP-Adresse (DHCP)*
+| Das Netzwerk einen DHCP-Server hat. Standardmäßig eingeschaltet.
+
+| Statische Adresse
+| *IPv4-Einstellungen*, *IPv6-Einstellungen*
+| Das Netzwerk keinen DHCP-Server hat oder das Gerät eine feste Adresse braucht.
+
+| Link-Local-Adresse
+| *Link-Local-Adresse*
+| Ein Computer ohne DHCP-Server direkt mit dem Gerät verbunden ist. Standardmäßig eingeschaltet.
+|===
+
+[[_dhcp]]
+=== DHCP
+
+*Automatische IP-Adresse (DHCP)* bezieht eine IPv4- oder IPv6-Adresse vom DHCP-Server des Netzwerks.
+Das Gerät übernimmt außerdem IPv6-Adressen aus den Router Advertisements des Netzwerks.
+
+.Bewegen Sie den Mauszeiger über das Fragezeichen, um zu sehen, was eine Einstellung bewirkt
+image::ROOT:webgui/network-setup-dhcp-tooltip.png[Tooltip der Einstellung Automatische IP-Adresse (DHCP),500]
+
+[[_static_address]]
+=== Statische Adresse
+
+Legen Sie in einem Netzwerk ohne DHCP-Server unter *IPv4-Einstellungen* oder *IPv6-Einstellungen* eine statische Adresse fest.
+
+Schalten Sie *IPv4-Einstellungen* oder *IPv6-Einstellungen* ein, um die zugehörigen Felder anzuzeigen:
+
+[cols="1,2,2",options="header"]
+|===
+| Einstellung | IPv4 | IPv6
+
+| *IPv4-Adresse*, *IPv6-Adresse*
+| Die statische Adresse, zum Beispiel `192.168.1.42`.
+| Die statische Adresse einschließlich der Präfixlänge, zum Beispiel `fd00::42/64`.
+
+| *Netzmaske*
+| Die Präfixlänge des Subnetzes, eine Zahl von `0` bis `32`. Geben Sie für die Subnetzmaske `255.255.255.0` den Wert `24` ein.
+| Teil der Adresse.
+
+| *Gateway*
+| Die Adresse des Routers, zum Beispiel `192.168.1.1`.
+| Die Adresse des Routers.
+
+| *DNS-Server*
+| Die Adresse eines DNS-Servers.
+| Die Adresse eines DNS-Servers.
+|===
+
+.IPv4-Einstellungen eingeschaltet
+image::ROOT:webgui/network-setup-ipv4.png["IPv4-Einstellungen eingeschaltet mit IPv4-Adresse 192.168.1.42, Netzmaske 24, Gateway 192.168.1.1 und DNS-Server 192.168.1.1",500]
+
+Wenn Sie *IPv4-Einstellungen* oder *IPv6-Einstellungen* ausschalten, werden die zugehörigen Felder geleert.
+
+DHCP und eine statische Adresse können gleichzeitig eingeschaltet sein. Das Gerät verwendet dann die statische Adresse, wenn es vom DHCP-Server keine Adresse erhält.
+
+Die WebGUI legt pro IP-Version eine Adresse und einen DNS-Server fest und hat keine Felder für die Netzwerkauthentifizierung nach 802.1X. Die API akzeptiert Listen von Adressen und DNS-Servern, legt 802.1X im Feld `authentication` von xref:protocol:blickfeld/system/config/network.adoc[] fest, schaltet DHCPv6 getrennt von IPv4-DHCP (`dhcp6`) und verhindert, dass das Gerät Adressen aus Router Advertisements übernimmt (`accept_router_advertisements`); siehe die xref:guides:system_network_configuration.adoc[Netzwerkanleitung].
+Das Übernehmen des Bereichs *Netzwerk* ersetzt die gesamte Netzwerkkonfiguration: Einstellungen, für die er kein Feld hat, kehren zu ihren Standardwerten zurück.
+
+[[_link_local_address]]
+=== Link-Local-Adresse
+
+Mit *Link-Local-Adresse* wählt das Gerät selbst eine Adresse aus dem reservierten Link-Local-Bereich: `169.254.0.0/16` für IPv4 und `fe80::/10` für IPv6.
+Das Gerät verwendet seine IPv4-Link-Local-Adresse nur, solange es von keinem DHCP-Server eine Adresse erhält oder DHCP ausgeschaltet ist.
+
+Eine statische IPv6-Adresse bringt immer eine IPv6-Link-Local-Adresse mit, auch wenn *Link-Local-Adresse* ausgeschaltet ist.
+
+[.not-security]
+[[_wireless]]
+== WLAN
+
+Der Sensor kann sich mit der mitgelieferten Antenne mit einem WLAN verbinden, siehe xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_ports_of_the_sensor[Anschlüsse des Sensors].
+
+Wenn das Gerät WLAN verwendet, gelten die Netzwerkeinstellungen nur für die WLAN-Verbindung. Die Ethernet-Schnittstelle behält dann nur die Fallback-IP-Adresse, und das Ethernet-Kabel dient hauptsächlich der Stromversorgung des Geräts.
+
+Der WLAN-Chip ist standardmäßig ausgeschaltet.
+So verbinden Sie sich über WLAN:
+
+. Schalten Sie *WLAN* ein.
+. Wenn der Bereich *Für WLAN-Verbindungen müssen WLAN-Chip und Treiber aktiviert sein.* anzeigt, klicken Sie auf *Aktivieren & neu starten*.
++
+.WLAN eingeschaltet, während der WLAN-Chip ausgeschaltet ist
+image::ROOT:webgui/network-setup-wireless-enable.png["WLAN eingeschaltet, mit Für WLAN-Verbindungen müssen WLAN-Chip und Treiber aktiviert sein. und der Schaltfläche Aktivieren & neu starten darunter",500]
++
+Das Gerät startet neu. Die WebGUI zeigt *Änderungen werden übernommen und das Gerät neu gestartet* und lädt neu, sobald das Gerät wieder verfügbar ist, was einige Minuten dauern kann.
+. Öffnen Sie wieder *Konfiguration* > *Netzwerkeinrichtung* und schalten Sie *WLAN* erneut ein, falls es ausgeschaltet ist.
+. Geben Sie die *SSID* Ihres WLANs und sein *Passwort* ein. Die Schaltfläche image:ROOT:icons/password-eye.svg[Auge,16] zeigt das Passwort an.
+. Klicken Sie auf *Prüfen*. Wenden Sie die Einstellungen nur an, wenn das Gerät eine IP-Adresse erhalten hat, andernfalls verlieren Sie die Verbindung.
+. Klicken Sie auf *Übernehmen*.
+
+Um den WLAN-Chip wieder auszuschalten, schalten Sie *WLAN* aus, wenden Sie die Einstellungen an und klicken Sie neben *WLAN-Chip und Treiber sind aktiviert, aber keine WLAN-Konfiguration ist aktiv.* auf *Deaktivieren & neu starten*.
+
+[[_fall_back_ip_address]]
+== Fallback-IP-Adresse
+
+Jedes Qb-Gerät antwortet auf seiner Ethernet-Schnittstelle zusätzlich unter `192.168.26.26` im Subnetz `255.255.255.0` (`/24`), unabhängig von seinen übrigen Einstellungen.
+Verwenden Sie sie, um die Einstellungen zu korrigieren, wenn das Gerät anders nicht erreichbar ist.
+Verwenden Sie sie nicht im Betrieb: Jedes Gerät hat dieselbe Fallback-Adresse, sodass mehrere Geräte in einem Netzwerk in Konflikt geraten.
+
+. Verbinden Sie Ihren Computer direkt mit dem Ethernet-Anschluss des Geräts oder mit demselben Switch.
+. Geben Sie Ihrem Computer die statische Adresse `192.168.26.25` mit der Subnetzmaske `255.255.255.0`.
+. Öffnen Sie in Ihrem Browser `https://192.168.26.26/` und melden Sie sich an.
+. Korrigieren Sie die Einstellungen unter *Konfiguration* > *Netzwerkeinrichtung*.
+
+[[_troubleshooting]]
+== Fehlerbehebung
+
+*Prüfen* schlägt fehl, obwohl die Einstellungen richtig sind::
+Bei DHCP muss der DHCP-Server eine Adresse zuweisen; prüfen Sie ihn. Wenn Sie sich der Einstellungen sicher sind, speichert *Trotzdem übernehmen* sie ohne erfolgreiche Validierung.
+
+*System* unter *System* > *Diagnose* warnt *Network connectivity might be limited.*::
+Die Verbindung läuft mit weniger als 1 Gbit/s, oder das Gerät hat seine Netzwerkeinstellungen nicht innerhalb von 60 s angewendet, typischerweise weil DHCP eingeschaltet ist und kein DHCP-Server antwortet. Prüfen Sie das Kabel, den Switch-Port und den DHCP-Server, oder schalten Sie DHCP aus und legen Sie eine statische Adresse fest. Der Diagnosebericht nennt die Ursache.
+
+[.not-security]
+*Prüfen* schlägt mit WLAN fehl::
+Der Access Point muss die Zugangsdaten akzeptieren. Eine fehlgeschlagene Validierung verrät nicht, ob die Zugangsdaten falsch sind oder der DHCP-Server nicht geantwortet hat. Prüfen Sie den Access Point und den DHCP-Server.
+
+[.not-security]
+Das Feld *Passwort* des WLANs ist leer, wenn ich die Ansicht öffne::
+Das Gerät sendet ein gespeichertes WLAN-Passwort nie an die WebGUI zurück. Wenn Sie das Feld leer lassen und die *SSID* beibehalten, behält das Gerät das gespeicherte Passwort.
+
+[.not-security]
+Mein WLAN wird nicht gefunden::
+Das 5-GHz-Band ist auf dem Sensor deaktiviert. Verbinden Sie ihn mit einem 2,4-GHz-Netz.

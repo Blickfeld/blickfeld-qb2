@@ -68,7 +68,7 @@ service Perception {
     level: LEVEL_AUTHORIZED
   };
   option (.blickfeld.base.protocol_maturity_service) = {
-    level: LEVEL_EXPERIMENTAL
+    level: LEVEL_MAINTAINED
   };
   // Get current perception configuration
   rpc Get(.google.protobuf.Empty) returns (.blickfeld.percept_pipeline.services.PerceptionGetResponse) {

@@ -1,0 +1,94 @@
+= Détection de mouvement dynamique
+:page-lang: fr
+:page-translation: ai
+:stem: latexmath
+
+La détection de mouvement dynamique apprend la scène à partir des nuages de points entrants et continue d'apprendre ; les changements permanents de la scène deviennent ainsi peu à peu de l'arrière-plan.
+
+[[_application]]
+== Application
+
+Utilisez la détection de mouvement dynamique pour les scènes extérieures et les scènes qui changent, par exemple en raison de la végétation, de la météo ou d'objets déplacés de temps à autre.
+
+[[_parameters]]
+== Paramètres
+
+Dans la WebGUI, les paramètres se trouvent sous *Soustraction d'arrière-plan* dans les xref:setup:background.adoc#_choose_static_or_dynamic_motion_detection[*Paramètres de détection*], avec le *Type* *Dynamique*.
+Pour l'API, voir xref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc#_blickfeld_percept_pipeline_config_BackgroundSubtraction_MixtureOfGaussians[MixtureOfGaussians].
+
+[cols="2,5,1,2",options="header"]
+|===
+| Paramètre | Effet | Par défaut | Plage
+
+| *Images d'initialisation*
+| Le nombre d'images utilisées pour construire le premier modèle d'arrière-plan. Davantage d'images donnent un premier modèle plus précis de la scène. Dans l'API : `num_initialization_frames`.
+| 10
+| 1 à 30
+
+| *Pente de confiance*
+| Le taux d'apprentissage du modèle. Des valeurs plus élevées accordent plus de poids aux nouvelles mesures, de sorte que le modèle s'adapte plus vite : la végétation en mouvement devient plus tôt de l'arrière-plan, mais un objet qui devrait être détecté peut aussi le devenir. Dans l'API : `exponential_decay`.
+| 0,005
+| 0,0001 à 0,01
+
+| *Confiance minimale*
+| Le niveau de confiance que doit atteindre le modèle d'un rayon avant qu'une mesure qui lui correspond ne compte comme arrière-plan. Des valeurs plus élevées exigent davantage de confiance. Des valeurs plus faibles rendent le modèle plus adaptatif, de sorte que les nouvelles données deviennent plus vite de l'arrière-plan. Dans l'API : `min_weight_threshold_for_background`.
+| 0,25
+| 0,1 à 0,5
+
+| *Prise en compte des objets*
+| Lorsque cette option est activée, le modèle n'est pas mis à jour autour des objets détectés, par défaut ceux de taille moyenne et grande. Cela évite que des objets immobiles pendant un certain temps, comme des voitures garées, ou qui suivent les mêmes trajets, comme des personnes dans un couloir, ne deviennent de l'arrière-plan. Les petits objets et le bruit, par exemple dû à la végétation, sont toujours intégrés. Dans l'API : `object_awareness`.
+| Activé dans la WebGUI
+|
+
+| *Durée de fusion automatique des objets*
+| Sous *Prise en compte des objets*. Après qu'un objet a été suivi pendant cette durée, la zone qui l'entoure est apprise de nouveau, de sorte que l'objet devient de l'arrière-plan. 0 désactive la fusion automatique.
+| 10 min
+|
+|===
+
+À partir des paramètres *Pente de confiance* et *Confiance minimale*, la WebGUI affiche *L'intégration dans l'arrière-plan prendra ... images* : le nombre d'images nécessaires pour qu'un nouvel élément qui reste en place fasse partie de l'arrière-plan.
+
+[[_limitations]]
+== Limites
+
+[cols="1,3",options="header"]
+|===
+| Limite | Signification
+
+| Appris de nouveau lorsque le motif de balayage change
+| Le modèle doit être reconstruit chaque fois que le xref:working_principles:scan_pattern.adoc[motif de balayage] change. Laissez la scène vide après un changement.
+
+| Les objets retirés laissent une zone que le modèle ne connaît pas
+| Lorsqu'un objet statique qui faisait partie de l'arrière-plan est retiré, le capteur mesure pour la première fois la zone située derrière lui. La détection des ombres reconnaît ces points, car ils se trouvent derrière une distance dont le modèle est sûr. Un objet composé de ces points est marqué comme faisant partie de l'arrière-plan et ne déclenche aucune alarme dans une xref:manual-qbprotect:setup:zones.adoc#_how_the_object_zone_decides[zone basée sur les objets]. La détection des ombres ne détecte pas tous les cas : jusqu'à ce que le modèle se soit adapté, une partie de la zone peut encore être signalée comme un objet qui n'est pas là.
+|===
+
+[[_how_the_model_works]]
+== Fonctionnement du modèle
+
+[[_background_model]]
+=== Modèle d'arrière-plan
+
+Contrairement à la xref:motion_detection/static.adoc#_background_model[détection de mouvement statique], le modèle dynamique travaille sur la distance mesurée le long de chaque rayon laser.
+La scène est modélisée séparément pour chaque rayon à l'aide d'un mélange de https://en.wikipedia.org/wiki/Normal_distribution[distributions gaussiennes].
+
+[[_lifecycle]]
+==== Cycle de vie
+
+Au démarrage du traitement, le modèle est construit à partir du nombre configuré d'images d'initialisation.
+Pendant son exécution, le capteur enregistre le modèle toutes les quelques minutes. Lorsque le traitement redémarre dans les 5 minutes suivant le dernier modèle enregistré, par exemple après un redémarrage du traitement ou de l'appareil, ce modèle est utilisé au lieu d'en construire un nouveau.
+
+Le modèle est reconstruit entièrement :
+
+* Lorsque le motif de balayage change, car les rayons laser changent fondamentalement.
+* Lorsque vous réinitialisez l'arrière-plan.
+
+[[_algorithm]]
+=== Algorithme
+
+Pour chaque point du nuage de points d'entrée, le modèle de son rayon est mis à jour. Le paramètre *Pente de confiance* détermine dans quelle mesure chaque nouvelle mesure modifie le modèle.
+Un même rayon peut avoir plusieurs distributions gaussiennes, chacune pour une autre distance à laquelle le rayon est fréquemment réfléchi, par exemple lorsqu'il traverse un matériau semi-transparent comme le verre.
+
+.Exemple de distribution des distances le long d'un seul rayon
+image::background-subtraction-dynamic.svg["Histogramme des distances mesurées le long d'un rayon avec deux distributions, le modèle 2 vers 8 m et le modèle 1 vers 11,5 m, les mesures qu'elles contiennent étant classées comme arrière-plan et deux mesures situées entre elles comme premier plan"]
+
+Chaque fois que le modèle est mis à jour, il est également appliqué. Le paramètre *Confiance minimale* décide si une distribution est suffisamment fiable. Chaque point est alors classé comme arrière-plan s'il correspond à une distribution fiable de son rayon, et comme premier plan dans le cas contraire.

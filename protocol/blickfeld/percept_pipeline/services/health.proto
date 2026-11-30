@@ -29,7 +29,7 @@ service Health {
     level: LEVEL_AUTHORIZED
   };
   option (.blickfeld.base.protocol_maturity_service) = {
-    level: LEVEL_EXPERIMENTAL
+    level: LEVEL_MAINTAINED
   };
   // Streams health information on a regular cadence or if certain incidents happen
   rpc Watch(.google.protobuf.Empty) returns (stream .blickfeld.percept_pipeline.services.HealthWatchResponse) {

@@ -1,0 +1,150 @@
+= Consulter les événements
+:page-lang: fr
+:page-translation: ai
+
+Le *Visualiseur* liste ce que les zones ont signalé dans le panneau *Historique des événements* à sa droite : les intrusions et les sabotages des zones de sécurité, les changements d'état des zones d'occupation qui génèrent des événements[.only-traffic]##, ainsi que les véhicules sur les voies de circulation##.
+Chaque entrée peut être affichée dans le nuage de points au moment où elle s'est produite, et la plupart peuvent être rejouées.
+
+[NOTE.not-basic]
+====
+[.not-volume]
+Le panneau apparaît lorsque *Historique des événements* est activé dans les xref:setup:background.adoc[paramètres de détection][.only-qb2]##, et que le capteur exécute le traitement de sécurité ou de trafic##.
+
+[.not-security]
+[.only-qb2]##Tant qu'une zone de volume est activée, le panneau##[.only-volume]##Le panneau## n'apparaît que lorsqu'une zone d'occupation a *Générer des événements* activé.
+
+Il est replié pendant que vous modifiez les zones.
+====
+
+[[_read_the_event_history]]
+== Lire l'historique des événements
+
+. Dans la barre latérale de gauche, cliquez sur *Visualiseur*.
++
+Le panneau *Historique des événements* s'ouvre à droite et liste les événements les plus récents en premier. Sur les fenêtres de moins de 1280 pixels de large, il démarre replié ; ouvrez-le avec image:ROOT:icons/chevron-double-left.svg[Double flèche,16] en bas du Visualiseur.
++
+Les entrées sont regroupées selon l'ancienneté de leurs événements, par exemple *il y a un jour*. Les événements qui ne sont pas encore terminés sont regroupés sous *en cours*. Un nouvel événement clignote brièvement à son arrivée.
+. Pour afficher des événements plus anciens, cliquez sur *Charger plus* à la fin de la liste.
+
+.Historique des événements dans le Visualiseur
+image::ROOT:webgui/event-history.png["Panneau Historique des événements avec une entrée en cours Intrusion dans « Pre-Alarm » et des entrées plus anciennes regroupées sous il y a une minute et il y a quelques minutes, chacune avec son heure, sa durée, la taille Moyen et sa distance",384]
+
+Chaque entrée affiche :
+
+[cols="1,4",options="header"]
+|===
+| Partie | Ce qu'elle affiche
+
+| Titre
+| La zone entre guillemets et ce qui s'est produit : *Intrusion dans « Zone »*, *Sabotage détecté dans « Zone »* ou *« Zone » occupée*.[.only-traffic]## Pour une voie de circulation, la classe du véhicule.##
+
+| Heure
+| L'heure de début de l'événement. Survolez-la pour afficher la date et le fuseau horaire.
+
+| Détails
+a| Les données mesurées par le capteur. Survolez chacune d'elles pour afficher sa signification.
+
+* *Durée*, avec un chronomètre. Elle s'incrémente tant que l'événement est en cours. *Interrompu* signifie que le capteur s'est arrêté avant la fin de l'événement ; sa durée n'est donc pas connue.
+* Pour un objet qui a pénétré : sa *Classe de taille*, par exemple *Grand*, ou sa classe prédite, et la *Distance parcourue* en m. Lorsqu'il y a plusieurs objets, le plus grand est décrit.
+* Pour une zone basée sur les points : les *Points mesurés dans la zone*.
+* *Confiance dans la réalité de l'intrusion*, uniquement lorsqu'elle est inférieure à 100 %.
+* Pour un sabotage : la *Couverture encore vue par l'appareil* et la couverture en dessous de laquelle la zone signale un sabotage.
+* Pour l'occupation : les *Points mesurés dans la zone* et la *Ligne de base adaptative par rapport à laquelle les points ont été mesurés*.
+* *Pluie* ou *Brouillard* lorsque les conditions météorologiques ont invalidé la mesure. L'infobulle indique *Mesure disqualifiée : pluie* ou *Mesure disqualifiée : brouillard*.
+|===
+
+[.only-traffic]
+Pour un véhicule, les détails sont sa *Vitesse* en km/h, signalée lorsqu'elle dépasse ce que la voie prévoit, sa *Longueur* et sa *Hauteur*, voir xref:manual-qb2:traffic:read-vehicles.adoc[].
+
+[[_show_an_event_in_the_point_cloud]]
+== Afficher un événement dans le nuage de points
+
+. Placez la souris sur une entrée.
++
+Le nuage de points affiche le moment de l'événement : les états des zones, l'objet qui l'a provoqué et les points du premier plan. Lorsque la souris quitte la liste, la vue en direct revient.
+. Cliquez sur l'entrée pour l'épingler.
++
+L'entrée est mise en surbrillance et reste affichée dans le nuage de points.
+. Cliquez à nouveau sur l'entrée épinglée, ou sur image:ROOT:icons/cross.svg[Croix,16] dans la barre de lecture, pour revenir à la vue en direct.
+
+Un événement est dessiné sur le nuage de points *Standard* ; le *Mode* de nuage de points du Visualiseur revient lorsque vous quittez l'événement.
+
+[.not-volume]
+.Un événement épinglé : la zone qui a déclenché l'alarme est dessinée en rouge
+image::ROOT:webgui/event-history-pinned.png["Visualiseur affichant un événement épinglé avec la zone de sécurité Pre-Alarm en rouge, la personne qui l'a provoqué, la barre de lecture et l'en-tête indiquant l'heure de l'événement",800]
+
+[[_replay_an_event]]
+== Rejouer un événement
+
+[.only-volume]
+Les événements d'une configuration de volume ne peuvent pas être rejoués : le capteur n'enregistre aucune image autour d'eux.
+
+[.not-volume]
+. Cliquez sur l'entrée pour l'épingler.
++
+La barre de lecture sous la scène couvre les 10 secondes précédant et suivant l'événement, avec un point au moment de l'événement. Elle se remplit en gris pendant que le capteur envoie les images enregistrées.
+. Cliquez sur image:ROOT:icons/material-play-arrow.svg[Lecture,16], ou appuyez sur kbd:[Space].
++
+Les objets suivis se déplacent le long de leur piste et les zones changent d'état comme enregistré. La barre est rouge là où une zone a signalé une intrusion, orange là où la scène ou une zone a été sabotée, et bleue là où une zone était occupée.
+Lorsqu'une caméra a filmé l'événement, sa vidéo s'ouvre avec l'événement et suit la relecture. Appuyez sur kbd:[P] pour la masquer ou l'afficher.
+. Avancez image par image avec image:ROOT:icons/material-skip-previous.svg[Image précédente,16] et image:ROOT:icons/material-skip-next.svg[Image suivante,16] ou kbd:[←] et kbd:[→]. Cliquez dans la barre ou faites glisser le curseur pour aller à un moment ; la relecture s'y arrête.
+. Pour modifier la vitesse, cliquez sur *Vitesse de lecture*, le bouton qui affiche la vitesse, et choisissez de 0.25x à 4x. Les relectures démarrent à 2x ; une vitesse que vous choisissez s'applique à toutes les relectures suivantes dans votre navigateur.
+. Cliquez sur image:ROOT:icons/cross.svg[Croix,16], *Fermer l'événement et revenir à la vue en direct*, pour terminer la relecture.
+
+[.only-security]
+.Un événement rejoué : la barre de lecture sous la scène
+image::ROOT:webgui/event-history-replay.png["Visualiseur rejouant une intrusion épinglée dans Pre-Alarm, la personne dans la zone dessinée en rouge, et sous la scène la barre de lecture avec les boutons image par image, le bouton de lecture, le temps 00:07 sur 00:16, la barre rouge là où la zone a signalé l'intrusion, le compteur d'images 15 sur 34, la vitesse 2x et la croix ; l'entrée épinglée est mise en surbrillance dans l'historique des événements",800]
+
+[.not-volume]
+Le capteur ne conserve les images enregistrées que pour les événements les plus récents, et les perd lors d'un redémarrage. Un événement plus ancien ne peut pas être rejoué : sa barre de lecture est désactivée.
+Lorsque seule une partie des images a pu être lue, la barre lit cette partie et affiche un signe d'avertissement.
+
+[.only-qb2]
+Tant qu'une zone de volume est activée, les événements ne peuvent pas être rejoués.
+
+[.only-security]
+Les événements de test déclenchés avec image:ROOT:icons/science.svg[Fiole,16] dans xref:setup:zones.adoc#_test_a_security_zone[Gestion des zones] sont marqués de image:ROOT:icons/science.svg[Fiole,16] et ne peuvent pas être rejoués.
+
+[[_export_events]]
+== Exporter des événements
+
+. Cliquez sur le chevron en haut à droite du panneau.
++
+Les boutons image:ROOT:icons/pause-circle.svg[Pause,16], image:ROOT:icons/arrow-up-tray.svg[Charger,16] et image:ROOT:icons/arrow-down-tray.svg[Télécharger,16] apparaissent à côté de *Historique des événements*, ainsi qu'une case à cocher sur chaque entrée.
+. Facultativement, cochez les événements à exporter. Sans sélection, tous les événements sont exportés.
+. Cliquez sur image:ROOT:icons/arrow-down-tray.svg[Télécharger,16]. Son infobulle indique *Exporter tous les événements* ou *Exporter les <n> événements sélectionnés*.
++
+Le panneau affiche *Export des événements en cours* avec la taille atteinte jusqu'à présent, puis *Finalisation de l'archive d'export des événements...*.
+. Le navigateur enregistre un fichier nommé `events_<sensor>_<date>_<time>.zip`.
+. Décochez les événements que vous avez cochés pour l'export.
+
+L'archive contient les métadonnées et, pour chaque événement, le premier plan, les objets et les états qui l'entourent. Ouvrez-la ultérieurement sur un autre ordinateur, ou partagez-la, par exemple avec le support Blickfeld.
+
+.Historique des événements avec les outils affichés
+image::ROOT:webgui/event-history-tools.png["En-tête Historique des événements avec les boutons de pause, de chargement et de téléchargement, et une case à cocher sur chaque entrée",384]
+
+[[_open_an_exported_archive]]
+== Ouvrir une archive exportée
+
+. Cliquez sur le chevron en haut à droite du panneau.
+. Cliquez sur image:ROOT:icons/arrow-up-tray.svg[Charger,16], *Visualiser un export d'événements de l'appareil local*, et choisissez une archive `.zip`.
++
+Le titre du panneau devient *Relecture de l'historique des événements* et liste les événements de l'archive. Affichez-les et rejouez-les comme décrit ci-dessus ; la vidéo de la caméra provient de l'archive.
+. Pour revenir aux données en direct, cliquez sur image:ROOT:icons/cross.svg[Croix,16], *Arrêter la visualisation de l'export d'événements et revenir aux données en direct*.
+
+[[_pause_the_event_history]]
+== Mettre en pause l'historique des événements
+
+Le bouton image:ROOT:icons/pause-circle.svg[Pause,16], *Mettre en pause l'historique des événements*, arrête l'enregistrement des événements sur le capteur.
+Le panneau indique alors *L'historique des événements est en pause. Les événements sont générés mais pas enregistrés.* Cliquez sur *Reprendre* pour les enregistrer à nouveau.
+
+[CAUTION]
+====
+La pause est un paramètre du capteur, et non de votre navigateur. Elle s'applique à toutes les personnes qui utilisent le capteur. Les alarmes sont toujours déclenchées pendant que l'historique est en pause, mais elles ne peuvent pas être consultées ultérieurement.
+====
+
+[[_advanced]]
+== Dépannage
+
+Un événement ne figure pas dans la liste::
+Les événements des zones qui n'existent plus ne sont pas listés.

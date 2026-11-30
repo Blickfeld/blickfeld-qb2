@@ -1,0 +1,77 @@
+= Lire l'état de santé
+:page-lang: fr
+:page-translation: ai
+:imagesdir: ../assets/images
+
+Le xref:protocol:blickfeld/diagnostics/services/health.adoc[service `Health`] de `blickfeld_qb2.diagnostics.services` renvoie l'état de santé du capteur, agrégé sur l'ensemble des modules logiciels et, sur le leader d'un essaim, sur tous les appareils de l'essaim. La WebGUI l'affiche sous xref:maintenance:diagnostics.adoc[*Système* > *Diagnostic*].
+Les exemples utilisent la xref:developer:client_libraries/python.adoc[bibliothèque Python] et se connectent avec une xref:working_principles:authentication.adoc#_application_key[clé d'application]. Remplacez `qb2-xxxxxxxxx` par le nom d'hôte ou l'adresse IP de votre capteur et `application-key-for-qb2-xxxxxxxxx` par le secret de votre clé.
+
+[[_getting_the_health_of_qb2]]
+== Obtenir l'état de santé
+
+La méthode xref:protocol:blickfeld/diagnostics/services/health.adoc#Get[`get`] renvoie l'état de santé actuel.
+
+[source,python]
+----
+include::example$health_get.py[]
+----
+
+Sortie, un champ par ligne, avec les valeurs numériques de `state` définies dans xref:protocol:blickfeld/base/data/health.adoc[] :
+
+[,console]
+----
+include::example$health_get.out[]
+----
+
+[[_watching_the_health_of_qb2]]
+== Surveiller l'état de santé
+
+La méthode xref:protocol:blickfeld/diagnostics/services/health.adoc#Watch[`watch`] diffuse un message de santé à intervalles réguliers. L'exemple affiche l'état de chacun et s'arrête après trois messages.
+
+[source,python]
+----
+include::example$health_watch.py[]
+----
+
+Sortie :
+
+[,console]
+----
+include::example$health_watch.out[]
+----
+
+[[_read_the_fields_of_the_health]]
+== Lire les champs de l'état de santé
+
+Chaque module de `module` du xref:protocol:blickfeld/diagnostics/data/health.adoc[message de santé] contient, outre `state` et `state_reason` :
+
+* `state_since` : depuis quand le module est OK, ou depuis quand il ne l'est pas.
+* `error_flags` : les xref:protocol:blickfeld/diagnostics/data/error_flags.adoc[indicateurs d'erreur] activés du module, uniquement tant qu'il n'est pas OK. Ils forment un message avec un champ booléen par indicateur, regroupés par module, par exemple `percept_pipeline.data_loss` ; le message de santé de chaque module documente ses indicateurs.
+* `ignored` : l'état est ignoré selon la configuration et ne modifie pas l'état agrégé ni ne provoque d'incident.
+
+L'état de santé de l'appareil contient :
+
+* `incidents` : les modules en défaillance ou en avertissement, et non à cause d'un autre module, le plus grave en premier. Chacun liste dans `affected_modules` les modules qui ne sont pas OK à cause de lui, le plus proche en premier. La cause peut aussi être `device` (un suiveur qui ne répond pas), `hardware` (le service du laser, du détecteur et des deux miroirs) ou `self_test`.
+* `device` : sur le leader d'un essaim uniquement, l'état de santé de chaque appareil de l'essaim par numéro de série, leader compris. Un suiveur qui ne répond pas est `STATE_FAILED` avec l'indicateur d'erreur `device_unreachable`.
+* `error_flags` : les xref:protocol:blickfeld/diagnostics/data/error_flags.adoc[indicateurs d'erreur] de l'appareil dans son ensemble, par exemple `self_test_running` ou `device_shutting_down`.
+
+Un module en cours de démarrage ou d'arrêt est `STATE_BUSY`, avec l'indicateur d'erreur `module_starting` ou `module_stopping` ; un module dont le logiciel ne s'exécute pas est `STATE_FAILED` avec `module_not_running`.
+
+[[_ignore_a_known_condition]]
+== Ignorer une condition connue
+
+Les méthodes xref:protocol:blickfeld/diagnostics/services/health.adoc#SetConfig[`set_config`] et xref:protocol:blickfeld/diagnostics/services/health.adoc#GetConfig[`get_config`] du service `Health` contiennent les règles dans xref:protocol:blickfeld/diagnostics/config/health.adoc[`ignores`]. Une règle indique le `module`, les xref:protocol:blickfeld/diagnostics/data/error_flags.adoc[`error_flags`] qu'elle couvre, mis à true (aucun : toutes les conditions du module), le `state` le plus grave qu'elle couvre (par défaut `STATE_WARNING`) et une `note`.
+Un module est ignoré tant que chaque indicateur d'erreur qu'il a activé fait partie de la règle. Une règle s'applique sur l'appareil du module ; le leader d'un essaim suit ce que ses suiveurs ignorent.
+
+[[_read_the_incidents_and_the_health_history]]
+== Lire les incidents et l'historique de l'état de santé
+
+Le xref:protocol:blickfeld/diagnostics/services/incidents.adoc[service `Incidents`], avec le niveau d'accès `AUTHORIZED`, conserve chaque incident pendant 90 jours, au plus 1000, y compris après un redémarrage ; sur le leader d'un essaim, ceux de l'essaim.
+
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#List[`list`] renvoie les incidents des `time_span` dernières secondes (par défaut 7 jours), le plus récent en premier, éventuellement uniquement ceux en cours (`ongoing`) ou non acquittés (`unacknowledged`).
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#Watch[`watch`] diffuse chaque incident lorsqu'il commence, change, se termine et est acquitté. Avec `delay`, un incident n'est signalé comme commencé qu'après avoir duré ce nombre de secondes, par exemple 300 pour être alerté au bout de 5 minutes et non à chaque courte défaillance. Un incident plus court que le délai est tout de même signalé lorsqu'il se termine, sans début signalé avant : un client qui associe les débuts aux fins doit s'attendre à une fin seule.
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#Acknowledge[`acknowledge`] marque comme acquittés les incidents des `ids` indiqués, avec un `comment` facultatif.
+
+Un incident est signalé comme terminé, avec son heure `end`, dès que son module n'en est plus la cause. Si le module redevient la cause dans la minute qui suit, le même incident, avec le même `id`, est de nouveau signalé comme commencé, sans `end` et avec son compteur `recurrences` incrémenté. Ses `error_flags` sont les indicateurs d'erreur que sa cause a activés pendant l'incident.
+
+La méthode xref:protocol:blickfeld/diagnostics/services/time_series.adoc#GetHealthEvents[`get_health_events`] du xref:protocol:blickfeld/diagnostics/services/time_series.adoc[service `TimeSeries`] renvoie les changements des états de santé des modules de l'appareil, avec leurs indicateurs d'erreur, pour les `time_span` dernières secondes (par défaut 24 heures). Chaque appareil enregistre ses propres modules ; interrogez chaque appareil d'un essaim.

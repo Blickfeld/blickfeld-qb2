@@ -1,0 +1,116 @@
+[[user-authentication]]
+= Identifiants ONVIF
+:page-lang: fr
+:page-translation: ai
+
+Un VMS ou un lecteur vidéo se connecte au capteur avec deux valeurs : un nom d'utilisateur et une clé d'application comme mot de passe.
+Le nom d'utilisateur est le nom d'un compte utilisateur du capteur, ou le nom d'un utilisateur ONVIF qu'un VMS a créé sur ce compte.
+La clé nécessite l'option *Accès ONVIF / RTSP* ; une clé sans cette option ne fonctionne pas pour ONVIF.
+
+Le moyen le plus rapide est *Configurer* sur la carte *ONVIF* du *Tableau de bord de configuration*, qui crée la clé et affiche les deux valeurs, voir xref:onvif/quick_setup.adoc[].
+Sur un appareil sans administrateur, la xref:operation:authentication.adoc#_set_up_the_device[configuration] les crée aussi par défaut et les affiche une seule fois : une clé d'application du compte administrateur avec le niveau d'accès `AUTHORIZED`, utilisée avec le nom de ce compte comme nom d'utilisateur, par exemple `admin`.
+
+[[_how_the_sensor_checks_the_credentials]]
+== Comment le capteur vérifie les identifiants
+
+* ONVIF et RTSP utilisent les comptes utilisateur du capteur. Gérez les comptes dans la WebGUI, voir xref:working_principles:user-management.adoc[].
+* Chaque compte possède au plus une clé ONVIF propre, que le VMS utilise avec le nom du compte comme nom d'utilisateur.
+* En plus de cette clé, un VMS disposant de droits d'administrateur peut créer des utilisateurs ONVIF, chacun avec son propre nom d'utilisateur et son propre mot de passe, voir <<_onvif_users>>.
+* Le capteur refuse toute requête ONVIF nécessitant des identifiants tant qu'aucun compte actif ne possède de clé avec *Accès ONVIF / RTSP*. La clé d'un compte désactivé n'est pas acceptée.
+* Le VMS envoie les identifiants avec l'authentification HTTP Digest ou sous forme de WS-Security UsernameToken avec un condensé du mot de passe (password digest), selon ce qu'il prend en charge. L'authentification HTTP Basic et un mot de passe en clair dans le UsernameToken ne sont pas acceptés.
+* Un mot de passe erroné ne bloque pas le compte dans la WebGUI. Le capteur répond à chaque nouvelle tentative erronée pour le même nom d'utilisateur un peu plus tard, jusqu'à deux secondes.
+
+[[_user_levels]]
+== Ce qu'un VMS peut faire
+
+Le capteur applique la politique d'accès par défaut d'ONVIF.
+Le niveau d'accès et l'accès en lecture seule de la clé déterminent le niveau d'utilisateur ONVIF avec lequel travaille le VMS, jamais au-delà de ce que son compte autorise :
+
+[cols="2,2,4",options="header"]
+|===
+| Clé | Niveau d'utilisateur ONVIF | Autorisé
+| `ADMIN` | _Administrator_ | Tout, y compris le réglage de l'heure, du réseau et de la découverte ONVIF, le redémarrage, la réinitialisation aux paramètres d'usine et la gestion des utilisateurs ONVIF.
+| `AUTHORIZED` | _Operator_ | Le flux vidéo, les événements et les paramètres média, comme la résolution et l'encodage. Pas l'heure, le réseau, le redémarrage, les paramètres d'usine ni les utilisateurs ONVIF.
+| `AUTHORIZED` ou `ADMIN`, en lecture seule | _User_ | Le flux vidéo et les événements, ainsi que la lecture des informations de l'appareil et des paramètres, sans les modifier.
+|===
+
+Le VMS reçoit *Not authorized* pour une opération que son niveau n'autorise pas.
+Ne donnez une clé `ADMIN` à un VMS que s'il gère le capteur, par exemple son heure ou son réseau, ou s'il en a besoin pour ajouter l'appareil.
+
+[CAUTION]
+====
+La réinitialisation complète (hard) aux paramètres d'usine d'ONVIF fonctionne comme *Tout effacer* dans la WebGUI : elle supprime les paramètres réseau et les comptes utilisateur avec leurs clés d'application, voir xref:maintenance:maintenance.adoc[].
+La réinitialisation partielle (soft) d'ONVIF fonctionne comme *Réinitialiser les paramètres* : elle rétablit les paramètres d'usine du reste de la configuration et conserve les paramètres réseau et les comptes utilisateur.
+Un VMS disposant d'une clé `ADMIN` peut effectuer les deux. Le capteur redémarre ensuite.
+====
+
+[[_create_the_key_on_your_account_page]]
+== Créer la clé sur la page de votre compte
+
+. Dans la barre latérale, cliquez sur le nom de votre compte en bas pour ouvrir la page de votre compte.
+. Dans le panneau *Clés d'application*, sous *Créer une clé d'application*, renseignez :
++
+[cols="1,3",options="header"]
+|===
+| Champ | Valeur
+
+| *Usage*
+| Une description, par exemple le nom du VMS.
+
+| *Niveau d'accès*
+| *AUTHORIZED*, ou *ADMIN* pour un VMS qui doit gérer le capteur, voir <<_user_levels>>. *ADMIN* n'est proposé qu'à un compte ayant le niveau d'accès `ADMIN`.
+
+| *Lecture seule*
+| Activé pour un VMS qui ne doit modifier aucun paramètre.
+
+| *Accès ONVIF / RTSP*
+| Activé.
+|===
++
+.Une clé d'application avec *Accès ONVIF / RTSP* pour un VMS
+image::operation:onvif/generic/authentication/create_onvif_key.png["Formulaire Create application key avec Purpose VMS, Access Level AUTHORIZED, Read only désactivé, ONVIF / RTSP access activé et le bouton Generate",420]
+. Cliquez sur *Générer*.
+. Copiez le secret à l'aide du bouton de copie. Le secret n'est affiché qu'une seule fois.
+
+Dans le VMS ou le lecteur vidéo, saisissez le nom de votre compte comme nom d'utilisateur et le secret comme mot de passe.
+La clé apparaît dans la liste du panneau avec l'étiquette *ONVIF*.
+
+.La nouvelle clé dans la liste des clés d'application
+image::operation:onvif/generic/authentication/onvif_key.png["Clé d'application VMS avec l'étiquette ONVIF et le niveau d'accès AUTHORIZED, avec un bouton de suppression",420]
+
+La suppression de la clé retire l'accès à chaque VMS et chaque lecteur vidéo qui se connecte avec elle.
+
+Pour en savoir plus sur les clés d'application et les niveaux d'accès : xref:working_principles:authentication.adoc#_application_key[Clé d'application].
+
+[[_onvif_users]]
+== Utilisateurs ONVIF
+
+Certains VMS créent leurs propres utilisateurs sur le capteur via ONVIF, par exemple un par opérateur.
+Le capteur enregistre chaque utilisateur ONVIF comme une clé d'application avec *Accès ONVIF / RTSP* sur le compte dont la clé ONVIF a servi au VMS pour se connecter.
+Le niveau d'utilisateur ONVIF que choisit le VMS détermine le niveau d'accès de cette clé :
+
+[cols="1,2",options="header"]
+|===
+| Niveau d'utilisateur ONVIF | Clé d'application
+| _Administrator_ | `ADMIN`
+| _Operator_ | `AUTHORIZED`
+| _User_ | `AUTHORIZED`, en lecture seule
+|===
+
+* Seul un VMS dont la clé a le niveau _Administrator_, c'est-à-dire une clé `ADMIN` sans accès en lecture seule, peut lister, créer, modifier et supprimer des utilisateurs ONVIF. Il voit et gère les utilisateurs ONVIF de tous les comptes, pas seulement ceux du sien.
+* Un utilisateur ONVIF obtient au plus l'accès du compte sur lequel il est créé : aucun niveau d'accès supérieur à celui du compte, et uniquement un accès en lecture seule sur un compte en lecture seule.
+* Le nom d'utilisateur d'un utilisateur ONVIF doit être différent de tous les noms de compte et de tous les autres utilisateurs ONVIF.
+* Le capteur gère au plus 32 utilisateurs, clés ONVIF des comptes comprises. Un mot de passe comporte au plus 64 caractères.
+* La clé ONVIF d'un compte apparaît au VMS comme un utilisateur portant le nom du compte. Le VMS ne peut ni la modifier ni la supprimer ; faites-le sur la page du compte.
+
+Dans la WebGUI, un utilisateur ONVIF apparaît dans la liste des clés d'application du compte, avec l'étiquette *ONVIF* et la ligne *Utilisateur ONVIF :* suivie de son nom d'utilisateur.
+Le supprimer à cet endroit supprime l'utilisateur ONVIF.
+
+.Un utilisateur ONVIF créé par un VMS, dans la liste des clés d'application
+image::operation:onvif/generic/authentication/onvif_user.png["Clé d'application ONVIF user avec l'étiquette ONVIF, le niveau d'accès AUTHORIZED et la ligne ONVIF user: vms-operator, avec un bouton de suppression",420]
+
+[[_troubleshooting]]
+== Dépannage
+
+*Accès ONVIF / RTSP* ne peut pas être activé::
+Cette option nécessite le niveau d'accès `AUTHORIZED` ou `ADMIN`, et un compte ne possède qu'une seule clé ONVIF propre. Si le compte en possède déjà une, supprimez-la d'abord, ou utilisez la clé existante.

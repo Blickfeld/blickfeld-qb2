@@ -1,0 +1,43 @@
+= Cómo mide el LiDAR
+:page-lang: es
+:page-translation: ai
+:imagesdir: ../assets/images
+:stem: latexmath
+
+El dispositivo Qb es un sensor LiDAR (Light Detection and Ranging) de escaneo.
+Mide la distancia a todo lo que se encuentra en su campo de visión y entrega el resultado como una nube de puntos 3D, fotograma a fotograma.
+Cómo la trayectoria del haz forma un fotograma se explica en xref:scan_pattern.adoc[].
+
+[[_time_of_flight]]
+== Tiempo de vuelo
+
+El sensor emite pulsos láser cortos y detecta la pequeña fracción de luz que un objeto refleja de vuelta.
+Mide el tiempo transcurrido entre la emisión de un pulso y la detección de su reflexión, el tiempo de vuelo.
+La distancia stem:[d] es la velocidad de la luz stem:[c] multiplicada por el tiempo de ida y vuelta medido stem:[t], dividida entre 2:
+
+[stem]
+++++
+d = \frac{c \times t}{2}
+++++
+
+La fuente láser es un diodo láser con una longitud de onda de 905 nm y una divergencia del haz de 0,25° x 0,25°. El láser es de clase 1 y seguro para la vista.
+La densidad con la que el sensor dispara a lo largo de una línea de escaneo depende del patrón de escaneo.
+Un patrón Uniforme calcula la nube de puntos más homogénea que puede generar con sus ajustes; un patrón Clásico dispara con una separación horizontal fija de 0,25°, 0,5° o 0,75°. Consulte xref:setup:scan-pattern.adoc[].
+
+[[_mems_scanner]]
+== Escáner MEMS
+
+El sensor desvía el haz láser con el escáner MEMS de Blickfeld: dos unidades de desviación del haz, montadas perpendicularmente entre sí.
+El primer espejo desvía el haz verticalmente; el segundo, horizontalmente.
+Mientras el escáner funciona, ambos espejos oscilan. Su movimiento combinado define la trayectoria del haz láser y crea el patrón de escaneo en forma de ojo característico de los dispositivos Qb.
+
+.Principio de funcionamiento del sensor
+[[WORKING_PRINCIPLE]]
+image::working_principles:lidar-operating-principle.svg["Esquema de la fuente láser, el divisor de haz, las dos unidades de desviación del haz, un objeto en el campo de visión y el fotodetector"]
+. Fuente láser
+. Pulso láser
+. Divisor de haz
+. Unidades de desviación del haz
+. Objeto dentro del campo de visión
+. Fotodetector
+

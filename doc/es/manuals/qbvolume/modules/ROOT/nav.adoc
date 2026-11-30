@@ -1,0 +1,40 @@
+* xref:index.adoc[Bienvenida]
+* Conocer el QbVolume
+** xref:volume:how-it-works.adoc[]
+** xref:working_principles:operating_principle.adoc[]
+** xref:working_principles:scan_pattern.adoc[]
+** xref:working_principles:coordinate_system.adoc[]
+* Planificar la instalación
+** xref:volume:plan-site.adoc[]
+include::ROOT:partial$nav-install.adoc[]
+include::ROOT:partial$nav-connect.adoc[]
+* Configurar la escena
+** xref:setup:configuration-dashboard.adoc[]
+** xref:setup:scan-pattern.adoc[]
+** xref:setup:sensor-setup.adoc[]
+** xref:setup:zones.adoc[]
+** xref:introduction:viewer.adoc[]
+* Operar
+** xref:volume:read-measurements.adoc[]
+* Integrar y automatizar
+** xref:operation:push.adoc[]
+** xref:operation:blickfeld_flow.adoc[]
+** xref:guides:flow_qb2_method.adoc[]
+include::ROOT:partial$nav-maintain.adoc[]
+* Desarrollar
+include::protocol:partial$nav.adoc[]
+** xref:developer:client_libraries/index.adoc[]
+*** xref:developer:client_libraries/python.adoc[]
+*** xref:developer:client_libraries/cpp.adoc[]
+** Guías
+*** xref:guides:read_volumes.adoc[]
+*** xref:guides:recording.adoc[]
+*** xref:guides:core_processing_point_cloud.adoc[]
+*** xref:guides:core_processing_point_cloud_o3d.adoc[]
+*** xref:guides:system_network_configuration.adoc[]
+*** xref:guides:system_scan_pattern.adoc[]
+*** xref:guides:system_firmware_update.adoc[]
+*** xref:guides:diagnostics_health.adoc[]
+*** xref:guides:hardware_recovery_mode.adoc[]
+** xref:guides:security_hardening.adoc[]
+* xref:releases:whats-new.adoc[]

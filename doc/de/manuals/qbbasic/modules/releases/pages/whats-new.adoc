@@ -1,0 +1,135 @@
+= Neuerungen
+:page-lang: de
+:page-translation: ai
+
+Diese Seite listet die Änderungen jeder Firmware-Version auf, beginnend mit der neuesten. Jede Version verweist auf ihre Versionshinweise auf GitHub, die alle ihre Änderungen beschreiben und die Schritte nennen, die vor dem Update nötig sind.
+
+[[_firmware_3_2]]
+== https://github.com/Blickfeld/blickfeld-qb2/releases[Firmware 3.2]
+
+[.only-basic]
+*Vorfälle mit ihrer Ursache.* Die Diagnoseseite zeigt jeden Vorfall mit der Komponente, die ihn verursacht hat, und den Teilen, die er betrifft, führt ein Protokoll der letzten 90 Tage und erlaubt es, eine bekannte Bedingung zu ignorieren. Weitere Informationen: xref:maintenance:diagnostics.adoc[], xref:guides:diagnostics_health.adoc[].
+
+[.only-security]
+*Ereignisse und Aufzeichnungen in der Ansicht wiedergeben.* Klicken Sie auf ein Ereignis, um die 10 Sekunden davor und danach in der Ansicht wiederzugeben, mit einer Wiedergabeleiste für Wiedergabe, Einzelbildschritte, Geschwindigkeit und farbige Alarmmarken. Eine in der Ansicht erstellte Aufzeichnung lässt sich dort wieder öffnen und auf dieselbe Weise wiedergeben. Weitere Informationen: xref:security:event-history.adoc#_replay_an_event[Ereignis wiedergeben], xref:introduction:viewer.adoc#_record_the_point_cloud[Die Punktwolke aufzeichnen].
+
+[.only-security]
+*Offiziell konform mit ONVIF Profile S.* Der Sensor ist offiziell konform mit ONVIF Profile S, dem Profil für Videostreaming. Ein Videomanagementsystem mit Unterstützung für Profile S fügt ihn daher wie eine Kamera hinzu. Weitere Informationen: xref:operation:onvif/index.adoc[].
+
+[.only-volume]
+*QbVolume Hemispherical.* Auf einem Drehtisch erfasst das QbVolume die gesamte obere Hemisphäre und misst das Volumen bei jeder Erfassung. Die Sensoreinrichtung kalibriert die Montage des Sensors auf dem Drehtisch. Weitere Informationen: xref:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical], xref:setup:sensor-setup.adoc[].
+
+[.only-basic]
+*IPv6 für die WebGUI.* Der Sensor stellt die WebGUI neben IPv4 auch über IPv6 bereit, einschließlich seiner Link-Local-Adresse, und übernimmt Zeitserver von DHCP und DHCPv6. Weitere Informationen: xref:operation:firmware_networking.adoc[], xref:operation:time_synchronization.adoc[].
+
+*Die WebGUI in fünf Sprachen, mit Hilfe aus dem Handbuch.* Die WebGUI ist auf Englisch, Deutsch, Französisch, Spanisch und Japanisch verfügbar; die Sprachschaltfläche unten in der Seitenleiste schaltet sie um, und die Anmelde- und Einrichtungsseiten bieten sie ebenfalls an. Jede Ansicht und viele Einstellungen haben eine Hilfeschaltfläche, die die passende Seite des Handbuchs des Produkts öffnet, das auf dem Sensor gespeichert ist. Weitere Informationen: xref:operation:webgui-tour.adoc#_help_and_documentation[Hilfe und Dokumentation].
+
+[.not-basic]
+*Vorfälle mit ihrer Ursache für den gesamten Schwarm.* Die Diagnoseseite zeigt jeden Vorfall mit der Komponente, die ihn verursacht hat, und den Teilen, die er betrifft, führt ein Protokoll der letzten 90 Tage und erlaubt es, eine bekannte Bedingung zu ignorieren. Auf dem Leader eines Schwarms umfasst sie jedes Gerät. Weitere Informationen: xref:maintenance:diagnostics.adoc[], xref:guides:diagnostics_health.adoc[].
+
+*Passwort vergessen und Einrichtung ohne werkseitige Zugangsdaten.* Die Anmeldeseite bietet Passwort vergessen? an, um den Zugang wiederzuerlangen, indem Sie auf das Gerät tippen und es zurücksetzen, oder mit einem einmaligen Token vom Blickfeld-Support, das die Konfiguration beibehält. Ein Gerät ohne Administrator öffnet eine Einrichtung, in der Sie das erste Konto anlegen. Weitere Informationen: xref:operation:authentication.adoc#_forgot_password[Passwort vergessen], xref:operation:authentication.adoc#_set_up_the_device[Gerät einrichten].
+
+[.not-security.not-basic]
+*Aufzeichnungen in der Ansicht wiedergeben.* Eine in der Ansicht erstellte Aufzeichnung lässt sich dort wieder öffnen und wiedergeben, mit einer Wiedergabeleiste für Wiedergabe, Einzelbildschritte und Geschwindigkeit. Weitere Informationen: xref:introduction:viewer.adoc#_record_the_point_cloud[Die Punktwolke aufzeichnen].
+
+[.not-basic]
+*IPv6 für die WebGUI, ONVIF und den Videostream.* Der Sensor stellt die WebGUI, ONVIF und den RTSP-Stream neben IPv4 auch über IPv6 bereit, einschließlich seiner Link-Local-Adresse, und übernimmt Zeitserver von DHCP und DHCPv6. Weitere Informationen: xref:operation:firmware_networking.adoc[], xref:operation:time_synchronization.adoc[].
+
+[.not-basic]
+*Aufzeichnungen mit verfolgten Objekten.* Aufzeichnungen enthalten die verfolgten Objekte und den Zustand des dynamischen Hintergrunds. Weitere Informationen: xref:guides:recording.adoc[].
+
+[.not-basic]
+*Sensoren mit eigenen Zertifikaten.* Sensoren, denen Sie Zertifikate eines gemeinsamen Ausstellers gegeben haben, verbinden sich in der Sensoreinrichtung und in einem Schwarm miteinander. Weitere Informationen: xref:protocol:blickfeld/secure/services/device_credentials.adoc[].
+
+[[_firmware_3_1_2026_09_23]]
+== https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v3.1[Firmware 3.1] (2026-09-23)
+
+[.only-security]
+*PTZ-Kameras über ONVIF.* Fügen Sie in der WebGUI eine PTZ-Kamera hinzu und kalibrieren Sie sie gegen die Punktwolke. Ihr Video wird dann zusammen mit jedem Ereignis aufgezeichnet, sodass sich ein Alarm mit dem Bild der Kamera überprüfen lässt. Weitere Informationen: xref:protocol:blickfeld/percept_pipeline/services/camera.adoc[], xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+[.only-security]
+*Full HD, MJPEG und Ereignisfilter für ONVIF.* Der ONVIF-Videostream ist in Full-HD-Auflösung und mit MJPEG-Kodierung verfügbar, und ein VMS kann die Ereignisse filtern, die es abonniert. Weitere Informationen: xref:operation:onvif/rtsp.adoc[], xref:operation:onvif/events.adoc[].
+
+[.only-security]
+*Schwarm-Ereignisexport mit allen Hintergründen.* Ein aus einem Schwarm exportiertes Ereignis gibt den Hintergrund jedes Sensors wieder, nicht nur den des Leaders. Weitere Informationen: xref:security:event-history.adoc[].
+
+[.only-volume]
+*QbVolume Hemispherical.* Die Variante QbVolume Hemispherical für das Haldenmanagement von einem Drehtisch aus wird unterstützt. Ihre Lizenz umfasst alle Funktionen von QbVolume. Weitere Informationen: xref:volume:plan-site.adoc[].
+
+[.only-qb2]
+*Fahrräder und Fahrzeuggeschwindigkeit.* Ein Fahrrad, das neben einem Auto oder dicht hinter einem anderen Fahrrad fährt, wird als eigenes Fahrzeug verfolgt und gemeldet, und die Geschwindigkeit eines Fahrzeugs wird an seinem Heck gemessen. Weitere Informationen: xref:traffic:read-vehicles.adoc[].
+
+[.only-security]
+*ONVIF-Zugriffsstufen und ONVIF-Benutzer.* Ein VMS arbeitet als _Administrator_, _Operator_ oder _User_, abhängig von der Zugriffsstufe seines ONVIF-Schlüssels und davon, ob dieser nur Lesezugriff hat. Schlüssel mit der Zugriffsstufe ADMIN können die Option ONVIF/RTSP-Zugriff erhalten, und ein VMS mit Administratorrechten verwaltet eigene ONVIF-Benutzer, die die Kontoseite mit ihren Benutzernamen auflistet. Weitere Informationen: xref:operation:onvif/authentication.adoc[], xref:working_principles:authentication.adoc[].
+
+[.not-basic]
+*Registrierung meldet ihr Ergebnis.* Werden mehrere Sensoren in eine Szene registriert, meldet die Sensoreinrichtung, wie gut das Ergebnis passt, und bietet an, die vorhandenen Zonen zusammen mit den Sensoren zu verschieben. Weitere Informationen: xref:setup:sensor-setup.adoc[].
+
+[.not-basic]
+*Zonenverwaltung im neuen 3D-Viewer.* Die Zonenverwaltung verwendet den neuen 3D-Viewer und warnt, wenn die Sensoreinrichtung noch nicht abgeschlossen ist. Weitere Informationen: xref:setup:zones.adoc[].
+
+[.not-basic]
+*Belegungsereignisse in der Ereignishistorie.* Belegungszonen können melden, wann sie belegt und wieder frei werden. Die Ereignisse erscheinen in der Ereignishistorie zusammen mit den Punkten, die sie ausgelöst haben. Weitere Informationen: xref:setup:zones.adoc#_occupancy[Belegung].
+
+*Viewer-Beschriftungen ohne Internetzugang.* Der 3D-Viewer stellt seine Beschriftungen dar, ohne etwas aus dem Internet zu laden, und funktioniert daher in isolierten Netzwerken genauso. Weitere Informationen: xref:introduction:viewer.adoc[].
+
+[[_firmware_3_0_2026_08_28]]
+== https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v3.0[Firmware 3.0] (2026-08-28)
+
+[.only-security]
+*Automatische ONVIF-Geräteerkennung.* Ein kompatibles VMS findet das Gerät über ONVIF WS-Discovery im Netzwerk, sodass Sie seine IP-Adresse nicht mehr von Hand eingeben. Sie können die Erkennung auf dem Gerät oder im VMS konfigurieren oder abschalten. Weitere Informationen: xref:operation:onvif/quick_setup.adoc[], xref:operation:onvif/vms/index.adoc[].
+
+[.only-qb2]
+*Bessere Fahrzeugerkennung und -klassifizierung.* Fahrzeuge an Kreuzungen und in anderen anspruchsvollen Szenen werden mit genaueren Abmessungen und genauerer Form erkannt, was Verfolgung und Klassifizierung zuverlässiger macht. Das Klassifizierungsmodell wurde mit mehr realen Verkehrsdaten trainiert und erkennt Motorräder und Busse besser. Weitere Informationen: xref:operation:object_tracking/classification.adoc[], xref:traffic:how-it-works.adoc[].
+
+[.only-security]
+*Standardwerte für Sabotage in neuen Sicherheitszonen.* Eine neue Sicherheitszone beginnt mit Einstellungen zur Sabotageerkennung, die als Standardwerte abgestimmt sind. Weitere Informationen: xref:setup:zones.adoc#_output_linked_zones_and_tampering[Ausgabe, verknüpfte Zonen und Sabotage].
+
+[.not-basic]
+*Robusterer Schwarmmodus.* Fallen einzelne Sensoren aus, arbeitet der Leader-Sensor weiter und nennt die Sensoren, die er nicht synchronisieren konnte. Belegungszonen, Zonenabdeckung und Sabotageerkennung berücksichtigen jeden Sensor des Schwarms, und ohne externen Zeitserver dient der Leader als gemeinsame Zeitquelle. Weitere Informationen: xref:manual-qbprotect:operation:sensor_setup.adoc[], xref:setup:zones.adoc#_occupancy[Belegung], xref:protocol:blickfeld/system/config/time_synchronization.adoc[], xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+*Geringere Latenz und CPU-Last.* Punktwolken kommen mit geringerer Latenz an, die CPU-Last ist niedriger und es gehen weniger Frames verloren, am deutlichsten in belebten Szenen.
+
+*Überarbeitete WebGUI mit Draufsichtkarte.* Die WebGUI hat ein aktualisiertes Design im hellen und dunklen Modus, und der 3D-Viewer ergänzt zur Orientierung eine 2D-Karte in Draufsicht. Weitere Informationen: xref:introduction:viewer.adoc[].
+
+[.not-basic]
+*Zonen duplizieren und passender Flow-Editor.* Die Zonenverwaltung dupliziert eine Zone mit einem Klick, und der Flow-Editor übernimmt das aktualisierte Design der WebGUI. Weitere Informationen: xref:setup:zones.adoc#_duplicate_a_zone[Zone duplizieren], xref:operation:blickfeld_flow.adoc[].
+
+[.not-basic]
+*Blickfeld Flow auf Node-RED 5.0.* Flow speichert Zugangsdaten für Geräte einmalig zur Wiederverwendung in mehreren Knoten und verbindet Streams nach einer Unterbrechung erneut. Schema-Hinweise, JSON-Validierung, Methodentests, Beispiel-Flows und eine integrierte Anleitung helfen Ihnen, Flows zu erstellen und zu testen, und Flow läuft auf Node-RED 5.0. Weitere Informationen: xref:operation:blickfeld_flow.adoc[], xref:guides:flow_qb2_method.adoc[], xref:protocol:blickfeld/flow/services/credentials.adoc[].
+
+[.not-basic]
+*Schwarm-Follower in der WebGUI freigeben.* Sie geben einen Follower in der WebGUI aus dem Schwarm frei und öffnen die WebGUI eines Followers, ohne sich erneut anzumelden. Weitere Informationen: xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+*Upgrade des Betriebssystems.* Das Betriebssystem des Geräts wurde aktualisiert, wodurch es deutlich schneller und sicherer ist.
+
+[[_earlier_releases]]
+== Frühere Versionen
+
+Die Versionshinweise früherer Versionen sind auf https://github.com/Blickfeld/blickfeld-qb2/releases[GitHub] veröffentlicht.
+
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.17[Firmware 2.17] (2026-07-09)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.16[Firmware 2.16] (2026-05-20)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.15[Firmware 2.15] (2026-03-04)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.14[Firmware 2.14] (2026-01-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.13[Firmware 2.13] (2025-11-24)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.12[Firmware 2.12] (2025-10-07)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.11[Firmware 2.11] (2025-09-14)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.10[Firmware 2.10] (2025-07-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.9[Firmware 2.9] (2025-06-16)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.8[Firmware 2.8] (2025-05-21)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.7[Firmware 2.7] (2025-03-04)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.6[Firmware 2.6] (2025-01-30)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.5[Firmware 2.5] (2024-12-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.4[Firmware 2.4] (2024-11-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.3[Firmware 2.3] (2024-09-13)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.2[Firmware 2.2] (2024-08-02)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.1[Firmware 2.1] (2024-06-28)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.0[Firmware 2.0] (2024-04-05)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.12[Firmware 1.12] (2024-01-22)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.11[Firmware 1.11] (2023-12-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.10[Firmware 1.10] (2023-11-13)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.9[Firmware 1.9] (2023-10-17)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.8[Firmware 1.8] (2023-09-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.7[Firmware 1.7] (2023-08-17)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.6.3[Firmware 1.6] (2023-07-11)

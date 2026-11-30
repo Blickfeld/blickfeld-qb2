@@ -1,0 +1,75 @@
+= Python
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The Python package `blickfeld_qb2` is available pre-built on https://pypi.org/project/blickfeld-qb2/[PyPI].
+It returns point clouds as NumPy arrays without copying the data, fast enough for live streaming and processing.
+
+== Install the library
+
+[,console]
+----
+pip install -U blickfeld_qb2
+----
+
+.Import the library
+[source,python]
+----
+import blickfeld_qb2
+----
+
+[[_connecting_to_qb2]]
+== Connect to the sensor
+
+The `Channel` opens an encrypted gRPC connection to the hostname or the IP address of the sensor. The `TokenFactory` signs in with an application key.
+
+.An encrypted and authenticated channel to the sensor
+[source,python]
+----
+include::example$connect.py[]
+----
+
+[NOTE]
+====
+Create an xref:working_principles:authentication.adoc#_application_key[application key] first.
+In the example, replace `application-key-for-qb2-xxxxxxxxx` with its secret, and `qb2-xxxxxxxxx` with the hostname or the IP address of your sensor.
+
+If the application key is invalid, the first API call on the channel fails with the https://grpc.github.io/grpc/core/md_doc_statuscodes.html[gRPC status code 5, `NOT_FOUND`].
+====
+
+NOTE: Pass the `serial_number` of the sensor as well to check that the channel connects to that particular sensor. Without it, the channel only checks that it connects to a Blickfeld device.
+
+== Send a request
+
+This example reads the firmware version with `get_status()` of the `Firmware` service in `blickfeld_qb2.system.services`.
+
+[source,python]
+----
+include::example$firmware_version.py[]
+----
+
+Each response is an object with nested objects, as defined in the xref:protocol:index.adoc[API reference]. One channel serves any number of requests. Output, one field per line:
+
+[,console]
+----
+include::example$firmware_version.out[]
+----
+
+The version of a released firmware also shows `is_release=True`.
+
+== Send requests asynchronously
+
+The asynchronous variant of each method has the prefix `async_`:
+
+[source,python]
+----
+include::example$firmware_version_async.py[]
+----
+
+Output, one field per line:
+
+[,console]
+----
+include::example$firmware_version_async.out[]
+----

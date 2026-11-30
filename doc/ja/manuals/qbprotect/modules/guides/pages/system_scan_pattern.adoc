@@ -1,0 +1,83 @@
+= スキャンパターンの設定
+:page-lang: ja
+:page-translation: ai
+
+``ScanPattern``サービスは、視野、スキャンライン数、および水平方向の角間隔（スキャンライン上のポイントの密度）を設定します。スキャンパターンの選び方とWebGUIでの設定方法については、xref:setup:scan-pattern.adoc[]を参照してください。
+これらの例は xref:developer:client_libraries/python.adoc[Pythonライブラリ]を使用し、xref:working_principles:authentication.adoc#_application_key[アプリケーションキー]でサインインします。``qb2-xxxxxxxxx`` をお使いのセンサーのホスト名またはIPアドレスに、``application-key-for-qb2-xxxxxxxxx`` をキーのシークレットに置き換えてください。
+
+[[_set_the_scan_pattern]]
+== スキャンパターンの設定
+
+xref:protocol:blickfeld/system/services/scan_pattern.adoc#Set[Set]メソッドは、スキャンパターンを適用します。この例では、垂直視野50°、上下それぞれ36本のスキャンライン、水平方向の角間隔0.5°を設定します。
+
+NOTE: スキャンパターンによって、ポイントクラウドストリームの最大フレームレートが決まります。
+
+[source,python]
+----
+include::example$scan_pattern_set.py[]
+----
+
+[[_store_a_scan_pattern]]
+== スキャンパターンの保存
+
+xref:protocol:blickfeld/system/services/scan_pattern.adoc#Store[Store]メソッドは、スキャンパターンを適用せずに、名前を付けてセンサーに保存します。保存したスキャンパターンは、後でAPI（<<_apply_a_stored_scan_pattern>>を参照）またはWebGUIで適用できます。この例は上の例の続きで、その ``scan_pattern`` を保存します。
+
+[source,python]
+----
+include::example$scan_pattern_store.py[]
+----
+
+
+[[_get_the_active_scan_pattern]]
+== 実行中のスキャンパターンの取得
+
+xref:protocol:blickfeld/system/services/scan_pattern.adoc#Get[Get]メソッドは、センサーが実行しているスキャンパターンを返します。
+
+[source,python]
+----
+include::example$scan_pattern_get.py[]
+----
+
+上の例の実行後の出力です（1行に1フィールド）：
+
+[,console]
+----
+include::example$scan_pattern_get.out[]
+----
+
+[[_list_the_stored_scan_patterns]]
+== 保存されたスキャンパターンの一覧表示
+
+xref:protocol:blickfeld/system/services/scan_pattern.adoc#List[List]メソッドは、保存されているスキャンパターンを返します。
+
+[source,python]
+----
+include::example$scan_pattern_list.py[]
+----
+
+上の例の実行後の出力です（1行に1フィールド）：
+
+[,console]
+----
+include::example$scan_pattern_list.out[]
+----
+
+[[_apply_a_stored_scan_pattern]]
+== 保存したスキャンパターンの適用
+
+xref:protocol:blickfeld/system/services/scan_pattern.adoc#Set[Set]メソッドは、保存したスキャンパターンを ``name`` で指定して適用することもできます。この例では、上で保存したスキャンパターンを適用します。
+
+[source,python]
+----
+include::example$scan_pattern_set_stored.py[]
+----
+
+[[_delete_a_stored_scan_pattern]]
+== 保存したスキャンパターンの削除
+
+xref:protocol:blickfeld/system/services/scan_pattern.adoc#Delete[Delete]メソッドは、保存したスキャンパターンを削除します。この例では、上で保存したスキャンパターンを削除します。センサーが実行中のスキャンパターンは変わりません。上の例で適用したスキャンパターンを削除しても、`get` は引き続きその `name` を返します。その名前の保存済みスキャンパターンはもう存在しません。
+
+[source,python]
+----
+include::example$scan_pattern_delete.py[]
+----

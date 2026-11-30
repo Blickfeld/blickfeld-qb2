@@ -1,0 +1,160 @@
+= Observer la scène dans le Visualiseur
+:page-lang: fr
+:page-translation: ai
+
+Le *Visualiseur* montre ce que voit le capteur : le nuage de points en direct en 3D, que vous pouvez faire pivoter, agrandir et observer d'en haut.
+[.not-basic]##Les zones et les résultats du traitement y sont dessinés.##
+
+[[_the_viewer]]
+== Ouvrir le Visualiseur
+
+. Dans la barre latérale, cliquez sur image:ROOT:icons/material-visibility.svg[Œil,16] *Visualiseur*.
+. Faites glisser avec le bouton gauche de la souris pour faire pivoter la scène, avec le bouton droit pour la déplacer, et tournez la molette pour zoomer.
+
+[.not-volume.not-basic]
+.Le *Visualiseur* avec l'historique des événements à droite
+image::ROOT:webgui/webgui-viewer.png["Visualiseur avec le nuage de points d'une clôture, une personne dans la zone de sécurité Pre-Alarm dessinée en rouge, la barre avec Visualiseur, le point d'interrogation et Enregistrer, la minicarte et l'historique des événements avec l'intrusion en cours et des intrusions antérieures",800]
+
+[.only-volume]
+.Le *Visualiseur* avec les cartes de volume de deux zones de volume
+image::ROOT:webgui/webgui-viewer-volume.png["Visualiseur d'un QbVolume avec la barre latérale repliée, les barres d'état en haut et en bas, le nuage de points d'un bunker et les zones de volume Bunker 1 et Bunker 2 avec leurs cartes de volume colorées et leurs volumes dans les étiquettes",800]
+
+[.only-basic]
+.Le *Visualiseur* avec le nuage de points d'une pièce
+image::ROOT:webgui/webgui-tour-viewer-basic.png["Visualiseur d'un QbBasic avec la barre latérale repliée, la barre d'état en haut avec QbBasic, le numéro de série, le micrologiciel et l'heure, le nuage de points d'une pièce vu d'en haut sur la grille au sol, et la barre en bas avec Dysfonctionnement : OK",800]
+
+Le Visualiseur comprend les parties suivantes :
+
+* La scène 3D au centre affiche le nuage de points[.only-volume]## et les zones##[.not-volume.not-basic]##, les zones et les objets suivis##.
+* La barre jaune en haut indique à gauche le produit, le numéro de série et le micrologiciel, et à droite l'heure des données affichées, dans le xref:operation:time_synchronization.adoc[fuseau horaire du capteur]. Tout à droite, image:ROOT:icons/fullscreen.svg[Plein écran,16] passe en plein écran.
+
+//-
+[.not-basic]
+* La barre jaune en bas indique l'état de la détection (*Détection : ACTIVE*) et, après *Dysfonctionnement :*, l'état de santé global du capteur : *OK*, *AVERTISSEMENT*, *ALARME* ou *OCCUPÉ*. Cliquez sur l'état de santé pour ouvrir *Diagnostic* ; survolez-le pour en voir la raison.
+
+[.not-basic]
+Le Visualiseur ne fait qu'afficher les données. Vous modifiez les zones dans xref:setup:zones.adoc[*Configuration* > *Gestion des zones*].
+
+[[_change_the_view]]
+== Modifier l'affichage
+
+. Placez la souris sur la scène 3D. Une petite barre avec image:ROOT:icons/cog.svg[Engrenage,16] *Visualiseur*, image:ROOT:icons/question-mark-circle.svg[Point d'interrogation,16] pour l'aide et *Enregistrer* apparaît en haut à droite.
+. Cliquez sur *Visualiseur* pour ouvrir la fenêtre *Configuration du visualiseur*.
++
+.La fenêtre *Configuration du visualiseur*
+image::ROOT:webgui/webgui-viewer-configuration.png["Barre avec Visualiseur, le point d'interrogation de l'aide et Enregistrer au-dessus de la fenêtre Configuration du visualiseur, qui liste Nuage de points, Zones, Caméra et Général à gauche et affiche Visibilité, Mode, Couleur, Niveaux de gris et Plage de couleurs du nuage de points",500]
+. Choisissez une rubrique à gauche :
++
+* *Nuage de points* : afficher ou masquer le nuage de points, choisir la *Couleur* (*Intensité*, *Distance*, *Hauteur*) et la *Plage de couleurs*. [.not-volume.not-basic]##Également le *Mode* (*Standard*, *Brut*, *Premier plan*, *Filtré*), qui reste actif jusqu'à la fermeture de l'onglet du navigateur ; un nouvel onglet s'ouvre en *Standard*. Un événement passé est toujours affiché en *Standard*.##
+* *Zones* : afficher ou masquer les zones, leurs étiquettes et les zones désactivées.
+* *Caméra* : placer la caméra sur une *Vue* prédéfinie, ou autoriser le *Déplacement libre*.
+* *Général* : afficher ou masquer la *Grille* au sol et la *Minicarte*.
+
+La fenêtre peut être déplacée n'importe où sur la scène.
+Le bouton image:ROOT:icons/reset.svg[Flèche,16] de sa barre de titre rétablit tous les paramètres du Visualiseur et la caméra à leurs valeurs par défaut.
+Ces paramètres ne modifient que l'affichage dans votre navigateur, pas le capteur.
+
+Lorsque le nuage de points affiché ne contient aucun point, la scène indique *Le nuage de points est vide*, ou *Rien ne bouge* en mode *Premier plan*.
+
+[.not-basic]
+[[_minimap]]
+== Minicarte
+
+Activez la *Minicarte* sous *Général*, ou appuyez sur kbd:[M]. La minicarte est une carte 2D vue d'en haut, dans le coin inférieur gauche de la scène. Elle indique l'emplacement du capteur, avec une barre d'échelle[.not-basic]##, ainsi que les zones et les objets s'il y en a##.
+
+[.only-qb2]
+.La minicarte au-dessus d'une rue
+image::ROOT:webgui/webgui-viewer-minimap.png["Minicarte vue d'en haut avec la rue vue par le capteur en gris, la voie de circulation sous forme de rectangle jaune étroit le long de celle-ci, la position du capteur sous forme de point jaune en bas et une barre d'échelle de 20 m",340]
+
+[.only-security]
+.La minicarte au-dessus d'une clôture
+image::ROOT:webgui/webgui-viewer-minimap-security.png["Minicarte vue d'en haut avec l'espace vu par le capteur en gris, la zone de sécurité sous forme de rectangle rouge étroit le long de la clôture, un objet à l'intérieur sous forme de point orange avec sa trajectoire, la position du capteur sous forme de point jaune en bas et une barre d'échelle de 20 m",340]
+
+[.only-volume]
+.La minicarte au-dessus de deux bunkers
+image::ROOT:webgui/webgui-viewer-minimap-volume.png["Minicarte vue d'en haut avec les bunkers vus par le capteur, les zones de volume Bunker 1 et Bunker 2 sous forme de rectangles jaunes au-dessus d'eux, la position du capteur sous forme de point jaune en bas et une barre d'échelle de 10 m",340]
+
+[[_keyboard_shortcuts]]
+== Raccourcis clavier
+
+[cols="1,3"]
+|===
+| Touche | Action
+
+| kbd:[M] | Afficher ou masquer la minicarte
+| kbd:[G] | Afficher ou masquer la grille au sol
+| kbd:[C] | Passer au mode de couleur suivant
+| kbd:[U] | Activer ou désactiver le déplacement libre de la caméra
+| kbd:[+] / kbd:[-] | Agrandir ou réduire les points
+| kbd:[F11] | Plein écran
+|===
+
+[.not-basic]
+kbd:[Z] affiche ou masque les zones.
+Pendant une relecture, kbd:[Space] la lance ou la met en pause, et kbd:[←] et kbd:[→] reculent ou avancent d'une image.
+
+[.not-volume.not-basic]
+[cols="1,3"]
+|===
+| Touche | Action
+
+| kbd:[R] | Passer au *Mode* de nuage de points suivant : *Standard*, *Brut*, *Premier plan*, *Filtré*
+| kbd:[F] | Afficher ou masquer les points du premier plan
+| kbd:[B] | Afficher ou masquer les boîtes englobantes des objets
+| kbd:[L] | Afficher ou masquer les étiquettes des objets
+| kbd:[Shift+T] | Afficher ou masquer les trajectoires des objets
+| kbd:[Shift+V] | Copier la vue actuelle dans le xref:manual-qbprotect:operation:onvif/rtsp.adoc[flux vidéo RTSP]
+|===
+
+[.not-basic]
+[[_follow_the_events]]
+== Suivre les événements
+
+Le panneau *Historique des événements* à droite liste les événements du capteur, du plus récent au plus ancien, regroupés selon leur ancienneté.
+Il s'affiche pour [.only-security]##les zones de sécurité et pour## [.only-qb2]##la sécurité et le trafic, et pour## les zones d'occupation qui génèrent des événements.
+
+Chaque entrée indique ce qui s'est produit, par exemple [.not-volume]##*Intrusion dans « Security Zone 1 »*##[.only-volume]##*« Bay 1 » occupée*##, ainsi que l'heure.
+En dessous figurent des détails tels que la durée de l'événement ; survolez un détail pour voir sa signification.
+
+. Survolez un événement pour l'afficher dans la scène. Les barres d'état deviennent grises tant que la scène affiche un événement passé au lieu des données en direct.
+. Cliquez sur l'événement pour le maintenir à l'affichage. Cliquez à nouveau dessus pour revenir aux données en direct. Lorsqu'un événement est épinglé, les touches fléchées *Haut* et *Bas* permettent de passer à l'événement précédent ou suivant.
+. [.not-volume]##Rejouez le mouvement qui a provoqué l'événement dans la barre de lecture sous la scène.##[.only-volume]##Une configuration de volume ne propose pas de relecture du mouvement : l'entrée affiche image:ROOT:icons/eye-slash.svg[Œil barré,16] avec l'infobulle *Aucune relecture du mouvement pour cet événement*.##
+. Cliquez sur *Charger plus* pour charger des événements plus anciens.
++
+[.not-volume]
+.Un événement d'intrusion affiché
+image::ROOT:webgui/webgui-viewer-event.png["Visualiseur affichant un événement épinglé avec des barres d'état grises, la zone Pre-Alarm en rouge, la barre de lecture sous la scène et l'entrée mise en évidence dans l'historique des événements",800]
+
+Le bouton image:ROOT:icons/chevron-down.svg[Flèche,16] en haut à droite du panneau affiche d'autres outils, comme l'exportation des événements.
+Le bouton image:ROOT:icons/chevron-double-left.svg[Double flèche,16] en bas à gauche du panneau masque le panneau et l'affiche à nouveau.
+[.not-volume]##La page xref:security:event-history.adoc[historique des événements] explique chaque entrée ainsi que l'exportation et la relecture des événements.##
+
+[.only-security]
+xref:manual-qbprotect:security:understand-alarm.adoc[] explique ce que vous indique un événement d'alarme.
+
+[[_record_the_point_cloud]]
+[.not-basic]
+== Enregistrer le nuage de points
+
+Le Visualiseur enregistre le nuage de points dans une archive ZIP que votre navigateur télécharge.
+
+. Placez la souris sur la scène 3D.
+. Si vous le souhaitez, cliquez sur image:ROOT:icons/chevron-down.svg[Flèche,16] à côté de *Enregistrer* pour paramétrer l'enregistrement :
++
+* *Durée* : le nombre de minutes pendant lesquelles l'enregistrement s'exécute avant de s'arrêter de lui-même, 1 sauf si vous le modifiez.
+* *Premier plan uniquement* : enregistre uniquement les points du premier plan.
+* *Désactiver les états* : omet les états.
+* *Désactiver les objets* : omet les objets suivis.
+. Cliquez sur *Enregistrer*.
++
+La barre décompte le temps restant et indique la taille de l'enregistrement en Mo.
++
+image::ROOT:webgui/viewer-record-menu.png["Barre du Visualiseur avec Visualiseur, le point d'interrogation de l'aide et Enregistrer, et en dessous le menu Enregistrer avec Durée 1 min, Premier plan uniquement, Désactiver les états, Désactiver les objets et Relire un enregistrement",260]
+. Attendez la fin de la durée, ou cliquez sur *Arrêter*.
++
+La barre affiche *Finalisation de l'archive zip...*, et le navigateur enregistre un fichier portant le nom du capteur avec la date et l'heure, par exemple `qb2-ABC123XYZ.local_2026-10-14_09-30-00.zip`.
+
+Pour rejouer un enregistrement, cliquez sur *Relire un enregistrement* dans le même menu et choisissez son archive `.zip`. Il est lu dans la barre de lecture sous la scène, dans le *Mode* de nuage de points dans lequel il a été réalisé. La Gestion des zones ne propose aucune relecture.
+
+Le Visualiseur masque *Enregistrer* dans les fenêtres de navigateur étroites ; élargissez la fenêtre.
+Le contenu de l'archive et l'enregistrement depuis un programme sont décrits dans xref:guides:recording.adoc[].

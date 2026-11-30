@@ -32,7 +32,7 @@ service Health {
     level: LEVEL_AUTHORIZED
   };
   option (.blickfeld.base.protocol_maturity_service) = {
-    level: LEVEL_EXPERIMENTAL
+    level: LEVEL_MAINTAINED
   };
   // Get Status for all configured push configurations
   rpc Get(.google.protobuf.Empty) returns (.blickfeld.push.services.HealthGetResponse) {

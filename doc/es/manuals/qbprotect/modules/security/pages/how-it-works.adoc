@@ -1,0 +1,159 @@
+= Cómo detecta QbProtect a los intrusos
+:page-lang: es
+:page-translation: ai
+
+El sensor convierte la nube de puntos 3D en alarmas en el propio dispositivo, sin ningún servidor ni unidad de procesamiento externa.
+Cada fotograma pasa por la misma cadena:
+
+. La *detección de movimiento* separa el fondo estático de la escena del primer plano que se mueve.
+. El *seguimiento de objetos* agrupa los puntos del primer plano en objetos, mide su tamaño y sigue su trayectoria.
+. Las *zonas de seguridad* deciden a partir de esos objetos, o de los puntos del primer plano sin procesar, si se genera una alarma.
+. Los *eventos y el historial de eventos* registran la escena antes y después de cada alarma y transmiten la alarma a los sistemas conectados.
+
+El LiDAR mide la distancia de cada punto, por lo que el tamaño de un objeto se conoce a cualquier distancia: una persona y un conejo se distinguen a 50 m.
+
+.El tamaño del objeto decide qué genera una alarma
+image::shared:explainers/intrusion-detection.svg[Vista en planta animada de una zona de seguridad en la que se ignora un animal pequeño y una persona genera una alarma,480]
+
+[[_applications]]
+== Aplicaciones
+
+Lo que QbProtect notifica en sus aplicaciones típicas:
+
+Vallas:: Una persona que se acerca a la valla, la escala o pasa por debajo. Los animales pequeños se ignoran por su tamaño.
+Perímetros sin valla:: Un movimiento hacia el interior del recinto a través de una valla virtual. Caminar a lo largo del límite o salir del recinto no se notifica.
+Puertas y accesos:: Cualquier persona que entra en el recinto. La salida no se notifica.
+Puertas por las que pasan vehículos:: Las personas a pie, mientras que los vehículos que pasan se ignoran por su tamaño.
+Puertas y pasos solo de salida:: Cualquier persona que camina en sentido contrario.
+Fachadas y bordes de tejado:: Una persona que se acerca a una ventana o puerta, o que escala una pared.
+Objetos y salas de valor:: Una persona que se acerca a un objeto o mete la mano en él.
+Áreas que deben permanecer vacías:: Cualquier persona en el área, por ejemplo en un escenario después del cierre.
+
+[[_motion_detection]]
+== Detección de movimiento
+
+La xref:operation:motion_detection/index.adoc[detección de movimiento] compara cada fotograma con un modelo aprendido de la escena, el fondo.
+Los puntos que coinciden con el fondo, como el suelo, las paredes y las vallas, se descartan. Los puntos restantes forman el primer plano.
+
+[cols="1,2,2",options="header"]
+|===
+| Tipo | Cómo se mantiene el fondo | Uso
+
+| Dinámico
+| Se adapta continuamente e incorpora lentamente los cambios permanentes. Se vuelve a aprender cuando cambia el patrón de escaneo y cuando el procesamiento se inicia sin un fondo almacenado de los últimos cinco minutos.
+| Escenas exteriores y cambiantes
+
+| Estático
+| Se aprende una vez y se conserva hasta que usted lo restablece. Cualquier cambio en la escena permanece en el primer plano.
+| Escenas interiores fijas
+|===
+
+Todo lo que hay en la escena mientras se aprende el fondo pasa a formar parte de él, por lo que debe xref:setup:background.adoc[aprender el fondo] con la escena vacía.
+
+[[_object_tracking]]
+== Seguimiento de objetos
+
+El xref:operation:object_tracking/index.adoc[seguimiento de objetos] se realiza en tres pasos:
+
+[cols="1,4",options="header"]
+|===
+| Paso | Qué hace
+
+| Detección
+| Agrupa los puntos del primer plano de un fotograma en objetos. Cada objeto recibe una caja delimitadora.
+
+| Seguimiento
+| Sigue cada objeto de un fotograma a otro con un identificador único. Su tiempo de vida, su velocidad y su recorrido, la trayectoria, se derivan de sus posiciones.
+
+| Clasificación
+| Asigna a cada objeto una xref:operation:object_tracking/classification.adoc[clase de tamaño], *Pequeño*, *Mediano* o *Grande*, a partir de la superficie del mayor de los dos lados verticales de su caja delimitadora.
+|===
+
+La caja delimitadora solo encierra los puntos que el sensor mide en el objeto.
+Una persona parcialmente oculta, o tan lejana que vuelven pocos puntos, puede caer en una clase más pequeña que una persona de pie al descubierto.
+
+[[_security_zones]]
+== Zonas de seguridad
+
+Una zona de seguridad es una caja en la escena. Tres variantes deciden de distinta manera si algo se introduce en ella:
+
+[cols="1,3,2",options="header"]
+|===
+| Variante | Genera una alarma cuando | Uso
+
+| xref:setup:zones.adoc#_object[Objeto]
+| Un objeto de una clase de tamaño seleccionada está dentro de la zona. Otras condiciones, como la dirección del movimiento, el tiempo de vida mínimo o el recorrido mínimo, filtran lo que no debe generar una alarma.
+| La mayoría de las áreas: vallas, perímetros, fachadas, objetos, salas
+
+| xref:setup:zones.adoc#_direction[Dirección]
+| Un objeto de una clase de tamaño seleccionada cruza la zona en la dirección de su flecha. El movimiento en la dirección contraria se ignora.
+| Accesos, entradas y pasos
+
+| xref:setup:zones.adoc#_points[Puntos]
+| Hay un número determinado de puntos del primer plano dentro de la zona, sin seguimiento de objetos. Requiere más ajustes y provoca más falsas alarmas.
+| Escenas en las que no se puede detectar a los intrusos como objetos
+|===
+
+.A qué reacciona cada variante
+image::shared:explainers/zone-variants.svg["Tres vistas en planta animadas: una zona Objeto ignora un zorro de la clase Pequeño y genera una alarma para una persona de la clase Mediano, una zona Dirección ignora a una persona que la cruza en contra de su flecha y genera una alarma para una persona que la cruza en su sentido, y una zona Puntos ignora unos pocos puntos dispersos y genera una alarma para un grupo denso de puntos",720]
+
+Las xref:setup:zones.adoc#_exclusion[zonas de exclusión] eliminan puntos antes de que ninguna zona de seguridad los vea, por ejemplo alrededor de la vegetación.
+
+[[_from_intrusion_to_alarm]]
+=== De la intrusión a la alarma
+
+Cada zona de seguridad notifica tres estados:
+
+[cols="1,4",options="header"]
+|===
+| Estado | Significado
+
+| intrusión
+| Se activa en cuanto se cumplen las condiciones de la zona en un fotograma, antes de cualquier filtro temporal. Es el primero en reaccionar y puede parpadear. Un sistema receptor puede mostrarlo como prealarma y actuar solo ante la alarma.
+
+| alarma
+a| La intrusión después de los filtros temporales:
+
+* *Duración mínima de intrusión*: la intrusión debe durar este tiempo antes de que se genere la alarma.
+* *Confianza de intrusión*: la proporción de fotogramas dentro de esa duración en los que debe estar presente la intrusión. Por debajo del 100 %, se toleran interrupciones breves.
+* *Duración de retención*: la alarma permanece activa durante este tiempo después de que termine la intrusión.
+
+| sabotaje
+| La zona no se puede evaluar, porque el sensor ve una parte de ella inferior a la *Cobertura mínima*.
+|===
+
+.Los filtros en el tiempo entre la intrusión y la alarma
+image::shared:explainers/alarm-timeline.svg["Línea de tiempo animada: la intrusión empieza, se interrumpe brevemente y continúa; la alarma se genera en cuanto la intrusión ha durado la duración mínima y termina una duración de retención después de que termine la intrusión",480]
+
+Una zona independiente en el acceso proporciona un segundo tipo de alerta temprana, consulte xref:plan-site.adoc#_pre_alarm_and_main_alarm[Prealarma y alarma principal].
+
+[[_tampering]]
+=== Sabotaje
+
+Para cada zona con una *Cobertura mínima* superior al 0 %, el sensor cuenta cuántos de sus rayos láser siguen llegando a la zona, de modo que se detecta si alguien cubre el sensor o coloca un objeto entre él y la zona.
+Cuando la parte visible cae por debajo de la cobertura mínima, la zona notifica un sabotaje.
+
+.Un objeto entre el sensor y la zona
+image::shared:explainers/tampering.svg["Vista en planta animada: una persona deja una tabla entre el LiDAR y una zona de seguridad, los rayos láser detrás de la tabla ya no llegan a la zona, la cobertura baja del 100 % al 23 %, por debajo del mínimo, y la zona informa de un sabotaje",480]
+
+En un enjambre, cada sensor mide su propia cobertura de la zona. La zona solo está saboteada cuando todos los sensores que la observan están por debajo de la cobertura mínima.
+
+[[_events_and_the_event_history]]
+== Eventos e historial de eventos
+
+Cada alarma de intrusión y cada sabotaje de una zona es un evento.
+Con *Historial de eventos* activado en los ajustes de detección, el sensor registra los estados de las zonas y los objetos seguidos desde 10 segundos antes hasta 10 segundos después de cada evento.
+El xref:event-history.adoc[historial de eventos] del visor enumera los eventos y los reproduce en la nube de puntos.
+
+.Una alarma fijada: la zona de seguridad en rojo, el objeto que la provocó y el evento en el historial de eventos
+image::ROOT:webgui/event-history-pinned.png["Visor que muestra una alarma de seguridad fijada con la zona Pre-Alarm en rojo, la persona que la provocó y su entrada en el historial de eventos con la duración, la clase de tamaño Mediano y la distancia recorrida",800]
+
+El LiDAR no almacena imágenes de personas: mide distancias y reflectividad, y la nube de puntos muestra la silueta de una persona, no la cara ni otros detalles identificativos.
+Con una cámara en la configuración del sensor, el historial de eventos también almacena el vídeo de la cámara alrededor de cada evento, y ese vídeo puede mostrar personas.
+
+Las alarmas también salen del sensor:
+
+* Hacia un sistema de gestión de vídeo mediante xref:operation:onvif/index.adoc[ONVIF].
+* Hacia su propio programa a través de la API, consulte xref:guides:fetch_events.adoc#_stream_alarms[Transmitir las alarmas de todas las zonas de seguridad].
+* Con un xref:operation:blickfeld_flow.adoc[Blickfeld Flow] por MQTT, HTTP o TCP, con lógica propia.
+* A un bróker MQTT con xref:operation:push.adoc[Blickfeld Push].

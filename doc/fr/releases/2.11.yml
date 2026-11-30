@@ -1,0 +1,67 @@
+version: '2.11'
+codename: BEN LIO
+date: '2025-09-14'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.11
+intro: The traffic lane zone for detecting, classifying and measuring vehicles, and zones shown in the RTSP video stream.
+highlights:
+- title: Traffic lane zone
+  application: traffic
+  summary: The traffic lane zone detects vehicles within a lane, classifies them by type and measures their speed. Use it to monitor traffic flow and road usage.
+  see:
+  - traffic:how-it-works.adoc
+  - traffic:set-up-lanes.adoc
+  - traffic:read-vehicles.adoc
+  text: "We are happy to announce a new zone type available for the Qb2 sensor.\n\nWith the new Traffic Lane Zone, vehicles can now be reliably detected within a lane, classified by type, and their speed precisely measured. This zone delivers powerful insights for smart traffic applications, e.g. accurate monitoring of traffic flow and road usage."
+  image: https://github.com/user-attachments/assets/cbf30f4c-1f3b-40ba-bbab-839fc6d47498
+- title: Zones in the RTSP stream
+  application: security
+  summary: The RTSP video stream shows the zones and highlights them during an intrusion, so you see the cause of an alarm in your VMS at a glance.
+  see:
+  - operation:onvif/rtsp.adoc
+  - operation:onvif/vms/index.adoc
+  text: "The RTSP stream rendering has been optimized and now features the visualization of zones.\n\nThis greatly improves the user experience during an alarm event, when using the QbProtect within a VMS. The cause of the alarm can be seen at a glance as the respective areas are shown and highlighted during an intrusion."
+  image: https://github.com/user-attachments/assets/0fe73ff2-18c8-42fd-80ed-a338bf87733b
+- title: Documentation for the Qb Series
+  application: platform
+  summary: The documentation describes the products of the Qb Series and the features each of them offers.
+  see:
+  - manuals::index.adoc#_product_comparison
+  text: The Qb2 documentation has been updated to highlight the family and individual features of different Qb2 products (QbBasic, QbVolume, QbProtect & Qb2).
+  image: https://github.com/user-attachments/assets/af956920-c2ff-406d-8ec5-fcfd0395bf20
+- title: Fog detection
+  application: security
+  summary: A disqualification alarm reports fog.
+  see:
+  - protocol:blickfeld/percept_pipeline/config/disqualification.adoc
+  text: 'Disqualification Alarms: Fog detection'
+  image:
+- title: Model-based object classification (beta)
+  application: platform
+  qbbasic: false
+  summary: The firmware contains the infrastructure for model-based object classification, available as a beta.
+  see:
+  - operation:object_tracking/classification.adoc
+  text: Infrastructure for Model-based object classification (BETA)
+  image:
+- title: Kernel and operating system update
+  application: platform
+  summary: The kernel and operating system include the latest security and performance patches.
+  see: []
+  text: 'Kernel and OS update: integrating latest security & performance patches.'
+  image:
+breaking: []
+fixes:
+- text: The traffic lane zone is displayed more clearly (2.11.5).
+  application: traffic
+- The file system is better protected against corruption (2.11.5).
+- FetchAndInstall resumes interrupted downloads, which fixes firmware updates over low-bandwidth networks (2.11.5).
+- text: The QbVolume pipeline recovers reliably when "Allow failures" is set (2.11.6).
+  application: volume
+- text: The event history is displayed better (2.11.6).
+  qbbasic: false
+gallery: []
+sections:
+- title: Patch Release v2.11.5
+  text: "* Improve visualization of traffic lane zone\n* Improve mechanism to avoid filesystem corruption\n* Support resumable downloads for FetchAndInstall (fixes upgrade issues in low-bandwidth networks)"
+- title: Patch Release v2.11.6
+  text: "* Bugfix: QbVolume pipeline did not always recover with \"Allow failures\" flag\n* Bugfix: Improve event history visualization"

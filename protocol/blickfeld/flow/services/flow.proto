@@ -112,6 +112,9 @@ service Flow {
   option (.blickfeld.base.access_control_service) = {
     level: LEVEL_AUTHORIZED
   };
+  option (.blickfeld.base.protocol_maturity_service) = {
+    level: LEVEL_MAINTAINED
+  };
   // Get a flow by id
   rpc Get(.blickfeld.flow.services.FlowGetRequest) returns (.blickfeld.flow.services.FlowGetResponse) {
     option (.blickfeld.base.access_control_method) = {

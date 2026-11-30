@@ -1,0 +1,159 @@
+= Manage user accounts
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+Give every person who works with the sensor an account of their own, with the access they need.
+Only accounts with the access level `ADMIN` can open the *User management* view.
+Create at least two administrator accounts: if the password of one is lost, the other can reset it. If no administrator can sign in any more, use xref:operation:authentication.adoc#_forgot_password[Forgot password?] on the sign-in page.
+Each person looks after their own account and xref:authentication.adoc[application keys].
+
+== Open the user management
+
+. Sign in with an account with the access level `ADMIN`.
+. At the bottom of the sidebar, click the wrench next to your user name, *User management*.
++
+The wrench is only shown while the sidebar is expanded.
+
+The view has two columns:
+
+* On the left, the list of accounts, with a *Search* field and the button image:ROOT:icons/plus.svg[Plus,16] above it and the buttons *Delete* and *Block* below it. Your own account is marked with image:ROOT:icons/lock.svg[Lock,16].
+* On the right, the selected account under *Update user*, or a new account under *Create user*.
+
+.The User management view
+image::ROOT:webgui/user-management.png["User management view with the Help button, the account list admin, installer, operator and viewer on the left, the Search field, the plus button and the Delete and Block buttons, and on the right the prompt Please select a user from the left or click plus to create a new user",800]
+
+[[_create]]
+== Create an account
+
+. Click image:ROOT:icons/plus.svg[Plus,16] above the list.
++
+*Create user* opens on the right.
+. Enter the *User name*. It needs at least 3 characters, must not be used by another account and may contain letters, digits, `.`, `_` and `-`.
+. Switch on *Administrator* to give the account the access level `ADMIN`. Leave it off for `AUTHORIZED`.
+. Switch on *Read-only access* for an account that may only look and not change the configuration.
+. Click *Apply*.
++
+The account appears in the list with the badge *Activation pending* and opens on the right.
+A yellow box under *Password* shows the activation password.
+. Click the copy button next to the activation password and pass it on to the person in a secure way, together with the user name.
++
+The activation password is only shown once. If it is lost, reset the password; a new activation password replaces the old one.
+
+=== Activate the account
+
+The person who receives the account activates it at the first sign-in:
+
+. Enter the *Username* and the activation password on the sign-in page and click *Sign in*.
+. The page reads *Please choose a new password to activate your account.* Enter a new password in *New Password* and again in *Confirm new password*. It needs at least 8 characters and must not be too simple.
+. Click *Activate*.
+
+The account is active and the badge disappears from the list.
+
+[[_modify]]
+== Change the access of an account
+
+. Click the account in the list.
++
+*Update user* shows its settings.
+. Switch *Administrator* and *Read-only access* as needed.
+. Click *Apply*.
++
+*Reset* next to it discards changes you have not applied yet.
+
+.An account selected in the list
+image::ROOT:webgui/user-management-update-user.png["Update user panel for the account viewer with User name, the switches Administrator off and Read-only access on, the buttons Delete, Reset and Apply, the fields State Active and Failed login attempts 0, and the rows Password with a Reset button and Impersonate with an Impersonate button",500]
+
+Below the buttons, *State* shows the state of the account and *Failed login attempts* how often someone tried to sign in with a wrong password.
+After five failed attempts, the sensor refuses further sign-ins of the account for five minutes. The account is not blocked by this.
+
+The user name cannot be changed here. Each person changes their own user name in the *User Account* view.
+
+[[block_reset]]
+== Block or reset an account
+
+An account is in one of three states:
+
+Active:: The account can sign in. No badge in the list.
+Waiting for activation:: The account was just created or its password was reset. It signs in with the activation password and has to choose a new password. Badge *Activation pending*.
+Blocked:: Neither the account nor its application keys can sign in. Badge *Blocked*.
+
+.State badges in the account list
+image::account-states.svg["Account list with admin without badge, blickfeld with the badge Activation pending and test with the badge Blocked",420]
+
+.How the state of an account changes
+image::account-state-flow.svg["Create leads to WAITING FOR ACTIVATION, Login to ACTIVE, Block to BLOCKED, and Reset from every state back to WAITING FOR ACTIVATION",480]
+
+Blocking and resetting keep everything else of the account: its access level, its read-only access and its application keys.
+
+[[_block]]
+=== Block accounts
+
+Block an account to stop its access for a while, for example while a person is away.
+
+. In the list, tick the checkbox to the left of each account to block.
+. Click *Block* below the list.
+
+The accounts show the badge *Blocked*.
+There is no separate unblock action: to unblock an account, reset its password.
+
+[[_reset]]
+=== Reset a password
+
+. Click the account in the list.
+. Under *Password*, click *Reset*.
++
+A yellow box shows a new activation password.
+. Click the copy button and pass the activation password on to the person in a secure way.
++
+It is only shown once.
+
+The account is waiting for activation.
+The person signs in with the activation password and chooses a new password.
+
+Your own account has no *Password* row here. Change your own password in the *User Account* view.
+
+[[_delete]]
+== Delete accounts
+
+Deleting an account removes it with all its application keys, and programs that sign in with these keys lose their access.
+
+To delete one account:
+
+. Click the account in the list.
+. Click *Delete* under *Update user*.
+
+WARNING: The account is deleted immediately, without a question. It cannot be undone.
+
+To delete several accounts:
+
+. Tick the checkbox to the left of each account to delete.
+. Press and hold *Delete* below the list until the accounts are deleted.
++
+A short click only shows the hint *Press and hold to confirm deletion*.
+
+You cannot delete your own account.
+
+[[_impersonate]]
+== See the WebGUI as another user
+
+Impersonation shows the WebGUI as another account sees it.
+
+. Click the account in the list.
+. Click *Impersonate*.
++
+The WebGUI switches to that account and opens its *User Account* view.
+The account in the sidebar has a blue frame and shows the name of the impersonated account.
+*User management* is not available while you impersonate.
+. To return to your own account, click image:ROOT:icons/x-circle.svg[Cross in a circle,16] next to the name in the sidebar, *Quit impersonation*.
++
+The WebGUI returns to the *User management* view.
+
+[CAUTION]
+====
+While you impersonate, you act as that account.
+Everything you change is changed for it, including its user name, its password and its application keys.
+====
+
+*Impersonate* is greyed out for an account that is waiting for activation, with the hint *Account has to be activated first*.
+You cannot impersonate your own account.

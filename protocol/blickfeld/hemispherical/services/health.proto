@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+import "blickfeld/base/options.proto";
+import "blickfeld/hemispherical/data/health.proto";
+import "google/protobuf/empty.proto";
+package blickfeld.hemispherical.services;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_AUTHORIZED
+};
+
+// Response to Health Get request
+message HealthGetResponse {
+  // Health state
+  .blickfeld.hemispherical.data.Health health = 1;
+}
+
+// Response to Health Watch request
+message HealthWatchResponse {
+  // Health state
+  .blickfeld.hemispherical.data.Health health = 1;
+}
+
+// The health service provides methods to monitor the hemispherical capture and its rotation stage
+service Health {
+  option (.blickfeld.base.access_control_service) = {
+    level: LEVEL_AUTHORIZED
+  };
+  option (.blickfeld.base.protocol_maturity_service) = {
+    level: LEVEL_MAINTAINED
+  };
+  // Returns the current health
+  rpc Get(.google.protobuf.Empty) returns (.blickfeld.hemispherical.services.HealthGetResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+  // Continuously returns the current health
+  rpc Watch(.google.protobuf.Empty) returns (stream .blickfeld.hemispherical.services.HealthWatchResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+}
+

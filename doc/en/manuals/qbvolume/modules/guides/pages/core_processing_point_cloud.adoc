@@ -1,0 +1,90 @@
+= Fetch the point cloud
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:imagesdir: ../assets/images
+
+The examples use the xref:developer:client_libraries/python.adoc[Python library] and sign in with an xref:working_principles:authentication.adoc#_application_key[application key]. Replace `qb2-xxxxxxxxx` with the hostname or IP address of your sensor and `application-key-for-qb2-xxxxxxxxx` with the secret of your key.
+
+[[_fetching_point_cloud_frames_from_qb2]]
+== Fetch point cloud frames
+
+The gRPC `PointCloud` service in `blickfeld_qb2.core_processing.services` returns frames.
+
+[[_fetch_a_single_frame]]
+=== Fetch a single frame
+
+The method `get` returns one frame.
+
+[source,python]
+----
+include::example$point_cloud_get.py[]
+----
+
+Output:
+
+[,console]
+----
+include::example$point_cloud_get.out[]
+----
+
+=== Stream frames continuously
+
+The method `stream` returns one frame after the other. The example stops after three frames.
+
+[source,python]
+----
+include::example$point_cloud_stream.py[]
+----
+
+Output:
+
+[,console]
+----
+include::example$point_cloud_stream.out[]
+----
+
+[.only-volume]
+=== On a QbVolume Hemispherical
+
+On a xref:manual-qbvolume:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical], the `PointCloud` service returns the hemispherical point cloud of the rotation stage, in the coordinate system of the stage, one frame per capture.
+A capture runs only while a client waits for or streams the point cloud.
+
+* `get` returns the last capture immediately. Without a kept capture, it waits for the next one.
+* `stream` returns every capture as it completes.
+* The metadata `cache-control` changes which capture is accepted: `no-cache` asks for a new capture, `max-age=<seconds>` accepts a kept one at most that old. With `max-age`, `stream` starts with the kept capture.
+* The metadata `blickfeld-proxy-skip-routes: hemispherical` returns the frames of the Qb2 itself.
+
+A new capture homes the stage, waits for the laser to warm up and turns through every position, which takes a minute or more. Give the call a long enough timeout:
+
+[source,python]
+----
+frame = service.get(metadata={"cache-control": "no-cache"}, timeout=300).frame
+----
+
+== Read the points of a frame
+
+This example continues the one under <<_fetch_a_single_frame,Fetch a single frame>> and uses its `frame`. It calculates the azimuth and the elevation of each point from its Cartesian coordinates `xyz`.
+
+[source,python]
+----
+include::example$point_cloud_angles.py[]
+----
+
+== Plot the frame
+
+This example continues the two above and uses their `frame`, `np`, `azimuth` and `elevation`. It plots the elevation over the azimuth of the points between 20° and 30° azimuth and above 5° elevation, coloured by their photon count.
+It needs https://matplotlib.org/[Matplotlib]:
+
+[,console]
+----
+pip install matplotlib
+----
+
+[source,python]
+----
+include::example$point_cloud_plot.py[]
+----
+
+.The plotted part of the point cloud frame
+image::guides:point-cloud-plot.png["Scatter plot of elevation from 0.09 to 0.34 rad over azimuth from 0.35 to 0.52 rad: the points lie on the scan lines of the sensor, with gaps where it saw nothing",840,680]

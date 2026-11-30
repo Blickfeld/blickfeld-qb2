@@ -1,0 +1,98 @@
+version: '2.3'
+codename: OLIVIA
+date: '2024-09-13'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.3
+intro: This release adds system diagnostics, permanent login sessions and the option to disable single zones and sensors, and it makes alarms and the video stream more robust.
+highlights:
+- title: System utilization in the diagnostics
+  text: 'Diagnostics: Show CPU / RAM utilization, core temperature and operating hours.'
+  image: https://github.com/user-attachments/assets/b801c8dd-26a9-4a82-a0f6-fea4376afe2f
+  application: platform
+  summary: The diagnostics show the CPU and RAM utilization, the core temperature and the operating hours of the sensor.
+  see:
+  - guides:diagnostics_health.adoc
+  - protocol:blickfeld/compute_module/services/health.adoc
+- title: Stay signed in
+  text: 'User-Management: Allow permanent sessions by setting the "Remember Me" toggle on login.'
+  image: https://github.com/user-attachments/assets/7af40830-b9c6-416a-a75d-ae9c8b3cd845
+  application: platform
+  summary: Enable the Remember me toggle when you sign in to keep a permanent session.
+  see:
+  - working_principles:authentication.adoc
+  - operation:authentication.adoc
+- title: Disable zones and sensors
+  text: "Zone-Management: Option to disable zones for processing.\nSensor-Setup: Option to disable sensors for processing."
+  image:
+  application: platform
+  qbbasic: false
+  summary: You can disable single zones and single sensors, so they are left out of processing.
+  see:
+  - setup:zones.adoc#_place_the_zone
+  - setup:sensor-setup.adoc
+- title: Steadier alarms and tracking
+  text: "Percept: Improve jitter and confidence of zone alarm and occupancy conditions.\nPercept: Improve noise behavior of tracking algorithm."
+  image:
+  application: security
+  summary: Zone alarm and occupancy conditions jitter less and have a better confidence, and the tracking algorithm handles noise better.
+  see:
+  - operation:object_tracking/tracking.adoc
+  - setup:zones.adoc#_set_a_security_zone
+- title: Intrusion events in the API
+  text: 'Percept: Introduce API for intrusion events on zone- and global level.'
+  image:
+  application: security
+  summary: The API reports intrusion events for each zone and for the sensor as a whole.
+  see:
+  - guides:fetch_events.adoc
+  - protocol:blickfeld/percept_processing/services/event.adoc
+- title: Video stream health and error screen
+  text: "Video / RTSP: Generate health information (number of sessions, render performance).\nVideo / RTSP: Render termination screen with error message on stream failure."
+  image:
+  application: security
+  summary: The RTSP video stream reports its health, with the number of sessions and the render performance. When the stream fails, it shows a termination screen with the error message.
+  see:
+  - operation:onvif/rtsp.adoc
+  - protocol:blickfeld/video/services/health.adoc
+- title: More reliable firmware upload
+  text: 'Firmware: Improve stability and feedback of firmware upload.'
+  image:
+  application: platform
+  summary: Uploading a firmware is more stable and gives better feedback.
+  see:
+  - guides:system_firmware_update.adoc
+- title: Cylinder height for cone-shaped volume zones
+  text: 'Volume: Support cylinder height for cone-shaped volume zones'
+  image:
+  application: volume
+  summary: From 2.3.7, a cone-shaped volume zone can have a cylinder height.
+  see:
+  - setup:zones.adoc#_set_a_volume_zone
+breaking: []
+fixes:
+- text: Changing the sensor setup or zones in swarm mode no longer causes a deadlock.
+  qbbasic: false
+- text: The video stream highlights the foreground correctly with dynamic background subtraction.
+  application: security
+- text: Occupancy zones are evaluated correctly in volume projects.
+  application: volume
+- Signing in works on devices without time synchronization (2.3.6).
+- text: An ONVIF pull event subscription waits for the specified timeout before it returns (2.3.6).
+  application: security
+- text: Custom flows are exported correctly (2.3.7).
+  qbbasic: false
+- The factory reset is improved, and a downgrade from 2.4 or later is handled (2.3.7).
+- text: The video stream runs with a resource usage limit for more stability (2.3.8).
+  application: security
+- The point cloud is acquired more efficiently (2.3.8).
+gallery:
+- caption: System Utilization Diagnostics
+  image: https://github.com/user-attachments/assets/b801c8dd-26a9-4a82-a0f6-fea4376afe2f
+- caption: Permanent Sessions via "Remember Me" toggle
+  image: https://github.com/user-attachments/assets/7af40830-b9c6-416a-a75d-ae9c8b3cd845
+sections:
+- title: Patch Release v2.3.6
+  text: "* Bugfix: Fix login for devices without time synchronization.\n* Bugfix: ONVIF pull event subscription returned without awaiting the specified timeout."
+- title: Patch Release v2.3.7
+  text: "* Volume: Support cylinder height for cone-shaped volume zones\n* Bugfix: Fix export of custom flows\n* Bugfix: Improve factory reset\n* Bugfix: Handle downgrade from v2.4+"
+- title: Patch Release v2.3.8
+  text: "* Video / RTSP: Apply resource usage limit for more stability\n* Firmware: More efficient point cloud acquisition"

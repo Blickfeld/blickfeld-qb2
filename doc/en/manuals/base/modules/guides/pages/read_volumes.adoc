@@ -1,0 +1,6 @@
+= Read volumes
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+include::shared:partial$volume/api-example.adoc[]

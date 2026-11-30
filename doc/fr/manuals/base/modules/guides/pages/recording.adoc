@@ -1,0 +1,85 @@
+= Enregistrer des nuages de points
+:page-lang: fr
+:page-translation: ai
+:imagesdir: ../assets/images
+
+Enregistrez le nuage de points via l'API lorsqu'un programme doit démarrer l'enregistrement[.not-basic]##, ou lorsque le xref:introduction:viewer.adoc#_record_the_point_cloud[Visualiseur de la WebGUI] n'est pas disponible##.
+L'exemple utilise la xref:developer:client_libraries/python.adoc[bibliothèque Python] et se connecte avec une xref:working_principles:authentication.adoc#_application_key[clé d'application]. Remplacez `qb2-xxxxxxxxx` par le nom d'hôte ou l'adresse IP de votre capteur et `application-key-for-qb2-xxxxxxxxx` par le secret de votre clé.
+
+[[_create_a_recording]]
+== Créer un enregistrement
+
+La méthode xref:protocol:blickfeld/toolkit/services/record.adoc#Stream[Stream] du service `Record` diffuse les métadonnées et les fichiers de nuage de points d'un enregistrement.
+L'exemple les écrit dans une archive zip dans le répertoire où il s'exécute, jusqu'à ce que vous appuyiez sur kbd:[Ctrl+C].
+
+[source,python]
+----
+include::example$recording.py[]
+----
+
+[[_recording_archive_structure]]
+== Structure de l'archive d'enregistrement
+
+[source, subs="+macros,+callouts"]
+----
+|-📁 recording/		                      # Archive containing the recorded data
+| |-📁 states/			                  # Output of the xref:protocol:blickfeld/percept_processing/services/states.adoc#Stream[states stream]
+|   |-states_timestamp-1.json		      # xref:protocol:blickfeld/percept_processing/data/states.adoc[States] captured at timestamp 1
+|   |-states_timestamp-2.json
+|   |- ...
+|
+| |-📁 objects/			                  # Output of the xref:protocol:blickfeld/percept_processing/services/objects.adoc#Stream[objects stream]
+|   |-objects_timestamp-1.json		      # Tracked xref:protocol:blickfeld/percept_processing/data/objects.adoc[Objects] at timestamp 1
+|   |-objects_timestamp-2.json
+|   |- ...
+|
+| |-📁 raw/			                      # Point clouds in xref:protocol:blickfeld/core_processing/data/frame.adoc[Frame] format
+|   |-frame_timestamp-1.pb		          # Frame at timestamp 1
+|   |-frame_timestamp-2.pb
+|   |- ...
+|
+| |-📁 metadata/                          # Configurations saved as .json
+|   |-toolkitRecordStreamRequest.json     # RecordStreamRequest that was sent to start the recording
+|   |-systemScanPattern.json              # The xref:protocol:blickfeld/system/data/scan_pattern.adoc[ScanPattern] of the sensor
+|   |-systemFirmware.json                 # The xref:protocol:blickfeld/system/data/firmware.adoc[Firmware] running on the sensor
+|   |-perceptPipelineReferenceFrame.json  # The background point cloud as a Frame
+|   |-perceptPipelinePerception.json      # The xref:protocol:blickfeld/percept_pipeline/config/perception.adoc[Perception] settings of the sensor
+|   |-perceptPipelineZones.json           # The configured zones as a list of xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc[ZoneAlgorithm], only when zones are configured
+|   |-perceptPipelineBackgroundModel.pb   # The state of the dynamic background model, 10 to 20 MB, only with xref:manual-qbprotect:operation:motion_detection/dynamic.adoc[dynamic motion detection]
+|   |-perceptPipelineDataSource.json      # The configured xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[DataSource]
+|   |-hardwareIdentification.json         # The product xref:protocol:blickfeld/hardware/config/identification.adoc[Identification]
+|   |-coreProcessingAcceleration.json     # The measured xref:protocol:blickfeld/core_processing/data/acceleration.adoc[Acceleration]
+|
+| |-frame_frame-id-1.vtu                  # Point cloud at frame-id-1 as .vtu <1>
+| |-frame_frame-id-1.pcd                  # Point cloud at frame-id-1 as .pcd <2>
+| |-frame_frame-id-2.vtu
+| |-frame_frame-id-2.pcd
+| |- ...
+----
+<1> Format https://docs.vtk.org/en/latest/vtk_file_formats/vtkxml_file_format.html#unstructuredgrid[VTK Unstructured Grid].
+<2> Format https://pcl.readthedocs.io/projects/tutorials/en/master/pcd_file_format.html#pcd-file-format[Point Cloud Data].
+
+Sur le leader d'un essaim, les répertoires `raw/` et `metadata/` de chaque capteur de l'essaim, leader compris, se trouvent sous `sensors/<serial-number>/`. La racine contient les répertoires `states/` et `objects/`, les fichiers `.vtu` et `.pcd` et `metadata/toolkitRecordStreamRequest.json`.
+
+Un capteur qui traite le nuage de points d'un autre Qb2, en dehors d'un essaim, enregistre le nuage de points de ce Qb2 ainsi que son motif de balayage, son micrologiciel, son identification et son accélération. La configuration du traitement provient du capteur qui enregistre.
+
+Les champs de la `RecordStreamRequest` réduisent la quantité de données :
+
+[cols="1,3",options="header"]
+|===
+| Champ | Effet
+
+| `disable_states`
+| Omet le répertoire `states/`.
+
+| `disable_objects`
+| Omet le répertoire `objects/`.
+
+| `disable_vtu_and_pcd`
+| Omet les fichiers `.vtu` et `.pcd`.
+
+| `point_cloud_type`
+| Sélectionne le xref:protocol:blickfeld/percept_pipeline/data/point_cloud_type.adoc[PointCloudType] à enregistrer, par exemple l'image complète ou uniquement le premier plan.
+|===
+
+Quel que soit le type, les images du nuage de points enregistrées sont toujours sauvegardées dans le répertoire `raw/`.

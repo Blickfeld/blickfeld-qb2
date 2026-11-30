@@ -1,0 +1,75 @@
+= Detección
+:page-lang: es
+:page-translation: ai
+include::partial$blickfeld_urls.adoc[]
+:stem: latexmath
+
+La detección es el primer paso del xref:object_tracking/index.adoc[seguimiento de objetos]. Encuentra los objetos en cada fotograma de la nube de puntos de primer plano.
+Su filtro se ajusta en *Filtro de vecinos de primer plano* dentro de los xref:setup:background.adoc#_further_settings_in_the_same_panel[Ajustes de detección].
+
+. Un filtro https://www.open3d.org/docs/latest/tutorial/geometry/pointcloud_outlier_removal.html#Point-cloud-outlier-removal[elimina los puntos atípicos], como el ruido.
+. Una variante del https://ieeexplore.ieee.org/document/9356727[algoritmo de agrupamiento DBSCAN] divide los puntos restantes en clústeres cohesionados, los objetos detectados.
+
+[.only-traffic]
+Los carriles de tráfico utilizan el mismo filtro y el mismo agrupamiento, cada uno sobre los puntos de primer plano dentro de su carril.
+
+[[_parameters]]
+== Parámetros
+
+[[_foreground_neighbor_filter]]
+=== Filtro de vecinos de primer plano
+
+Para la API, consulte xref:protocol:blickfeld/percept_pipeline/config/point_cloud_filter.adoc#_blickfeld_percept_pipeline_config_PointCloudFilter_RadiusOutlier[RadiusOutlier].
+
+[cols="2,5,1,2",options="header"]
+|===
+| Ajuste | Qué hace | Valor predeterminado | Rango
+
+| *Mínimo de puntos*
+| El número de vecinos que necesita un punto dentro de *Radio de vecindad* para conservarse. Los puntos con menos vecinos se eliminan como ruido. Un número mayor elimina más puntos de ruido. En la API: `min_neighbor_points`.
+| 3
+| 1 a 30
+
+| *Radio de vecindad*
+| El radio dentro del cual se cuentan los vecinos. Un radio menor elimina más puntos de ruido. En la API: `neighbor_radius`.
+| 0,5 m
+| 0,1 a 3,0 m
+|===
+
+[[_dbscan_clustering]]
+=== Agrupamiento DBSCAN
+
+El agrupamiento no tiene ajustes en la WebGUI.
+Para un uso avanzado, consulte xref:protocol:blickfeld/percept_pipeline/config/clustering.adoc#_blickfeld_percept_pipeline_config_Clustering_DBScan[DBScan] en la API.
+
+[[_limitations]]
+== Limitaciones
+
+[cols="1,3",options="header"]
+|===
+| Limitación | Qué significa
+
+| Los objetos aparecen fusionados
+| Cuando los objetos están muy juntos o se solapan, por ejemplo una persona que camina delante de un coche en movimiento, pueden aparecer como un único objeto. Dos personas que caminan una al lado de la otra, o un grupo de personas, son entonces un solo objeto.
+|===
+
+[[_algorithm]]
+== Algoritmo
+
+[[_foreground_neighbor_filter_2]]
+=== Filtro de vecinos de primer plano
+
+Antes del filtro, el primer plano se reduce a un punto por vóxel de 5 cm.
+A continuación, el https://www.open3d.org/docs/latest/tutorial/geometry/pointcloud_outlier_removal.html#Radius-outlier-removal[filtro de puntos atípicos por radio] elimina los puntos que tienen menos vecinos que *Mínimo de puntos* dentro de *Radio de vecindad*.
+
+[[_clustering]]
+=== Agrupamiento
+
+DBSCAN es un algoritmo de agrupamiento basado en la densidad que utiliza la distancia euclídea entre puntos.
+Dos puntos pertenecen al mismo clúster cuando están a menos de un radio de 0,2 m, que aumenta 0,025 m por cada metro de distancia al sensor. Un clúster necesita al menos 10 puntos; los puntos que no pertenecen a ningún clúster se descartan.
+Estos son los valores predeterminados de los parámetros de la API `radius`, `distance_dependent_radius` y `min_points`.
+
+[[_post_processing]]
+=== Posprocesamiento
+
+Cada clúster se convierte en un objeto detectado con su nube de puntos y un cuadro delimitador. El tamaño utilizado para la xref:object_tracking/classification.adoc[clasificación] se calcula a partir del cuadro delimitador.

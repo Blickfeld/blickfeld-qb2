@@ -1,0 +1,58 @@
+version: '2.8'
+codename: RONJA
+date: '2025-05-21'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.8
+intro: Motion detection becomes aware of objects, and the alarm history and the RTSP video stream follow the WebGUI viewer more closely.
+highlights:
+- title: Link to an event in the alarm history
+  text: ''
+  image:
+  application: security
+  summary: Put an event ID into the viewer URL to pin that event in the alarm history.
+  see:
+  - security:event-history.adoc
+- title: RTSP video stream follows the viewer perspective
+  text: ''
+  image: https://github.com/user-attachments/assets/ef0b6962-0778-4133-838c-917bd14abcc9
+  application: security
+  summary: Press Shift+V in the WebGUI viewer to give the RTSP video stream the same perspective as the viewer.
+  see:
+  - operation:onvif/rtsp.adoc
+- title: RTSP video stream over UDP
+  text: ''
+  image:
+  application: security
+  summary: The RTSP video stream can be received over UDP, so a Qognify or Avigilon VMS can display it.
+  see:
+  - operation:onvif/rtsp.adoc
+  - operation:onvif/vms/avigilon.adoc
+- title: Object awareness for the dynamic background model (beta)
+  text: "* Skip continuous model update in the region where an object is detected\n* Re-initialize background model region of static objects after configurable timeout.\n"
+  image:
+  application: platform
+  qbbasic: false
+  summary: Motion detection with the dynamic background model can take detected objects into account. The model is not updated where an object is detected, and the region of a static object is re-initialized after a timeout you configure. The model also converges faster after it starts.
+  see:
+  - operation:motion_detection/dynamic.adoc
+  - protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc
+- title: Tracking of fast-moving objects
+  text: ''
+  image:
+  application: platform
+  qbbasic: false
+  summary: Tracking starts from a better first estimate for objects that move fast.
+  see:
+  - operation:object_tracking/tracking.adoc
+breaking: []
+fixes:
+- text: Motion is colored correctly in the RTSP video stream (2.8.4).
+  application: security
+- A vulnerability in the handling of websocket connections is fixed (2.8.5).
+gallery:
+- caption: Synchronization of WebGUI viewport with RTSP video stream output
+  image: https://github.com/user-attachments/assets/ef0b6962-0778-4133-838c-917bd14abcc9
+sections:
+- title: Patch Release v2.8.4
+  text: '* Fix motion coloring in RTSP video stream'
+- title: Patch Release v2.8.5
+  text: '* Fix vulnerability in handling of websocket connections'

@@ -1,0 +1,54 @@
+version: '1.8'
+codename: PETER
+date: '2023-09-19'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.8
+intro: Blickfeld Flow arrives as a BETA, and the sensor stops on its own when no client reads the point cloud.
+highlights:
+- title: Blickfeld Flow (BETA)
+  text: ''
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/2faa8ae0-e371-4acb-aa57-53518e1b966b
+  application: platform
+  qbbasic: false
+  summary: Blickfeld Flow is a low-code tool, in BETA, for prototyping integrations and for customizing and extending what a Qb device does.
+  see:
+  - operation:blickfeld_flow.adoc
+  - guides:flow_qb2_method.adoc
+- title: Automatic stop when idle
+  text: ''
+  image:
+  application: platform
+  summary: The sensor stops automatically when no point cloud client has been connected for 60 seconds.
+  see:
+  - protocol:blickfeld/hardware/services/device_operation.adoc
+- title: Linear point cloud coloring
+  text: ''
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/741da1f4-e28c-42e3-b25c-c18b321e47eb
+  application: platform
+  summary: The WebGUI colors the point cloud on a more linear scale.
+  see:
+  - introduction:viewer.adoc
+- title: Point rate and misalignment in the health service
+  text: ''
+  image:
+  application: platform
+  summary: The core processing health service reports when the point rate is too low and when a misalignment is detected.
+  see:
+  - protocol:blickfeld/core_processing/services/health.adoc
+  - guides:diagnostics_health.adoc
+- title: Continuous timestamps without NTP
+  text: ''
+  image:
+  application: platform
+  summary: In setups without an NTP server, the sensor keeps its timestamps continuous across reboots instead of resetting them.
+  see:
+  - protocol:blickfeld/system/config/time_synchronization.adoc
+gallery:
+- caption: Example for Blickfeld Flow
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/2faa8ae0-e371-4acb-aa57-53518e1b966b
+- caption: Linear color map
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/741da1f4-e28c-42e3-b25c-c18b321e47eb
+sections: []
+breaking: []
+fixes:
+- text: The sensor setup view works when one of the configured sensors has a wrong IP address or is offline (1.8.0).
+  qbbasic: false

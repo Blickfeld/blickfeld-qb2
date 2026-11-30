@@ -1,0 +1,70 @@
+version: '1.12'
+codename: CHIARA
+date: '2024-01-22'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.12
+intro: User management arrives as a BETA, and the sensor detects when its alignment changes.
+highlights:
+- title: User management (BETA)
+  text: ''
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/fd3120c3-dc60-4f72-847d-31ce7905d58f
+  application: platform
+  summary: User management is available as a BETA. A stable release is planned for mid-March.
+  see:
+  - working_principles:user-management.adoc
+  - operation:authentication.adoc
+- title: Alignment deviation detection
+  text: ''
+  image:
+  application: platform
+  qbbasic: false
+  summary: The sensor detects automatically when its alignment deviates. You configure and recalibrate the reference alignment with the sensor setup.
+  see:
+  - setup:sensor-setup.adoc
+- title: One-click firmware update
+  text: ''
+  image:
+  application: platform
+  summary: The WebGUI has an update button that installs a new firmware in one click.
+  see:
+  - guides:system_firmware_update.adoc
+  - maintenance:firmware.adoc
+- title: Blickfeld Flow logs
+  text: ''
+  image:
+  application: platform
+  qbbasic: false
+  summary: The logs of Blickfeld Flow are available through the Log service, so you can follow what your flows do.
+  see:
+  - operation:blickfeld_flow.adoc
+  - protocol:blickfeld/diagnostics/services/log.adoc
+- title: More Python guides
+  text: ''
+  image:
+  application: platform
+  summary: New Python guides show how to fetch a point cloud and visualize it with Open3D, monitor the health of the sensor, configure the network and update the firmware.
+  see:
+  - guides:core_processing_point_cloud_o3d.adoc
+  - guides:diagnostics_health.adoc
+  - developer:client_libraries/python.adoc
+gallery:
+- caption: Login Page
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/fd3120c3-dc60-4f72-847d-31ce7905d58f
+sections:
+- title: Patch Release v1.12.4
+  text: "* Bugfix: Static IP configuration in WebGUI enforced DNS server\n* Bugfix: Support timeout with blickfeld-qb2-method of Blickfeld Flow\n* Bugfix: Allow authorized client connections from C++ clients\n* Bugfix: Only allow yaw rotation of volume zone\n* Bugfix: Reboot button in WebGUI with proper overlay"
+- title: Patch Release v1.12.7
+  text: "* Bugfix: Improved beam control\n* Bugfix: Increased auto-stop duration from 1 minute to 5 minutes to avoid too many device restarts\n\n**⚠ The release cannot be downgraded after an update**"
+breaking:
+- Firmware 1.12.7 cannot be downgraded once you have updated to it.
+fixes:
+- text: Blickfeld Flow starts when the sensor uses a wireless network configuration (1.12.0).
+  qbbasic: false
+- A static IP configuration in the WebGUI no longer enforces a DNS server (1.12.4).
+- text: The blickfeld-qb2-method node of Blickfeld Flow supports a timeout (1.12.4).
+  qbbasic: false
+- C++ clients can connect with authorization (1.12.4).
+- text: A volume zone can only be rotated around its yaw axis (1.12.4).
+  application: volume
+- The reboot button in the WebGUI shows a proper overlay (1.12.4).
+- Beam control is improved (1.12.7).
+- The auto-stop duration is raised from 1 minute to 5 minutes, so the device restarts less often (1.12.7).

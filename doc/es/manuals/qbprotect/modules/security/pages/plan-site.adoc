@@ -1,0 +1,175 @@
+= Planificar una instalación de seguridad
+:page-lang: es
+:page-translation: ai
+
+La eficacia con la que el sensor detecta intrusos en un emplazamiento se decide antes de montar el primer sensor: dónde se colocan los sensores, cómo se orientan, qué patrón de escaneo utilizan y qué zonas contienen.
+
+[IMPORTANT]
+====
+Planifique las zonas junto con las posiciones de montaje.
+Una zona solo funciona donde el sensor ve el suelo y los objetos que hay en ella con suficientes puntos, y nada entre el sensor y la zona bloquea la vista.
+====
+
+No se necesita una cámara para la detección. Si hay una conectada, el xref:event-history.adoc[historial de eventos] muestra su vídeo de una alarma. La verificación de alarmas en el sistema de gestión de vídeo puede utilizar el xref:operation:onvif/rtsp.adoc[flujo RTSP] del sensor.
+
+[[_choose_the_scan_pattern]]
+== Elegir el patrón de escaneo
+
+El sensor escanea unas 500 líneas de escaneo por segundo.
+Un patrón de escaneo las distribuye por el campo de visión: de manera uniforme o con una banda más densa en el centro, la región foveada.
+Una banda más densa proporciona más puntos por objeto a gran distancia en esa banda, y menos puntos en el resto.
+
+Las xref:how-it-works.adoc#_applications[aplicaciones] se reparten en cuatro casos de uso, cada uno con su propio patrón de escaneo y su propio montaje. Todos utilizan el tipo de patrón *Uniforme*:
+
+[cols="1,2,2",options="header"]
+|===
+| Caso de uso | Patrón de escaneo | Montaje
+
+| Valla
+| Un campo de visión estrecho, normalmente de 90° × 25°, con una banda densa a lo largo de la valla: 3 Hz, energía del láser *Alta*, *Modo de fotograma* *Subida*, foveación activada con fracción 0.5 y factor de densidad 4. Créelo una vez como patrón personalizado.
+| Vertical, a unos 4 m sobre el suelo o 2 m por encima de la línea de la valla, mirando a lo largo de la valla. El lado de 90° va entonces de cerca a lejos y la banda densa queda a lo largo de la línea de la valla.
+
+| Perímetro sin valla, fachadas
+| Se recomienda la foveación. Cuanto más largo sea el límite, menor debe ser la frecuencia de fotogramas: una frecuencia de fotogramas más alta deja menos líneas de escaneo para cada fotograma, por lo que una persona devuelve menos puntos y se sigue en una distancia más corta.
+| Vertical, en postes a lo largo del límite o de la fachada, de modo que la banda densa la siga. U horizontal, cerca del suelo, mirando a lo largo del límite, donde solo hay un punto de montaje bajo.
+
+| Accesos, entradas, objetos, áreas vistas desde arriba
+| El campo de visión completo de 90° × 50°, foveación desactivada, para cubrir toda el área de manera uniforme. Si la región de interés es más pequeña, reduzca el campo de visión vertical: las líneas de escaneo quedan entonces más juntas.
+| Horizontal, a gran altura sobre el área o mirando al acceso.
+
+| Interior
+| El campo de visión completo, foveación desactivada, energía del láser *Baja* para una nube de puntos densa a corta distancia.
+| Horizontal, en el techo o en la parte alta de una pared.
+|===
+
+Cree y aplique el patrón como se indica en xref:setup:scan-pattern.adoc#_create_a_custom_pattern[Crear un patrón personalizado], y ajuste con precisión la energía del láser y la frecuencia de fotogramas al tamaño del área como se indica en xref:setup:scan-pattern.adoc#_fine_tune[Ajustar].
+
+La hoja de datos indica el alcance para una persona, de 150 cm × 50 cm, con un 25 % de reflectividad en condiciones típicas:
+
+[cols="1,1,1",options="header"]
+|===
+| | Foveado | No foveado
+
+| Alcance para una persona
+| hasta 80 m
+| hasta 60 m
+
+| Líneas de escaneo
+| 304, tres veces más densas en una región de 8°
+| 240
+
+| Altura de montaje
+| de 3 a 8 m
+| de 0,5 a 25 m
+|===
+
+In situ, planifique con menos alcance: el alcance depende también de la reflectividad, la orientación y la textura de la superficie del objeto, de la luz ambiente y de la temperatura, y las zonas basadas en objetos necesitan suficientes puntos sobre una persona para seguirla y medir su tamaño.
+El punto láser crece con la distancia, de unos 5 cm a 10 m a unos 23 cm a 50 m, y los puntos vecinos se separan de la misma manera.
+El tamaño de un objeto lejano se sigue midiendo correctamente, pero los objetos pequeños en el extremo del alcance pueden devolver demasiado pocos puntos para seguirlos.
+
+[[_horizontal_or_vertical_mounting]]
+== Montaje horizontal o vertical
+
+El campo de visión tiene hasta 90° de ancho y hasta 50° de alto. No es rectangular: es más alto en el centro y se estrecha hacia sus bordes izquierdo y derecho, consulte xref:working_principles:scan_pattern.adoc[]. Un patrón foveado coloca su banda densa en el centro del campo de visión vertical.
+
+[cols="1,3,2",options="header"]
+|===
+| Montaje | Cómo se coloca el sensor | Uso
+
+| Horizontal
+| En posición vertical, con el lado de 90° en horizontal.
+| Accesos, objetos, áreas y salas, donde la escena es ancha
+
+| Vertical
+| Girado 90° alrededor de su dirección de visión, de modo que el lado de 90° queda en vertical y la banda densa de un patrón foveado va de cerca a lejos, a lo largo de una valla hasta su extremo.
+| Vallas, perímetros y fachadas, donde la escena es larga
+|===
+
+.El campo de visión con montaje horizontal y vertical
+image::shared:explainers/mounting-orientation.svg["Campo de visión en forma de ojo, de 90 grados de ancho y 50 de alto con montaje horizontal, de 50 grados de ancho y 90 de alto con montaje vertical, con la banda densa de un patrón foveado transversal o longitudinal",480]
+
+El soporte de montaje orientable permite ambas orientaciones en una pared o un poste.
+Después del montaje, la nube de puntos se nivela con el suelo en xref:setup:sensor-setup.adoc[Configuración del sensor], sea cual sea la orientación del sensor.
+
+Montado por encima de la línea de una valla y mirando a lo largo de ella, un sensor ve tanto el acceso exterior como el área interior. Dibuje zonas separadas para cada lado.
+
+[[_pre_alarm_and_main_alarm]]
+== Prealarma y alarma principal
+
+Utilice más de una zona para graduar la respuesta.
+
+[cols="1,4",options="header"]
+|===
+| Zona | Qué cubre
+
+| Zona de prealarma
+| Una zona de seguridad en el acceso, por ejemplo una franja delante de la valla. Notifica a una persona que se acerca pero aún no ha llegado a la línea protegida. El sistema receptor la trata como una alerta temprana.
+
+| Zona de alarma principal
+| Una zona de seguridad en la propia línea protegida, por ejemplo una caja sobre la valla en la que solo puede entrar una persona que la escala, o una caja en la parte inferior de la valla para quien se arrastra por debajo.
+|===
+
+.Una zona de prealarma delante de la valla, hasta la zona de alarma principal que la rodea
+image::shared:explainers/pre-alarm.svg[Vista lateral animada de una valla con zona de prealarma y zona de alarma principal,480]
+
+[[_shadows_and_more_sensors]]
+== Sombras y más sensores
+
+El sensor no ve nada detrás de un objeto. Los objetos grandes en el campo de visión proyectan sombras, y una persona en una sombra no genera ninguna alarma.
+Compruebe desde la posición prevista si hay sombras en cada zona.
+Cubra cada sombra desde una segunda posición de sensor o saque la zona de ella.
+
+También se necesita un segundo sensor cuando el área es más larga que el alcance al que una persona aún devuelve suficientes puntos para seguirla.
+
+A lo largo de una valla larga, son habituales dos disposiciones:
+
+[cols="1,4",options="header"]
+|===
+| Disposición | Cómo funciona
+
+| Montaje en cadena
+| Un sensor por poste, cada uno mirando a lo largo del siguiente tramo de la valla. Los tramos se solapan para que no quede ningún hueco en el poste.
+
+| Soporte doble para sensores
+| Dos sensores en un poste, uno mirando hacia delante y otro hacia atrás a lo largo de la valla. Cada poste cubre la valla en ambas direcciones, de modo que los postes pueden estar el doble de separados. Consulte xref:installation_and_integration:mounting.adoc#_dual_sensor_mount[Soporte doble para sensores].
+|===
+
+.Montaje en cadena: cada sensor de un poste mira a lo largo del siguiente tramo de la valla
+image::fence-chain-mounting.png["Vista frontal de una valla con un sensor sobre uno de cada dos postes, cada uno cubriendo 60 m de una valla de 4 m de altura, y una vista 3D de dos campos de visión solapados a lo largo de la valla",480]
+
+.Soporte doble para sensores: dos sensores en un poste miran a lo largo de la valla en ambas direcciones
+image::fence-dual-mount.png["Vista frontal de una valla con dos sensores en un poste que cubren 120 m en ambas direcciones, y una vista 3D de los dos campos de visión a lo largo de la valla",480]
+
+Donde se solapan las nubes de puntos de varios sensores, se pueden xref:setup:sensor-setup.adoc#_register_several_sensors[registrar] en una sola escena y las zonas se dibujan una sola vez para todos ellos.
+Las ventajas e inconvenientes de las configuraciones con uno y con varios sensores se describen en xref:operation:sensor_setup.adoc[].
+
+[[_keep_vegetation_out_of_the_zones]]
+== Mantener la vegetación fuera de las zonas
+
+La vegetación que se mueve y crece es la causa más frecuente de falsas alarmas en exteriores.
+
+* Coloque las zonas de modo que los setos, los árboles y la hierba alta queden fuera de ellas.
+* Si no es posible, coloque una xref:setup:zones.adoc#_exclusion[zona de exclusión] alrededor de la vegetación. Todas las demás zonas ignoran los puntos que hay dentro de ella.
+* En exteriores, utilice la xref:operation:motion_detection/dynamic.adoc[detección de movimiento dinámica], que incorpora los cambios lentos de la escena, como el crecimiento de la vegetación. Con la detección de movimiento estática en exteriores, prevea xref:setup:background.adoc[volver a aprender el fondo] con regularidad.
+
+[[_cabling_and_mounting]]
+== Cableado y montaje
+
+Cableado::
+* Mantenga cada cable PoE por debajo de 80 m.
+* Utilice switches con ancho de banda de Gbit y PoE según IEEE 802.3af o 802.3at. El sensor consume normalmente unos 10 W, como máximo 13 W.
+* Gire el anillo del conector M12 hasta que quede apretado. Gire solo el anillo, no el propio conector. El sensor solo tiene protección IP67 cuando el cable está correctamente conectado. Mantenga la tapa protectora en el conector mientras no haya ningún cable conectado.
+* En exteriores, lleve el cable primero hacia abajo desde el sensor, para que el agua no pueda correr por el cable hasta el conector, donde además puede congelarse. Consulte xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Buenas prácticas de cableado] para el bucle de goteo y la protección contra sobretensiones.
+
+Manipulación::
+* Mantenga los sensores en sus cajas de envío el mayor tiempo posible.
+* No deje caer ningún sensor.
+* Retire la película protectora de la ventana antes de poner el sensor en funcionamiento.
+
+Montaje::
+. Monte el soporte de montaje orientable con el techo de protección contra la intemperie y el sensor.
+. Fije el conjunto al poste o a la pared.
+. Alinee el sensor y apriete los tornillos de alineación.
+
+Deje un espacio de al menos 20 cm alrededor del sensor para el flujo de aire en el disipador de calor, y evite la luz solar directa sobre la ventana, las estructuras que vibran y los campos magnéticos intensos.
+La lista completa y la temperatura de funcionamiento permitida de cada modelo se encuentran en *Límites ambientales* en las instrucciones de montaje.

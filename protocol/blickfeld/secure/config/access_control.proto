@@ -13,8 +13,15 @@ message AccessControl {
   // This can be enabled to harden the security of the device.
   //  
   // [WARNING]
-  // When the password to the admin account is lost, access can not be recovered.
-  // The device is bricked and can only be recovered with a full erase during rework.
+  // When the password to the admin account is lost, Blickfeld support can not recover it any more.
+  // If factory reset recovery is disabled as well, the device is bricked and can only be recovered with a full
+  // erase during rework.
   bool disable_support_access = 2;
+  // If true, the device can not be recovered by a factory reset after proving physical access.
+  //  
+  // [WARNING]
+  // When the password to the admin account is lost and support access is disabled as well, the device is bricked
+  // and can only be recovered with a full erase during rework.
+  bool disable_factory_reset_recovery = 3;
 }
 

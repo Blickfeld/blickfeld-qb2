@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" width="480" height="250" data-i18n="true"
+     role="img" aria-label="Chronologie d'une zone de sécurité : l'intrusion commence, s'interrompt brièvement et se termine ; l'alarme est déclenchée une fois que l'intrusion a duré la durée minimale, et reste active pendant la durée de maintien après la fin de l'intrusion.">
+  <title>De l'intrusion à l'alarme</title>
+  <desc>
+    Chronologie à deux lignes, Intrusion et Alarme, parcourue de gauche à droite par une ligne. L'intrusion commence, s'interrompt un instant et reprend. L'alarme est déclenchée une fois que l'intrusion a duré la durée minimale ; la brève interruption ne la fait pas recommencer. L'intrusion se termine, et l'alarme reste active pendant la durée de maintien avant de se terminer à son tour. Les libellés des lignes s'allument tant que leur état est actif.
+  </desc>
+
+  <!-- WebGUI bf colours: yellow #FFDF63, green #64CDBF, red #FF5014, orange #FC8843, dark #33383A, greys #CDD2D5 and #F4F5F6 -->
+
+  <defs>
+    <clipPath id="at-reveal">
+      <rect x="0" y="0" width="128" height="250"><animate attributeName="width" values="128;128;458;458;128;128" keyTimes="0;0.0417;0.8333;0.9667;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></rect>
+    </clipPath>
+  </defs>
+
+  <!-- Intrusion row -->
+  <path stroke="currentColor" stroke-width="1.2" opacity=".35" d="M128 112 L458 112"/>
+  <rect x="14" y="87.0" width="96" height="22" rx="11" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+  <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="currentColor" x="62" y="102.3" text-anchor="middle" opacity=".7">Intrusion</text>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0;0" keyTimes="0;0.1208;0.125;0.2079;0.2121;0.2396;0.2437;0.5483;0.5525;0.9417;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/>
+    <rect x="14" y="87.0" width="96" height="22" rx="11" fill="#FC8843"/>
+    <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#33383A" x="62" y="102.3" text-anchor="middle">Intrusion</text>
+  </g>
+  <g clip-path="url(#at-reveal)">
+    <path fill="#FC8843" opacity=".25" d="M161 112 L161 84 L197.3 84 L197.3 112 Z M210.5 112 L210.5 84 L339.2 84 L339.2 112 Z"/>
+    <path fill="none" stroke="#FC8843" stroke-width="2.4" stroke-linejoin="round" d="M128 112 L161 112 L161 84 L197.3 84 L197.3 112 L210.5 112 L210.5 84 L339.2 84 L339.2 112 L458 112"/>
+  </g>
+
+  <!-- Alarm row -->
+  <path stroke="currentColor" stroke-width="1.2" opacity=".35" d="M128 192 L458 192"/>
+  <rect x="14" y="167.0" width="96" height="22" rx="11" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+  <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="currentColor" x="62" y="182.3" text-anchor="middle" opacity=".7">Alarme</text>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0;0" keyTimes="0;0.3583;0.3625;0.7542;0.7583;0.9417;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/>
+    <rect x="14" y="167.0" width="96" height="22" rx="11" fill="#FF5014"/>
+    <text font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" x="62" y="182.3" text-anchor="middle">Alarme</text>
+  </g>
+  <g clip-path="url(#at-reveal)">
+    <path fill="#FF5014" opacity=".25" d="M260 192 L260 164 L425 164 L425 192 Z"/>
+    <path fill="none" stroke="#FF5014" stroke-width="2.4" stroke-linejoin="round" d="M128 192 L260 192 L260 164 L425 164 L425 192 L458 192"/>
+  </g>
+
+  <!-- the filters in time -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3417;0.3625;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7" d="M161 71 L161 66 L260 66 L260 71"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="210.5" y="56" text-anchor="middle">Durée minimale d'intrusion</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7375;0.7583;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7" d="M339.2 205 L339.2 210 L425 210 L425 205"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="382.1" y="228" text-anchor="middle">Durée de maintien</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3583;0.3792;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <path stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity=".45" d="M260 66 L260 164"/>
+    <path stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity=".45" d="M339.2 112 L339.2 210"/>
+  </g>
+  <path fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35" d="M462 192 L470 192 M466 188 L470 192 L466 196"/>
+
+  <!-- now -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0417;0.0583;0.9417;0.975;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="128 0;128 0;458 0;458 0" keyTimes="0;0.0417;0.8333;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/>
+      <path stroke="currentColor" stroke-width="1.6" d="M0 74 L0 202"/>
+      <circle cx="0" cy="74" r="3" fill="currentColor"/>
+    </g>
+  </g>
+</svg>

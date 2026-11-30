@@ -1,0 +1,79 @@
+Event: Event(
+    timestamp=1794557816515962216,
+    security_intrusion_started=EventSecurityIntrusionStarted()
+)
+Event: Event(
+    timestamp=1794557816515962216,
+    security_zone_intrusion_started=EventSecurityZoneIntrusionStarted(
+        zone_uuid='6dde4732-d2d2-4981-bee6-6864d7669a75',
+        state=State(
+            generator_name='Pre-Alarm',
+            object_based_security=StateObjectBasedSecurity(
+                alarm=True,
+                objects={
+                    '59': DetectedObject(
+                        pose=Pose(
+                            position=Vector3(x=-1.2360198497772217, y=7.185153961181641, z=1.0974624156951904)
+                        ),
+                        shape=Shape(
+                            pose=Pose(
+                                position=Vector3(x=-1.2197115421295166, y=7.104532241821289, z=1.0974624156951904)
+                            ),
+                            box=ShapeBox(
+                                dimensions=Vector3(x=0.32164937257766724, y=0.3377991318702698, z=1.2932387590408325)
+                            )
+                        ),
+                        properties=DetectedObjectProperties(size=2, num_points=220, average_intensity=3884, bounding_box_2_d_surface=0.43685492873191833, track_length=5.475871562957764, median_reflectivity=4146),
+                        point_cloud=Frame(
+                            binary=FrameBinary(
+                                length=220,
+                                cartesian=array(
+                                    [
+                                        [-1.1444434 ,  7.0532727 ,  1.2344986 ],
+                                        [-1.1692843 ,  7.128196  ,  1.5870416 ],
+                                        [-1.3347117 ,  7.079878  ,  1.000879  ],
+                                        ...
+                                    ],
+                                    dtype=float32
+                                ),
+                                photon_count=array(
+                                    [5381, 5142, 4758, ...],
+                                    dtype=uint16
+                                ),
+                                direction_id=array(
+                                    [393, 50, 2640, ...],
+                                    dtype=uint32
+                                )
+                            )
+                        ),
+                        timestamp=1794557808515962216,
+                        path=[
+                            Pose(
+                                position=Vector3(x=-4.121706008911133, y=1.7800681591033936, z=0.4839831292629242)
+                            ),
+                            Pose(
+                                position=Vector3(x=-3.488027572631836, y=3.0714902877807617, z=1.079064130783081)
+                            ),
+                            Pose(
+                                position=Vector3(x=-2.86340594291687, y=4.3938727378845215, z=1.0780154466629028)
+                            ),
+                            ...
+                        ],
+                        visible_to_sensors=['ABC123XYZ'],
+                        intruding=Flag(state=True, since_timestamp=1794557808515962216),
+                        intruder=Flag(state=True, since_timestamp=1794557808515962216),
+                        lifetime=8000000000,
+                        velocity=Vector3(x=0.3014988899230957, y=0.27406570315361023),
+                        in_zone_uuids=['6dde4732-d2d2-4981-bee6-6864d7669a75']
+                    )
+                },
+                intrusion=Flag(state=True, since_timestamp=1794557816515962216),
+                intrusion_confidence=1.0,
+                tampering=Flag(since_timestamp=1794557807015962216, since_duration=9500000000)
+            ),
+            coverage=1.0,
+            coverage_observed_area=24.43000030517578
+        ),
+        disqualification=Disqualification()
+    )
+)

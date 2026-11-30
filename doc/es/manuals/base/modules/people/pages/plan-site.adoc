@@ -1,0 +1,94 @@
+= Planificar el conteo de personas
+:page-lang: es
+:page-translation: ai
+
+Lo bien que un Qb2 cuente personas se decide antes del montaje: dónde se coloca el sensor, cómo mira al paso, su patrón de escaneo y sus zonas.
+Las aplicaciones se enumeran en xref:how-it-works.adoc#_applications[Cómo cuenta personas el Qb2].
+
+[IMPORTANT]
+====
+Un sensor con una zona de carril o una zona de volumen habilitada no cuenta personas. Prevea un sensor propio para el conteo de personas.
+====
+
+[[_collect_the_facts_of_the_site]]
+== Recopilar los datos del emplazamiento
+
+* Qué contar: entradas, salidas o ambas, a través de qué puertas, accesos o controles de seguridad, y qué áreas deben notificar la ocupación.
+* Cómo pasan las personas: una tras otra, como en un torniquete, o en grupos una al lado de la otra.
+* La anchura de cada paso y la altura del techo o de la estructura situada encima.
+* Qué más pasa o se encuentra allí: carros, cochecitos, máquinas de limpieza, bancos, letreros.
+* De dónde proceden la red y la alimentación a través de Ethernet (PoE), y la longitud del cable.
+* Qué sistema recibe los conteos: Blickfeld Flow, un broker MQTT o su propio programa.
+
+[[_choose_the_mounting]]
+== Elegir el montaje
+
+Monte el sensor a gran altura sobre el paso, mirando hacia abajo. Desde un lado, las personas que caminan una detrás de otra se ocultan entre sí y se convierten con mayor frecuencia en un único objeto.
+
+[cols="1,4",options="header"]
+|===
+| Aspecto | Qué planificar
+
+| Distancia a las cabezas
+| Al menos 1 m respecto a las cabezas de las personas más altas. La hoja de datos indica un rango de aplicación a partir de 1 m, con una precisión reducida cerca del sensor.
+
+| Altura de montaje
+| De 0,5 a 25 m para todo el campo de visión, según la hoja de datos. Más alto se ve más suelo, pero cada persona devuelve menos puntos. Compruebe en el Visor que cada persona se sigue como un único objeto de la clase esperada.
+
+| Suelo antes y después de la línea
+| Al menos 1 m de suelo a la vista a ambos lados de la línea de conteo, mejor aún más. Un cruce necesita aproximadamente 1 m de seguimiento antes de la línea y hasta aproximadamente 1 m después.
+
+| Orientación
+a| El campo de visión es de 90° × 50°. Gire el lado de 90° a lo largo de la dirección de la marcha.
+
+Mirando en vertical hacia abajo, con las cabezas a una distancia _d_ por debajo del sensor, cubre a la altura de las cabezas aproximadamente 2 × _d_ a lo largo del lado de 90° y 0,9 × _d_ a lo largo del lado de 50°. Con el sensor a 4 m sobre el suelo y personas de 1,9 m de altura, _d_ es 2,1 m: aproximadamente 4,2 m a lo largo de la dirección de la marcha y 2 m en sentido transversal.
+
+| Anchura del paso
+| Si el paso es más ancho que el campo de visión, monte el sensor más alto o prevea un segundo sensor. Varios sensores que cuentan en una misma zona deben trabajar como un enjambre, consulte xref:setup:sensor-setup.adoc[].
+|===
+
+Configuración del sensor nivela la nube de puntos respecto al suelo, independientemente de cómo esté girado el sensor.
+
+[[_choose_the_scan_pattern]]
+== Elegir el patrón de escaneo
+
+Utilice *Uniforme* sobre todo el campo de visión con *Foveación* desactivada. En interiores, a corta distancia, elija *Energía del láser* *Baja*.
+Consulte xref:setup:scan-pattern.adoc#_which_pattern_to_choose[Elegir según la aplicación].
+
+[[_lay_out_the_zones]]
+== Distribuir las zonas
+
+[cols="1,4",options="header"]
+|===
+| Qué contar | Distribución
+
+| Una entrada
+| Una zona direccional por paso, tan ancha como el paso. Las personas que pasan por su lado no se cuentan. Las zonas de pasos contiguos no deben solaparse. Un sensor puede contar todas las puertas de su campo de visión.
+
+| Entradas y salidas
+| Dos zonas direccionales sobre el mismo paso, con flechas opuestas.
+
+| La línea de conteo
+| El plano central de la zona direccional. Colóquela donde las personas pasan en línea recta, no donde se detienen, giran o hacen cola.
+
+| Áreas
+| Una zona de ocupación por cada área que notifica la ocupación, como un tramo de andén. Deje fuera de la caja los bancos, letreros y otros objetos fijos, y haga que empiece por encima del suelo. Utilice zonas de ocupación para las áreas concurridas; un segundo sensor no separa a las personas de una multitud.
+|===
+
+[[_cabling_and_mounting]]
+== Cableado y montaje
+
+* Mantenga cada cable PoE por debajo de 80 m y utilice switches PoE con ancho de banda Gbit conformes a IEEE 802.3af o 802.3at.
+* Gire el anillo del conector M12 hasta que quede apretado. Gire solo el anillo, no el propio conector. El sensor solo tiene protección IP67 cuando el cable está conectado correctamente.
+* Deje un espacio libre de al menos 20 cm alrededor del sensor para la circulación de aire en el disipador de calor, y móntelo en una estructura que no vibre.
+* Mantenga el sensor accesible para la limpieza y el servicio, y solo para personal formado y autorizado.
+
+La lista completa se encuentra en xref:installation_and_integration:mounting.adoc[].
+
+[[_check_the_installation]]
+== Comprobar la instalación
+
+. Haga que las personas atraviesen cada paso de una en una, en ambas direcciones, y compare los eventos con su propio conteo.
+. Haga que atraviesen el paso de dos en dos, muy cerca una detrás de la otra y una al lado de la otra, y anote cómo se cuentan.
+. Compruebe la *Clase de tamaño* de las personas en el historial de eventos. Si hay personas *Pequeño* o *Grande*, active *Objetos pequeños* u *Objetos grandes* en las *Condiciones de intrusión* de la zona, o ajuste el montaje.
+. Vuelva a comparar en un momento de mucha afluencia.

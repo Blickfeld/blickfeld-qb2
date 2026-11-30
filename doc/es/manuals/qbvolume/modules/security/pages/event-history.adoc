@@ -1,0 +1,150 @@
+= Revisar eventos
+:page-lang: es
+:page-translation: ai
+
+El *Visor* enumera lo que han notificado las zonas en el panel *Historial de eventos* situado a su derecha: intrusiones y sabotajes de zonas de seguridad, los cambios de estado de las zonas de ocupación que generan eventos[.only-traffic]##, así como vehículos en carriles##.
+Cada entrada se puede mostrar en la nube de puntos en el momento en que se produjo, y la mayoría se pueden reproducir.
+
+[NOTE.not-basic]
+====
+[.not-volume]
+El panel aparece mientras *Historial de eventos* esté activado en los xref:setup:background.adoc[ajustes de detección][.only-qb2]##, y el sensor ejecute el procesamiento de seguridad o de tráfico##.
+
+[.not-security]
+[.only-qb2]##Mientras haya una zona de volumen activada, el panel##[.only-volume]##El panel## solo aparece cuando una zona de ocupación tiene *Generar eventos* activado.
+
+Se pliega mientras edita zonas.
+====
+
+[[_read_the_event_history]]
+== Leer el historial de eventos
+
+. En la barra lateral de la izquierda, haga clic en *Visor*.
++
+El panel *Historial de eventos* se abre a la derecha y enumera primero los eventos más recientes. En ventanas de menos de 1280 píxeles de ancho empieza plegado; ábralo con image:ROOT:icons/chevron-double-left.svg[Flecha doble,16] de la parte inferior del visor.
++
+Las entradas se agrupan según la antigüedad de sus eventos, por ejemplo *hace un día*. Los eventos que aún no han terminado se agrupan en *en curso*. Un evento nuevo parpadea brevemente al llegar.
+. Para ver eventos más antiguos, haga clic en *Cargar más* al final de la lista.
+
+.Historial de eventos en el visor
+image::ROOT:webgui/event-history.png["Panel Historial de eventos con una entrada en curso Intrusión en «Pre-Alarm» y otras anteriores agrupadas en hace un minuto y hace unos minutos, cada una con su hora, duración, tamaño Mediano y distancia",384]
+
+Cada entrada muestra:
+
+[cols="1,4",options="header"]
+|===
+| Parte | Qué muestra
+
+| Título
+| La zona entre comillas angulares y lo que ha ocurrido: *Intrusión en «Zona»*, *Sabotaje en «Zona»* o *«Zona» ocupada*.[.only-traffic]## Para un carril, la clase del vehículo.##
+
+| Hora
+| La hora a la que empezó el evento. Pase el ratón por encima para ver la fecha y la zona horaria.
+
+| Detalles
+a| Los datos que ha medido el sensor. Pase el ratón sobre cada uno para ver su significado.
+
+* *Duración*, con un cronómetro. Avanza mientras el evento está en curso. *Interrumpido* significa que el sensor se detuvo antes de que terminara el evento, por lo que no se conoce su duración.
+* Para un objeto que se ha introducido: su *Clase de tamaño*, por ejemplo *Grande*, o su clase predicha, y la *Distancia recorrida* en m. Con varios objetos, se describe el mayor.
+* Para una zona basada en puntos: los *Puntos medidos en la zona*.
+* *Confianza en que la intrusión sea real*, solo cuando es inferior al 100 %.
+* Para un sabotaje: la *Cobertura que el dispositivo aún veía* y la cobertura por debajo de la cual la zona notifica un sabotaje.
+* Para la ocupación: los *Puntos medidos en la zona* y la *Línea base adaptativa con la que se midieron los puntos*.
+* *Lluvia* o *Niebla* cuando el tiempo ha descartado la medición. La información emergente indica *Medición descartada: lluvia* o *Medición descartada: niebla*.
+|===
+
+[.only-traffic]
+Para un vehículo, los detalles son su *Velocidad* en km/h, marcada cuando supera la esperada en el carril, su *Longitud* y su *Altura*, consulte xref:manual-qb2:traffic:read-vehicles.adoc[].
+
+[[_show_an_event_in_the_point_cloud]]
+== Mostrar un evento en la nube de puntos
+
+. Mueva el ratón sobre una entrada.
++
+La nube de puntos muestra el momento del evento: los estados de las zonas, el objeto que lo provocó y los puntos del primer plano. Al sacar el ratón de la lista se vuelve a la vista en directo.
+. Haga clic en la entrada para fijarla.
++
+La entrada se resalta y permanece en la nube de puntos.
+. Vuelva a hacer clic en la entrada fijada, o en image:ROOT:icons/cross.svg[Cruz,16] de la barra del reproductor, para volver a la vista en directo.
+
+Un evento se dibuja sobre la nube de puntos *Estándar*; el *Modo* de la nube de puntos del visor vuelve al salir del evento.
+
+[.not-volume]
+.Un evento fijado: la zona que generó la alarma se dibuja en rojo
+image::ROOT:webgui/event-history-pinned.png["Visor que muestra un evento fijado con la zona de seguridad Pre-Alarm en rojo, la persona que lo provocó, la barra del reproductor y la cabecera con la hora del evento",800]
+
+[[_replay_an_event]]
+== Reproducir un evento
+
+[.only-volume]
+Los eventos de una configuración de volumen no se pueden reproducir: el sensor no graba fotogramas a su alrededor.
+
+[.not-volume]
+. Haga clic en la entrada para fijarla.
++
+La barra del reproductor debajo de la escena abarca los 10 segundos anteriores y posteriores al evento, con un punto en el momento del evento. Se rellena de gris mientras el sensor envía los fotogramas grabados.
+. Haga clic en image:ROOT:icons/material-play-arrow.svg[Reproducir,16] o pulse kbd:[Space].
++
+Los objetos seguidos se desplazan por sus trayectorias y las zonas cambian de estado tal como se grabaron. La barra es roja donde una zona notificó una intrusión, naranja donde se saboteó la escena o una zona, y azul donde una zona estaba ocupada.
+Si una cámara grabó el evento, su vídeo se abre con el evento y sigue la reproducción. Pulse kbd:[P] para ocultarlo o mostrarlo.
+. Avance fotograma a fotograma con image:ROOT:icons/material-skip-previous.svg[Fotograma anterior,16] y image:ROOT:icons/material-skip-next.svg[Fotograma siguiente,16] o con kbd:[←] y kbd:[→]. Haga clic en la barra o arrastre el control deslizante para ir a un momento; la reproducción se detiene ahí.
+. Para cambiar la velocidad, haga clic en *Velocidad de reproducción*, el botón que muestra la velocidad, y elija entre 0.25x y 4x. Las reproducciones empiezan a 2x; la velocidad que elija se aplica a todas las reproducciones posteriores en su navegador.
+. Haga clic en image:ROOT:icons/cross.svg[Cruz,16], *Cerrar el evento y volver a la vista en directo*, para terminar la reproducción.
+
+[.only-security]
+.Un evento reproducido: la barra del reproductor debajo de la escena
+image::ROOT:webgui/event-history-replay.png["Visor que reproduce una intrusión fijada de Pre-Alarm, con la persona dentro de la zona dibujada en rojo, y debajo de la escena la barra del reproductor con los pasos de fotograma, el botón de reproducción, el tiempo 00:07 de 00:16, la barra en rojo donde la zona notificó la intrusión, el contador de fotogramas 15 de 34, la velocidad 2x y la cruz; la entrada fijada está resaltada en el historial de eventos",800]
+
+[.not-volume]
+El sensor conserva los fotogramas grabados solo de los eventos más recientes y los pierde al reiniciarse. Un evento más antiguo no se puede reproducir: su barra del reproductor está desactivada.
+Si solo se ha podido leer una parte de los fotogramas, la barra reproduce esa parte y muestra un signo de advertencia.
+
+[.only-qb2]
+Mientras haya una zona de volumen activada, los eventos no se pueden reproducir.
+
+[.only-security]
+Los eventos de prueba generados con image:ROOT:icons/science.svg[Matraz,16] en xref:setup:zones.adoc#_test_a_security_zone[Gestión de zonas] se marcan con image:ROOT:icons/science.svg[Matraz,16] y no se pueden reproducir.
+
+[[_export_events]]
+== Exportar eventos
+
+. Haga clic en el galón de la parte superior derecha del panel.
++
+Junto a *Historial de eventos* aparecen los botones image:ROOT:icons/pause-circle.svg[Pausa,16], image:ROOT:icons/arrow-up-tray.svg[Subir,16] y image:ROOT:icons/arrow-down-tray.svg[Descargar,16], y una casilla de verificación en cada entrada.
+. Opcional: marque los eventos que desee exportar. Sin selección, se exportan todos los eventos.
+. Haga clic en image:ROOT:icons/arrow-down-tray.svg[Descargar,16]. Su información emergente indica *Exportar todos los eventos* o *Exportar <n> eventos seleccionados*.
++
+El panel muestra *Exportación de eventos en curso* con el tamaño alcanzado hasta el momento y, a continuación, *Finalizando el archivo de exportación de eventos...*.
+. El navegador guarda un archivo llamado `events_<sensor>_<date>_<time>.zip`.
+. Desmarque los eventos que marcó para la exportación.
+
+El archivo contiene los metadatos y, para cada evento, el primer plano, los objetos y los estados a su alrededor. Ábralo más tarde en otro ordenador o compártalo, por ejemplo con el soporte de Blickfeld.
+
+.Historial de eventos con las herramientas visibles
+image::ROOT:webgui/event-history-tools.png["Cabecera del historial de eventos con los botones de pausa, subida y descarga, y una casilla de verificación en cada entrada",384]
+
+[[_open_an_exported_archive]]
+== Abrir un archivo exportado
+
+. Haga clic en el galón de la parte superior derecha del panel.
+. Haga clic en image:ROOT:icons/arrow-up-tray.svg[Subir,16], *Visualizar la exportación de eventos del dispositivo local*, y elija un archivo `.zip`.
++
+El título del panel cambia a *Reproducción del historial de eventos* y enumera los eventos del archivo. Muéstrelos y reprodúzcalos como se ha descrito anteriormente; el vídeo de la cámara procede del archivo.
+. Para volver a los datos en directo, haga clic en image:ROOT:icons/cross.svg[Cruz,16], *Detener la visualización de la exportación de eventos y volver a los datos en directo*.
+
+[[_pause_the_event_history]]
+== Pausar el historial de eventos
+
+El botón image:ROOT:icons/pause-circle.svg[Pausa,16], *Pausar el historial de eventos*, deja de almacenar eventos en el sensor.
+El panel indica entonces *El historial de eventos está en pausa. Los eventos se generan, pero no se guardan.* Haga clic en *Reanudar* para volver a almacenarlos.
+
+[CAUTION]
+====
+La pausa es un ajuste del sensor, no de su navegador. Se aplica a todas las personas que utilizan el sensor. Las alarmas se siguen generando mientras el historial está en pausa, pero no se pueden revisar después.
+====
+
+[[_advanced]]
+== Solución de problemas
+
+Un evento no aparece en la lista::
+Los eventos de zonas que ya no existen no se enumeran.

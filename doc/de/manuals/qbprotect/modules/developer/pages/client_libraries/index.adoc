@@ -1,0 +1,28 @@
+= Client-Bibliotheken
+:page-lang: de
+:page-translation: ai
+
+Die Client-Bibliotheken verschlüsseln die Verbindung standardmäßig und authentifizieren sie mit einem Anwendungsschlüssel.
+Sie sind schlank und bieten Zugriff auf die gesamte xref:protocol:index.adoc[], mit Methoden, die aus den Protobuf-Definitionen des Sensors generiert werden.
+
+[cols="1,2,4",options="header"]
+|===
+| Sprache | Bibliothek | Verwenden Sie sie für
+
+| xref::./python.adoc[]
+| https://pypi.org/project/blickfeld-qb2/[blickfeld_qb2]
+| Rapid Prototyping, Datenauswertung, Live-Streaming und Verarbeitung von Punktwolken sowie Wartungswerkzeuge.
+
+| xref::./cpp.adoc[]
+| https://github.com/Blickfeld/blickfeld-qb2/tree/main/cpp[C++-CMake-Client-Bibliothek]
+| Client-Anwendungen in C++ sowie leistungsstarkes Echtzeit-Streaming und Verarbeitung von Punktwolken mehrerer Sensoren.
+
+| ROS 2
+| https://github.com/Blickfeld/blickfeld_qb2_ros2_driver[Qb2-ROS-2-Treiber]
+| Integration in ROS-2-Verarbeitungsnetzwerke.
+
+| https://grpc.io/docs/languages/[Weitere Sprachen]
+| https://github.com/Blickfeld/blickfeld-qb2/tree/main/protocol[Protobuf-Protokoll]
+| Die rohen gRPC-Protobuf-Dateien auf https://github.com/Blickfeld/blickfeld-qb2[GitHub], die Sie für Ihre Plattform kompilieren.
+Die Sicherheitsfunktionen wie TLS und Authentifizierung ergänzen Sie dann selbst, ebenso das Dekodieren der Binärdaten in die Typen Ihrer Plattform.
+|===

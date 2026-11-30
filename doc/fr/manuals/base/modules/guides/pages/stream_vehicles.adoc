@@ -1,0 +1,5 @@
+= Diffuser les véhicules
+:page-lang: fr
+:page-translation: ai
+
+include::shared:partial$traffic/api-example.adoc[]

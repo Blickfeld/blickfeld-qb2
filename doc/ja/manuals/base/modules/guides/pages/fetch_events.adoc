@@ -1,0 +1,63 @@
+= イベントとアラームのストリーミング
+:page-lang: ja
+:page-translation: ai
+:imagesdir: ../assets/images
+
+``blickfeld_qb2.percept_processing.services`` の `Event` サービスは、ゾーンのイベントを照会し、ストリーミングします。
+セキュリティゾーンの侵入イベントには、ゾーン識別子、侵入の開始と終了のタイムスタンプ、および侵入しているオブジェクトのプロパティが含まれます。
+
+[.only-traffic]
+車線ゾーンは、各車両をイベントとして報告します。xref:manual-qb2:guides:stream_vehicles.adoc[]を参照してください。
+
+これらの例は xref:developer:client_libraries/python.adoc[Pythonライブラリ]を使用し、xref:working_principles:authentication.adoc#_application_key[アプリケーションキー]でサインインします。``qb2-xxxxxxxxx`` をお使いのセンサーのホスト名またはIPアドレスに、``application-key-for-qb2-xxxxxxxxx`` をキーのシークレットに置き換えてください。
+
+[[_stream_alarms]]
+== すべてのセキュリティゾーンのアラームをストリーミングする
+
+include::shared:partial$security/api-events-example.adoc[]
+
+以下の例では、`Event` サービスを段階的に説明します。
+
+[[_stream_events]]
+== イベントのストリーミング
+
+この例では、各イベントを出力します。
+
+[source,python]
+----
+include::example$events_stream.py[]
+----
+
+人がゾーンに入ったときの最初の2つのイベントの出力です（1行に1フィールド、長いリストは ``...`` で省略）：
+
+[,console]
+----
+include::example$events_stream.out[]
+----
+
+[[_handle_zone_intrusion_details]]
+== ゾーン侵入の詳細の処理
+
+この例では、侵入が開始したときに、ゾーンのUUIDと各オブジェクトの位置を出力します。
+
+[source,python]
+----
+include::example$events_intrusion_details.py[]
+----
+
+出力：
+
+[,console]
+----
+include::example$events_intrusion_details.out[]
+----
+
+[[_save_events_to_a_file]]
+== イベントのファイルへの保存
+
+この例では、kbd:[Ctrl+C]を押すまで、各イベントを受信するとすぐにJSONの1行としてファイル ``events.log`` に書き込みます。
+
+[source,python]
+----
+include::example$events_to_file.py[]
+----

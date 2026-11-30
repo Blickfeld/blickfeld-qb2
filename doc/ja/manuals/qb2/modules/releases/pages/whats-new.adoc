@@ -1,0 +1,135 @@
+= 新機能
+:page-lang: ja
+:page-translation: ai
+
+このページでは、各ファームウェアリリースでの変更点を、最新のものから順に示します。各リリースはGitHub上のリリースノートにリンクしており、そこではすべての変更点と、アップデート前に行う作業を説明しています。
+
+[[_firmware_3_2]]
+== https://github.com/Blickfeld/blickfeld-qb2/releases[ファームウェア 3.2]
+
+[.only-basic]
+*原因を示すインシデント。* 診断ページは、各インシデントを、その原因となったコンポーネントと影響を受ける部分とともに表示し、過去90日間のログを保持し、既知の状態を無視できるようにします。詳細：xref:maintenance:diagnostics.adoc[]、xref:guides:diagnostics_health.adoc[]。
+
+[.only-security]
+*ビューアでのイベントと録画の再生。* イベントをクリックすると、その前後10秒間がビューアで再生されます。プレーヤーバーには、再生、コマ送り、再生速度、色分けされたアラームマークがあります。ビューアで作成した録画もビューアで再度開き、同じように再生できます。詳細：xref:security:event-history.adoc#_replay_an_event[イベントをリプレイする]、xref:introduction:viewer.adoc#_record_the_point_cloud[ポイントクラウドを記録する]。
+
+[.only-security]
+*ONVIF Profile Sに公式準拠。* センサーは、ビデオストリーミング用のプロファイルであるONVIF Profile Sに公式に準拠しています。そのため、Profile Sに対応したビデオ管理システムには、カメラと同じように追加できます。詳細：xref:operation:onvif/index.adoc[]。
+
+[.only-volume]
+*QbVolume Hemispherical。* 回転ステージ上のQbVolumeは上半球全体をキャプチャし、キャプチャごとに体積を測定します。センサー設定は、ステージへのセンサーの取り付けをキャリブレーションします。詳細：xref:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical]、xref:setup:sensor-setup.adoc[]。
+
+[.only-basic]
+*WebGUIのIPv6対応。* センサーは、WebGUIをIPv4に加えてIPv6でも提供し、リンクローカルアドレスにも対応します。また、タイムサーバーをDHCPとDHCPv6から取得します。詳細：xref:operation:firmware_networking.adoc[]、xref:operation:time_synchronization.adoc[]。
+
+*5つの言語に対応し、マニュアルのヘルプを備えたWebGUI。*WebGUIは英語、ドイツ語、フランス語、スペイン語、日本語で利用できます。サイドバー下部の言語ボタンで切り替えられ、サインインページとセットアップページでも選択できます。各ビューと多くの設定にはヘルプボタンがあり、センサーに保存されている製品のマニュアルの該当ページを開きます。詳細：xref:operation:webgui-tour.adoc#_help_and_documentation[ヘルプとドキュメント]。
+
+[.not-basic]
+*原因を示すインシデント、スウォーム全体に対応。* 診断ページは、各インシデントを、その原因となったコンポーネントと影響を受ける部分とともに表示し、過去90日間のログを保持し、既知の状態を無視できるようにします。スウォームのリーダーでは、すべてのデバイスが対象になります。詳細：xref:maintenance:diagnostics.adoc[]、xref:guides:diagnostics_health.adoc[]。
+
+*パスワードを忘れた場合と、工場出荷時の認証情報なしでのセットアップ。* サインインページには「パスワードをお忘れですか？」が表示され、デバイスをタップしてリセットするか、設定を保持したままBlickfeldサポートのワンタイムトークンを使用して、アクセスを回復できます。管理者のいないデバイスではセットアップが開き、最初のアカウントを作成します。詳細：xref:operation:authentication.adoc#_forgot_password[パスワードを忘れた場合]、xref:operation:authentication.adoc#_set_up_the_device[デバイスをセットアップする]。
+
+[.not-security.not-basic]
+*ビューアでの録画の再生。* ビューアで作成した録画をビューアで再度開いて再生できます。プレーヤーバーには、再生、コマ送り、再生速度があります。詳細：xref:introduction:viewer.adoc#_record_the_point_cloud[ポイントクラウドを記録する]。
+
+[.not-basic]
+*WebGUI、ONVIF、ビデオストリームのIPv6対応。* センサーは、WebGUI、ONVIF、RTSPストリームをIPv4に加えてIPv6でも提供し、リンクローカルアドレスにも対応します。また、タイムサーバーをDHCPとDHCPv6から取得します。詳細：xref:operation:firmware_networking.adoc[]、xref:operation:time_synchronization.adoc[]。
+
+[.not-basic]
+*追跡オブジェクトを含む録画。* 録画には、追跡オブジェクトと動的背景の状態が含まれます。詳細：xref:guides:recording.adoc[]。
+
+[.not-basic]
+*独自の証明書を持つセンサー。* 同じ発行元の証明書を設定したセンサーは、センサー設定とスウォームで相互に接続します。詳細：xref:protocol:blickfeld/secure/services/device_credentials.adoc[]。
+
+[[_firmware_3_1_2026_09_23]]
+== https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v3.1[ファームウェア 3.1] (2026-09-23)
+
+[.only-security]
+*ONVIF経由のPTZカメラ。* WebGUIでPTZカメラを追加し、ポイントクラウドに対してキャリブレーションします。これにより、カメラの映像がすべてのイベントと一緒に記録されるため、アラームをカメラの視点で確認できます。詳細：xref:protocol:blickfeld/percept_pipeline/services/camera.adoc[]、xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[]。
+
+[.only-security]
+*ONVIFのFull HD、MJPEGおよびイベントフィルター。* ONVIFビデオストリームはFull HD解像度とMJPEGエンコードで利用でき、VMSは購読するイベントをフィルタリングできます。詳細：xref:operation:onvif/rtsp.adoc[]、xref:operation:onvif/events.adoc[]。
+
+[.only-security]
+*すべての背景を含むスウォームのイベントエクスポート。* スウォームからエクスポートしたイベントは、リーダーだけでなく、すべてのセンサーの背景を再生します。詳細：xref:security:event-history.adoc[]。
+
+[.only-volume]
+*QbVolume Hemispherical。* 回転ステージを使った堆積物管理用のQbVolume Hemisphericalバリアントに対応しました。そのライセンスにはQbVolumeのすべての機能が含まれます。詳細：xref:volume:plan-site.adoc[]。
+
+[.only-qb2]
+*自転車と車両速度。* 車の横を走る自転車や、別の自転車のすぐ後ろを走る自転車は、それぞれ独立した車両として追跡および報告され、車両の速度は後部から測定されます。詳細：xref:traffic:read-vehicles.adoc[]。
+
+[.only-security]
+*ONVIFアクセスレベルとONVIFユーザー。* VMSは、ONVIFキーのアクセスレベルと読み取り専用アクセスに応じて、Administrator、OperatorまたはUserとして動作します。アクセスレベルADMINのキーはONVIF / RTSPアクセスを持つことができ、管理者権限を持つVMSは独自のONVIFユーザーを管理します。これらのユーザーはアカウントページにユーザー名とともに一覧表示されます。詳細：xref:operation:onvif/authentication.adoc[]、xref:working_principles:authentication.adoc[]。
+
+[.not-basic]
+*位置合わせの結果表示。* 複数のセンサーを1つのシーンに位置合わせすると、センサー設定は結果の適合度を報告し、既存のゾーンをセンサーと一緒に移動するよう提案します。詳細：xref:setup:sensor-setup.adoc[]。
+
+[.not-basic]
+*新しい3Dビューアでのゾーン管理。* ゾーン管理は新しい3Dビューアを使用し、センサー設定がまだ完了していない場合は警告を表示します。詳細：xref:setup:zones.adoc[]。
+
+[.not-basic]
+*イベント履歴での占有イベント。* 占有ゾーンは、占有された時点と再び空いた時点を報告できます。イベントは、それを発生させたポイントとともにイベント履歴に表示されます。詳細：xref:setup:zones.adoc#_occupancy[占有]。
+
+*インターネット接続なしでのビューアのラベル。* 3Dビューアはインターネットから何も読み込まずにラベルを表示するため、隔離されたネットワークでも同じように動作します。詳細：xref:introduction:viewer.adoc[]。
+
+[[_firmware_3_0_2026_08_28]]
+== https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v3.0[ファームウェア 3.0] (2026-08-28)
+
+[.only-security]
+*ONVIFデバイスの自動検出。* 対応するVMSはONVIF WS-Discoveryを通じてネットワーク上のデバイスを検出するため、IPアドレスを手動で入力する必要がなくなりました。検出は、デバイス上またはVMSから設定したり、無効にしたりできます。詳細：xref:operation:onvif/quick_setup.adoc[]、xref:operation:onvif/vms/index.adoc[]。
+
+[.only-qb2]
+*車両の検出と分類の向上。* 交差点やその他の難しいシーンでも、車両の寸法と形状がより正確に検出されるため、追跡と分類の信頼性が向上します。分類モデルはより多くの実際の交通データで学習されており、オートバイとバスをより正確に認識します。詳細：xref:operation:object_tracking/classification.adoc[]、xref:traffic:how-it-works.adoc[]。
+
+[.only-security]
+*新しいセキュリティゾーンのタンパリングのデフォルト設定。* 新しいセキュリティゾーンは、デフォルトとして調整されたタンパリング検知設定で開始します。詳細：xref:setup:zones.adoc#_output_linked_zones_and_tampering[出力、リンクされたゾーン、タンパリング]。
+
+[.not-basic]
+*より堅牢なスウォームモード。* 個々のセンサーが停止しても、リーダーセンサーは動作を続け、同期できなかったセンサーを表示します。占有ゾーン、ゾーンのカバレッジおよびタンパリング検知はスウォームのすべてのセンサーを考慮し、外部のタイムサーバーがない場合はリーダーが共通の時刻ソースになります。詳細：xref:manual-qbprotect:operation:sensor_setup.adoc[]、xref:setup:zones.adoc#_occupancy[占有]、xref:protocol:blickfeld/system/config/time_synchronization.adoc[]、xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[]。
+
+*レイテンシーとCPU負荷の低減。* ポイントクラウドがより低いレイテンシーで届き、CPU負荷が下がり、失われるフレームが減ります。特に混雑したシーンで効果が顕著です。
+
+*トップダウンマップを備えた新しいWebGUI。* WebGUIはライトモードとダークモードでデザインが更新され、3Dビューアには方向確認用の2Dトップダウンマップが追加されました。詳細：xref:introduction:viewer.adoc[]。
+
+[.not-basic]
+*ゾーンの複製と統一されたFlowエディター。* ゾーン管理ではワンクリックでゾーンを複製でき、FlowエディターはWebGUIの新しいデザインを共有しています。詳細：xref:setup:zones.adoc#_duplicate_a_zone[ゾーンを複製する]、xref:operation:blickfeld_flow.adoc[]。
+
+[.not-basic]
+*Node-RED 5.0上のBlickfeld Flow。* Flowはデバイスの認証情報を一度保存してノード間で再利用し、中断後にストリームを再接続します。スキーマのガイダンス、JSON検証、メソッドのテスト、サンプルフローおよび内蔵ガイドがフローの構築とテストを支援し、FlowはNode-RED 5.0上で動作します。詳細：xref:operation:blickfeld_flow.adoc[]、xref:guides:flow_qb2_method.adoc[]、xref:protocol:blickfeld/flow/services/credentials.adoc[]。
+
+[.not-basic]
+*WebGUIでのスウォームフォロワーの解除。* WebGUIでフォロワーをスウォームから解除でき、再度ログインせずにフォロワーのWebGUIを開くことができます。詳細：xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[]。
+
+*オペレーティングシステムのアップグレード。* デバイスのオペレーティングシステムがアップグレードされ、大幅に高速かつ安全になりました。
+
+[[_earlier_releases]]
+== 以前のリリース
+
+以前のリリースのリリースノートはhttps://github.com/Blickfeld/blickfeld-qb2/releases[GitHub]で公開されています。
+
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.17[ファームウェア 2.17] (2026-07-09)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.16[ファームウェア 2.16] (2026-05-20)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.15[ファームウェア 2.15] (2026-03-04)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.14[ファームウェア 2.14] (2026-01-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.13[ファームウェア 2.13] (2025-11-24)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.12[ファームウェア 2.12] (2025-10-07)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.11[ファームウェア 2.11] (2025-09-14)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.10[ファームウェア 2.10] (2025-07-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.9[ファームウェア 2.9] (2025-06-16)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.8[ファームウェア 2.8] (2025-05-21)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.7[ファームウェア 2.7] (2025-03-04)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.6[ファームウェア 2.6] (2025-01-30)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.5[ファームウェア 2.5] (2024-12-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.4[ファームウェア 2.4] (2024-11-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.3[ファームウェア 2.3] (2024-09-13)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.2[ファームウェア 2.2] (2024-08-02)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.1[ファームウェア 2.1] (2024-06-28)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.0[ファームウェア 2.0] (2024-04-05)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.12[ファームウェア 1.12] (2024-01-22)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.11[ファームウェア 1.11] (2023-12-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.10[ファームウェア 1.10] (2023-11-13)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.9[ファームウェア 1.9] (2023-10-17)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.8[ファームウェア 1.8] (2023-09-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.7[ファームウェア 1.7] (2023-08-17)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.6.3[ファームウェア 1.6] (2023-07-11)

@@ -35,12 +35,13 @@ message ZoneAlgorithm {
   message Volume {
     // Grid resolution per tile used to measure the volume.
     //  
-    // Reasonable default: 0.1
+    // Default: 0.1
     float resolution = 1 [(.blickfeld.base.unit) = "m", (.blickfeld.base.validate) = {
       number {
         greater_or_equal: 0.1
         less_or_equal: 0.5
       }
+      optional: true
     }];
     // The measured volume while area covered by the zone is considered 'empty'. The value can be set using
     // TareVolume method while the area of the zone is empty.

@@ -1,0 +1,87 @@
+= One or multiple sensors
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+Before you mount anything, decide how many sensors the site needs and how they work together.
+
+== When one sensor is enough
+
+One sensor is enough when:
+
+* The area you want to monitor fits into the field of view of the sensor.
+* Nothing inside the area hides part of it from the sensor, so there are no blind spots.
+
+== When to plan several sensors
+
+Plan a second sensor, or more, when one of these applies:
+
+* The area is too large or has corners that one sensor cannot see around.
+* The area is far from the sensor. The point spacing grows with the distance, so small objects return fewer points and can fall between two scanlines. A second sensor from the opposite side sees them closer.
+* The mounting positions are difficult. A sensor mounted high covers a large area but sees distant parts with wide point spacing. A sensor mounted low misses objects close to it, below its minimum range or behind objects in front of it.
+* Walls, pillars, parked vehicles or other objects cast shadows into the area. A sensor from another angle sees into them.
+
+.Two sensors facing each other cover their shadows
+image::operation:multi-sensor-shadows.svg["Plan view of two sensors on opposite walls with a pillar between them: the shadow of each sensor behind the pillar lies in the field of view of the other",480]
+
+== Several sensors work as a swarm
+
+[.not-volume]
+With more than one sensor in the setup, switch on *Swarm* in xref:setup:sensor-setup.adoc#_add_another_sensor[Sensor Setup].
+The sensors then work as one system with one leader: each sensor processes its own point cloud, and the leader combines the results.
+
+[.not-volume]
+.A swarm: each sensor detects in its own point cloud, the leader combines the results
+image::operation:multi-sensor-swarm.svg["Two followers send the foreground and the objects of their own point clouds to the leader, which has a point cloud of its own, merges and tracks all of them, evaluates the zones and reports the events and alarms; the leader sends its settings to the followers",480]
+
+[.not-volume]
+=== How a swarm works
+
+The leader is the sensor on which you add the other sensors in the Sensor Setup and switch on *Swarm*.
+The other sensors become its followers.
+
+* The leader distributes its settings to all followers: the scan pattern, the detection settings, the exclusion zones and the security zones with a tampering alarm.
+* Every sensor detects the foreground and the objects in its own point cloud. The leader merges the foreground points and the object lists of all sensors, tracks the objects across the combined field of view and evaluates the zones.
+* Events, zone states and alarms come from the leader.
+* With *NTP*, every sensor of the swarm synchronizes with the time servers entered on the leader. If none is entered there, each sensor uses the time servers that its DHCP server advertises. With *Manual*, the leader serves its own time to the followers, for networks without a time server. See xref:time_synchronization.adoc[].
+
+A swarm needs:
+
+* A network with low latency and high bandwidth between all sensors.
+* The same firmware on all sensors. Otherwise the leader reports a firmware mismatch, and tracking and zone alarms do not work as intended.
+* A xref:setup:scan-pattern.adoc[scan pattern] of the type Uniform.
+
+[.not-volume]
+=== Zones in a swarm
+
+You draw the zones once, on the leader, in the combined scene.
+Object-based and directional security zones follow an object from the field of view of one sensor into that of the next.
+
+[.only-security]
+=== Tampering in a swarm
+
+In a swarm, a security zone raises a tampering alarm only when the view of every sensor that sees the zone is blocked. As long as one sensor still sees the zone, it keeps working.
+
+The minimum coverage is set in the xref:setup:zones.adoc#_output_linked_zones_and_tampering[security zone].
+
+=== When a sensor drops out
+
+By default, a setup of several sensors fails when one of them is not available.
+*Allow failures* in the Sensor Setup keeps it working with the remaining sensors.
+Once the setup works, export the configuration of every sensor, so that a replaced sensor can be set up again, see xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Export and import the configuration].
+
+[.not-volume]
+Cameras are configured next to the sensors and use the tracking output of the leader, but they cannot be part of the swarm: they do not take part in the synchronization or the fusion.
+
+== Plan the overlap
+
+Several sensors are combined into one scene in xref:setup:sensor-setup.adoc[Sensor Setup]: each is aligned to the ground, and the registration then matches them on the parts of the scene they both see.
+Plan the mounting positions so that the point clouds of neighbouring sensors overlap.
+Sensors whose point clouds do not overlap cannot be registered. Their point clouds stay where you place them by hand, so measure their positions on site precisely.
+
+An empty scene with plain, even surfaces gives the registration little to match. Plan a time when the scene is empty and you can place a few reference objects in the areas the sensors share.
+
+== Plan the mounting positions
+
+Draw a layout plan with the position, height and orientation of every sensor before you mount them.
+To check the orientation on site, place a reference object such as a box or a person at a position you calculated from the plan, and adjust the pitch of the sensor until the side of the object facing the sensor is fully visible.

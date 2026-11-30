@@ -20,7 +20,7 @@ message Authentication {
     optional: true
   }];
   // the password used for authentication
-  string password = 2 [(.blickfeld.base.validate) = {
+  string password = 2 [(.blickfeld.base.secret) = true, (.blickfeld.base.validate) = {
     string {
       minimum: 1
       maximum: 100

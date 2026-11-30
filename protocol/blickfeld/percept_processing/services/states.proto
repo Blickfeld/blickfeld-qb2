@@ -3,6 +3,8 @@
 syntax = "proto3";
 
 import "blickfeld/base/options.proto";
+import "blickfeld/core_processing/data/frame.proto";
+import "blickfeld/percept_pipeline/config/zone_algorithm.proto";
 import "blickfeld/percept_processing/data/states.proto";
 import "google/protobuf/empty.proto";
 package blickfeld.percept_processing.services;
@@ -25,6 +27,27 @@ message StatesGetResponse {
   .blickfeld.percept_processing.data.States states = 1;
 }
 
+// Request for the preview of a zone
+message StatesPreviewStreamRequest {
+  // The zone to preview. It does not have to be a configured one.
+  .blickfeld.percept_pipeline.config.ZoneAlgorithm zone = 1;
+}
+
+// A frame of the preview of a zone
+message StatesPreviewStreamResponse {
+  // The state of the previewed zone, keyed by its uuid, as the stream of the configured zones
+  // reports them. Holds no entry for a frame on which the zone is switched off by an occupancy
+  // zone it is linked to.
+  .blickfeld.percept_processing.data.States states = 1;
+  // The beams which reach the zone, drawn where they enter it. A blocked beam is a hole in it.
+  //  
+  // Empty when no beam of the sensor reaches the zone, which then reports no coverage. Absent where
+  // the coverage of the zone is not measured, see PreviewStream.
+  .blickfeld.core_processing.data.Frame zone_coverage = 2 [(.blickfeld.base.validate) = {
+    optional: true
+  }];
+}
+
 // An RPC service to request a stream of states messages. If a pipeline is
 // already running, it will be used to stream the data. If no pipeline is
 // running, it will be started first and then the stream will start. NOTE: in
@@ -45,6 +68,29 @@ service States {
   }
   // A method to get states messages from the pipeline
   rpc Get(.google.protobuf.Empty) returns (.blickfeld.percept_processing.services.StatesGetResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+  // Streams the state a zone would have, for a zone which does not have to be stored.
+  //  
+  // The zone travels with the request, so it can be tried out - placed, sized, tuned - against
+  // what the device sees before it is created, and an edit of a stored zone can be tried before
+  // it is applied. Every frame of the running pipeline is evaluated by the zone's own algorithm,
+  // as it would be once stored, and the configured zones are not affected.
+  //  
+  // Occupancy, security, object based security and traversal security zones are previewed in a
+  // security setup, occupancy and volume zones in a volume setup. A traffic lane answers
+  // UNIMPLEMENTED, a zone the running setup does not evaluate FAILED_PRECONDITION. Injected
+  // states are not previewed. An object which is already tracked when the stream starts is
+  // evaluated as if it had just appeared.
+  //  
+  // The coverage of a security, object based security or traversal security zone is measured
+  // even while it configures no minimum coverage, so that how much of the zone the sensor sees is
+  // known before its tampering alarm is switched on. On a swarm leader every device measures it
+  // on its own beams, and the leader decides over them as for a stored zone; zone_coverage then
+  // holds the beams of all of them.
+  rpc PreviewStream(.blickfeld.percept_processing.services.StatesPreviewStreamRequest) returns (stream .blickfeld.percept_processing.services.StatesPreviewStreamResponse) {
     option (.blickfeld.base.access_control_method) = {
       read_only: true
     };

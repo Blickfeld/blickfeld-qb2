@@ -1,0 +1,66 @@
+= Plan a traffic installation
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+Each lane is one traffic lane zone, and each vehicle leaving a zone is reported as one event.
+Plan a sensor of its own for the traffic lanes, see xref:manual-qb2:people:how-it-works.adoc#_one_processing_per_sensor[One processing per sensor].
+
+== Choose the mounting
+
+The tracking expects the vehicles to drive towards the sensor, along the direction the sensor looks in, and the densest part of the scan pattern has to lie on the lane.
+The scan pattern for traffic has a dense band at low elevation, the foveated centre line, see xref:setup:scan-pattern.adoc#_which_pattern_to_choose[Choose by application]. How the sensor is turned decides where that band lies on the road.
+
+.Three ways to mount a Qb2 for traffic
+image::shared:explainers/traffic-mounting.svg["Three panels: a sensor above the lane with the dense band along the centre of the lane, a sensor at the roadside rolled so that the dense band lies along the centre of the lane as well, and a horizontally mounted sensor tilted down over two lanes",720]
+
+[cols="1,2,2",options="header"]
+|===
+| Mounting | Where | What to align
+
+| Vertical, above the lane
+| Above the lane, for example on a traffic light pole or a gantry, with the sensor turned to vertical orientation.
+| The foveated centre line runs along the lane. Align it with the centre of the lane.
+
+| Vertical, from the side
+| At the roadside, also turned to vertical orientation.
+| Roll the sensor towards the lane, so that the foveated centre line lies along the centre of the lane, as from above.
+
+| Horizontal
+| Above or beside the road, in normal orientation. Observes two lanes.
+| Tilt the sensor down, so that the dense band lies across the road and covers both lanes.
+|===
+
+In every configuration:
+
+* Look against the direction of travel, so that the vehicles come towards the sensor.
+* Check the alignment in the Viewer before you draw the zones: the densest points must lie on the lane, and on both lanes for a horizontal mounting.
+* A vehicle on a lane close to the sensor can hide a vehicle on a lane further out. Mounting above the lane avoids this.
+
+Every vehicle has to be seen in several frames for its speed to be estimated.
+The faster the traffic and the shorter the zone, the fewer frames see each vehicle. Plan the zone as long as the field of view allows, and use the high frame rate of the traffic pattern. The frame mode *Up* deforms fast objects more uniformly than *Up & Down*.
+
+== Lay out one zone per lane
+
+Each lane you want to report separately needs its own traffic lane zone.
+
+* Draw the zone along the lane, along the y-axis of the sensor, with the zone label facing the sensor. The vehicles move in the negative y-direction, towards the sensor.
+* Let the end nearest to the sensor stop where the field of view of the sensor ends. A vehicle is reported when it leaves the zone there.
+* Make each zone as wide as its lane, and do not let the zones of neighbouring lanes overlap.
+
+.Placement of several zones, one per lane
+image::operation:traffic-lane-placement.svg[Plan view of a sensor with several traffic lane zones extending away from it,480]
+
+.Placement of a single zone, centred in the field of view
+image::operation:traffic-lane-placement-single.svg[Plan view of a sensor with a single traffic lane zone in the middle of its field of view,480]
+
+Each zone has an *Expected Velocity*, the usual speed on its lane.
+
+== Cabling and mounting
+
+The cabling and mounting recommendations are the same as for every outdoor Qb device:
+
+* Keep each PoE cable under 80 m, and use PoE switches with Gbit bandwidth according to IEEE 802.3af or 802.3at.
+* Turn the ring of the M12 connector until it is tight. Turn only the ring, not the connector itself. The sensor is only IP67 when the cable is properly connected.
+* Route the cable downwards from the sensor first, see xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Cabling best practices], and plan surge protection on poles.
+* Mount on a structure that does not vibrate, see xref:installation_and_integration:mounting.adoc[]. Movement of the sensor moves the zones relative to the road.

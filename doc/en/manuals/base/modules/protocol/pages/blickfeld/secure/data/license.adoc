@@ -1,0 +1,60 @@
+[#_blickfeld_secure_data_License]
+= License
+
+Message representing the configured license
+
+.Available fields in blickfeld.secure.data.License
+|===
+| Field | Type | Default | Unit
+
+.2+| *product_variant* | xref:blickfeld/base/options/product_variant.adoc[base.ProductVariant] | - | - 
+3+| License product variant
+
+.2+| *metadata* | https://protobuf.dev/reference/protobuf/google.protobuf/#struct[google.protobuf.Struct] | - | - 
+3+| License metadata
+
+.2+| *serial_number* | string| - | - 
+3+| License serial number
+
+.2+| *validity* | xref:blickfeld/secure/data/license.adoc#_blickfeld_secure_data_License_Validity[Validity] | - | - 
+3+| Unset for a license without an end date
+
+|===
+
+[#_blickfeld_secure_data_License_Validity]
+== Validity
+
+Validity of a license with an end date
+
+.Available fields in blickfeld.secure.data.License.Validity
+|===
+| Field | Type | Default | Unit
+
+.2+| *state* | xref:blickfeld/secure/data/license.adoc#_blickfeld_secure_data_License_Validity_State[State] | - | - 
+3+| Where the license stands
+
+.2+| *paid_until* | uint64| - | s 
+3+| End of the paid period [s since epoch]
+
+.2+| *expires* | uint64| - | s 
+3+| End of the grace period, when the licensed functions stop [s since epoch]
+
+|===
+
+[#_blickfeld_secure_data_License_Validity_State]
+=== State
+
+Where the license stands in its paid and grace period
+
+.Available values for blickfeld.secure.data.License.Validity.State enum
+[cols='25h,5,~']
+|===
+| Name | Value | Description
+
+| STATE_UNSPECIFIED ^| 0 | Not judged yet
+| STATE_VALID ^| 1 | The paid period runs
+| STATE_EXPIRING ^| 2 | The paid period ends soon
+| STATE_GRACE ^| 3 | The paid period has ended; the licensed functions run until the end of the grace period
+| STATE_EXPIRED ^| 4 | The licensed functions are stopped
+|===
+

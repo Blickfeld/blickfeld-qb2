@@ -1,0 +1,175 @@
+= Planifier une installation de sécurité
+:page-lang: fr
+:page-translation: ai
+
+La qualité de la détection des intrus sur un site se décide avant le montage du premier capteur : l'emplacement des capteurs, leur orientation, le motif de balayage qu'ils utilisent et les zones qu'ils portent.
+
+[IMPORTANT]
+====
+Planifiez les zones en même temps que les positions de montage.
+Une zone ne fonctionne que là où le capteur voit le sol et les objets qui s'y trouvent avec suffisamment de points, et où rien entre le capteur et la zone ne bloque la vue.
+====
+
+Une caméra n'est pas nécessaire pour la détection. Si une caméra est raccordée, l'xref:event-history.adoc[historique des événements] affiche sa vidéo d'une alarme. La levée de doute dans le système de gestion vidéo peut utiliser le xref:operation:onvif/rtsp.adoc[flux RTSP] du capteur.
+
+[[_choose_the_scan_pattern]]
+== Choisir le motif de balayage
+
+Le capteur balaie environ 500 lignes de balayage par seconde.
+Un motif de balayage les répartit sur le champ de vision : de manière homogène, ou avec une bande plus dense au centre, la région fovéale.
+Une bande plus dense fournit davantage de points par objet à longue portée dans cette bande, et moins de points ailleurs.
+
+Les xref:how-it-works.adoc#_applications[applications] se répartissent en quatre cas d'usage, chacun avec son propre motif de balayage et son propre montage. Tous utilisent le type de motif *Uniforme* :
+
+[cols="1,2,2",options="header"]
+|===
+| Cas d'usage | Motif de balayage | Montage
+
+| Clôture
+| Un champ de vision étroit, typiquement 90° × 25°, avec une bande dense le long de la clôture : 3 Hz, énergie laser *Élevée*, *Mode d'image* *Montée*, fovéation activée avec une fraction de 0,5 et un facteur de densité de 4. Créez-le une fois en tant que motif personnalisé.
+| Vertical, à environ 4 m au-dessus du sol ou 2 m au-dessus de la ligne de clôture, en visée le long de la clôture. Le côté de 90° s'étend alors du proche au lointain et la bande dense suit la ligne de clôture.
+
+| Périmètre sans clôture, façades
+| Fovéation recommandée. Plus la limite est longue, plus la fréquence d'images doit être basse : une fréquence d'images plus élevée laisse moins de lignes de balayage par image, de sorte qu'une personne renvoie moins de points et est suivie sur une distance plus courte.
+| Vertical, sur des mâts le long de la limite ou de la façade, de sorte que la bande dense la suive. Ou horizontal, près du sol, en visée le long de la limite, là où seul un point de montage bas est disponible.
+
+| Portails, entrées, objets, espaces vus d'en haut
+| L'ensemble du champ de vision de 90° × 50°, fovéation désactivée, afin que tout l'espace soit couvert de manière homogène. Lorsque la région d'intérêt est plus petite, réduisez le champ de vision vertical : les lignes de balayage sont alors plus rapprochées.
+| Horizontal, bien au-dessus de l'espace ou en visée sur le portail.
+
+| Intérieur
+| L'ensemble du champ de vision, fovéation désactivée, énergie laser *Faible* pour un nuage de points dense à courte portée.
+| Horizontal, au plafond ou en hauteur sur un mur.
+|===
+
+Créez et appliquez le motif comme décrit dans xref:setup:scan-pattern.adoc#_create_a_custom_pattern[Créer un motif personnalisé], et ajustez l'énergie laser et la fréquence d'images selon la taille de l'espace comme décrit dans xref:setup:scan-pattern.adoc#_fine_tune[Ajuster finement].
+
+La fiche technique indique la portée pour une personne, 150 cm × 50 cm, à 25 % de réflectivité dans des conditions typiques :
+
+[cols="1,1,1",options="header"]
+|===
+| | Fovéal | Non fovéal
+
+| Portée pour une personne
+| jusqu'à 80 m
+| jusqu'à 60 m
+
+| Lignes de balayage
+| 304, trois fois plus denses dans une région de 8°
+| 240
+
+| Hauteur de montage
+| 3 à 8 m
+| 0,5 à 25 m
+|===
+
+Sur site, prévoyez moins : la portée dépend également de la réflectivité, de l'orientation et de la texture de surface de l'objet, de la lumière ambiante et de la température, et les zones basées sur les objets ont besoin de suffisamment de points sur une personne pour la suivre et mesurer sa taille.
+Le spot laser grandit avec la distance, d'environ 5 cm à 10 m à environ 23 cm à 50 m, et les points voisins s'écartent de la même manière.
+La taille d'un objet éloigné est toujours mesurée correctement, mais les petits objets à l'extrémité de la portée peuvent renvoyer trop peu de points pour être suivis.
+
+[[_horizontal_or_vertical_mounting]]
+== Montage horizontal ou vertical
+
+Le champ de vision mesure jusqu'à 90° en largeur et jusqu'à 50° en hauteur. Il n'est pas rectangulaire : il est le plus haut au centre et se rétrécit vers ses bords gauche et droit, voir xref:working_principles:scan_pattern.adoc[]. Un motif fovéal place sa bande dense au centre du champ de vision vertical.
+
+[cols="1,3,2",options="header"]
+|===
+| Montage | Position du capteur | À utiliser pour
+
+| Horizontal
+| Droit, avec le côté de 90° horizontal.
+| Portails, objets, espaces et pièces, où la scène est large
+
+| Vertical
+| Tourné de 90° autour de son axe de visée, de sorte que le côté de 90° soit vertical et que la bande dense d'un motif fovéal s'étende du proche au lointain, le long d'une clôture jusqu'à son extrémité.
+| Clôtures, périmètres et façades, où la scène est longue
+|===
+
+.Le champ de vision en montage horizontal et vertical
+image::shared:explainers/mounting-orientation.svg["Champ de vision en forme d'œil, de 90 degrés de large et 50 degrés de haut en montage horizontal, de 50 degrés de large et 90 degrés de haut en montage vertical, avec la bande dense d'un motif fovéal en travers ou dans le sens de la longueur",480]
+
+Le support de montage orientable permet les deux orientations sur un mur ou un mât.
+Après le montage, le nuage de points est mis à l'horizontale par rapport au sol dans la xref:setup:sensor-setup.adoc[Configuration du capteur], quelle que soit l'orientation du capteur.
+
+Monté au-dessus d'une ligne de clôture et en visée le long de celle-ci, un capteur voit à la fois l'approche à l'extérieur et l'espace à l'intérieur. Dessinez des zones distinctes pour chaque côté.
+
+[[_pre_alarm_and_main_alarm]]
+== Pré-alarme et alarme principale
+
+Utilisez plusieurs zones pour graduer la réponse.
+
+[cols="1,4",options="header"]
+|===
+| Zone | Ce qu'elle couvre
+
+| Zone de pré-alarme
+| Une zone de sécurité sur l'approche, par exemple une bande devant la clôture. Elle signale une personne qui s'approche mais n'a pas encore atteint la ligne protégée. Le système récepteur la traite comme une alerte précoce.
+
+| Zone d'alarme principale
+| Une zone de sécurité sur la ligne protégée elle-même, par exemple une boîte au sommet de la clôture dans laquelle seule une personne qui l'escalade peut pénétrer, ou une boîte au pied de la clôture pour le passage par-dessous en rampant.
+|===
+
+.Une zone de pré-alarme devant la clôture, jusqu'à la zone d'alarme principale qui l'entoure
+image::shared:explainers/pre-alarm.svg[Vue latérale animée d'une clôture avec une zone de pré-alarme et une zone d'alarme principale,480]
+
+[[_shadows_and_more_sensors]]
+== Ombres et capteurs supplémentaires
+
+Le capteur ne voit rien derrière un objet. Les grands objets dans le champ de vision projettent des ombres, et une personne dans une ombre ne déclenche aucune alarme.
+Vérifiez chaque zone à la recherche d'ombres depuis la position prévue.
+Couvrez chaque ombre depuis une deuxième position de capteur, ou déplacez la zone hors de l'ombre.
+
+Un deuxième capteur est également nécessaire lorsque l'espace est plus long que la portée à laquelle une personne renvoie encore suffisamment de points pour être suivie.
+
+Le long d'une longue clôture, deux dispositions sont courantes :
+
+[cols="1,4",options="header"]
+|===
+| Disposition | Fonctionnement
+
+| Montage en chaîne
+| Un capteur par mât, chacun en visée le long de la section suivante de la clôture. Les sections se chevauchent afin qu'il n'y ait pas de lacune au niveau du mât.
+
+| Support double capteur
+| Deux capteurs sur un même mât, l'un en visée vers l'avant et l'autre vers l'arrière le long de la clôture. Chaque mât couvre la clôture dans les deux directions, de sorte que les mâts peuvent être espacés deux fois plus. Voir xref:installation_and_integration:mounting.adoc#_dual_sensor_mount[Support double capteur].
+|===
+
+.Montage en chaîne : chaque capteur sur un mât est en visée le long de la section suivante de la clôture
+image::fence-chain-mounting.png["Vue de face d'une clôture avec un capteur au sommet d'un mât sur deux, chacun couvrant 60 m d'une clôture de 4 m de haut, et une vue 3D de deux champs de vision qui se chevauchent le long de la clôture",480]
+
+.Support double capteur : deux capteurs sur un même mât sont en visée le long de la clôture dans les deux directions
+image::fence-dual-mount.png["Vue de face d'une clôture avec deux capteurs sur un même mât couvrant 120 m dans les deux directions, et une vue 3D des deux champs de vision le long de la clôture",480]
+
+Là où les nuages de points de plusieurs capteurs se chevauchent, ils peuvent être xref:setup:sensor-setup.adoc#_register_several_sensors[recalés] dans une même scène, et les zones sont dessinées une seule fois pour tous.
+Les avantages et inconvénients des configurations à un ou plusieurs capteurs figurent dans xref:operation:sensor_setup.adoc[].
+
+[[_keep_vegetation_out_of_the_zones]]
+== Maintenir la végétation hors des zones
+
+La végétation qui bouge et qui pousse est la cause la plus fréquente de fausses alarmes en extérieur.
+
+* Placez les zones de sorte que les haies, les arbres et les herbes hautes se trouvent en dehors.
+* Lorsque ce n'est pas possible, placez une xref:setup:zones.adoc#_exclusion[zone d'exclusion] autour de la végétation. Les points qui s'y trouvent sont ignorés par toutes les autres zones.
+* En extérieur, utilisez la xref:operation:motion_detection/dynamic.adoc[détection de mouvement dynamique], qui intègre les changements lents de la scène, comme la végétation qui pousse. Avec la détection de mouvement statique en extérieur, prévoyez de xref:setup:background.adoc[réapprendre l'arrière-plan] régulièrement.
+
+[[_cabling_and_mounting]]
+== Câblage et montage
+
+Câblage::
+* Maintenez chaque câble PoE en dessous de 80 m.
+* Utilisez des switches à bande passante Gbit avec PoE conforme à IEEE 802.3af ou 802.3at. Le capteur consomme typiquement environ 10 W, au maximum 13 W.
+* Tournez la bague du connecteur M12 jusqu'à ce qu'elle soit serrée. Ne tournez que la bague, pas le connecteur lui-même. Le capteur n'est IP67 que si le câble est correctement raccordé. Laissez le capuchon de protection sur le connecteur tant qu'aucun câble n'est raccordé.
+* En extérieur, faites d'abord descendre le câble à partir du capteur, afin que l'eau ne puisse pas ruisseler le long du câble jusqu'au connecteur, où elle peut également geler. Voir xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Bonnes pratiques de câblage] pour la boucle d'égouttement et la protection contre les surtensions.
+
+Manipulation::
+* Conservez les capteurs dans leurs cartons d'expédition le plus longtemps possible.
+* Ne laissez pas tomber un capteur.
+* Retirez le film de protection de la fenêtre avant de mettre le capteur en service.
+
+Montage::
+. Assemblez le support de montage orientable avec le toit de protection contre les intempéries et le capteur.
+. Fixez l'ensemble au mât ou au mur.
+. Orientez le capteur et serrez les vis d'orientation.
+
+Laissez un espace d'au moins 20 cm autour du capteur pour la circulation de l'air au niveau du dissipateur thermique, et évitez la lumière directe du soleil sur la fenêtre, les structures qui vibrent et les champs magnétiques puissants.
+La liste complète et la température de fonctionnement autorisée de chaque modèle figurent sous *Limites environnementales* dans les instructions de montage.

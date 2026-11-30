@@ -1,0 +1,153 @@
+= Read volume measurements
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+Every volume zone reports two values with each measurement:
+
+[cols="1,4",options="header"]
+|===
+| Value | What it means
+
+| Volume
+| The volume of material in the zone, in m³, minus the *Tare volume* of the zone.
+
+| Coverage
+| The share of the volume map of the zone that the sensor actually measured. The rest was filled in from neighbouring tiles or estimated with the angle of repose.
+|===
+
+The WebGUI shows the volume and the volume map in the *Viewer*.
+The settings of an open volume zone show the coverage of the current measurement below *Minimum coverage*, for example `61 % covered`. The API and Push report it with every measurement.
+
+== Read the volume in the Viewer
+
+. In the sidebar, click image:ROOT:icons/material-visibility.svg[Eye,16] *Viewer*.
+. Find the label of the zone at a bottom corner of its box. It shows the name of the zone and, below it, the volume of the last measurement, for example `178.76 m³`.
++
+If the labels are hidden, switch on *Labels* under *Zones* in the *Viewer configuration*, see xref:introduction:viewer.adoc#_change_the_view[Change the view].
+. For a plan view of all zones, click the *Viewer* button at the top right of the scene, then *Camera* > *Top*.
+
+.Two volume zones over a bunker, each with its volume map and the volume in the label
+image::ROOT:webgui/volume-viewer.png["Viewer in 3D with two yellow zone boxes side by side over a bunker, the volume map in each coloured from blue at the front through green and yellow to orange and red where the material is piled against the back wall, and the labels Bunker 1 178.76 m³ and Bunker 2 at the bottom corners of the boxes",760]
+
+The value changes only when the sensor measures, every 10 seconds unless an interval is set in *Sensor Setup*.
+
+A zone that reports no value is drawn grey and its label shows only its name.
+That happens when:
+
+* Its coverage is below its *Minimum coverage*.
+* One of its linked occupancy zones is occupied.
+* There are no points inside it.
+* The sensor has not measured since the zone was applied.
+
+A measured volume of exactly 0 m³ also shows no value in the label.
+
+Wait for the next measurement, remove what hides the material, or lower the *Minimum coverage* if the coverage of the zone always stays below it.
+
+== Read the volume map
+
+The volume map is drawn as a surface of coloured tiles inside each volume zone.
+Each tile sits at the height the sensor measured or estimated for it.
+
+The colour shows the height relative to the top of the zone: blue at the ground, through cyan, green and yellow to orange and red at the top of the zone.
+Material that reaches the top of the zone is red.
+
+.Volume maps of two bunkers from above
+image::ROOT:webgui/volume-map-top.png["Top view of two rectangular volume zones side by side with the labels Bunker 1 178.74 m³ and Bunker 2 150.54 m³, the volume maps blue at the front, then green and yellow, and orange to red towards the back wall",560]
+
+When the zone reports no value, the volume map is drawn in shades of grey.
+The tiles still show the last surface the sensor computed.
+
+In *Configuration* > *Zone Management*, the cube next to a volume zone, *Toggle volume map*, hides or shows its volume map while you work on the zones. The volume map of the zone you are editing is hidden. In the Viewer every volume map is always shown.
+
+== What the coverage tells you
+
+The coverage is a value between 0 and 1 in the API, shown as a percentage by most tools.
+
+[cols="1,3,3",options="header"]
+|===
+| Coverage | What it means | What to do
+
+| High
+| Most of the surface was measured. The volume is reliable.
+| Nothing.
+
+| Low for a while
+| Something hid part of the material: a wheel loader, a truck, a person, dust. A sudden jump in the volume together with a drop in the coverage is such a disturbance, not a real change in stock.
+| Link an occupancy zone or set a *Minimum coverage*.
+
+| Low all the time
+| Parts of the material are never visible to the sensor, for example the back of a high pile. The volume of these parts depends on the *Angle of repose*.
+| Check the sensor positions, or add a sensor that sees the hidden side.
+|===
+
+== Get the values into your systems
+
+The WebGUI shows the latest value only. To record the stock over time or pass it on, read the values from the sensor:
+
+[cols="1,3,2",options="header"]
+|===
+| Way | What it does | How
+
+| Push over MQTT
+| The sensor sends the zone states to an MQTT broker on its own. Each message holds the volume and the coverage of every volume zone.
+| Choose the source `STATES` in xref:operation:push.adoc[Push].
+
+| Python API
+| A short script reads the volume of every zone.
+| See the xref:guides:read_volumes.adoc[volume guide].
+
+| Blickfeld Flow
+| A flow on the sensor forwards the values over MQTT, REST, Websocket or Kafka, for example to an ERP system or as a message when a minimum stock is reached.
+| See xref:operation:blickfeld_flow.adoc[Blickfeld Flow].
+|===
+
+The values are part of the zone state, defined in the xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_Volume[API reference].
+A zone that reports no value is missing from the state of that measurement.
+
+== Troubleshooting
+
+[cols="2,2,3,3",options="header"]
+|===
+| Symptom | Cause | What to check | What to change
+
+| The volume is too high, also when the zone is empty
+| Something that is not material is inside the zone: the floor, a wall, a pillar, a machine.
+| Tiles in the volume map where there is no material, for example along a wall.
+| Move or resize the zone, cover the object with an xref:setup:zones.adoc#_exclude_walls_and_machines[exclusion zone], or tare the empty zone.
+
+| The volume jumps although no material was moved
+| A vehicle, a person, a tarpaulin or dust hid part of the material, or was measured as material.
+| A drop in the coverage at the same time, or a vehicle-shaped bump in the volume map.
+| xref:setup:zones.adoc#_suppress_disturbed_measurements[Link an occupancy zone] where the vehicles drive, or set a *Minimum coverage*.
+
+| The volume is implausible on the side away from the sensor
+| That side is hidden from every sensor, and the volume map estimates it with the *Angle of repose*.
+| A flat plateau or a steep cliff on the far side of the volume map, and a coverage that stays low.
+| Set the *Angle of repose* of the material, or xref:plan-site.adoc#_cover_piles_from_two_sides[cover the hidden side with another sensor].
+
+| The coverage drops slowly over the weeks
+| Dust on the window, something blocking the view, or a sensor that has moved.
+| The window of the sensor, and the position of the point cloud in the Viewer.
+| xref:service_and_maintenance:cleaning.adoc[Clean the window], and align the sensor again in *Sensor Setup* if it has moved.
+
+| The coverage drops and parts of the volume map are filled in, with several sensors
+| One sensor of the setup is not available, so its part of the scene is not measured.
+| The health of the sensor in xref:maintenance:diagnostics.adoc[Diagnostics]. With *Allow failures* on, it shows a warning with the list of unavailable sensors.
+| Restore the power and network connection of that sensor. Switch on *Allow failures* in *Sensor Setup*, to keep the setup working while a sensor is temporarily not available, see xref:setup:sensor-setup.adoc#_add_another_sensor[Add another sensor].
+
+| The volume does not change although material was added or removed
+| The sensor measures at an interval, not continuously.
+| *Trigger mode* in *Configuration* > *Sensor Setup*.
+| Wait for the next measurement, or xref:setup:sensor-setup.adoc#_process_at_an_interval[set a shorter interval].
+
+| The volume is negative
+| The *Tare volume* is larger than what the zone measures now. The tare was taken with material inside the zone, or the zone was changed afterwards.
+| The *Tare volume* of the zone.
+| Reset the tare and xref:setup:zones.adoc#_tare_an_empty_zone[tare the empty zone] again.
+
+| There is no event history next to the Viewer
+| Volume measurements are not events. A volume setup lists events only from occupancy zones with *Generate events* switched on.
+| *Generate events* under *Output* of the occupancy zones.
+| Switch on *Generate events* in the occupancy zones whose changes should be listed. Events in a volume setup cannot be replayed, see xref:security:event-history.adoc#_replay_an_event[Replay an event].
+|===

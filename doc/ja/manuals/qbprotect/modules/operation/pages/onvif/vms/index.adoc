@@ -1,0 +1,119 @@
+= 対応するビデオ管理システム
+:page-lang: ja
+:page-translation: ai
+
+センサーは、ONVIF Profile Sに対応するビデオ管理システム（VMS）および物理セキュリティ情報管理システム（PSIM）で動作します。独自の連携機能でセンサーに接続するシステムでも動作します。
+ガイドのあるシステムは、ガイドの冒頭に記載されたバージョンでBlickfeldがテストしたものです。ガイドのないシステムは、センサーと動作することが報告されています。<<_add_the_sensor_to_another_system,他のシステムにセンサーを追加する>>の説明に従って追加してください。
+
+TIP: VMSにWebGUIの *ビューア* と同じ視点を表示するには、ビューアで視点を設定してkbd:[Shift+V]を押します。xref:onvif/rtsp.adoc#_set_the_perspective[視点の設定]を参照してください。
+
+[[vms-table]]
+.センサーとの動作が確認されているシステム
+[options="header",cols="2,3,3"]
+|===
+| メーカー | システム | ガイド
+
+| Accellence
+| https://www.accellence.de/[vimacc]
+| ガイドなし
+
+| Advancis
+| https://advancis.net/winguard/[WinGuard]（PSIM）
+| ガイドなし
+
+| Avigilon
+| https://www.avigilon.com/vms/on-premise[Avigilon Unity]
+| xref:onvif/vms/avigilon.adoc[]
+
+| Bosch
+| https://www.iqsight.com/en/products/software/video-management-software[Bosch BVMS]
+| xref:onvif/vms/bosch.adoc[]
+
+| Dallmeier
+| https://www.dallmeier.com/products/software/semsy-compact/[Hemisphere SeMSy Compact]
+| xref:onvif/vms/dallmeier.adoc[]、映像のみ
+
+| Digifort
+| https://www.digifort.com/[Digifort]
+| ガイドなし
+
+| Genetec
+| https://www.genetec.com/products/unified-security/security-center[Genetec Security Center]、ビデオ管理機能Omnicastを含む
+| xref:onvif/vms/genetec.adoc[]
+
+| Geutebrück
+| https://www.geutebrueck.com/solutions-and-products/software/g-core-video-management[G-Core]
+| xref:onvif/vms/geutebrueck.adoc[]
+
+| Geutebrück
+| https://www.geutebrueck.com/solutions-and-products/software/g-sim-security-management[G-SIM]（PSIM）
+| ガイドなし
+
+| Hexagon
+| https://hxgnsecurity.com/products/hxgn-dc3/[HxGN dC3]
+| xref:onvif/vms/hexagon.adoc[]
+
+| Kentima
+| https://www.kentima.com/[Ethiris]
+| ガイドなし
+
+| Milestone Systems
+| https://www.milestonesys.com/products/xprotect/[Milestone XProtect]
+| xref:onvif/vms/milestone.adoc[]
+
+| Mirasys
+| https://www.mirasys.com/video-management-system/[Mirasys VMS]
+| xref:onvif/vms/mirasys.adoc[]
+
+| Senstar
+| https://senstar.com/products/video-management/senstar-symphony-common-operating-platform/[Senstar Symphony]
+| xref:onvif/vms/senstar.adoc[]
+|===
+
+[[_add_the_sensor_to_another_system]]
+== 他のシステムにセンサーを追加する
+
+表にないVMSまたはPSIMでも、次の機能に対応していればセンサーと動作します。
+
+[cols="1,2",options="header"]
+|===
+| システムが対応する機能 | 理由
+
+| ONVIF https://www.onvif.org/profiles/profile-s/[Profile S]
+| センサーはProfile Sデバイスとして自身を通知し、VMSはそれを介して映像ストリームを取得します。
+
+| HTTP DigestまたはWS-UsernameToken認証
+| センサーはこの2つを受け付け、HTTP Basicは受け付けません。xref:onvif/authentication.adoc[]を参照してください。
+
+| Pull-PointまたはBase NotificationによるONVIFイベントのサブスクリプション
+| アラームはONVIFイベントとしてVMSに届きます。RTSPメタデータストリームからのみイベントを受信するVMSは、映像は取得できますがアラームは取得できません。xref:onvif/events.adoc[]を参照してください。
+|===
+
+センサーを追加するには、次のものが必要です。
+
+* センサーのホスト名またはIPアドレス。ONVIFディスカバリーを使用するVMSは、ローカルネットワーク上のセンサーを自動的に検出します。
+* VMSのONVIFドライバー。ONVIF、ONVIF conformant device、ONVIF encoderなどと呼ばれることが多くあります。
+* *ONVIF* カードのユーザー名とパスワード。xref:onvif/quick_setup.adoc[]を参照してください。
+* センサーを追加する前にWebGUIで作成したセキュリティゾーン。VMSはセンサーの追加時にそのイベントトピックを読み込みます。
+
+その後、ワークフローが似ているVMSのガイドに従ってください。
+
+[[legacy-topics]]
+== ファームウェア2.9以前でセットアップしたセンサーのイベントトピック
+
+センサーを現在のトピックに切り替えるには、xref:onvif/events.adoc#legacy-topics[ONVIFイベント]に従い、その後センサーをVMSに再度追加してください。
+
+[[_advanced]]
+== 詳細
+
+VMSにイベントの一部しか表示されない::
+Genetec Security Centerなど、一部のVMSは標準ONVIF名前空間のトピックしか使用しません。xref:onvif/events.adoc[]を参照してください。
+
+VMSに新しいセキュリティゾーンのイベントが表示されない::
+WebGUIでセキュリティゾーンを作成または名前変更した後は、センサーをVMSに再度追加してください。各ガイドに、そのVMSでトピックを再度読み込む方法を記載しています。
+
+ガイドに記載されたトピックが存在しない、または `tnsblickfeld:` で始まる::
+センサーはファームウェア2.9以前のイベントトピックを提供しています。<<legacy-topics,ファームウェア2.9以前でセットアップしたセンサーのイベントトピック>>を参照してください。
+
+別のクライアントが再生している間、映像が停止する、または拒否される::
+センサーは、通常のRTSPとトンネリングされたRTSPを同時には提供しません。すべてのVMSとビデオプレーヤーを同じ種類のトランスポートに設定してください。xref:onvif/rtsp.adoc#_transports[トランスポート]を参照してください。

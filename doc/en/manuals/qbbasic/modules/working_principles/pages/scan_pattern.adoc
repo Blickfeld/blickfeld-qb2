@@ -1,0 +1,92 @@
+= Scan pattern
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:imagesdir: ../assets/images
+:stem: latexmath
+
+The scan pattern is the path the laser beam takes through the field of view during one frame.
+Two mirrors of the sensor create that path. The more scanlines a frame has, the lower the frame rate.
+To choose or create a scan pattern in the WebGUI, see xref:setup:scan-pattern.adoc[].
+
+The Qb device is a scanning LiDAR. Unlike a flash LiDAR, it does not cover the entire field of view at once: it measures one direction after the other, each measurement producing one or a few points, and covers the field of view within the duration of a frame.
+Two MEMS mirrors deflect the laser beam, see xref:operating_principle.adoc[]. The angles of both mirrors define the direction of the measurement, and a time-of-flight measurement determines the distance to the object in that direction.
+Both mirrors oscillate at their natural frequency, and their relative phase defines the path of the beam. The path at the maximum amplitude of both mirrors outlines the field of view.
+
+== Simplified mathematical description of the Blickfeld scanner
+
+The two mirrors oscillate with the same frequency. They are identical and differ only in their orientation (one vertical, one horizontal), their relative phase and their amplitude.
+Together they draw a Lissajous curve with a frequency ratio of stem:[1:1], a phase offset of a quarter period and a variable amplitude ratio.
+
+=== Horizontal mirror
+
+Both mirrors oscillate at the natural frequency stem:[f] and create a scan pattern with the frame duration stem:[T]. The frame duration is always an integer multiple of stem:[1/f].
+The horizontal mirror oscillates in a continuous sinusoidal motion. The resulting horizontal angle stem:[\theta_H] is:
+
+[stem]
+++++
+\theta_H(t) = \theta_{H,max} / 2 \times \cos(2\pi f t)
+++++
+
+stem:[\theta_{H,max}] is the horizontal field of view, which can be chosen freely within the physical limits of the horizontal mirror.
+
+The graph of the horizontal mirror in Figure <<MIRROR_MOVEMENT>> shows the horizontal angle stem:[\theta_H] for an example frame with a horizontal field of view stem:[\theta_{H,max}=80^{\circ}] and 40 scanlines, that is 20 periods of the mirror and a frame duration of stem:[T=20/f].
+
+=== Vertical mirror
+
+The vertical mirror runs a quarter period behind the horizontal mirror, which turns the cosine into a sine, and its amplitude follows the ramp function stem:[r(t)].
+The vertical angle is:
+
+[stem]
+++++
+\theta_V(t) = r(t) \times \theta_{V,max} / 2 \times \sin(2 \pi f t)
+++++
+
+The vertical field of view stem:[\theta_{V,max}] can also be chosen freely within the physical limits of the vertical mirror.
+
+=== Ramp function
+
+The ramp function consists of two segments. During the first part of the frame it rises strictly from 0 to 1, during the rest of the frame it falls strictly from 1 to 0.
+The two phases are called the up-ramping phase and the down-ramping phase.
+An example function of two linear segments is:
+
+[stem]
+++++
+r(t) = 4/3 t / T      \ \text{for} \ t \in [ 0; 3/4 T ]
+++++
+[stem]
+++++
+r(t) = 4 - 4t / T     \ \text{for} \ t \in ] 3/4 T; T ]
+++++
+
+These linear functions are only an example. Ramp functions with other slopes, or nonlinear ramp functions, give the scanlines a different density across the field of view. The maximum slope is limited by the characteristics of the mirror.
+The spacing of the scanlines is therefore controlled by the ramp function stem:[r(t)].
+
+The graph of the vertical mirror in Figure <<MIRROR_MOVEMENT>> shows the vertical angle stem:[\theta_V] for the same example frame with a vertical field of view stem:[\theta_{V,max}=30^{\circ}] and the ramp function above.
+
+.Movement of the horizontal and the vertical mirror
+[[MIRROR_MOVEMENT]]
+image::working_principles:scan-pattern-mirror-movement.svg["Plot of the azimuth angle of the horizontal mirror and the elevation angle of the vertical mirror over one frame, with the start of the frame, the end of the up-ramping phase and the end of the frame marked"]
+
+=== Scanlines
+
+One scanline is half a period of the horizontal mirror: one sweep of the laser beam from left to right or from right to left.
+
+The number of scanlines per frame stem:[N] is:
+
+[stem]
+++++
+N = 2 T f
+++++
+
+Changing the number of scanlines per frame changes the frame duration stem:[T] in proportion. The frame rate is stem:[1/T], so it is inversely proportional to the number of scanlines per frame.
+In the WebGUI, a lower *Target frame rate* therefore gives more scanlines and a denser point cloud, see xref:setup:scan-pattern.adoc#_fine_tune[Fine-tune].
+
+The horizontal mirror starts on the left and moves to the right. The vertical mirror starts at zero and moves downwards.
+As Figure <<LASER_MOVEMENT>> shows, scanline 0 is nearly a straight line through the middle, from left to right. Scanline 1 lies above it and runs from right to left. Scanline 2 lies below scanline 0 and runs from left to right. Scanline 3 lies above scanline 1 and runs from right to left, and so on.
+
+Because the vertical mirror passes zero whenever the horizontal mirror turns, the vertical field of view narrows towards the left and right edges. This gives the scan pattern its eye shape.
+
+.Movement of the laser beam
+[[LASER_MOVEMENT]]
+image::working_principles:scan-pattern-buildup.svg["Ten scanlines numbered 0 to 9 from the frame start outwards: 0 through the middle, the odd numbers above running right to left, the even numbers below running left to right"]

@@ -1,0 +1,200 @@
+= Paramètres réseau
+:page-lang: fr
+:page-translation: ai
+
+À la livraison, un appareil Qb obtient son adresse d'un serveur DHCP et est joignable sous le nom d'hôte `qb2-ABC123XYZ`, où `ABC123XYZ` est le numéro de série imprimé sur son étiquette.
+L'appareil prend en charge IPv4 et IPv6 et sert la WebGUI, ONVIF et le flux RTSP sur les deux. Dans un navigateur, placez une adresse IPv6 entre crochets, par exemple `https://[fd00::42]/`.
+
+Vous modifiez les paramètres réseau dans la WebGUI sous *Configuration* > *Configuration réseau*, dans le panneau *Réseau* à gauche. Le panneau de droite est xref:time_synchronization.adoc[*Synchronisation de l'heure*].
+
+WARNING: Un paramètre réseau erroné peut rendre l'appareil injoignable. Validez chaque modification avant de l'appliquer.
+
+[.not-security]
+.Le panneau Réseau
+image::ROOT:webgui/network-setup-panel.png["Panneau Réseau avec Nom de l'appareil, les interrupteurs Adresse IP automatique (DHCP) et Adresse de lien local activés, Paramètres IPv4, Paramètres IPv6 et Sans fil désactivés, et les boutons Valider et Valider et appliquer",500]
+
+[.only-security]
+.Le panneau Réseau
+image::ROOT:webgui/network-setup-without-wireless.png["Panneau Réseau avec Nom de l'appareil, Adresse IP automatique (DHCP), Adresse de lien local, Paramètres IPv4 et Paramètres IPv6 et les boutons Valider et Valider et appliquer",500]
+
+[[_change_the_network_settings]]
+== Modifier les paramètres réseau
+
+. Dans la barre latérale, cliquez sur *Configuration* > *Configuration réseau*.
+. Modifiez les paramètres dans le panneau *Réseau*.
+. Cliquez sur *Valider*.
++
+L'appareil essaie les nouveaux paramètres pendant un instant.
+S'il obtient une adresse, une barre au-dessus des boutons affiche *Adresse IP reçue :* avec l'adresse, *Valider* devient *Validé* et *Valider et appliquer* devient *Appliquer*.
+Si la validation échoue, la WebGUI affiche l'erreur et le second bouton devient un bouton rouge *Appliquer quand même*.
++
+.Après une validation réussie
+image::ROOT:webgui/network-setup-validated.png["Bas du panneau Réseau avec la barre Adresse IP reçue : 192.168.1.42/16 au-dessus des boutons Validé et Appliquer",500]
+. Cliquez sur *Appliquer* pour enregistrer les paramètres.
+
+*Valider et appliquer* effectue les deux étapes en un clic : il valide les paramètres et ne les applique que si la validation réussit.
+
+Les paramètres appliqués sont enregistrés sur l'appareil et restent actifs après un redémarrage.
+Si les nouveaux paramètres donnent à l'appareil une autre adresse ou un autre nom d'hôte, le navigateur perd la connexion. Ouvrez de nouveau la WebGUI à la nouvelle adresse.
+
+Toute modification dans le panneau annule le résultat d'une validation précédente.
+Les boutons restent désactivés tant qu'un champ contient une valeur non valide, par exemple une adresse IP au mauvais format.
+
+[NOTE]
+====
+La validation ne peut vérifier qu'une partie des paramètres.
+Avec DHCP, elle vérifie que l'appareil reçoit une adresse IPv4.
+
+[.only-security]
+Une adresse IP statique ne peut pas être validée. Vérifiez-la avant de l'appliquer.
+
+[.not-security]
+Une adresse IP statique ne peut être validée qu'avec une connexion WiFi. Via Ethernet, vérifiez-la avant de l'appliquer.
+====
+
+[[_device_name]]
+== Nom de l'appareil
+
+*Nom de l'appareil* est le nom d'hôte de l'appareil sur le réseau.
+Cliquez sur le nom pour le modifier.
+Si le champ est vide, l'appareil utilise `qb2-` suivi de son numéro de série.
+
+Le nom peut contenir des lettres, des chiffres, des points, des traits d'union et des traits de soulignement.
+
+Après l'application d'un nouveau nom, l'appareil est joignable sous ce nouveau nom, par exemple `+https://<new name>.local/+`, si votre réseau le résout.
+L'appareil communique son nom d'hôte au serveur DHCP et l'annonce via mDNS. La capacité d'un ordinateur à le résoudre dépend du DNS ou du mDNS du réseau et de son système d'exploitation. Si ce n'est pas possible, ouvrez la WebGUI avec l'adresse IP attribuée par le serveur DHCP, par exemple `https://192.168.1.42/`.
+
+[[_network_modes]]
+== Modes réseau
+
+L'appareil obtient son adresse de l'une des trois manières suivantes. Chacune dispose de son propre interrupteur dans le panneau *Réseau*.
+
+[cols="1,1,2",options="header"]
+|===
+| Mode | Interrupteur | À utiliser lorsque
+
+| DHCP
+| *Adresse IP automatique (DHCP)*
+| Le réseau dispose d'un serveur DHCP. Activé par défaut.
+
+| Adresse statique
+| *Paramètres IPv4*, *Paramètres IPv6*
+| Le réseau ne dispose pas de serveur DHCP, ou l'appareil a besoin d'une adresse fixe.
+
+| Adresse de lien local
+| *Adresse de lien local*
+| Un ordinateur est raccordé directement à l'appareil, sans serveur DHCP. Activé par défaut.
+|===
+
+[[_dhcp]]
+=== DHCP
+
+*Adresse IP automatique (DHCP)* obtient une adresse IPv4 ou IPv6 du serveur DHCP du réseau.
+L'appareil obtient aussi des adresses IPv6 à partir des annonces de routeur du réseau.
+
+.Survolez le point d'interrogation pour voir l'effet d'un paramètre
+image::ROOT:webgui/network-setup-dhcp-tooltip.png[Infobulle du paramètre Adresse IP automatique (DHCP),500]
+
+[[_static_address]]
+=== Adresse statique
+
+Dans un réseau sans serveur DHCP, définissez une adresse statique sous *Paramètres IPv4* ou *Paramètres IPv6*.
+
+Activez *Paramètres IPv4* ou *Paramètres IPv6* pour afficher leurs champs :
+
+[cols="1,2,2",options="header"]
+|===
+| Paramètre | IPv4 | IPv6
+
+| *Adresse IPv4*, *Adresse IPv6*
+| L'adresse statique, par exemple `192.168.1.42`.
+| L'adresse statique, longueur de préfixe comprise, par exemple `fd00::42/64`.
+
+| *Masque de sous-réseau*
+| La longueur de préfixe du sous-réseau, un nombre de `0` à `32`. Pour le masque de sous-réseau `255.255.255.0`, saisissez `24`.
+| Fait partie de l'adresse.
+
+| *Passerelle*
+| L'adresse du routeur, par exemple `192.168.1.1`.
+| L'adresse du routeur.
+
+| *Serveur DNS*
+| L'adresse d'un serveur DNS.
+| L'adresse d'un serveur DNS.
+|===
+
+.Paramètres IPv4 activés
+image::ROOT:webgui/network-setup-ipv4.png["Paramètres IPv4 activés avec Adresse IPv4 192.168.1.42, Masque de sous-réseau 24, Passerelle 192.168.1.1 et Serveur DNS 192.168.1.1",500]
+
+La désactivation de *Paramètres IPv4* ou de *Paramètres IPv6* efface ses champs.
+
+DHCP et une adresse statique peuvent être activés simultanément. L'appareil utilise alors l'adresse statique s'il n'obtient aucune adresse du serveur DHCP.
+
+La WebGUI définit une adresse et un serveur DNS par version IP, et ne comporte aucun champ pour l'authentification réseau 802.1X. L'API accepte des listes d'adresses et de serveurs DNS, configure 802.1X dans le champ `authentication` de xref:protocol:blickfeld/system/config/network.adoc[], active DHCPv6 indépendamment du DHCP IPv4 (`dhcp6`) et empêche l'appareil d'obtenir des adresses à partir des annonces de routeur (`accept_router_advertisements`) ; voir le xref:guides:system_network_configuration.adoc[guide réseau].
+L'application du panneau *Réseau* remplace toute la configuration réseau : les paramètres pour lesquels il n'a pas de champ reviennent à leurs valeurs par défaut.
+
+[[_link_local_address]]
+=== Adresse de lien local
+
+*Adresse de lien local* permet à l'appareil de choisir lui-même une adresse dans la plage de lien local réservée : `169.254.0.0/16` pour IPv4 et `fe80::/10` pour IPv6.
+L'appareil n'utilise son adresse IPv4 de lien local que tant qu'il ne reçoit aucune adresse d'un serveur DHCP ou que le DHCP est désactivé.
+
+Une adresse IPv6 statique s'accompagne toujours d'une adresse IPv6 de lien local, même lorsque *Adresse de lien local* est désactivé.
+
+[.not-security]
+[[_wireless]]
+== Sans fil
+
+Le capteur peut se connecter à un réseau WiFi avec l'antenne fournie, voir xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_ports_of_the_sensor[Ports du capteur].
+
+Lorsque l'appareil utilise le WiFi, les paramètres réseau s'appliquent uniquement à la connexion WiFi. L'interface Ethernet ne conserve alors que l'adresse IP de secours, et le câble Ethernet sert principalement à alimenter l'appareil.
+
+La puce WiFi est désactivée par défaut.
+Pour se connecter via WiFi :
+
+. Activez *Sans fil*.
+. Si le panneau affiche *Pour activer la connexion sans fil, la puce et le pilote sans fil doivent être activés.*, cliquez sur *Activer et redémarrer*.
++
+.Sans fil activé alors que la puce WiFi est désactivée
+image::ROOT:webgui/network-setup-wireless-enable.png["Sans fil activé, avec Pour activer la connexion sans fil, la puce et le pilote sans fil doivent être activés. et le bouton Activer et redémarrer en dessous",500]
++
+L'appareil redémarre. La WebGUI affiche *Application des modifications et redémarrage de l'appareil* et se recharge dès que l'appareil est de nouveau disponible, ce qui peut prendre quelques minutes.
+. De retour dans *Configuration* > *Configuration réseau*, activez de nouveau *Sans fil* s'il est désactivé.
+. Saisissez le *SSID* de votre réseau WiFi et son *Mot de passe*. Le bouton image:ROOT:icons/password-eye.svg[Œil,16] affiche le mot de passe.
+. Cliquez sur *Valider*. N'appliquez les paramètres que si l'appareil a reçu une adresse IP ; sinon, vous perdez la connexion.
+. Cliquez sur *Appliquer*.
+
+Pour désactiver de nouveau la puce WiFi, désactivez *Sans fil*, appliquez les paramètres et cliquez sur *Désactiver et redémarrer* à côté de *La puce et le pilote sans fil sont activés, mais aucune configuration sans fil n'est active.*
+
+[[_fall_back_ip_address]]
+== Adresse IP de secours
+
+Chaque appareil Qb répond également à `192.168.26.26` dans le sous-réseau `255.255.255.0` (`/24`) sur son interface Ethernet, quels que soient ses autres paramètres.
+Utilisez-la pour corriger les paramètres lorsque l'appareil n'est pas joignable autrement.
+Ne l'utilisez pas en exploitation : tous les appareils ont la même adresse de secours, de sorte que plusieurs appareils sur un même réseau entrent en conflit.
+
+. Raccordez votre ordinateur directement au port Ethernet de l'appareil, ou au même switch.
+. Attribuez à votre ordinateur l'adresse statique `192.168.26.25` avec le masque de sous-réseau `255.255.255.0`.
+. Dans votre navigateur, ouvrez `https://192.168.26.26/` et connectez-vous.
+. Corrigez les paramètres sous *Configuration* > *Configuration réseau*.
+
+[[_troubleshooting]]
+== Dépannage
+
+*Valider* échoue alors que les paramètres sont corrects::
+Avec DHCP, le serveur DHCP doit attribuer une adresse ; vérifiez-le. Si vous êtes sûr des paramètres, *Appliquer quand même* les enregistre sans validation réussie.
+
+*Système* dans *Système* > *Diagnostic* avertit *Network connectivity might be limited.*::
+La liaison fonctionne en dessous de 1 Gbit/s, ou l'appareil n'a pas appliqué ses paramètres réseau dans un délai de 60 s, généralement parce que DHCP est activé et qu'aucun serveur DHCP ne répond. Vérifiez le câble, le port du switch et le serveur DHCP, ou désactivez DHCP et définissez une adresse statique. Le rapport de diagnostic indique la cause.
+
+[.not-security]
+*Valider* échoue avec le WiFi::
+Le point d'accès doit accepter les identifiants. Une validation qui échoue n'indique pas si les identifiants sont erronés ou si le serveur DHCP n'a pas répondu. Vérifiez le point d'accès et le serveur DHCP.
+
+[.not-security]
+Le champ *Mot de passe* du réseau WiFi est vide lorsque j'ouvre la vue::
+L'appareil ne renvoie jamais un mot de passe WiFi enregistré à la WebGUI. Si vous laissez le champ vide et conservez le *SSID*, l'appareil conserve le mot de passe enregistré.
+
+[.not-security]
+Mon réseau WiFi est introuvable::
+La bande 5 GHz est désactivée sur le capteur. Connectez-le à un réseau 2,4 GHz.

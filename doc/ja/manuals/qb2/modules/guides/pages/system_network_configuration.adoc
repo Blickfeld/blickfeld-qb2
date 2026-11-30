@@ -1,0 +1,57 @@
+= ネットワークの設定
+:page-lang: ja
+:page-translation: ai
+
+APIを介してネットワーク設定を読み出し、変更します。WebGUIでの操作は、xref:operation:firmware_networking.adoc[]を参照してください。
+これらの例は xref:developer:client_libraries/python.adoc[Pythonライブラリ]を使用し、xref:working_principles:authentication.adoc#_application_key[アプリケーションキー]でサインインします。``qb2-xxxxxxxxx`` をお使いのセンサーのホスト名またはIPアドレスに、``application-key-for-qb2-xxxxxxxxx`` をキーのシークレットに置き換えてください。
+
+[[_get_the_network_configuration]]
+== ネットワーク設定の取得
+
+xref:protocol:blickfeld/system/services/network.adoc#GetConfig[GetConfig]メソッドは、センサーに設定されたネットワーク設定を返します。
+
+[source,python]
+----
+include::example$network_get_config.py[]
+----
+
+出力：
+
+[,console]
+----
+include::example$network_get_config.out[]
+----
+
+ネットワーク設定が行われていないセンサーは空の設定を返し、DHCPとリンクローカルアドレスを使用します。
+メソッドxref:protocol:blickfeld/system/services/network.adoc#GetStatus[GetStatus]は、使用中の設定をアドレスとともに ``active_config`` で返します。
+
+[[_set_a_static_network_configuration]]
+== 固定アドレスの設定
+
+DHCPサーバーのないネットワークでは、IPv4アドレスを手動で設定します。この例では、2つのアドレス、ゲートウェイ、2つのDNSサーバーを設定します。
+
+[WARNING]
+====
+変更後、センサーには新しいアドレスでのみ到達できます。到達できなくなった場合は、xref:operation:firmware_networking.adoc#_fall_back_ip_address[フォールバックIPアドレス]``192.168.26.26``を介して接続してください。
+====
+
+[source,python]
+----
+include::example$network_static.py[]
+----
+
+[.not-security]
+[[_set_a_wireless_configuration]]
+== 無線ネットワークの設定
+
+この例では、センサーをWiFiネットワークに接続します。まず``validate``で設定を試し、センサーがWiFiネットワークでアドレスを取得した場合にのみ設定を適用します。
+
+[WARNING]
+====
+``validate``は設定を一時的に、最大で約1分間適用し、その後現在の設定に戻ります。その間、センサーは現在のネットワークから離れ、現在のアドレスでは到達できません。
+====
+
+[source,python]
+----
+include::example$network_wireless.py[]
+----

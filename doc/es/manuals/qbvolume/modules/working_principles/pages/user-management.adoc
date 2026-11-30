@@ -1,0 +1,161 @@
+= Gestionar cuentas de usuario
+:page-lang: es
+:page-translation: ai
+
+Asigne a cada persona que trabaja con el sensor una cuenta propia, con el acceso que necesita.
+Solo las cuentas con el nivel de acceso `ADMIN` pueden abrir la vista *Gestión de usuarios*.
+Cree al menos dos cuentas de administrador: si se pierde la contraseña de una, la otra puede restablecerla. Si ya ningún administrador puede iniciar sesión, utilice xref:operation:authentication.adoc#_forgot_password[¿Ha olvidado su contraseña?] en la página de inicio de sesión.
+Cada persona gestiona su propia cuenta y sus xref:authentication.adoc[claves de aplicación].
+
+[[_open_the_user_management]]
+== Abrir la gestión de usuarios
+
+. Inicie sesión con una cuenta con el nivel de acceso `ADMIN`.
+. En la parte inferior de la barra lateral, haga clic en la llave inglesa situada junto a su nombre de usuario, *Gestión de usuarios*.
++
+La llave inglesa solo se muestra mientras la barra lateral está desplegada.
+
+La vista tiene dos columnas:
+
+* A la izquierda, la lista de cuentas, con un campo *Buscar* y el botón image:ROOT:icons/plus.svg[Más,16] encima, y los botones *Eliminar* y *Bloquear* debajo. Su propia cuenta está marcada con image:ROOT:icons/lock.svg[Candado,16].
+* A la derecha, la cuenta seleccionada en *Editar usuario*, o una cuenta nueva en *Crear usuario*.
+
+.La vista Gestión de usuarios
+image::ROOT:webgui/user-management.png["Vista Gestión de usuarios con el botón Ayuda, la lista de cuentas admin, installer, operator y viewer a la izquierda, el campo Buscar, el botón más y los botones Eliminar y Bloquear, y a la derecha la indicación de seleccionar un usuario a la izquierda o hacer clic en el botón más para crear un usuario nuevo",800]
+
+[[_create]]
+== Crear una cuenta
+
+. Haga clic en image:ROOT:icons/plus.svg[Más,16] encima de la lista.
++
+*Crear usuario* se abre a la derecha.
+. Introduzca el *Nombre de usuario*. Necesita al menos 3 caracteres, no debe estar en uso por otra cuenta y puede contener letras, cifras, `.`, `_` y `-`.
+. Active *Administrador* para asignar a la cuenta el nivel de acceso `ADMIN`. Déjelo desactivado para `AUTHORIZED`.
+. Active *Acceso de solo lectura* para una cuenta que solo deba ver y no cambiar la configuración.
+. Haga clic en *Aplicar*.
++
+La cuenta aparece en la lista con la insignia *Activación pendiente* y se abre a la derecha.
+Un recuadro amarillo bajo *Contraseña* muestra la contraseña de activación.
+. Haga clic en el botón de copiar situado junto a la contraseña de activación y entréguesela a la persona de forma segura, junto con el nombre de usuario.
++
+La contraseña de activación solo se muestra una vez. Si se pierde, restablezca la contraseña; una nueva contraseña de activación sustituye a la anterior.
+
+[[_activate_the_account]]
+=== Activar la cuenta
+
+La persona que recibe la cuenta la activa en el primer inicio de sesión:
+
+. Introduzca el *Nombre de usuario* y la contraseña de activación en la página de inicio de sesión y haga clic en *Iniciar sesión*.
+. La página indica *Elija una nueva contraseña para activar su cuenta.* Introduzca una nueva contraseña en *Nueva contraseña* y de nuevo en *Confirmar contraseña*. Necesita al menos 8 caracteres y no debe ser demasiado sencilla.
+. Haga clic en *Activar*.
+
+La cuenta está activa y la insignia desaparece de la lista.
+
+[[_modify]]
+== Cambiar el acceso de una cuenta
+
+. Haga clic en la cuenta en la lista.
++
+*Editar usuario* muestra sus ajustes.
+. Cambie *Administrador* y *Acceso de solo lectura* según sea necesario.
+. Haga clic en *Aplicar*.
++
+*Restablecer*, situado al lado, descarta los cambios que todavía no ha aplicado.
+
+.Una cuenta seleccionada en la lista
+image::ROOT:webgui/user-management-update-user.png["Panel Editar usuario de la cuenta viewer con Nombre de usuario, los interruptores Administrador desactivado y Acceso de solo lectura activado, los botones Eliminar, Restablecer y Aplicar, los campos Estado Activa e Inicios de sesión fallidos 0, y las filas Contraseña con un botón Restablecer y Suplantar con un botón Suplantar",500]
+
+Debajo de los botones, *Estado* muestra el estado de la cuenta y *Inicios de sesión fallidos*, cuántas veces alguien intentó iniciar sesión con una contraseña incorrecta.
+Tras cinco intentos fallidos, el sensor rechaza durante cinco minutos los nuevos inicios de sesión de la cuenta. Esto no bloquea la cuenta.
+
+El nombre de usuario no se puede cambiar aquí. Cada persona cambia su propio nombre de usuario en la vista *Cuenta de usuario*.
+
+[[block_reset]]
+== Bloquear o restablecer una cuenta
+
+Una cuenta se encuentra en uno de tres estados:
+
+Activa:: La cuenta puede iniciar sesión. Sin insignia en la lista.
+Pendiente de activación:: La cuenta se acaba de crear o se restableció su contraseña. Inicia sesión con la contraseña de activación y debe elegir una nueva contraseña. Insignia *Activación pendiente*.
+Bloqueada:: Ni la cuenta ni sus claves de aplicación pueden iniciar sesión. Insignia *Bloqueada*.
+
+.Insignias de estado en la lista de cuentas
+image::account-states.svg["Lista de cuentas con admin sin insignia, blickfeld con la insignia Activation pending y test con la insignia Blocked",420]
+
+.Cómo cambia el estado de una cuenta
+image::account-state-flow.svg["Crear lleva a WAITING FOR ACTIVATION, iniciar sesión a ACTIVE, bloquear a BLOCKED, y restablecer, desde cualquier estado, de vuelta a WAITING FOR ACTIVATION",480]
+
+Bloquear y restablecer conservan todo lo demás de la cuenta: su nivel de acceso, su acceso de solo lectura y sus claves de aplicación.
+
+[[_block]]
+=== Bloquear cuentas
+
+Bloquee una cuenta para detener su acceso durante un tiempo, por ejemplo mientras una persona está ausente.
+
+. En la lista, marque la casilla a la izquierda de cada cuenta que desee bloquear.
+. Haga clic en *Bloquear* debajo de la lista.
+
+Las cuentas muestran la insignia *Bloqueada*.
+No existe una acción de desbloqueo independiente: para desbloquear una cuenta, restablezca su contraseña.
+
+[[_reset]]
+=== Restablecer una contraseña
+
+. Haga clic en la cuenta en la lista.
+. En *Contraseña*, haga clic en *Restablecer*.
++
+Un recuadro amarillo muestra una nueva contraseña de activación.
+. Haga clic en el botón de copiar y entregue la contraseña de activación a la persona de forma segura.
++
+Solo se muestra una vez.
+
+La cuenta queda pendiente de activación.
+La persona inicia sesión con la contraseña de activación y elige una nueva contraseña.
+
+Su propia cuenta no tiene aquí la fila *Contraseña*. Cambie su propia contraseña en la vista *Cuenta de usuario*.
+
+[[_delete]]
+== Eliminar cuentas
+
+Al eliminar una cuenta, se elimina junto con todas sus claves de aplicación, y los programas que inician sesión con esas claves pierden su acceso.
+
+Para eliminar una cuenta:
+
+. Haga clic en la cuenta en la lista.
+. Haga clic en *Eliminar* en *Editar usuario*.
+
+WARNING: La cuenta se elimina de inmediato, sin confirmación. No se puede deshacer.
+
+Para eliminar varias cuentas:
+
+. Marque la casilla a la izquierda de cada cuenta que desee eliminar.
+. Mantenga pulsado *Eliminar* debajo de la lista hasta que se eliminen las cuentas.
++
+Un clic corto solo muestra la indicación *Mantenga pulsado para confirmar la eliminación*.
+
+No puede eliminar su propia cuenta.
+
+[[_impersonate]]
+== Ver la WebGUI como otro usuario
+
+La suplantación muestra la WebGUI tal como la ve otra cuenta.
+
+. Haga clic en la cuenta en la lista.
+. Haga clic en *Suplantar*.
++
+La WebGUI cambia a esa cuenta y abre su vista *Cuenta de usuario*.
+La cuenta en la barra lateral tiene un marco azul y muestra el nombre de la cuenta suplantada.
+*Gestión de usuarios* no está disponible mientras suplanta a otra cuenta.
+. Para volver a su propia cuenta, haga clic en image:ROOT:icons/x-circle.svg[Cruz en un círculo,16] junto al nombre en la barra lateral, *Salir de la suplantación*.
++
+La WebGUI vuelve a la vista *Gestión de usuarios*.
+
+[CAUTION]
+====
+Mientras suplanta a una cuenta, actúa como esa cuenta.
+Todo lo que cambie se cambia para ella, incluidos su nombre de usuario, su contraseña y sus claves de aplicación.
+====
+
+*Suplantar* aparece en gris para una cuenta pendiente de activación, con la indicación *Primero hay que activar la cuenta*.
+No puede suplantar su propia cuenta.
+

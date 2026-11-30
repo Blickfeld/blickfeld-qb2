@@ -14,7 +14,7 @@ message Tunnel {
   // NOTE: This feature is only available when the configured Qb2 license supports it.
   message OpenVpn {
     // full config with credentials
-    string configuration = 1 [(.blickfeld.base.validate) = {
+    string configuration = 1 [(.blickfeld.base.secret) = true, (.blickfeld.base.validate) = {
       string {
         minimum: 1
         maximum: 65536

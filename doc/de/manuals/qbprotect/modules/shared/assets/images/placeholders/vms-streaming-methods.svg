@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" data-i18n="true"
+     role="img" aria-label="Bild folgt: Milestone XProtect Management Client, Eigenschaften des Sensors, mit der Liste der Streaming-Methoden RTP/UDP, RTP/RTSP/TCP und RTP/RTSP/HTTP/TCP">
+  <title>Platzhalter</title>
+  <desc>
+    Bild folgt: Milestone XProtect Management Client, Eigenschaften des Sensors, mit der Liste der Streaming-Methoden RTP/UDP, RTP/RTSP/TCP und RTP/RTSP/HTTP/TCP
+  </desc>
+
+  <rect x="4" y="4" width="632" height="202" rx="10" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-width="2" stroke-dasharray="10 7" opacity=".7"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".55"><rect x="300.0" y="50" width="40" height="30" rx="4"/><path d="M304.0 76 L315.0 64 L323.0 71 L329.0 66 L336.0 76"/><circle cx="329.0" cy="58" r="3"/></g>
+  <text font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="currentColor" x="320" y="108" text-anchor="middle">Bild folgt: Milestone XProtect Management Client,</text>
+  <text font-family="system-ui, sans-serif" font-size="15" font-weight="500" fill="currentColor" x="320" y="130" text-anchor="middle">Eigenschaften des Sensors, mit der Liste der Streaming-</text>
+  <text font-family="system-ui, sans-serif" font-size="15" font-weight="500" fill="currentColor" x="320" y="152" text-anchor="middle">Methoden RTP/UDP, RTP/RTSP/TCP und RTP/RTSP/HTTP/TCP</text>
+</svg>

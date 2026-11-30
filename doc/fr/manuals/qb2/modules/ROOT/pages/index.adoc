@@ -1,0 +1,72 @@
+= Qb2
+:page-lang: fr
+:page-translation: ai
+:page-pagination: next
+
+image::qb2.png[Qb2,210,float=right]
+
+Le Qb2 est le LiDAR 3D intelligent de Blickfeld. Il fournit des données de nuage de points 3D de haute précision et des informations exploitables, comme la détection et le suivi d'objets ainsi que le déclenchement d'événements, pour des applications par exemple dans la gestion du trafic, les infrastructures intelligentes et l'automatisation.
+Le Qb2 comprend toutes les fonctionnalités de la série Qb, par exemple les zones de sécurité de QbProtect et la mesure de volume de QbVolume.
+En outre, ce manuel couvre la détection des voies de circulation, le comptage de personnes et la gestion des foules.
+Un Qb2 utilisé pour la sécurité ou la mesure de volume est décrit dans les manuels xref:manual-qbprotect::index.adoc[QbProtect] et xref:manual-qbvolume::index.adoc[QbVolume].
+
+[cols="2,3,2",options="header"]
+|===
+| Application | Ce que signale le Qb2 | Pour en savoir plus
+
+| Comptage du trafic par voie
+| Un événement pour chaque véhicule qui quitte une voie, ce qui vous permet de compter les véhicules par voie, par classe et par période.
+| xref:traffic:how-it-works.adoc#_applications[Applications de trafic]
+
+| Vitesse, taille et classe des véhicules
+| La vitesse, la longueur, la largeur et la hauteur de chaque véhicule, et sa classe dans la classification des véhicules 8+1.
+| xref:traffic:how-it-works.adoc[]
+
+| Comptage de personnes aux entrées
+| Chaque personne qui franchit une à une une porte, un portillon ou un contrôle de sécurité, dans chaque sens.
+| xref:people:how-it-works.adoc#_applications[Applications de comptage de personnes]
+
+| Occupation des espaces
+| Si un espace tel qu'un quai ou une salle d'attente est occupé ou vide, et les personnes suivies qui s'y trouvent.
+| xref:people:how-it-works.adoc#_applications[Applications du comptage de personnes]
+|===
+
+Un capteur exécute soit les voies de circulation, soit le comptage de personnes, pas les deux.
+
+[IMPORTANT]
+====
+Le comptage de personnes utilise les zones de sécurité et d'occupation, décrites dans le manuel xref:manual-qbprotect::index.adoc[QbProtect]. Il ne s'agit pas d'un produit abouti : il ne compte pas les personnes dans une foule dense, ne suit pas les files d'attente et n'estime pas les temps d'attente. Voir xref:people:how-it-works.adoc[].
+====
+
+Ce manuel accompagne un Qb2 de la planification du site jusqu'au premier véhicule ou au premier comptage dans votre système.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:traffic:plan-site.adoc[L'installer]*
+
+Planifiez le montage au-dessus de la xref:traffic:plan-site.adoc[voie] ou du xref:people:plan-site.adoc[passage], puis montez et raccordez le capteur.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Le configurer]*
+
+Choisissez le motif de balayage, orientez le capteur, vérifiez le nuage de points dans le Visualiseur et disposez xref:traffic:set-up-lanes.adoc[une zone de voie de circulation par voie] ou les xref:setup:zones.adoc[zones qui comptent les personnes].
+
+a|
+*xref:operation:push.adoc[Le connecter]*
+
+Envoyez les véhicules, les événements et les états des zones à votre système via MQTT, avec Blickfeld Flow ou par l'API.
+
+a|
+*xref:traffic:read-vehicles.adoc[L'exploiter]*
+
+Lisez les xref:traffic:read-vehicles.adoc[données des véhicules], ou les événements des zones qui comptent les personnes, dans xref:security:event-history.adoc[l'historique des événements].
+|===
+
+Vous découvrez le capteur ? xref:traffic:how-it-works.adoc[] et xref:people:how-it-works.adoc[] expliquent le traitement à l'origine des résultats, et xref:operation:motion_detection/index.adoc[] et xref:operation:object_tracking/index.adoc[] entrent dans les détails. Lisez-les avant de configurer la scène.
+Les changements récents se trouvent dans xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+Ces pages complètent le xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[guide de démarrage rapide] livré avec chaque appareil. Ses consignes de sécurité s'appliquent en permanence et prévalent sur la présente documentation.
+====

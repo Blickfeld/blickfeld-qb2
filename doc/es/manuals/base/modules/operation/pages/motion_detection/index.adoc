@@ -1,0 +1,44 @@
+= Detección de movimiento
+:page-lang: es
+:page-translation: ai
+:stem: latexmath
+
+La detección de movimiento separa cada fotograma en el fondo estático de la escena y el primer plano que se mueve.
+Solo el primer plano sigue adelante.
+
+[.not-volume.not-basic]
+El primer plano pasa al xref:object_tracking/index.adoc[seguimiento de objetos] y a las zonas de seguridad[.only-traffic]##, y a las xref:manual-qb2:traffic:how-it-works.adoc[zonas de carril], que encuentran y siguen los vehículos que contiene##.
+
+.Transformación simplificada de la nube de puntos sin procesar a la nube de puntos de primer plano
+image::background-subtraction.svg["Nube de puntos sin procesar, modelo de fondo y nube de puntos de primer plano como cuadrículas de puntos: se eliminan los puntos que coinciden con el modelo de fondo y solo quedan los puntos de primer plano"]
+
+El término técnico es https://en.wikipedia.org/wiki/Foreground_detection[sustracción de fondo] (background subtraction).
+La WebGUI y la xref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc[API] utilizan este nombre.
+[.not-volume]##El tipo se elige en *Sustracción de fondo* dentro de *Ajustes de detección* y allí se xref:setup:background.adoc[aprende el fondo].##
+
+[[_choose_the_kind_of_motion_detection]]
+== Elegir el tipo de detección de movimiento
+
+[cols="1,2,2",options="header"]
+|===
+| | xref:motion_detection/dynamic.adoc[Dinámica] | xref:motion_detection/static.adoc[Estática]
+
+| Uso
+| Escenas exteriores y cambiantes, con vegetación, condiciones meteorológicas u objetos que se mueven de vez en cuando
+| Escenas interiores fijas y claramente definidas
+
+| Cambios permanentes en la escena
+| Pasan a ser fondo con el tiempo
+| Siguen siendo primer plano hasta que se restablece el fondo
+
+| Tras un cambio del patrón de escaneo
+| Se vuelve a aprender automáticamente
+| Se conserva, pero debe haberse aprendido con un patrón al menos igual de denso
+
+| Modelo de fondo
+| Una mezcla de distribuciones gaussianas de la distancia a lo largo de cada rayo láser
+| Una nube de puntos de la escena en coordenadas cartesianas
+|===
+
+[.only-security]
+Con la detección de movimiento estática, un objeto abandonado en una zona de seguridad sigue siendo primer plano, por ejemplo una maleta.

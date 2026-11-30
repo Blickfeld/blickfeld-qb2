@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-import "google/protobuf/empty.proto";
 import "blickfeld/base/options.proto";
 import "blickfeld/diagnostics/config/tunnel.proto";
+import "google/protobuf/empty.proto";
 package blickfeld.diagnostics.services;
 
 option (.blickfeld.base.access_control_file) = {
@@ -25,6 +25,9 @@ message TunnelGetResponse {
 service Tunnel {
   option (.blickfeld.base.access_control_service) = {
     level: LEVEL_ADMIN
+  };
+  option (.blickfeld.base.protocol_maturity_service) = {
+    level: LEVEL_MAINTAINED
   };
   // set configuration
   rpc Set(.blickfeld.diagnostics.services.TunnelSetRequest) returns (.google.protobuf.Empty);

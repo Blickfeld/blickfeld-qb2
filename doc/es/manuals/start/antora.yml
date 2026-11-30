@@ -1,0 +1,6 @@
+name: manuals
+title: "Documentación de la serie Qb"
+version: "HENNING v3.2"
+start_page: ROOT:index.adoc
+nav:
+- modules/ROOT/nav.adoc

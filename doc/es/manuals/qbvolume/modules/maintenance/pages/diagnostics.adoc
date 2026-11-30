@@ -1,0 +1,206 @@
+= Comprobar el estado de salud
+:page-lang: es
+:page-translation: ai
+
+La página *Sistema > Diagnóstico* muestra si cada parte del dispositivo Qb funciona y, si no es así, por qué.
+[.not-basic]#En el líder de un enjambre, muestra todos los dispositivos del enjambre.#
+También proporciona el informe de diagnóstico y el resultado de la autoprueba para el soporte de Blickfeld.
+Los scripts y los sistemas de supervisión leen el estado de salud con la xref:guides:diagnostics_health.adoc[API de estado de salud].
+
+[[_read_the_health_overview]]
+== Leer la vista general del estado de salud
+
+En la barra lateral, haga clic en *Sistema* > *Diagnóstico*. La página muestra tres paneles: *Incidentes activos*, el gráfico de dependencias y los detalles.
+
+[.not-basic]
+.Un incidente: la tasa de puntos del sensor es demasiado baja, como cuando el dispositivo está cubierto
+image::ROOT:webgui/diagnostics-incident-overview.png["Diagnóstico con los botones Informe de diagnóstico y Ejecutar autoprueba, el botón Registro de incidentes con el número 1, en Incidentes activos la línea Nube de puntos desde 8:03:24 AM (1 min 12 s) con el motivo The device could be covered as the point rate is too low y Detalles, y el gráfico con las cajas Este dispositivo, Sensor marcada como causa con un icono de advertencia y Procesamiento",800]
+
+[.only-basic]
+.Un incidente: la tasa de puntos del sensor es demasiado baja, como cuando el dispositivo está cubierto
+image::ROOT:webgui/diagnostics-incident-overview-basic.png["Diagnóstico con los botones Informe de diagnóstico y Ejecutar autoprueba, el botón Registro de incidentes con el número 1, en Incidentes activos la línea Nube de puntos desde 8:03:24 AM (1 min 12 s) con el motivo The device could be covered as the point rate is too low y Detalles, y el gráfico con las cajas Este dispositivo y Sensor marcada como causa con un icono de advertencia",800]
+
+[[_active_incidents]]
+=== Incidentes activos
+
+Un incidente es un componente que falla o tiene una advertencia, y no a causa de otro componente: es la causa.
+Los componentes que no están en estado OK a causa de él no se enumeran como incidentes propios; la línea indica, por ejemplo, *Afecta a 2 componentes más*.
+
+Cada línea muestra el componente, [.not-basic]##el dispositivo en el que se encuentra, ##desde cuándo no está en estado OK y su motivo o su condición con una explicación.
+Un incidente confirmado se marca como *confirmado*, con su comentario, y aparece después de los demás.
+El panel enumera cinco incidentes; para ver el resto, haga clic, por ejemplo, en *Mostrar 3 más*.
+Sin ningún incidente, indica *Todos los componentes están en buen estado*[.not-basic]##, en un enjambre, por ejemplo, *Todos los componentes de 3 dispositivos están en buen estado*##.
+
+Una autoprueba es un incidente mientras se ejecuta: detiene y reinicia los módulos del dispositivo.
+[.not-basic]#En el líder de un enjambre, un seguidor que no responde es un incidente.#
+
+[[_dependency_graph]]
+=== Gráfico de dependencias
+
+[.not-basic]
+El gráfico tiene una fila por dispositivo, con las columnas *Dispositivo*, *Sensor*, *Procesamiento* e *Integraciones*.
+
+[.only-basic]
+El gráfico muestra dos cajas: *Este dispositivo* y *Sensor*.
+
+Una línea une una caja con las cajas de las que depende; es roja cuando el fallo se transmite a través de ella.
+Cada caja muestra su icono de estado y, mientras está en estado OK, su valor principal, por ejemplo la tasa de puntos del sensor. En caso contrario, nombra las partes que fallan.
+
+[cols="1,3",options="header"]
+|===
+| Caja | Módulos
+
+| [.only-basic]#*Este dispositivo*#
+| *Sistema*, *Secure*, *Módulo de cómputo*
+
+| [.not-basic]#*Este dispositivo*, o el nombre de host de un seguidor#
+| *Sistema*, *Secure*, *Módulo de cómputo*
+
+| [.not-volume]#*Sensor*#
+| *Láser*, *Detector*, *Espejo horizontal*, *Espejo vertical*, *Nube de puntos*
+
+| [.only-volume]#*Sensor*#
+| *Láser*, *Detector*, *Espejo horizontal*, *Espejo vertical*, *Nube de puntos* y, en un QbVolume Hemispherical, *Mesa giratoria*
+
+| [.not-basic]#*Procesamiento*#
+| El procesamiento de percepción. En un enjambre, cada seguidor tiene su propia caja, y la caja del líder, *Fusión y zonas*, las fusiona.
+
+| [.only-volume]#*Push*#
+| La integración del dispositivo, o del líder en un enjambre. La caja se muestra en cuanto Push tiene un cliente o notifica un problema.
+
+| [.not-volume.not-basic]#*Push*, *Eventos ONVIF*, *Vídeo RTSP*#
+| Las integraciones del dispositivo, o del líder en un enjambre. Una caja se muestra en cuanto la integración tiene un cliente o notifica un problema; *Eventos ONVIF* y *Vídeo RTSP* también cuando existe una clave de aplicación con acceso HTTP.
+|===
+
+Una etiqueta en una caja la marca como *causa* de un incidente o como *afectado* por él[.not-basic]##, como *líder* de un enjambre o como seguidor *inaccesible*##.
+
+[[_states]]
+=== Estados
+
+[cols="1,1,3",options="header"]
+|===
+| Icono | Estado | Significado
+
+| image:state-ok.svg[OK,24]
+| *OK*
+| El elemento funciona.
+
+| image:state-warning.svg[Advertencia,24]
+| *Advertencia*
+| El elemento funciona con una limitación. Lea el motivo.
+
+| image:state-failed.svg[Fallido,24]
+| *Fallido*
+| El elemento no funciona. Lea el motivo.
+
+| image:state-busy.svg[En proceso,24]
+| *En proceso*
+| El elemento se está iniciando, deteniendo o cambiando de estado. Iniciarse y detenerse no es un incidente.
+
+| image:state-unknown.svg[Obteniendo el estado,24]
+| Ninguno todavía
+| La WebGUI todavía está obteniendo el estado. La información emergente indica *Obteniendo el estado*.
+|===
+
+[[_look_at_the_details_of_a_box]]
+== Ver los detalles de una caja
+
+Haga clic en una caja. El panel de detalles situado debajo del gráfico enumera sus módulos, cada uno con su icono de estado, desde cuándo no está en estado OK, su motivo y sus valores.
+Un módulo ignorado se marca como *ignorado* y cuenta como OK en su caja.
+
+.Detalles de la caja Sensor durante el incidente anterior
+image::ROOT:webgui/diagnostics-box-details.png["Panel de detalles Sensor con los módulos Láser, Detector, Espejo horizontal y Espejo vertical con marcas de verificación verdes y sus valores, y Nube de puntos con un icono de advertencia, el motivo The device could be covered as the point rate is too low y su tasa de puntos, clientes y tasa de datos",800]
+
+[[_look_into_an_incident]]
+== Examinar un incidente
+
+. En *Incidentes activos*, haga clic en el incidente, o haga clic en él en el registro de incidentes.
++
+.Un incidente abierto, con su causa y los estados de los componentes implicados
+image::ROOT:webgui/diagnostics-incident.png["Incidente Nube de puntos con una advertencia desde 08:03:24 AM, el motivo The device could be covered as the point rate is too low y la condición Tasa de puntos demasiado baja, el campo Comentario y los botones Confirmar, Ignorar esta condición y Exportar; debajo, Qué ocurrió con Nube de puntos marcada como causa raíz, y Estado de los componentes implicados con la barra de la nube de puntos a lo largo del tiempo, la línea discontinua del inicio del incidente y los cambios registrados",800]
+. Lea los paneles:
++
+* La cabecera: el componente, desde cuándo no está en estado OK y cuánto dura, con qué frecuencia ha vuelto a producirse, su motivo y sus condiciones. Pase el ratón sobre una condición para leer su explicación.
+* *Qué ocurrió*: la causa, marcada como *causa raíz*, y debajo cada componente afectado por ella.
+* *Estado de los componentes implicados*: el estado de cada componente a lo largo del tiempo. Una línea discontinua marca el inicio del incidente y una línea de puntos su final. *Cambios registrados* enumera cada cambio de estado con su hora y sus condiciones.
+* *Métricas de los componentes implicados*: por ejemplo la tasa de puntos, las temperaturas y la carga de la CPU, como mínimo de las últimas 24 horas, un valor cada 30 minutos.
+. Para conservar un registro para el soporte de Blickfeld, haga clic en *Exportar*. El navegador guarda `incident-<serial number>-<component>-<date and time>.zip`.
+. Haga clic en *Todos los incidentes* para volver.
+
+Un incidente termina cuando su componente deja de ser la causa durante un minuto. Si vuelve a ser la causa dentro de ese minuto, el incidente continúa.
+
+[[_acknowledge_an_incident]]
+=== Confirmar un incidente
+
+. Abra el incidente.
+. Opcional: escriba un *Comentario*.
+. Haga clic en *Confirmar*.
+
+El incidente sigue apareciendo en la lista, marcado como *confirmado*.
+
+[[_ignore_a_known_condition]]
+=== Ignorar una condición conocida
+
+Una condición intencionada, por ejemplo un enlace de red de 100 Mbit/s, se puede ignorar.
+Un módulo ignorado conserva su estado, pero no modifica el estado del dispositivo ni provoca un incidente.
+Un estado peor u otra condición no se ignoran.
+
+. Abra el incidente.
+. Haga clic en *Ignorar esta condición*.
++
+.Ignorar la condición de un incidente
+image::ROOT:webgui/diagnostics-ignore-condition.png["Cabecera del incidente Nube de puntos con el texto A partir de ahora, ignorar Nube de puntos hasta advertencia, mientras solo notifique estas condiciones, la casilla seleccionada Tasa de puntos demasiado baja con su explicación, la nota Protective cover during construction work y los botones Ignorar y Cancelar",800]
+. Seleccione las condiciones que se deben ignorar. El módulo se ignora hasta el estado que tiene el incidente.
+. Opcional: escriba por qué se ignora.
+. Haga clic en *Ignorar*.
+
+La regla se aplica en el dispositivo del módulo; el líder de un enjambre sigue lo que ignoran sus seguidores.
+Una causa que no es un módulo, como *Servicio de hardware*, *Conexión* o *Autoprueba*, no se puede ignorar.
+Las condiciones ignoradas de cada dispositivo se enumeran en *Condiciones ignoradas* en el registro de incidentes; haga clic en *Dejar de ignorar* para eliminar una.
+
+.Una condición ignorada en el registro de incidentes
+image::ROOT:webgui/diagnostics-ignored-conditions.png["Panel Condiciones ignoradas con Nube de puntos hasta advertencia, la condición Tasa de puntos demasiado baja con su explicación, la nota Protective cover during construction work y el botón Dejar de ignorar",800]
+
+[[_read_the_incident_log]]
+== Leer el registro de incidentes
+
+El dispositivo conserva cada incidente durante 90 días, como máximo 1000; el líder de un enjambre conserva los del enjambre.
+
+. En *Incidentes activos*, haga clic en *Registro de incidentes*. Un número en el botón cuenta los incidentes sin confirmar.
+. Lea los incidentes de los últimos 7 días, primero los más recientes. Un incidente que no ha terminado se marca como *en curso*.
++
+.El incidente más reciente en el registro de incidentes
+image::ROOT:webgui/diagnostics-incident-log.png["Registro de incidentes de los últimos 7 días con los botones Confirmar todos (1) y Exportar, y el incidente Nube de puntos del 12 de nov., 08:03:24 AM, en curso desde hace 1 min 12 s y marcado como en curso, con su condición Tasa de puntos demasiado baja, Detalles y el botón Confirmar",800]
+. Haga clic en *Confirmar* junto a un incidente, o en *Confirmar todos*.
+. Para enviar el registro al soporte de Blickfeld, haga clic en *Exportar*. El navegador guarda `incidents-<serial number>-<date and time>.json`.
+. Haga clic en *Incidentes activos* para volver.
+
+[[_download_a_diagnostics_report]]
+== Descargar un informe de diagnóstico
+
+El informe de diagnóstico contiene el estado de salud de todos los módulos, los incidentes, el historial de estado, la configuración del dispositivo y los registros del sistema y de las aplicaciones del arranque actual y del anterior.
+Se cifra en el dispositivo y solo Blickfeld puede abrirlo. Para conservar su propia copia de la configuración, utilice *Exportar* en *Sistema* > *Mantenimiento*.
+
+. Abra *Sistema > Diagnóstico*.
+. Haga clic en *Informe de diagnóstico* junto al título de la página.
+. Espere unos segundos hasta que el navegador guarde el archivo, llamado `report-<serial number>-<date and time>.tar.gz`.
++
+[.not-basic]
+En el líder de un enjambre, el archivo es `report-swarm-<serial number>-<date and time>.tar`, con el informe de cada dispositivo. Un dispositivo que no ha entregado su informe se indica en `errors.txt` dentro del archivo.
+. Envíe el archivo al xref:service_and_maintenance:customer_service.adoc[soporte de Blickfeld] junto con una descripción del problema.
+
+Genere el informe mientras el problema esté presente o lo antes posible después de que se haya producido.
+
+[[_run_the_self_test]]
+== Ejecutar la autoprueba
+
+La autoprueba comprueba, por ejemplo, la conexión con el láser, el detector y los espejos, y que el sensor entrega una nube de puntos válida.
+La nube de puntos puede interrumpirse mientras se ejecuta la prueba.
+
+. Abra *Sistema > Diagnóstico*.
+. Haga clic en *Ejecutar autoprueba* junto al título de la página.
+. Espere hasta que el navegador guarde el resultado. El archivo se llama `self_test-<serial number>-<date and time>.json`[.not-basic]##, en el líder de un enjambre `self_test-swarm-<serial number>-<date and time>.json` con el resultado de cada dispositivo##.
+. Lea el resultado en el botón:
++
+* image:ROOT:icons/check.svg[Marca de verificación,16]: todas las pruebas se han superado.
+* Un error con el mensaje `La autoprueba no se ha superado. Envíe el informe JSON al soporte de Blickfeld.`: envíe el archivo JSON al soporte de Blickfeld, junto con un informe de diagnóstico.

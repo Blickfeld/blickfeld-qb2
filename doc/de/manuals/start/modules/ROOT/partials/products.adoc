@@ -1,0 +1,46 @@
+.Funktionen der Produkte der Qb-Serie
+[width="100%",cols="60%,10%,10%,10%,10%",options="header",]
+|===
+| Funktion |Qb2 |QbProtect |QbVolume |QbBasic
+5+h|Punktwolke
+|Erzeugung von 3D-LiDAR-Daten |✅ |✅ |✅ |✅
+|Ansicht der 3D-Punktwolke |✅ |✅ |✅ |✅
+|Aufzeichnung der 3D-Punktwolke |✅ |✅ |✅ |❌
+|Ausrichtung der 3D-Punktwolke in der WebGUI |✅ |✅ |✅ |❌
+|Fusion der Punktwolken mehrerer Sensoren in der WebGUI |✅ |✅ |✅ |❌
+|Konfiguration des Scanmusters in der WebGUI |✅ |✅ |✅ |✅
+|Geolokalisierungsdaten |✅ |✅ |✅ |❌
+
+5+h|Erkennung
+|Erkennungssoftware auf dem Gerät |✅ |✅ |✅ |❌
+|Objekterkennung und Objektverfolgung |✅ |✅ |❌ |❌
+|Objektklassifizierung nach Größe (klein, mittel, groß) |✅ |✅ |❌ |❌
+|Feinabstimmung der Erkennungsparameter |✅ |✅ |❌ |❌
+
+5+h|Zonen
+|Sicherheitszonen |✅ |✅ |❌ |❌
+|Volumenzonen |✅ |❌ |✅ |❌
+|Fahrspurzonen |✅ |❌ |❌ |❌
+|Belegungszonen |✅ |✅ |✅ |❌
+|Ausschlusszonen |✅ |✅ |✅ |❌
+
+5+h|Ereignisse
+|Ereignishistorie der Sicherheitsalarme |✅ |✅ |❌ |❌
+|Ereignishistorie der Belegungszonen, die Ereignisse erzeugen |✅ |✅ |✅ |❌
+|Ereignishistorie der Fahrzeuge in Fahrspurzonen |✅ |❌ |❌ |❌
+|ONVIF-kompatible Ereignisse |✅ |✅ |❌ |❌
+
+5+h|Integration und Verwaltung
+|RTSP-Stream für die VMS-Integration |✅ |✅ |❌ |❌
+|Integriertes Low-Code-Werkzeug (Blickfeld Flow) |✅ |✅ |✅ |❌
+|Von Blickfeld gehostetes Dashboard zur Volumenüberwachung (optional) |✅ |❌ |✅ |❌
+|Konfiguration der MQTT-Telemetrie in der WebGUI |✅ |✅ |✅ |❌
+|Zugriff auf die gRPC-API |✅ |✅ |✅ |✅
+|Benutzerverwaltung |✅ |✅ |✅ |✅
+|===
+
+[NOTE]
+====
+Eine Qb2-Lizenz enthält alle Funktionen von QbProtect, QbVolume und QbBasic und ergänzt die Fahrspurzone. Auf einem Sensor läuft immer nur eine Art der Verarbeitung: Sicherheit, Volumen oder Verkehr.
+Eine QbProtect-S-Lizenz enthält die Funktionen von QbProtect, und eine QbVolume-Hemispherical-Lizenz enthält die Funktionen von QbVolume.
+====

@@ -1,0 +1,87 @@
+= Wiederherstellungsmodus
+:page-lang: de
+:page-translation: ai
+
+[IMPORTANT]
+====
+Im Wiederherstellungsmodus scannt das Qb-Gerät nicht, liefert keine Punktwolke und führt keine seiner Anwendungen aus, bis es seine normale Firmware wieder startet.
+====
+
+Der Wiederherstellungsmodus ist ein minimales System, das das Gerät über das Netzwerk erreichbar hält, um die Firmware erneut zu starten oder eine neue zu installieren.
+Er löscht die Konfiguration des Geräts nicht.
+
+[[_why_a_device_enters_recovery_mode]]
+== Warum ein Gerät in den Wiederherstellungsmodus wechselt
+
+Mehrere abgebrochene Startvorgänge::
+Das Gerät zählt Startvorgänge, die nicht abgeschlossen werden, zum Beispiel weil die Stromversorgung während des Starts unterbrochen wird.
+Nach vier solchen Startvorgängen in Folge startet es beim nächsten Start im Wiederherstellungsmodus.
+Eine instabile oder unzureichende Stromversorgung ist die häufigste Ursache.
+
+Fehlgeschlagenes Firmware-Update::
+Ein Firmware-Update wurde unterbrochen, zum Beispiel durch einen Stromausfall, oder wurde nicht erfolgreich abgeschlossen.
+
+[[_recognize_recovery_mode]]
+== Wiederherstellungsmodus erkennen
+
+Öffnen Sie die WebGUI des Geräts wie gewohnt.
+Im Wiederherstellungsmodus zeigt sie die Seite *Wiederherstellungsmodus*, und der Browser-Tab trägt den Titel `! Recovery Mode !`.
+Die Seitenleiste enthält nur *Wiederherstellungsmodus* und *Firmware*.
+
+Die rote Karte *Recovery mode* meldet `This device booted in RECOVERY mode. Normal operation is not possible.` und listet die möglichen Gründe auf.
+An ihrem Ende gibt *Detected reason* an, welcher Grund zutrifft:
+
+[cols="1,2",options="header"]
+|===
+| Detected reason | Vorgehen
+
+| `Multiple aborted startups`
+| Beheben Sie das Problem mit der Stromversorgung und starten Sie dann die vorhandene Firmware.
+
+| `Failed firmware update`
+| Installieren Sie Firmware.
+
+| `Unknown reason`
+| Installieren Sie Firmware. Hilft das nicht, wenden Sie sich an den xref:service_and_maintenance:customer_service.adoc[Blickfeld-Support].
+|===
+
+.Wiederherstellungsmodus nach einem fehlgeschlagenen Firmware-Update
+image::ROOT:webgui/recovery-mode.png["Seite Wiederherstellungsmodus: die rote Karte Recovery mode mit This device booted in RECOVERY mode, den möglichen Gründen und Detected reason: Failed firmware update, darunter die Karte Upload firmware",800]
+
+API-Clients erhalten bei jedem Aufruf, der im Wiederherstellungsmodus nicht verfügbar ist, den Fehler `Device is in recovery mode` mit dem Grund.
+
+[[_boot_the_existing_firmware]]
+== Vorhandene Firmware starten
+
+Die Karte *Boot firmware* wird nur angezeigt, wenn der erkannte Grund `Multiple aborted startups` lautet.
+Nach einem fehlgeschlagenen Firmware-Update starten weder die WebGUI noch die API die vorhandene Firmware; installieren Sie stattdessen Firmware.
+
+. Prüfen Sie, ob die xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_power_over_ethernet[Stromversorgung] des Geräts stabil und ausreichend ist, sowie die Verkabelung.
+. Öffnen Sie die WebGUI des Geräts. Sie zeigt die Seite *Wiederherstellungsmodus*.
+. Prüfen Sie in der Karte *Boot firmware* die Version hinter `Boot into existing firmware:`.
+. Klicken Sie auf *Boot into firmware*.
+. Warten Sie, während die WebGUI *Gerät wird neu gestartet* anzeigt. Sie lädt sich neu, sobald das Gerät wieder erreichbar ist, spätestens nach zweieinhalb Minuten.
+. Prüfen Sie, ob die WebGUI das normale Dashboard zeigt.
+
+Wird der Start erneut viermal in Folge unterbrochen, kehrt das Gerät in den Wiederherstellungsmodus zurück.
+
+WARNING: Schalten Sie das Gerät nicht aus, während es startet.
+
+Kehrt das Gerät in den Wiederherstellungsmodus zurück, obwohl seine Stromversorgung stabil und ausreichend ist, wenden Sie sich an den xref:service_and_maintenance:customer_service.adoc[].
+
+[[_install_firmware_from_recovery_mode]]
+== Firmware aus dem Wiederherstellungsmodus installieren
+
+Eine erfolgreiche Firmware-Installation beendet den Wiederherstellungsmodus. Nach einem fehlgeschlagenen Firmware-Update ist sie der einzige Ausweg.
+
+. Öffnen Sie die WebGUI des Geräts. Sie zeigt die Seite *Wiederherstellungsmodus*.
+. Klicken Sie auf die Karte *Upload firmware* oder wählen Sie in der Seitenleiste *Firmware*.
+. Installieren Sie die Firmware:
++
+* xref:firmware.adoc#_update_from_the_internet[Aus dem Internet], wenn das Gerät das Internet erreichen kann.
+* xref:firmware.adoc#_update_with_a_bundle_file[Mit einer Bundle-Datei], wenn nicht.
+* Aus der xref:firmware.adoc#_install_a_specific_release[Liste Versionen], um ein bestimmtes Release zu installieren.
+. Warten Sie, bis die Installation abgeschlossen ist und das Gerät neu gestartet hat.
+. Prüfen Sie, ob die WebGUI das normale Dashboard zeigt, und xref:diagnostics.adoc[prüfen Sie dann den Zustand].
+
+Skripte prüfen den Wiederherstellungszustand und starten die Firmware über die xref:guides:hardware_recovery_mode.adoc[Wiederherstellungsmodus-API].

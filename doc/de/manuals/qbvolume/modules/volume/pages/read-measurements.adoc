@@ -1,0 +1,157 @@
+= Volumenmessungen auswerten
+:page-lang: de
+:page-translation: ai
+
+Jede Volumenzone meldet mit jeder Messung zwei Werte:
+
+[cols="1,4",options="header"]
+|===
+| Wert | Was er bedeutet
+
+| Volumen
+| Das Volumen des Materials in der Zone, in m³, abzüglich des *Leervolumens* der Zone.
+
+| Abdeckung
+| Der Anteil der Volumenkarte der Zone, den der Sensor tatsächlich gemessen hat. Der Rest wurde aus benachbarten Kacheln aufgefüllt oder mit dem Schüttwinkel geschätzt.
+|===
+
+Die WebGUI zeigt das Volumen und die Volumenkarte in der *Ansicht*.
+Die Einstellungen einer geöffneten Volumenzone zeigen die Abdeckung der aktuellen Messung unter *Mindestabdeckung*, zum Beispiel `61 % abgedeckt`. Die API und Push melden sie mit jeder Messung.
+
+[[_read_the_volume_in_the_viewer]]
+== Volumen in der Ansicht ablesen
+
+. Klicken Sie in der Seitenleiste auf image:ROOT:icons/material-visibility.svg[Auge,16] *Ansicht*.
+. Suchen Sie die Beschriftung der Zone an einer unteren Ecke ihres Quaders. Sie zeigt den Namen der Zone und darunter das Volumen der letzten Messung, zum Beispiel `178.76 m³`.
++
+Sind die Beschriftungen ausgeblendet, schalten Sie *Beschriftungen* unter *Zonen* in der *Ansichtskonfiguration* ein, siehe xref:introduction:viewer.adoc#_change_the_view[Die Darstellung ändern].
+. Für eine Draufsicht auf alle Zonen klicken Sie oben rechts in der Szene auf die Schaltfläche *Ansicht* und dann auf *Kamera* > *Oben*.
+
+.Zwei Volumenzonen über einem Bunker, jede mit ihrer Volumenkarte und dem Volumen in der Beschriftung
+image::ROOT:webgui/volume-viewer.png["Ansicht in 3D mit zwei gelben Zonenquadern nebeneinander über einem Bunker, die Volumenkarte in jedem eingefärbt von Blau vorne über Grün und Gelb bis Orange und Rot, wo das Material an der Rückwand aufgeschüttet ist, und die Beschriftungen Bunker 1 178.76 m³ und Bunker 2 an den unteren Ecken der Quader",760]
+
+Der Wert ändert sich nur, wenn der Sensor misst, alle 10 Sekunden, sofern in der *Sensoreinrichtung* kein Intervall eingestellt ist.
+
+Eine Zone, die keinen Wert meldet, wird grau dargestellt, und ihre Beschriftung zeigt nur ihren Namen.
+Das ist der Fall, wenn:
+
+* Ihre Abdeckung unter ihrer *Mindestabdeckung* liegt.
+* Eine ihrer verknüpften Belegungszonen belegt ist.
+* Sich keine Punkte darin befinden.
+* Der Sensor seit dem Übernehmen der Zone noch nicht gemessen hat.
+
+Ein gemessenes Volumen von genau 0 m³ zeigt ebenfalls keinen Wert in der Beschriftung.
+
+Warten Sie auf die nächste Messung, entfernen Sie, was das Material verdeckt, oder senken Sie die *Mindestabdeckung*, wenn die Abdeckung der Zone immer darunter bleibt.
+
+[[_read_the_volume_map]]
+== Volumenkarte lesen
+
+Die Volumenkarte wird als Oberfläche aus farbigen Kacheln in jeder Volumenzone dargestellt.
+Jede Kachel liegt auf der Höhe, die der Sensor für sie gemessen oder geschätzt hat.
+
+Die Farbe zeigt die Höhe relativ zur Oberkante der Zone: Blau am Boden, über Cyan, Grün und Gelb bis Orange und Rot an der Oberkante der Zone.
+Material, das die Oberkante der Zone erreicht, ist rot.
+
+.Volumenkarten zweier Bunker von oben
+image::ROOT:webgui/volume-map-top.png["Draufsicht auf zwei rechteckige Volumenzonen nebeneinander mit den Beschriftungen Bunker 1 178.74 m³ und Bunker 2 150.54 m³, die Volumenkarten vorne blau, dann grün und gelb und zur Rückwand hin orange bis rot",560]
+
+Meldet die Zone keinen Wert, wird die Volumenkarte in Grautönen dargestellt.
+Die Kacheln zeigen weiterhin die zuletzt berechnete Oberfläche.
+
+Unter *Konfiguration* > *Zonenverwaltung* blendet der Würfel neben einer Volumenzone, *Volumenkarte ein-/ausblenden*, ihre Volumenkarte aus oder ein, während Sie an den Zonen arbeiten. Die Volumenkarte der Zone, die Sie bearbeiten, ist ausgeblendet. In der Ansicht wird jede Volumenkarte immer angezeigt.
+
+[[_what_the_coverage_tells_you]]
+== Was die Abdeckung aussagt
+
+Die Abdeckung ist in der API ein Wert zwischen 0 und 1, den die meisten Werkzeuge als Prozentwert anzeigen.
+
+[cols="1,3,3",options="header"]
+|===
+| Abdeckung | Was sie bedeutet | Was Sie tun
+
+| Hoch
+| Der größte Teil der Oberfläche wurde gemessen. Das Volumen ist zuverlässig.
+| Nichts.
+
+| Eine Zeit lang niedrig
+| Etwas hat einen Teil des Materials verdeckt: ein Radlader, ein Lkw, eine Person, Staub. Ein plötzlicher Sprung im Volumen zusammen mit einem Abfall der Abdeckung ist eine solche Störung, keine echte Bestandsänderung.
+| Verknüpfen Sie eine Belegungszone oder stellen Sie eine *Mindestabdeckung* ein.
+
+| Ständig niedrig
+| Teile des Materials sind für den Sensor nie sichtbar, zum Beispiel die Rückseite einer hohen Halde. Das Volumen dieser Teile hängt vom *Schüttwinkel* ab.
+| Prüfen Sie die Sensorpositionen oder ergänzen Sie einen Sensor, der die verdeckte Seite sieht.
+|===
+
+[[_get_the_values_into_your_systems]]
+== Werte in Ihre Systeme übernehmen
+
+Die WebGUI zeigt nur den neuesten Wert. Um den Bestand über die Zeit aufzuzeichnen oder weiterzugeben, lesen Sie die Werte vom Sensor aus:
+
+[cols="1,3,2",options="header"]
+|===
+| Weg | Was er bewirkt | Wie
+
+| Push über MQTT
+| Der Sensor sendet die Zonenzustände selbstständig an einen MQTT-Broker. Jede Nachricht enthält das Volumen und die Abdeckung jeder Volumenzone.
+| Wählen Sie die Quelle `STATES` in xref:operation:push.adoc[Push].
+
+| Python-API
+| Ein kurzes Skript liest das Volumen jeder Zone aus.
+| Siehe die xref:guides:read_volumes.adoc[Anleitung zum Volumen].
+
+| Blickfeld Flow
+| Ein Flow auf dem Sensor leitet die Werte über MQTT, REST, Websocket oder Kafka weiter, zum Beispiel an ein ERP-System oder als Meldung, wenn ein Mindestbestand erreicht ist.
+| Siehe xref:operation:blickfeld_flow.adoc[Blickfeld Flow].
+|===
+
+Die Werte sind Teil des Zonenzustands, definiert in der xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_Volume[API-Referenz].
+Eine Zone, die keinen Wert meldet, fehlt im Zustand dieser Messung.
+
+[[_troubleshooting]]
+== Fehlerbehebung
+
+[cols="2,2,3,3",options="header"]
+|===
+| Symptom | Ursache | Was Sie prüfen | Was Sie ändern
+
+| Das Volumen ist zu hoch, auch wenn die Zone leer ist
+| Etwas, das kein Material ist, befindet sich in der Zone: der Boden, eine Wand, eine Säule, eine Maschine.
+| Kacheln in der Volumenkarte, wo kein Material ist, zum Beispiel entlang einer Wand.
+| Verschieben Sie die Zone oder ändern Sie ihre Größe, decken Sie das Objekt mit einer xref:setup:zones.adoc#_exclude_walls_and_machines[Ausschlusszone] ab oder tarieren Sie die leere Zone.
+
+| Das Volumen springt, obwohl kein Material bewegt wurde
+| Ein Fahrzeug, eine Person, eine Plane oder Staub hat einen Teil des Materials verdeckt oder wurde als Material gemessen.
+| Ein gleichzeitiger Abfall der Abdeckung oder eine fahrzeugförmige Erhebung in der Volumenkarte.
+| xref:setup:zones.adoc#_suppress_disturbed_measurements[Verknüpfen Sie eine Belegungszone] dort, wo die Fahrzeuge fahren, oder stellen Sie eine *Mindestabdeckung* ein.
+
+| Das Volumen ist auf der vom Sensor abgewandten Seite unplausibel
+| Diese Seite ist vor jedem Sensor verborgen, und die Volumenkarte schätzt sie mit dem *Schüttwinkel*.
+| Ein flaches Plateau oder eine steile Kante auf der fernen Seite der Volumenkarte und eine Abdeckung, die niedrig bleibt.
+| Stellen Sie den *Schüttwinkel* des Materials ein oder xref:plan-site.adoc#_cover_piles_from_two_sides[decken Sie die verdeckte Seite mit einem weiteren Sensor ab].
+
+| Die Abdeckung sinkt über die Wochen langsam
+| Staub auf dem Fenster, etwas, das die Sicht versperrt, oder ein Sensor, der sich bewegt hat.
+| Das Fenster des Sensors und die Lage der Punktwolke in der Ansicht.
+| xref:service_and_maintenance:cleaning.adoc[Reinigen Sie das Fenster] und richten Sie den Sensor in der *Sensoreinrichtung* erneut aus, wenn er sich bewegt hat.
+
+| Die Abdeckung sinkt und Teile der Volumenkarte sind aufgefüllt, mit mehreren Sensoren
+| Ein Sensor der Einrichtung ist nicht verfügbar, daher wird sein Teil der Szene nicht gemessen.
+| Den Zustand des Sensors in xref:maintenance:diagnostics.adoc[Diagnose]. Mit eingeschaltetem *Ausfälle zulassen* zeigt er eine Warnung mit der Liste der nicht verfügbaren Sensoren.
+| Stellen Sie die Strom- und Netzwerkverbindung dieses Sensors wieder her. Schalten Sie *Ausfälle zulassen* in der *Sensoreinrichtung* ein, um die Einrichtung weiterarbeiten zu lassen, während ein Sensor vorübergehend nicht verfügbar ist, siehe xref:setup:sensor-setup.adoc#_add_another_sensor[Weiteren Sensor hinzufügen].
+
+| Das Volumen ändert sich nicht, obwohl Material hinzugefügt oder entnommen wurde
+| Der Sensor misst in einem Intervall, nicht fortlaufend.
+| *Triggermodus* unter *Konfiguration* > *Sensoreinrichtung*.
+| Warten Sie auf die nächste Messung oder xref:setup:sensor-setup.adoc#_process_at_an_interval[stellen Sie ein kürzeres Intervall ein].
+
+| Das Volumen ist negativ
+| Das *Leervolumen* ist größer als das, was die Zone jetzt misst. Die Tarierung wurde mit Material in der Zone vorgenommen, oder die Zone wurde danach geändert.
+| Das *Leervolumen* der Zone.
+| Setzen Sie die Tarierung zurück und xref:setup:zones.adoc#_tare_an_empty_zone[tarieren Sie die leere Zone] erneut.
+
+| Neben der Ansicht gibt es keine Ereignishistorie
+| Volumenmessungen sind keine Ereignisse. Eine Volumeneinrichtung listet nur Ereignisse von Belegungszonen mit eingeschaltetem *Ereignisse erzeugen*.
+| *Ereignisse erzeugen* unter *Ausgabe* der Belegungszonen.
+| Schalten Sie *Ereignisse erzeugen* in den Belegungszonen ein, deren Änderungen aufgeführt werden sollen. Ereignisse in einer Volumeneinrichtung können nicht wiedergegeben werden, siehe xref:security:event-history.adoc#_replay_an_event[Ereignis wiedergeben].
+|===

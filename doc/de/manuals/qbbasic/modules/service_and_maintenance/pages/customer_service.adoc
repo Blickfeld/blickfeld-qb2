@@ -1,0 +1,76 @@
+= Support und Reparatur
+:page-lang: de
+:page-translation: ai
+
+[WARNING]
+====
+Öffnen Sie niemals das Gehäuse des Sensors.
+Es enthält einen eingebauten Laser der Klasse 3B und im eingeschalteten Zustand gefährliche Spannungen.
+Der Sensor enthält keine Teile, die Sie warten können. Reparaturen dürfen nur von Technikern durchgeführt werden, die von Blickfeld autorisiert sind.
+
+Betreiben Sie keinen Sensor, der offensichtliche Schäden oder ein ungewöhnliches Verhalten zeigt.
+====
+
+Der Blickfeld-Support hilft bei technischen Fragen, Problemen und Reparaturanfragen zu Qb-Geräten.
+Das Kabel kann vor Ort ausgetauscht werden; es wird von außen angeschlossen und ist nicht Teil des Sensors.
+[.not-security]#Das gilt auch für die Antenne; verwenden Sie nur die von Blickfeld gelieferte Antenne.#
+
+[[_contact_blickfeld_support]]
+== Blickfeld-Support kontaktieren
+
+[%autowidth,cols="1h,3"]
+|===
+| E-Mail
+| support@blickfeld.com
+
+| Online-Formular
+| https://www.blickfeld.com/contact
+|===
+
+Die Wiederherstellungsseite der WebGUI verlinkt mit der Karte *Blickfeld-Support kontaktieren* auf dasselbe Online-Formular.
+
+Für Zubehör, Montagelösungen und Lizenzen wenden Sie sich an sales@blickfeld.com.
+
+[[_what_to_include_in_a_request]]
+== Was eine Anfrage enthalten sollte
+
+* Die Seriennummer und die installierte Firmware. Die Statusleiste am unteren Rand der WebGUI zeigt beides, hinter `S/N:` und `Firmware:`. Die Seriennummer steht auch auf dem Geräteetikett und auf dem Etikett des Versandkartons.
+* Eine Beschreibung des Problems: was passiert, seit wann und was sich vorher geändert hat.
+* Einen xref:maintenance:diagnostics.adoc#_download_a_diagnostics_report[Diagnosebericht], erstellt während das Problem besteht.
+* Die Ergebnisdatei des xref:maintenance:diagnostics.adoc#_run_the_self_test[Selbsttests].
+
+Prüfen Sie zuerst xref:maintenance:troubleshooting.adoc[].
+
+[[_remote_access_for_blickfeld_support]]
+== Fernzugriff für den Blickfeld-Support
+
+Kann das Gerät ausgehende HTTPS-Verbindungen aufbauen, kann der Blickfeld-Support ein Problem direkt auf dem Gerät analysieren.
+Sie erlauben dies mit *Blickfeld Services* unter *System* > *Wartung*. Ohne ihn arbeitet der Support mit dem Diagnosebericht, den Sie senden.
+
+[[_send_a_device_in_for_repair]]
+== Gerät an Blickfeld senden
+
+IMPORTANT: Senden Sie kein Gerät ohne vorherige Freigabe an Blickfeld.
+
+Der Blickfeld-Support hilft Ihnen, die Ursache zu finden, und entscheidet mit Ihnen, ob eine Reparatur notwendig ist.
+Um ein Gerät einzusenden, wenden Sie sich an den Blickfeld-Support. Er gibt die Rücksendung frei und sendet Ihnen die Anweisungen für Verpackung und Versand.
+
+[[_take_a_device_out_of_service]]
+== Gerät außer Betrieb nehmen
+
+[[_store_the_device]]
+=== Gerät lagern
+
+* Schalten Sie das Gerät aus und lagern Sie es in seiner Originalverpackung an einem trockenen Ort.
+* Halten Sie bei der Lagerung die im Datenblatt angegebenen Umgebungsbedingungen für die Langzeitlagerung ein.
+* Bewahren Sie die Kurzanleitung beim Gerät auf.
+
+[[_dispose_of_the_device]]
+=== Gerät entsorgen
+
+. Löschen Sie die auf dem Gerät gespeicherten personenbezogenen Daten, wie IP-Adressen und Gerätenamen, mit einem xref:maintenance:maintenance.adoc#_reset_to_the_factory_state[Zurücksetzen auf Werkseinstellungen] mit *Alles löschen*.
+. Entsorgen Sie das Gerät umweltgerecht gemäß den örtlichen Verordnungen, Vorschriften und Gesetzen.
+
+Innerhalb der EU ist das Gerät mit dem Symbol der durchgestrichenen Mülltonne gekennzeichnet (WEEE-Richtlinie 2012/19/EU). Es darf nicht über den unsortierten Siedlungsabfall entsorgt werden. Geben Sie es und die mitgelieferten elektronischen Teile bei einer getrennten Sammelstelle für Elektroschrott ab.
+
+Kunden in Deutschland können außer Betrieb genommene Geräte an Blickfeld zurückgeben. Wenden Sie sich für Details an support@blickfeld.com.

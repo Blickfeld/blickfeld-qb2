@@ -1,0 +1,159 @@
+= Wie QbProtect Eindringlinge erkennt
+:page-lang: de
+:page-translation: ai
+
+Der Sensor wandelt die 3D-Punktwolke direkt auf dem Gerät in Alarme um, ohne Server oder externe Recheneinheit.
+Jeder Frame durchläuft dieselbe Kette:
+
+. Die *Bewegungserkennung* trennt den statischen Hintergrund der Szene vom bewegten Vordergrund.
+. Die *Objektverfolgung* gruppiert die Vordergrundpunkte zu Objekten, misst deren Größe und verfolgt ihren Pfad.
+. *Sicherheitszonen* entscheiden anhand dieser Objekte oder der rohen Vordergrundpunkte, ob ein Alarm ausgelöst wird.
+. *Ereignisse und die Ereignishistorie* zeichnen die Szene vor und nach jedem Alarm auf und geben den Alarm an die angebundenen Systeme weiter.
+
+Der LiDAR misst die Entfernung jedes Punkts, daher ist die Größe eines Objekts in jeder Entfernung bekannt: Eine Person und ein Kaninchen werden auf 50 m unterschieden.
+
+.Die Objektgröße entscheidet, was einen Alarm auslöst
+image::shared:explainers/intrusion-detection.svg["Animierte Draufsicht auf eine Sicherheitszone, in der ein Kleintier ignoriert wird und eine Person einen Alarm auslöst",480]
+
+[[_applications]]
+== Anwendungen
+
+Was QbProtect in seinen typischen Anwendungen meldet:
+
+Zäune:: Eine Person, die sich dem Zaun nähert, ihn übersteigt oder unter ihm durchkriecht. Kleintiere werden anhand ihrer Größe ignoriert.
+Grundstücksgrenzen ohne Zaun:: Bewegung in das Gelände über einen virtuellen Zaun. Das Gehen entlang der Grenze oder das Verlassen des Geländes wird nicht gemeldet.
+Tore und Eingänge:: Jeder, der in das Gelände hineingeht. Das Verlassen wird nicht gemeldet.
+Tore mit Fahrzeugverkehr:: Personen zu Fuß, während durchfahrende Fahrzeuge anhand ihrer Größe ignoriert werden.
+Türen und Durchgänge nur für den Ausgang:: Jeder, der in die falsche Richtung geht.
+Fassaden und Dachkanten:: Eine Person, die sich einem Fenster oder einer Tür nähert oder eine Wand hochklettert.
+Wertvolle Objekte und Räume:: Eine Person, die sich einem Objekt nähert oder hineingreift.
+Bereiche, die leer bleiben müssen:: Jeder im Bereich, zum Beispiel auf einer Bühne nach Betriebsschluss.
+
+[[_motion_detection]]
+== Bewegungserkennung
+
+xref:operation:motion_detection/index.adoc[Bewegungserkennung] vergleicht jeden Frame mit einem eingelernten Modell der Szene, dem Hintergrund.
+Punkte, die zum Hintergrund passen, etwa Boden, Wände und Zäune, werden verworfen. Die übrigen Punkte bilden den Vordergrund.
+
+[cols="1,2,2",options="header"]
+|===
+| Typ | Wie der Hintergrund gehalten wird | Einsatz
+
+| Dynamisch
+| Passt sich ständig an und übernimmt dauerhafte Änderungen langsam. Wird neu eingelernt, wenn sich das Scanmuster ändert und wenn die Verarbeitung ohne gespeicherten Hintergrund aus den letzten fünf Minuten startet.
+| Außenbereiche und sich verändernde Szenen
+
+| Statisch
+| Wird einmal eingelernt und behalten, bis Sie ihn zurücksetzen. Jede Änderung der Szene bleibt Vordergrund.
+| Feste Innenraumszenen
+|===
+
+Alles, was sich beim Einlernen des Hintergrunds in der Szene befindet, wird Teil davon, daher xref:setup:background.adoc[lernen Sie den Hintergrund] bei leerer Szene ein.
+
+[[_object_tracking]]
+== Objektverfolgung
+
+xref:operation:object_tracking/index.adoc[Objektverfolgung] läuft in drei Schritten:
+
+[cols="1,4",options="header"]
+|===
+| Schritt | Was er bewirkt
+
+| Erkennung
+| Gruppiert die Vordergrundpunkte eines Frames zu Objekten. Jedes Objekt erhält einen Begrenzungsquader.
+
+| Verfolgung
+| Verfolgt jedes Objekt von Frame zu Frame unter einer eindeutigen ID. Seine Lebensdauer, Geschwindigkeit und sein Pfad, der Track, werden aus seinen Positionen abgeleitet.
+
+| Klassifizierung
+| Weist jedem Objekt eine xref:operation:object_tracking/classification.adoc[Größenklasse], *Klein*, *Mittel* oder *Groß*, anhand der Fläche der größeren der beiden vertikalen Seiten seines Begrenzungsquaders zu.
+|===
+
+Der Begrenzungsquader umschließt nur die Punkte, die der Sensor am Objekt misst.
+Eine Person, die teilweise verdeckt ist oder so weit entfernt, dass nur wenige Punkte zurückkommen, kann in eine kleinere Klasse fallen als eine frei im Gelände stehende Person.
+
+[[_security_zones]]
+== Sicherheitszonen
+
+Eine Sicherheitszone ist ein Quader in der Szene. Drei Varianten entscheiden auf unterschiedliche Weise, ob etwas eindringt:
+
+[cols="1,3,2",options="header"]
+|===
+| Variante | Löst einen Alarm aus, wenn | Einsatz
+
+| xref:setup:zones.adoc#_object[Objekt]
+| Ein Objekt einer ausgewählten Größenklasse sich in der Zone befindet. Weitere Bedingungen, etwa die Bewegungsrichtung, die Mindestlebensdauer oder die Mindeststrecke, filtern heraus, was keinen Alarm auslösen soll.
+| Die meisten Bereiche: Zäune, Perimeter, Fassaden, Objekte, Räume
+
+| xref:setup:zones.adoc#_direction[Richtung]
+| Ein Objekt einer ausgewählten Größenklasse die Zone in Pfeilrichtung überquert. Bewegungen in der Gegenrichtung werden ignoriert.
+| Tore, Eingänge und Durchgänge
+
+| xref:setup:zones.adoc#_points[Punkte]
+| Sich eine Anzahl von Vordergrundpunkten in der Zone befindet, ohne Objektverfolgung. Sie erfordert mehr Feinabstimmung und verursacht mehr Falschalarme.
+| Szenen, in denen Eindringlinge nicht als Objekte erkannt werden können
+|===
+
+.Worauf jede Variante reagiert
+image::shared:explainers/zone-variants.svg["Drei animierte Draufsichten: Eine Zone vom Typ Objekt ignoriert einen Fuchs der Klasse Small und löst für eine Person der Klasse Medium einen Alarm aus, eine Zone vom Typ Richtung ignoriert eine Person, die sie gegen ihren Pfeil durchquert, und löst für eine Person in Pfeilrichtung einen Alarm aus, und eine Zone vom Typ Punkte ignoriert einige verstreute Punkte und löst für eine dichte Gruppe von Punkten einen Alarm aus",720]
+
+xref:setup:zones.adoc#_exclusion[Ausschlusszonen] entfernen Punkte, bevor eine Sicherheitszone sie sieht, zum Beispiel im Bereich von Vegetation.
+
+[[_from_intrusion_to_alarm]]
+=== Vom Eindringen zum Alarm
+
+Jede Sicherheitszone meldet drei Zustände:
+
+[cols="1,4",options="header"]
+|===
+| Zustand | Bedeutung
+
+| intrusion
+| Wird gesetzt, sobald die Bedingungen der Zone in einem Frame erfüllt sind, vor jedem zeitlichen Filter. Er reagiert zuerst und kann flackern. Ein empfangendes System kann ihn als Voralarm anzeigen und erst auf den Alarm reagieren.
+
+| alarm
+a| Das Eindringen nach den zeitlichen Filtern:
+
+* *Min. Eindringdauer*: So lange muss das Eindringen andauern, bevor der Alarm ausgelöst wird.
+* *Eindringkonfidenz*: der Anteil der Frames innerhalb dieser Dauer, in denen das Eindringen vorliegen muss. Unter 100 % werden kurze Lücken toleriert.
+* *Haltedauer*: So lange bleibt der Alarm nach dem Ende des Eindringens eingeschaltet.
+
+| tampering
+| Die Zone kann nicht ausgewertet werden, weil weniger als die *Mindestabdeckung* von ihr für den Sensor sichtbar ist.
+|===
+
+.Die Filter in der Zeit zwischen Eindringen und Alarm
+image::shared:explainers/alarm-timeline.svg["Animierte Zeitachse: Das Eindringen beginnt, setzt kurz aus und geht weiter; der Alarm wird ausgelöst, sobald das Eindringen die Mindestdauer angedauert hat, und endet eine Haltedauer nach dem Ende des Eindringens",480]
+
+Eine separate Zone im Annäherungsbereich bietet eine zweite Art der Frühwarnung, siehe xref:plan-site.adoc#_pre_alarm_and_main_alarm[Voralarm und Hauptalarm].
+
+[[_tampering]]
+=== Sabotage
+
+Für jede Zone mit einer *Mindestabdeckung* über 0 % zählt der Sensor, wie viele seiner Laserstrahlen noch in die Zone reichen, sodass ein Abdecken des Sensors oder ein Objekt zwischen ihm und der Zone erkannt wird.
+Sinkt der sichtbare Anteil unter die Mindestabdeckung, meldet die Zone Sabotage.
+
+.Ein Objekt zwischen dem Sensor und der Zone
+image::shared:explainers/tampering.svg["Animierte Draufsicht: Eine Person stellt ein Brett zwischen den LiDAR und eine Sicherheitszone, die Laserstrahlen hinter dem Brett erreichen die Zone nicht mehr, die Abdeckung sinkt von 100 % auf 23 %, unter das Minimum, und die Zone meldet Sabotage",480]
+
+In einem Schwarm misst jeder Sensor seine eigene Abdeckung der Zone. Die Zone gilt nur dann als sabotiert, wenn jeder Sensor, der sie beobachtet, unter der Mindestabdeckung liegt.
+
+[[_events_and_the_event_history]]
+== Ereignisse und die Ereignishistorie
+
+Jeder Eindringalarm und jede Sabotage einer Zone ist ein Ereignis.
+Ist *Ereignishistorie* in den Erkennungseinstellungen eingeschaltet, zeichnet der Sensor die Zonenzustände und verfolgten Objekte von 10 Sekunden vor bis 10 Sekunden nach jedem Ereignis auf.
+Die xref:event-history.adoc[Ereignishistorie] in der Ansicht listet die Ereignisse und gibt sie in der Punktwolke wieder.
+
+.Ein angehefteter Alarm: die Sicherheitszone in Rot, das auslösende Objekt und das Ereignis in der Ereignishistorie
+image::ROOT:webgui/event-history-pinned.png["Ansicht mit einem angehefteten Sicherheitsalarm, der Zone Pre-Alarm in Rot, der Person, die ihn ausgelöst hat, und seinem Eintrag in der Ereignishistorie mit der Dauer, der Größenklasse Mittel und der verfolgten Strecke",800]
+
+Der LiDAR speichert keine Bilder von Personen: Er misst Entfernungen und Reflektivität, und die Punktwolke zeigt die Form einer Person, nicht das Gesicht oder andere identifizierende Merkmale.
+Mit einer Kamera in der Sensoreinrichtung speichert die Ereignishistorie zusätzlich das Kameravideo rund um jedes Ereignis, und dieses Video kann Personen zeigen.
+
+Die Alarme verlassen den Sensor auch:
+
+* An ein Videomanagementsystem über xref:operation:onvif/index.adoc[ONVIF].
+* An Ihr eigenes Programm über die API, siehe xref:guides:fetch_events.adoc#_stream_alarms[Alarme aller Sicherheitszonen streamen].
+* Mit einem xref:operation:blickfeld_flow.adoc[Blickfeld Flow] über MQTT, HTTP oder TCP, mit eigener Logik.
+* An einen MQTT-Broker mit xref:operation:push.adoc[Blickfeld Push].

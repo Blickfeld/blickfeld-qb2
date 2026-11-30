@@ -1,0 +1,49 @@
+= Nettoyer la fenêtre
+:page-lang: fr
+:page-translation: ai
+
+L'appareil Qb mesure à travers sa fenêtre optique située à l'avant.
+La poussière, la saleté, les traces d'eau ou les traces de doigts sur la fenêtre dégradent la mesure.
+
+[[_when_to_clean]]
+== Quand nettoyer
+
+* Vérifiez régulièrement si la fenêtre est encrassée. Sur les sites poussiéreux, par exemple dans le stockage de matériaux en vrac, vérifiez-la plus souvent et prévoyez un accès au capteur à cet effet.
+* Vérifiez-la lorsque le nuage de points comporte moins de points que d'habitude, ou présente des lacunes qu'aucun objet n'explique.
+
+//-
+[.only-security]
+* Vérifiez-la lorsqu'une zone de sécurité déclenche une xref:manual-qbprotect:security:understand-alarm.adoc#_when_a_tampering_alarm_is_raised[alarme de sabotage].
+
+[[_what_you_need]]
+== Matériel nécessaire
+
+* Un chiffon microfibre propre.
+* Un nettoyant pour vitres doux.
+
+Nettoyez la fenêtre uniquement avec ce matériel.
+
+CAUTION: N'utilisez pas de produits de nettoyage agressifs ni de solvants, ni d'essuie-tout en papier : ils peuvent rayer la fenêtre.
+
+[[_clean_the_window]]
+== Nettoyer la fenêtre
+
+. Humidifiez le chiffon microfibre avec le nettoyant pour vitres doux.
+. Essuyez délicatement la fenêtre, sans gratter ni frotter, et sans la toucher avec les doigts.
+. Nettoyez le boîtier de la même manière si nécessaire.
+. Vérifiez le nuage de points dans le *Visualiseur* de la WebGUI.
+
+[CAUTION]
+====
+Surface chaude.
+Pendant le fonctionnement et peu après, le boîtier et la surface de montage peuvent être suffisamment chauds pour brûler la peau.
+Laissez le capteur refroidir avant de le nettoyer, ou évitez tout contact avec le boîtier.
+====
+
+WARNING: Ne regardez pas dans la fenêtre de près lorsque le capteur est sous tension.
+
+[.not-basic]
+Si le capteur a été tourné ou déplacé pendant le nettoyage, vérifiez son alignement dans xref:setup:sensor-setup.adoc[].
+
+[.only-basic]
+Si le capteur a été tourné ou déplacé pendant le nettoyage, vérifiez son orientation dans le xref:introduction:viewer.adoc[Visualiseur].

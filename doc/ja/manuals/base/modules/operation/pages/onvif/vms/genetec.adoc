@@ -1,0 +1,99 @@
+= Genetec Security Center
+:page-lang: ja
+:page-translation: ai
+
+ONVIFでセンサーをGenetec Security Centerに追加し、セキュリティゾーンへの侵入時やセンサーが覆われたり動かされたりしたときにSecurity Deskでアラームを作動させます。
+センサーのxref:onvif/quick_setup.adoc[ONVIFセットアップ]で得たユーザー名とパスワードが必要です。
+
+[NOTE]
+====
+この手順は以下の環境で検証されています。
+
+* Genetec Security Desk 5.13.3.0 (build 3132.18)
+* Genetec Config Tool 5.13.3.0 (build 3132.18)
+* Genetec Security Center Drivers 13.3.0
+====
+
+[[add-device]]
+== センサーの追加
+
+. Config Toolを起動してサインインします。
+. **Tasks** > **Administration** > **Video** > **Roles and units**に移動します。
+. **Archiver**を右クリックし、**Add an entity**をクリックして**Video unit**を選択します。
++
+.ビデオユニットの追加
+image::operation:onvif/vms/genetec/add/video_unit.png["ArchiverのコンテキストメニューでAdd an entityとVideo unitが表示されたConfig Tool",800]
+. **Manufacturer**で**ONVIF**を選択します。**Product type**で**All**を選択します。
+. センサーのホスト名またはIPアドレスと、ONVIFのユーザー名とパスワードを入力します。
+. HTTPポートを``80``に設定し、**Add and close**をクリックします。
++
+.ビデオユニットの設定
+image::operation:onvif/vms/genetec/add/video_unit_onvif.png["メーカーONVIF、IPアドレス、HTTPポート80、認証情報が入力されたConfig ToolのManual addダイアログ",800]
+. デバイスに``QbProtect``などの名前を付け、**Apply**をクリックします。
+. **Identity**タブのデバイス情報とライブプレビューを確認します。
++
+.センサーのデバイス情報
+image::operation:onvif/vms/genetec/add/video_unit_added.png["メーカーBlickfeld GmbHと製品タイプQbProtectが表示されたConfig ToolのビデオユニットのIdentityタブ",800]
++
+.センサーのライブプレビュー
+image::operation:onvif/vms/genetec/add/video_unit_live_preview.png["ポイントクラウドのライブプレビューが表示されたConfig ToolのカメラQbProtectのIdentityタブ",800]
+. Genetec Security Deskを起動してサインインします。
+. **Tasks** > **Operation** > **Monitoring**に移動します。
+. センサーをダブルクリックすると、ポイントクラウドの映像が表示されます。
++
+.Security Deskでのセンサーの映像
+image::operation:onvif/vms/genetec/add/video_unit_rtsp.png["センサーのライブ映像が表示されたSecurity DeskのMonitoringタスク",800]
+
+[[_use_the_events]]
+== イベントの使用
+
+この例では、WebGUIで``Security Zone 1``という名前のセキュリティゾーンが1つ設定されています。
+
+.セキュリティゾーンが1つあるWebGUIのビューアとSecurity Deskのモニタリング
+image::operation:onvif/vms/genetec/events/events_webgui.png["Security Zone 1が表示されたWebGUIのビューアと、Security Deskでのセンサーの映像",800]
+
+[NOTE]
+====
+Genetec Security Centerは標準ONVIF名前空間のxref:onvif/events.adoc[イベント]のみを使用します。ゾーンへの侵入には``ObjectsInside``を、センサーが覆われたり動かされたりした場合には``GlobalSceneChange``を使用します。個々のセキュリティゾーンのタンパリングにはこれらの名前空間にトピックがないため、Genetec Security Centerでアラームを作動させることはできません。
+====
+
+[[configure-alarms]]
+=== アラームの設定
+
+. Config Toolが開いていない場合は、起動してサインインします。
+. **Tasks** > **Administration** > **Alarms**に移動します。
+. **Alarm**をクリックして侵入用のアラームを作成し、名前を付けます。スクリーンショットでは``Security Zone 1 - Intruded``という名前を使用しています。
++
+.1つのゾーンへの侵入のアラーム
+image::operation:onvif/vms/genetec/events/alarms_intrusion.png["Config ToolでのアラームSecurity Zone 1 - IntrudedのIdentity",800]
+. **Alarm**をクリックして、センサーが覆われたり動かされたりした場合のアラームを作成し、名前を付けます。スクリーンショットでは``Security Zones - Tampered``という名前を使用しています。
++
+.センサーが覆われたり動かされたりした場合のアラーム
+image::operation:onvif/vms/genetec/events/alarms_tampering.png["受信者AdminとアクションPlay a soundが設定されたConfig ToolでのアラームSecurity Zones - TamperedのIdentity",800]
+. 各アラームに受信者を割り当てます。例えば``Admin``です。
+. 各アラームのアクションを選択し（例えば**Play a sound**）、**Apply**をクリックします。
+
+[[configure-events]]
+=== イベント処理の設定
+
+[IMPORTANT]
+====
+Genetec Security Centerはセキュリティゾーンをその名前で識別します。この名前はイベントとアクションの関連付けに手動で入力します。WebGUIに表示されているとおりに、スペースも含めて正確に入力してください。ゾーンの名前を変更した場合は、関連付けの名前も変更してください。
+====
+
+. Config Toolが開いていない場合は、起動してサインインします。
+. **Tasks** > **Administration** > **Video**に移動し、センサーを選択します。
+. **Identity**タブで**Relationships** > **Actions**に移動し、プラス記号をクリックしてイベントとアクションの関連付けを作成します。
+. ``RuleEngine/FieldDetector/ObjectsInside``を選択し、侵入のソースとして``Security Zone 1``を入力します。**Action**で**Trigger an alarm**を、**Alarm**で侵入アラームを選択します。**Save**をクリックします。
++
+.1つのゾーンへの侵入に対するイベントとアクションの関連付け
+image::operation:onvif/vms/genetec/events/relationship_intrusion.png["RuleEngine/FieldDetector/ObjectsInside、Security Zone 1、Trigger an alarm、Security Zone 1 - Intrudedが設定されたConfig ToolのEvent-to-actionダイアログ",800]
+. センサーが覆われたり動かされたりした場合のイベントとして``VideoSource/GlobalSceneChange/AnalyticsService``を選択します。**Action**で**Trigger an alarm**を、**Alarm**でタンパリングアラームを選択します。**Save**をクリックします。
++
+.センサーが覆われたり動かされたりした場合のイベントとアクションの関連付け
+image::operation:onvif/vms/genetec/events/relationship_tampering.png["VideoSource/GlobalSceneChange/AnalyticsService、Trigger an alarm、Security Zones - Tamperedが設定されたConfig ToolのEvent-to-actionダイアログ",800]
+
+これで、``Security Zone 1``への侵入によりSecurity Deskのアラームモニターで侵入アラームが作動し、センサーを覆ったり動かしたりするとタンパリングアラームが作動します。
+
+.アラームモニターでの侵入アラームとタンパリングアラーム
+image::operation:onvif/vms/genetec/events/alarm_raised.png["アラームSecurity Zones - TamperedとSecurity Zone 1 - Intruded、およびセンサーの映像が表示されたSecurity DeskのAlarm monitoring",800]

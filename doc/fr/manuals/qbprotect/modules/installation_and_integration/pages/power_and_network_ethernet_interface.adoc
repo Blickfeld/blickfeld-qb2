@@ -1,0 +1,169 @@
+= Raccorder et mettre sous tension le capteur
+:page-lang: fr
+:page-translation: ai
+
+[[_specifications]]
+== Caractéristiques techniques
+
+Le capteur possède un seul port filaire, qui assure à la fois la connexion réseau et l'alimentation électrique.
+
+[[_ports_of_the_sensor]]
+=== Ports du capteur
+
+L'arrière du capteur comporte le port Ethernet M12 : Ethernet 1000BASE-T (1 Gbit/s) et alimentation électrique par PoE, avec un connecteur M12 à 8 pôles, codage X (CEI 61076-2-109).
+Il comporte également une membrane d'aération. La fenêtre optique se trouve à l'avant.
+
+[.not-security]
+Le port d'antenne à l'arrière accueille l'antenne WiFi fournie avec le capteur : 2,4 GHz, IEEE 802.11b/g/n.
+Lorsque le capteur communique par WiFi, les paramètres réseau s'appliquent à la connexion WiFi, et le port Ethernet sert principalement à alimenter le capteur.
+L'xref:operation:firmware_networking.adoc#_fall_back_ip_address[adresse IP de secours] reste accessible par Ethernet.
+
+[IMPORTANT.not-security]
+====
+La certification WiFi du capteur n'est valable qu'avec cette antenne. N'en utilisez pas d'autre.
+====
+
+[[_requirements]]
+=== Exigences
+
+* Power over Ethernet fourni par un équipement qui prend en charge les appareils alimentés de type 1 selon IEEE 802.3at et qui est certifié selon les normes et réglementations de sécurité locales.
+* Un câble Ethernet blindé de catégorie 5e ou supérieure, conforme à IEEE 802.3at, avec un connecteur M12 à codage X côté capteur.
+* Une base de montage, voir xref:mounting.adoc[].
+
+[[_power_over_ethernet]]
+=== Power over Ethernet
+
+Un switch PoE ou un injecteur PoE peut alimenter le capteur.
+
+[cols="1,2",options="header"]
+|===
+| Propriété | Valeur
+
+| Classe de puissance du capteur
+| Appareil alimenté (PD) de type 1, IEEE 802.3at, limité à 12,95 W au niveau de l'appareil
+
+| Équipement d'alimentation (PSE) adapté
+| IEEE 802.3af ou IEEE 802.3at
+
+| Consommation électrique
+| typiquement 10 W, au maximum 12,95 W
+|===
+
+[NOTE]
+====
+Les injecteurs PoE _passifs_ utilisent d'autres tensions que celles définies par IEEE 802.3af et 802.3at, et le capteur risque de ne pas fonctionner avec eux.
+Utilisez uniquement des équipements PoE conformes aux normes IEEE.
+====
+
+[[_choose_a_switch_or_an_injector]]
+==== Choisir un switch ou un injecteur
+
+* Ports à 1 Gbit/s (1000BASE-T).
+* PoE selon IEEE 802.3af ou 802.3at sur chaque port qui alimente un capteur.
+* Un budget PoE total de 15 W par capteur, en plus de tout autre appareil alimenté.
+* Certifié selon les normes locales de sécurité électrique.
+* Pour les installations en extérieur, une xref:power_and_network_ethernet_interface.adoc#_surge_protection[protection contre les surtensions].
+
+[[_outdoor_installation]]
+== Installation en extérieur
+
+En extérieur, protégez le capteur et l'équipement qui lui est raccordé contre l'eau et les surtensions.
+
+[[_cabling_best_practices]]
+=== Bonnes pratiques de câblage
+
+Boucle d'égouttement du câble::
+Malgré l'indice IP67, une exposition prolongée à l'humidité réduit la durée de vie du capteur. Montez-le et raccordez-le de manière à ce qu'il puisse sécher rapidement.
++
+Faites descendre le câble à partir du capteur et formez une boucle sous la hauteur du capteur avant qu'il ne remonte ou ne parte sur le côté.
++
+.Principe d'une boucle d'égouttement
+image::installation_and_integration:drip-loop.svg["Vue de côté d'un capteur sur un support mural dont le câble descend depuis le connecteur, forme une boucle sous le capteur puis remonte ; l'eau qui ruisselle le long du câble s'égoutte au point le plus bas de la boucle",width=320]
+
+Connecteur::
+Tournez la bague du connecteur M12 jusqu'à ce qu'elle soit serrée, pas le connecteur lui-même, et laissez le capuchon de protection sur chaque port sans câble.
+
+Câble::
+Utilisez un câble adapté à un usage extérieur, par exemple le câble Blickfeld : 3 m, 7 m ou 10 m de long, M12 à codage X, 8 pôles, vers RJ45, droit, catégorie 6a, résistant aux UV, sans halogène, avec gaine PUR. Contactez sales@blickfeld.com pour le commander.
+
+Longueur de câble::
+100 m au maximum entre le capteur et le switch ou l'injecteur. Pour des distances plus longues, utilisez un prolongateur PoE, ou placez un switch à proximité du capteur, par exemple avec une liaison par fibre optique vers celui-ci.
+
+[.not-basic.not-security]
+Si l'application n'a besoin que des résultats du traitement et pas du nuage de points en direct, le capteur peut les transmettre par WiFi. Il a néanmoins besoin du PoE, par exemple fourni par un injecteur placé à proximité du capteur.
+
+[[_surge_protection]]
+=== Protection contre les surtensions
+
+En extérieur, en particulier sur des structures élevées telles que des mâts d'éclairage, la foudre peut provoquer des surtensions qui endommagent l'équipement raccordé au capteur.
+Installez des parafoudres (SPD) à proximité du capteur et à proximité du bâtiment auquel le capteur est raccordé.
+
+.Protection contre les surtensions dans les installations en extérieur
+image::installation_and_integration:surge-protection.svg["Un appareil Qb sur un mât (1), un parafoudre extérieur (2) sur le mât et un autre au bâtiment, tous deux mis à la terre, l'équipement d'alimentation PoE (3) à l'intérieur, et le raccordement au réseau du bâtiment (4)",width=400]
+
+. Appareil Qb monté sur un mât
+. Parafoudres (SPD) pour l'extérieur
+. Équipement d'alimentation PoE Gigabit
+. Vers le réseau de l'installation du bâtiment
+
+[[_before_you_start]]
+== Avant de commencer
+
+* Tenez prêts l'équipement Power over Ethernet et le câble requis par l'<<_requirements,interface Ethernet>>.
+* Les installations électriques spécifiques et les installations permanentes à l'intérieur des bâtiments doivent être réalisées par des électriciens qualifiés.
+* Gardez à portée de main le numéro de série et le mot de passe initial figurant sur l'étiquette de l'appareil.
+
+[[_connect_the_sensor]]
+== Raccorder le capteur
+
+. Retirez le capuchon de protection du port Ethernet du capteur.
+. Branchez le connecteur M12 du câble. Respectez l'orientation du connecteur.
+. Tournez la bague du connecteur à la main jusqu'à ce qu'elle soit serrée. Ne tournez que la bague, pas le connecteur lui-même, et n'utilisez pas d'outils.
+. Laissez les capuchons de protection sur chaque port qui reste inutilisé.
+. Faites cheminer le câble. En extérieur, faites-le d'abord descendre à partir du capteur, en formant une <<_cabling_best_practices,boucle d'égouttement>>.
+. Raccordez l'autre extrémité du câble à un port PoE du switch ou à la sortie PoE d'un injecteur.
+
+[.not-security]
+Pour utiliser le WiFi, retirez également le capuchon de protection du port d'antenne, fixez l'antenne fournie avec le capteur et serrez-la uniquement à la main.
+
+.Raccordement par un switch réseau PoE
+image::installation_and_integration:wiring-poe-switch.svg["L'ordinateur hôte (1), le switch réseau PoE (2) et l'appareil Qb (3) : un câble Ethernet relie l'ordinateur au switch, un autre relie un port PoE du switch au capteur",width=640]
+
+. Ordinateur hôte
+. Switch réseau PoE
+. Appareil Qb
+
+.Raccordement par un injecteur PoE
+image::installation_and_integration:wiring-poe-injector.svg["L'ordinateur hôte (1), l'injecteur PoE (2) et l'appareil Qb (3) : un câble Ethernet relie l'ordinateur au port de données de l'injecteur, un autre relie son port PoE au capteur",width=640]
+
+. Ordinateur hôte
+. Injecteur PoE
+. Appareil Qb
+
+[[_first_power_up]]
+== Première mise sous tension
+
+Le capteur démarre dès qu'il est alimenté. Il ne possède ni interrupteur ni voyant d'état ; vous le vérifiez par le réseau.
+
+Attendez jusqu'à 120 secondes que le capteur soit prêt. À des températures inférieures à -30 °C, le démarrage peut prendre jusqu'à 30 minutes.
+
+Après le démarrage, le capteur est en veille : la WebGUI est disponible, mais le laser ne balaie pas encore.
+Le balayage démarre automatiquement lorsqu'un client demande un nuage de points ou que le Visualiseur de la WebGUI est ouvert.
+
+[[_check_the_network_connection]]
+== Vérifier la connexion réseau
+
+À la livraison, le capteur obtient son adresse d'un serveur DHCP et est accessible sous le nom d'hôte `qb2-<serial number>`, par exemple `qb2-ABC123XYZ`.
+
+. Raccordez un ordinateur au même réseau que le capteur.
+. Dans un navigateur, ouvrez `https://qb2-ABC123XYZ.local/` avec le numéro de série de votre capteur.
++
+Le navigateur affiche un avertissement concernant le certificat du capteur ; xref:operation:authentication.adoc#_accept_the_certificate[acceptez-le].
+. Si le nom d'hôte n'est pas résolu, recherchez l'adresse IP que le serveur DHCP a attribuée au capteur et ouvrez `+https://<adresse IP>/+`.
+. Si le réseau ne dispose pas de serveur DHCP, ou si le capteur reste inaccessible, utilisez l'adresse IP de secours :
+.. Raccordez l'ordinateur par Ethernet directement au capteur ou au même switch. Assurez-vous qu'aucun autre capteur ne se trouve sur ce réseau : chaque capteur a la même adresse IP de secours.
+.. Attribuez à l'ordinateur l'adresse statique `192.168.26.25` avec le masque de sous-réseau `255.255.255.0`.
+.. Ouvrez `https://192.168.26.26/`.
+. Connectez-vous avec le mot de passe initial figurant sur l'étiquette de l'appareil.
+
+Lorsque vous utilisez plusieurs capteurs dans un même réseau, attribuez à chacun sa propre adresse dans xref:operation:firmware_networking.adoc[Paramètres réseau] ; ne les laissez pas sur l'adresse IP de secours.

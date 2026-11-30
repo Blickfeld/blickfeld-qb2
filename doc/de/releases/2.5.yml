@@ -1,0 +1,80 @@
+version: '2.5'
+codename: MILAN
+date: '2024-12-19'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.5
+intro: Security zones can react to the direction of an object, and the video stream is rendered on the GPU.
+highlights:
+- title: Directional security zone
+  text: ''
+  image: https://github.com/user-attachments/assets/d8f3b09e-1782-46a5-b0ba-ad1fb24de968
+  application: security
+  summary: A directional security zone raises an alarm based on the direction in which an object moves.
+  see:
+  - setup:zones.adoc#_direction
+- title: Temporal filters for security zones
+  text: ''
+  image:
+  application: security
+  summary: Security zones have temporal filters, and their configuration panel is rearranged.
+  see:
+  - setup:zones.adoc#_set_a_security_zone
+- title: Video rendered on the GPU
+  text: ''
+  image: https://github.com/user-attachments/assets/b8ec4009-87bb-44dc-9578-116e6287afb0
+  application: security
+  summary: The video stream is rendered on the GPU. It has HD resolution, renders at the full rate and is output at 20 Hz.
+  see:
+  - operation:onvif/rtsp.adoc
+  - protocol:blickfeld/video/config/visualization.adoc
+- title: Quick edit mode for zones
+  text: ''
+  image:
+  application: platform
+  qbbasic: false
+  summary: Double-click a zone to edit it with the new transform controls.
+  see:
+  - setup:zones.adoc#_place_the_zone
+- title: Product license configuration
+  text: ''
+  image:
+  application: platform
+  summary: You can configure the product license of the sensor.
+  see:
+  - protocol:blickfeld/secure/services/license.adoc
+  - manuals::index.adoc#_product_comparison
+- title: Node-RED 4.0 in Blickfeld Flow
+  text: ''
+  image:
+  application: platform
+  qbbasic: false
+  summary: Blickfeld Flow runs on Node-RED version 4.0.
+  see:
+  - operation:blickfeld_flow.adoc
+- title: Unavailable sensors and minimum coverage in QbVolume
+  text: ''
+  image:
+  application: volume
+  summary: A QbVolume project accepts sensors that are unavailable. Volume zones have a minimum coverage parameter.
+  see:
+  - setup:zones.adoc#_set_a_volume_zone
+- title: No 5 GHz wireless
+  text: ''
+  image:
+  application: platform
+  summary: 5 GHz wireless support is disabled, which simplifies outdoor use in many countries.
+  see:
+  - operation:firmware_networking.adoc
+breaking: []
+fixes:
+- Long-term operation is more stable with a low vertical field of view.
+- The diagnostics module is more stable over long periods (2.5.4).
+- text: The video stream is more stable over long periods (2.5.4).
+  application: security
+gallery:
+- caption: Directional security zone
+  image: https://github.com/user-attachments/assets/d8f3b09e-1782-46a5-b0ba-ad1fb24de968
+- caption: GPU-based video rendering
+  image: https://github.com/user-attachments/assets/b8ec4009-87bb-44dc-9578-116e6287afb0
+sections:
+- title: Patch Release v2.5.4
+  text: '* Improve long-term stability of diagnostics module and video stream'

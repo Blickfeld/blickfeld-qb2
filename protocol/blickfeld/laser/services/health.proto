@@ -9,11 +9,13 @@ option (.blickfeld.base.access_control_file) = {
   level: LEVEL_AUTHORIZED
 };
 
+// Response of Get
 message HealthGetResponse {
   // Health state
   .blickfeld.laser.data.Health health = 1;
 }
 
+// Response streamed by Watch
 message HealthWatchResponse {
   // Health state
   .blickfeld.laser.data.Health health = 1;

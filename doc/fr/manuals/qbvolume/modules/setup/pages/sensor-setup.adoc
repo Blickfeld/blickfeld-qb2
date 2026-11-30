@@ -1,0 +1,355 @@
+= Aligner et recaler les capteurs
+:page-lang: fr
+:page-translation: ai
+
+[.not-basic]
+Chaque zone est placée par rapport au sol ; le nuage de points doit donc reposer à plat sur la grille de la WebGUI avant que vous ne dessiniez la moindre zone : c'est l'alignement.
+Avec plusieurs capteurs, leurs nuages de points sont également combinés en une seule scène : c'est le recalage.
+Vous effectuez ces deux opérations dans *Configuration* > *Configuration du capteur*.
+
+[.not-volume.not-basic]
+xref:operation:sensor_setup.adoc[Un ou plusieurs capteurs] explique quand prévoir plusieurs capteurs et comment fonctionne un essaim.
+
+[.only-volume]
+xref:manual-qbvolume:volume:plan-site.adoc#_why_one_sensor_or_several[Planifier une installation de volume] explique quand un site nécessite plusieurs capteurs.
+
+[.only-traffic]
+Les voies de circulation sont évaluées sur le nuage de points d'un seul capteur, le premier de la liste. Configurez un capteur par site et alignez-le.
+
+[IMPORTANT.not-basic]
+====
+* Aucune modification effectuée dans cette vue ne prend effet avant que vous ne cliquiez sur *Appliquer*. *Réinitialiser* abandonne tout ce qui n'est pas appliqué.
+* Alignez et recalez pendant que la scène est encore vide. Gestion des zones refuse les nouvelles zones avec la mention *Configuration du capteur non terminée* tant que le capteur n'a pas été aligné sur le sol.
+====
+
+[.not-basic]
+[[_the_sensor_setup_view]]
+== La vue Configuration du capteur
+
+[cols="1,4",options="header"]
+|===
+| Partie | Ce qu'elle contient
+
+| Panneau de gauche
+| *Ajouter une source* pour ajouter des capteurs, la liste des capteurs avec une ligne par capteur de la configuration, *Recaler les appareils*, *Géolocalisation*, [.not-security]##*Déclenchement*, ##*Réinitialiser* et *Appliquer*.
+
+| Nuage de points
+| Un instantané du nuage de points de chaque capteur, dans sa propre couleur, sur la grille du sol. Basculez entre une vue de dessus et une vue en perspective avec *2D* et *3D* en bas.
+
+| Panneau de droite
+| Les paramètres du capteur sélectionné dans la liste des capteurs : sa position, sa rotation, l'alignement et la connexion.
+|===
+
+[.not-volume]
+.Configuration du capteur en vue 3D avec deux capteurs au-dessus d'une rue, sur la carte aérienne de leur site
+image::ROOT:webgui/sensor-setup-overview.png["Vue Configuration du capteur avec deux capteurs dans la liste et le premier sélectionné. Au centre, la vue 3D, vue en biais d'en haut : la rue devant les capteurs repose à plat sur la grille et est dessinée en blanc, les arbres à côté dans les couleurs des deux capteurs, sous eux la carte aérienne avec le toit d'un bâtiment, et les flèches du capteur sélectionné au bord du toit. À droite, le panneau Déplacer avec Position x -0.24, y -3.72, z 8.13 m, Alignement et Connexion avec le FQDN 192.168.1.42",900]
+
+[.only-volume]
+.Configuration du capteur en vue 3D avec trois capteurs au-dessus des boxes d'un entrepôt de vrac
+image::ROOT:webgui/sensor-setup-overview-volume.png["Vue Configuration du capteur avec qb2-ABC123XYZ, qb2-DEF456UVW et qb2-GHI789RST dans la liste et le premier sélectionné, Swarm activé, Tolérer les défaillances et Géolocalisation désactivés, et Déclenchement activé toutes les 30 minutes. Au centre, la vue 3D, vue en biais d'en haut : les murs et les boxes d'un entrepôt de vrac, les nuages de points des trois capteurs en turquoise, bleu et jaune superposés, le sol autour du premier capteur en blanc sur la grille, et les flèches du premier capteur. À droite, le panneau Déplacer avec Position x 0, y 0, z 9.78 m, Alignement et Connexion avec le FQDN 192.168.1.42",900]
+
+La liste des capteurs, dans le panneau de gauche sous *Ajouter une source*, affiche une ligne pour chaque capteur de la configuration, avec son nom, par exemple `qb2-ABC123XYZ` :
+
+* La case à cocher à gauche du nom du capteur sélectionne le capteur pour les boutons situés au-dessus de la liste.
+* Le nom affiche le micrologiciel du capteur lorsque vous le survolez.
+* image:ROOT:icons/refresh.svg[Flèches circulaires,16] prend un nouvel instantané du nuage de points de ce capteur.
+* image:ROOT:icons/eye.svg[Œil,16] affiche ou masque le nuage de points de ce capteur.
+* Un image:ROOT:icons/exclamation.svg[Point d'exclamation,16] rouge signale un numéro de série erroné ou des identifiants manquants. Cliquez dessus pour terminer la configuration du capteur.
+* Une image:ROOT:icons/cross.svg[Croix,16] rouge signifie que le capteur est inaccessible. Cliquez dessus pour vous reconnecter.
+
+Les boutons au-dessus de la liste agissent sur les capteurs sélectionnés : image:ROOT:icons/refresh.svg[Flèches circulaires,16] prend un nouvel instantané de tous les nuages de points, image:ROOT:icons/eye.svg[Œil,16] affiche ou masque les capteurs sélectionnés, et le bouton rouge image:ROOT:icons/delete.svg[Corbeille,16] les retire de la configuration.
+
+.Liste des capteurs
+image::ROOT:webgui/sensor-setup-device-list.png["Section Ajouter une source au-dessus des boutons de nouvel instantané, de visibilité et de suppression, et deux capteurs dans la liste, qb2-ABC123XYZ sélectionné et qb2-DEF456UVW, chacun avec ses boutons d'instantané et de visibilité",290]
+
+[.not-basic]
+[[_set_up_one_sensor]]
+== Configurer un capteur
+
+Un capteur seul doit simplement reposer à plat sur la grille. Son alignement est automatique : vérifiez-le, puis corrigez la position ou la rotation si votre site l'exige.
+
+[.not-basic]
+[[_align_a_sensor_to_the_ground]]
+=== Aligner un capteur sur le sol
+
+Un capteur qui n'a pas encore de position est aligné automatiquement avec la stratégie *Auto* dès que la WebGUI dispose de son nuage de points : le capteur lui-même la première fois que vous ouvrez *Configuration du capteur*, et chaque capteur que vous ajoutez.
+Son nuage de points est placé sur la grille en *x* 0 et *y* 0.
+Vérifiez le résultat comme dans les étapes ci-dessous, et alignez à nouveau chaque fois que le sol n'est pas devenu blanc.
+
+. Dans la liste des capteurs, cliquez sur le capteur.
+. À droite, sous *Alignement*, choisissez une *Stratégie* :
++
+[cols="1,4",options="header"]
+|===
+| Stratégie | Méthode d'alignement
+
+| *Auto*
+| Utilise le plan du sol détecté lorsqu'il concorde avec la gravité mesurée par l'accéléromètre, sinon l'accéléromètre seul.
+
+| *Accéléromètre*
+| Aligne selon le vecteur de gravité mesuré par l'accéléromètre.
+
+| *Segmentation de plan*
+| Aligne selon le plus grand plan du nuage de points.
+|===
+. Cliquez sur *Aligner sur le sol*.
++
+La WebGUI calcule la transformation et place le nuage de points sur la grille. Le roulis et le tangage sont définis à partir du résultat ; la rotation autour de l'axe vertical et la position x et y que vous avez définies auparavant sont conservées.
+. Vérifiez que le sol est devenu blanc.
++
+La vue dessine en blanc chaque point situé à moins de 10 cm au-dessus ou au-dessous de la grille, et tous les autres dans la couleur du nuage de points de ce capteur : turquoise pour le premier capteur de la liste des capteurs, bleu pour le deuxième et jaune pour le troisième, puis de nouveau à partir du turquoise. Lorsque l'alignement a trouvé le sol, celui-ci repose sur la grille et devient blanc immédiatement, avant que vous n'appliquiez quoi que ce soit. Tout ce qui se dresse sur le sol, comme les bordures, les plantes et les murs, conserve la couleur de son nuage de points. Si le sol reste de cette couleur, ou si seule une bande devient blanche, le nuage de points est incliné : voir <<_troubleshooting,Dépannage>>.
++
+[.not-volume]
+.Le nuage de points après Aligner sur le sol : le sol est devenu blanc
+image::ROOT:webgui/sensor-setup-align-ground.png["Nuage de points d'un capteur dans la vue 2D après Aligner sur le sol : le sol devant le capteur dessiné en blanc, les arbres et les buissons autour en turquoise, avec les flèches pour déplacer le capteur",600]
++
+[.only-volume]
+.Le nuage de points aligné sur le sol : le sol est devenu blanc
+image::ROOT:webgui/sensor-setup-align-ground-volume.png["Nuage de points d'un capteur dans la vue 2D, aligné sur le sol : le sol devant deux bunkers dessiné en blanc sur la grille, leurs murs le long des lignes de la grille et le matériau qu'ils contiennent en turquoise, avec les flèches pour déplacer le capteur",600]
+. Corrigez la position et la rotation si nécessaire, voir ci-dessous.
+. Cliquez sur *Appliquer*.
++
+La configuration est enregistrée, et le capteur enregistre son orientation actuelle comme référence pour xref:configuration-dashboard.adoc#_check_the_sensor_setup[*Déplacé*].
+
+[.not-basic]
+[[_correct_position_and_rotation]]
+=== Corriger la position et la rotation
+
+Vous déplacez le nuage de points du capteur sélectionné dans la liste des capteurs en le faisant glisser dans le nuage de points, puis vous l'ajustez finement dans le panneau de droite.
+Les poignées à faire glisser sont dessinées à la position de ce capteur.
+
+. En haut du panneau de droite, cliquez sur *Déplacer*, puis faites glisser les flèches dans le nuage de points : la flèche rouge déplace le nuage de points le long de *x*, la verte le long de *y*, et le carré bleu entre les deux dans les deux directions. Dans la vue *3D*, la flèche bleue le déplace vers le haut et vers le bas.
+. Cliquez sur *Pivoter*, puis faites glisser l'anneau : dans la vue *2D*, l'anneau bleu fait tourner le nuage de points autour de l'axe vertical. Dans la vue *3D*, les anneaux rouge et vert l'inclinent également autour de *x* et *y*.
+. Ajustez finement avec les curseurs et les champs du panneau de droite.
+
+.Faites glisser le nuage de points dans la vue, puis ajustez-le finement dans le panneau de droite
+image::shared:explainers/sensor-setup-move.svg["Croquis animé de Configuration du capteur dans la vue 2D : en mode Déplacer, la souris fait glisser les flèches du deuxième capteur jusqu'à ce que son nuage de points se trouve près du premier, puis clique sur Pivoter et fait glisser l'anneau pour le tourner autour de l'axe vertical, et le tourne enfin des derniers degrés avec le curseur z sous Pivoter autour d'un axe dans le panneau de droite, jusqu'à ce que les murs des deux nuages de points se superposent",480]
+
+Le panneau de droite définit précisément la position et la rotation :
+
+[cols="1,4",options="header"]
+|===
+| Mode | Ce qu'il définit
+
+| *Déplacer*
+| Sous *Position*, déplacez le nuage de points le long de *x* et *y* avec le curseur, qui couvre de -25 à 25 m, ou en saisissant la valeur. *z*, la hauteur, ne peut être modifiée que dans la vue *3D*.
+
+| *Pivoter*
+| Sous *Pivoter autour d'un axe*, faites pivoter le nuage de points par petits pas allant jusqu'à 20° autour de *x*, *y* et *z*. Sous *Angles d'Euler*, définissez la rotation absolue autour de chaque axe entre -180° et 180°. La rotation autour de *x* et *y* sous *Pivoter autour d'un axe* n'est possible que dans la vue *3D*.
+|===
+
+[.images,cols="1,1",frame=none,grid=none]
+|===
+a|
+.Déplacer dans la vue 3D
+image::ROOT:webgui/sensor-setup-translate.png["Panneau Déplacer avec Position x 0, y 0 et z 2.06 m, Alignement avec Stratégie Auto et Aligner sur le sol, et Connexion avec le FQDN Appareil local",320]
+a|
+.Pivoter dans la vue 2D
+image::ROOT:webgui/sensor-setup-rotate.png["Panneau Pivoter avec Pivoter autour d'un axe, x et y affichant Disponible en mode 3D dans la vue 2D, et Angles d'Euler",320]
+|===
+
+Le commutateur à côté du nom du capteur en haut du panneau de droite désactive le capteur dans la configuration. Sa ligne reste dans la liste.
+
+Les axes et la grille suivent le xref:working_principles:coordinate_system.adoc[système de coordonnées].
+
+[.not-basic]
+[[_set_up_several_sensors]]
+== Configurer plusieurs capteurs
+
+Avec plus d'un capteur, ajoutez les autres à la configuration, placez leurs nuages de points approximativement sur celui du premier, et laissez le recalage les faire concorder.
+
+[.not-basic]
+[[_add_another_sensor]]
+=== Ajouter un autre capteur
+
+. Si *Ajouter une source* est replié, cliquez sur image:ROOT:icons/chevron-down.svg[Flèche,16] à droite de son titre pour le déplier.
+. Dans *Nom de domaine complet*, saisissez le nom d'hôte ou l'adresse IP de l'autre capteur.
++
+La WebGUI s'y connecte. Lorsqu'il est trouvé, son nom apparaît sous le champ avec le bouton image:ROOT:icons/plus.svg[Plus,16].
++
+.Un capteur trouvé par son adresse
+image::ROOT:webgui/sensor-setup-add-source.png["Ajouter une source avec le commutateur Découverte automatique désactivé, l'adresse 192.168.1.43 avec une coche, le capteur qb2-DEF456UVW trouvé en dessous avec un bouton plus, et la liste avec le capteur qb2-ABC123XYZ",290]
+. Cliquez sur image:ROOT:icons/plus.svg[Plus,16]. Le capteur est ajouté à la fin de la liste des capteurs. Le panneau de droite affiche toujours le capteur sélectionné auparavant.
+. Cliquez sur le nouveau capteur dans la liste des capteurs et vérifiez *Connexion* à droite :
++
+[cols="1,4",options="header"]
+|===
+| Champ | Ce qu'il affiche
+
+| *FQDN*
+| image:ROOT:icons/check.svg[Coche,16] lorsque la connexion est établie.
+
+| *N° de série*
+| Le numéro de série du capteur. Le bouton image:ROOT:icons/refresh.svg[Flèches circulaires,16] apparaît lorsque le numéro de série enregistré ne correspond pas au capteur ; cliquez dessus pour reprendre celui qui est signalé.
+
+| *Clé d'application*
+| Apparaît lorsque la gestion des utilisateurs est active sur ce capteur. Saisissez une xref:working_principles:authentication.adoc[clé d'application] de ce capteur pour accorder l'accès.
+
+| *Ouvrir*
+| Ouvre la WebGUI de ce capteur dans un nouvel onglet.
+|===
++
+.Connexion d'un deuxième capteur sans gestion des utilisateurs
+image::ROOT:webgui/sensor-setup-register-connection.png["Bloc Connexion du deuxième capteur : FQDN 192.168.1.43 avec une coche, N° de série DEF456UVW et le bouton Ouvrir",320]
+. Vérifiez son alignement.
++
+Dès que la connexion est établie, avec la clé d'application lorsqu'elle est nécessaire, la WebGUI prend un instantané du nuage de points du nouveau capteur et l'aligne sur le sol avec *Auto*, en *x* 0 et *y* 0. Si son sol n'est pas devenu blanc, alignez-le comme dans <<_align_a_sensor_to_the_ground>>.
+. Ajoutez les autres capteurs de la même manière, puis placez leurs nuages de points et recalez-les, voir <<_register_several_sensors>>.
+
+Le capteur sur lequel cette WebGUI s'exécute est listé avec un champ *FQDN* vide qui indique *Appareil local*.
+
+Lorsque la configuration comporte plus d'un capteur, les commutateurs *Swarm* et *Tolérer les défaillances* apparaissent au-dessus de *Géolocalisation*.
+
+.Swarm et Tolérer les défaillances avec deux capteurs dans la configuration
+image::ROOT:webgui/sensor-setup-register-swarm.png["Swarm activé, Tolérer les défaillances et Géolocalisation désactivés, chacun avec son icône d'aide",290]
+
+Tolérer les défaillances:: La configuration continue de fonctionner lorsque certains de ses capteurs sont défaillants ou temporairement indisponibles.
+
+[.not-volume]
+Swarm:: Fait de ce capteur le leader d'un essaim. Activez-le dès que la configuration comporte plus d'un capteur.
+
+[.not-basic]
+[[_register_several_sensors]]
+=== Recaler plusieurs capteurs
+
+Le recalage affine les positions de tous les nuages de points pour qu'ils concordent, et met à l'horizontale le sol combiné.
+Il part de capteurs alignés sur le sol : chaque capteur que vous ajoutez est aligné automatiquement, voir <<_add_another_sensor>>.
+
+. Déplacez le nuage de points de chaque capteur ajouté, voir <<_correct_position_and_rotation>>, de sorte que les espaces qu'il partage avec les autres se superposent approximativement.
++
+[.not-volume]
+.Deux capteurs avant le recalage
+image::ROOT:webgui/sensor-setup-register-before.png["Configuration du capteur avec qb2-ABC123XYZ et qb2-DEF456UVW dans la liste et le deuxième sélectionné, les nuages de points des deux capteurs en deux couleurs superposés dans la vue 2D, Recaler les appareils au-dessus des commutateurs Swarm, Tolérer les défaillances et Géolocalisation, et la position et la connexion du deuxième capteur à droite",900]
++
+[.only-volume]
+.Trois capteurs avant le recalage
+image::ROOT:webgui/sensor-setup-register-before-volume.png["Configuration du capteur avec qb2-ABC123XYZ, qb2-DEF456UVW et qb2-GHI789RST dans la liste et le premier sélectionné, les nuages de points des trois capteurs en turquoise, bleu et jaune superposés dans la vue 2D de tout l'entrepôt, Recaler les appareils au-dessus des commutateurs Swarm, Tolérer les défaillances et Géolocalisation, et la position et la connexion du premier capteur à droite",900]
+. Facultativement, sélectionnez les capteurs à affiner avec leurs cases à cocher. Sans sélection, tous les capteurs sont affinés.
+. Cliquez sur *Recaler les appareils*.
+. Vérifiez le résultat :
++
+[cols="1,3,1,1",options="header"]
+|===
+| Résultat | Ce qu'il affiche | Bon | Avertissement
+
+| Icône d'état de chaque capteur affiné
+| image:maintenance:state-ok.svg[OK,16] lorsque le capteur concorde bien avec les autres. En cas d'avertissement ou d'erreur, survolez l'icône pour lire combien de ses points concordent avec les autres capteurs. En dessous de la plage d'avertissement, le recalage a échoué.
+| 60 % et plus
+| 30 % à 60 %
+
+| *Inclinaison du sol*, sous le bouton
+| L'écart du sol combiné par rapport à l'horizontale, avec la phrase *Les capteurs situent le sol avec un écart maximal de ... cm entre eux.*
+| Jusqu'à 0,2°
+| Jusqu'à 0,5°
+|===
++
+// TODO: Staged figure. Register devices fails on the two-sensor outdoor recording; the suite reports a good result instead of the computed one (staged_registration in scripts/screenshots/lib/sensor_setup.py). Retake it for real once blickfeld/blickfeld-qb2#881 registers such setups.
+[.not-volume]
+.Un recalage réussi : les deux capteurs concordent avec 60 % et plus de leurs points, le sol est mis à l'horizontale dans la bonne plage
+image::ROOT:webgui/sensor-setup-register-result.png["Liste des capteurs après Recaler les appareils avec une coche verte comme icône d'état des deux capteurs, et sous le bouton Inclinaison du sol 0.083° avec une coche verte et Les capteurs situent le sol avec un écart maximal de 3.1 cm entre eux",450]
++
+[.only-volume]
+.Un recalage avec avertissements : deux capteurs concordent avec 30 % à 60 % de leurs points, le sol est mis à l'horizontale dans la plage d'avertissement
+image::ROOT:webgui/sensor-setup-register-result-volume.png["Liste des capteurs après Recaler les appareils avec un point d'exclamation jaune comme icône d'état du premier et du troisième capteur et une coche verte pour le deuxième, l'infobulle du troisième indiquant que 42 % des points de ce capteur concordent avec les autres capteurs, et sous le bouton Inclinaison du sol 0.201° avec une icône d'avertissement et Les capteurs situent le sol avec un écart maximal de 22.9 cm entre eux",450]
+. Si le résultat n'est pas bon, corrigez les positions à la main et cliquez à nouveau sur *Recaler les appareils*.
+. Cliquez sur *Appliquer*.
++
+Si le recalage a mis le sol à l'horizontale et que des zones existent, une boîte de dialogue demande s'il faut déplacer les zones avec lui. Cliquez sur *OK* pour conserver les zones sur la même partie de la scène, ou sur *Annuler* pour conserver leurs coordonnées enregistrées, ce qui est généralement correct pour les zones placées sur la grille.
+
+[.not-basic]
+[[_place_the_scene_on_a_map]]
+== Placer la scène sur une carte
+
+Activez *Géolocalisation* pour afficher une carte sous le nuage de points.
+
+. Activez *Géolocalisation*. Si le navigateur est autorisé à partager sa position, *Latitude* et *Longitude* sont renseignées avec celle-ci.
+. Saisissez ou corrigez la *Latitude* et la *Longitude* du capteur.
+. Sous *Carte*, choisissez un fournisseur : *OpenStreetMap*, *BingMaps* ou *BayernAtlas*.
++
+[.not-volume]
+.Géolocalisation avec une carte aérienne BayernAtlas sous le nuage de points
+image::ROOT:webgui/sensor-setup-geolocation.png["Panneau de gauche avec Géolocalisation activée, Latitude 48.13886642456055, Longitude 11.527015686035156 et Carte BayernAtlas, à côté des nuages de points de deux capteurs dans la vue 2D sur la photo aérienne de leur site : des arbres, une rue dessinée en blanc et le toit d'un bâtiment",900]
+. Déplacez et tournez le nuage de points de chaque capteur jusqu'à ce qu'il repose sur la carte à l'endroit où se trouve la scène, par exemple le sol sur la rue et les murs sur les contours des bâtiments, voir <<_correct_position_and_rotation>>.
+. Cliquez sur *Appliquer*.
+
+[.only-volume]
+[[_process_at_an_interval]]
+== Traiter à intervalles réguliers
+
+*Déclenchement* définit l'intervalle de la mesure de volume ; sans lui, le capteur mesure toutes les 10 secondes.
+
+. Activez *Déclenchement*. L'intervalle commence à 5 minutes.
+. À côté de *Intervalle*, saisissez la valeur et choisissez *minute(s)*, *heure(s)* ou *jour(s)*. Il ne peut pas être inférieur à 10 secondes.
++
+.Déclenchement activé
+image::ROOT:webgui/sensor-setup-trigger-mode.png["Déclenchement activé avec Intervalle 5 minute(s)",290]
+. Cliquez sur *Appliquer*.
+
+Les mesures tombent sur des multiples entiers de l'intervalle à l'horloge : avec 1 heure, le capteur mesure à chaque heure pleine.
+
+[.only-volume]
+[[_set_up_a_qbvolume_hemispherical]]
+== Configurer un QbVolume Hemispherical
+
+Sur un xref:manual-qbvolume:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical], le nuage de points du capteur sur lequel tourne cette WebGUI est une capture de la platine rotative :
+
+* L'ouverture de *Configuration du capteur* et image:ROOT:icons/refresh.svg[Flèches circulaires,16] dans la ligne du capteur affichent la dernière capture. Le bouton image:ROOT:icons/refresh.svg[Flèches circulaires,16] au-dessus de la liste prend une nouvelle capture, ce qui dure une minute ou plus.
+* *Aligner sur le sol* se contente de mettre le nuage de points à niveau et conserve sa hauteur *z*.
+* *Appliquer* n'enregistre aucune orientation de référence, car le capteur tourne avec sa platine : *Déplacé* n'est jamais signalé pour lui.
+
+La rotation de montage du capteur sur la platine est calibrée sous *Calibrage hémisphérique* dans le panneau de droite du capteur. Le calibrage est enregistré sur l'appareil et est conservé lors d'une réinitialisation d'usine.
+
+. Dans la liste des capteurs, cliquez sur le capteur sur lequel tourne cette WebGUI.
+. Sous *Calibrage hémisphérique*, cliquez sur *Capturer les positions*.
++
+Le panneau affiche *Capture de la position ...*, puis conserve une trame par position de la platine. Le nuage de points suit *x* et *y* lorsque vous les modifiez.
+. Réglez la rotation autour de *x* et *y* avec les curseurs, ou saisissez-la par pas de 0,05°. Là où les trames de positions voisines se recouvrent, une même surface doit se trouver à un seul endroit.
+. Facultativement, cliquez sur *Calibrage automatique*. Il recherche, à moins de 5° des valeurs affichées, la rotation pour laquelle les positions voisines se recouvrent le mieux, et l'affiche avec *Erreur de recouvrement ... mm → ... mm*. Cliquez sur *Utiliser* pour la reprendre.
+. Cliquez sur *Enregistrer le calibrage*.
+
+[.not-basic]
+[[_troubleshooting]]
+== Dépannage
+
+*Appliquer* est grisé::
+La configuration ne comporte aucun capteur, [.not-security]##l'intervalle de déclenchement n'est pas valide, ##ou un capteur ajouté avec gestion des utilisateurs n'a pas de clé d'application valide. Vérifiez les marques rouges dans la liste et à droite.
+
+*Aligner sur le sol* échoue avec *Aucun nuage de points disponible*::
+La WebGUI ne dispose d'aucun instantané de ce capteur. Cliquez sur image:ROOT:icons/refresh.svg[Flèches circulaires,16] dans sa ligne pour en prendre un et réessayez.
+
+Le nuage de points est incliné après *Aligner sur le sol*::
+Essayez une autre *Stratégie*. *Segmentation de plan* prend le plus grand plan, ce qui est faux lorsqu'un mur est plus grand que le sol visible. *Accéléromètre* ignore la scène. Corrigez le reste avec *Pivoter*.
+
+Un capteur affiche *Échec de la connexion*::
+Le nom d'hôte est erroné ou le réseau est temporairement indisponible. Corrigez le champ *FQDN* ; sa modification relance la connexion.
+
+*Correction de la distorsion désactivée* apparaît au-dessus de la liste::
+Un ou plusieurs capteurs fonctionnent sans leur correction de distorsion d'usine. Cliquez sur *Activer*, ou sur *Activer sur tous les capteurs*, pour l'activer. Les positions et les dimensions deviennent plus précises, mais le nuage de points se déplace légèrement : recalez à nouveau, puis vérifiez les zones et les mesures de volume.
+
+Le recalage a éloigné les zones de la scène::
+Vous avez appliqué le recalage et répondu *Annuler* au déplacement des zones. Déplacez-les à la main dans *Gestion des zones*.
+
+[.only-volume]
+*Le calibrage automatique n'a trouvé aucun recouvrement entre les positions voisines de la platine à moins de 5° de la rotation de montage*::
+Les valeurs affichées sont trop éloignées. Superposez approximativement à la main les trames de positions voisines et cliquez à nouveau sur *Calibrage automatique*.
+
+[.not-volume]
+*Swarm sync failed* apparaît dans l'état de santé::
+Le leader n'a pas pu transmettre ses paramètres. Vérifiez que chaque capteur suiveur est alimenté, accessible et dispose d'une clé d'application valide.
+
+[.not-volume]
+*Data loss during stream synchronization* apparaît dans l'état de santé::
+Le réseau entre les capteurs perd des données. Vérifiez le câblage et les switches qui les relient.
+
+[.not-volume]
+*Please select a uniform scan-pattern for swarm operation*::
+Choisissez sur le leader un xref:scan-pattern.adoc[motif de balayage] dont le *Type de motif* est *Uniforme*.
+
+[.not-volume]
+L'état de santé indique que les zones de sécurité couvrant plusieurs appareils ne sont prises en charge qu'en mode essaim::
+Activez *Swarm*.
+
+[.not-volume]
+Un capteur suiveur affiche *Appareil géré* et ses vues Configuration du capteur, Gestion des zones et Motif de balayage sont grisées::
+Le leader les gère ; sa WebGUI affiche la remarque *Leader du Swarm*. Pour retirer un capteur de l'essaim, retirez-le sur le leader et cliquez sur *Appliquer*, ou cliquez sur *Quitter le Swarm* dans la remarque sur le capteur suiveur.
+

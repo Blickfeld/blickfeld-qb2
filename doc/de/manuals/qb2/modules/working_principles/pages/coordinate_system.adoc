@@ -1,0 +1,54 @@
+= Koordinatensystem
+:page-lang: de
+:page-translation: ai
+
+Jeder Punkt, den der Sensor misst, hat kartesische Koordinaten x, y und z in Metern.
+
+[.not-basic]
+Es gibt zwei Koordinatensysteme: das Sensorkoordinatensystem, fest mit dem Gehäuse verbunden, und das Weltkoordinatensystem der Szene, in dem die WebGUI die Punktwolke zeigt und die Zonen platziert, sobald der Sensor ausgerichtet ist.
+
+[.only-basic]
+Der Sensor liefert seine Punktwolke im Sensorkoordinatensystem, das fest mit dem Gehäuse verbunden ist.
+
+[[_sensor_coordinate_system]]
+== Sensorkoordinatensystem
+
+Das Sensorkoordinatensystem ist mit dem Gehäuse des Sensors verbunden. Seine Achsen sind:
+
+y:: Zeigt aus dem vorderen Fenster heraus, in Blickrichtung des Sensors.
+z:: Zeigt nach oben, durch die Oberseite des Gehäuses, wenn der Sensor wie in der Zeichnung aufrecht steht.
+x:: Zeigt nach rechts, wenn Sie in Blickrichtung schauen. Die Achsen bilden ein Rechtssystem.
+
+Der Ursprung liegt im Gehäuse, hinter dem vorderen Fenster. Sein Abstand von der Rückseite und von der Unterseite des Gehäuses unterscheidet sich zwischen dem Standard- und dem ETR-Gehäuse und ist in der Zeichnung angegeben.
+[.not-volume.not-qb2]#Der Sensor hat das ETR-Gehäuse, rechts in der Zeichnung.#
+Die Mitte des Sichtfelds liegt 5° unterhalb der y-Achse.
+
+.Sensorkoordinatensystem des Standardsensors (links) und der ETR-Variante (rechts), von der Seite (oben) und von oben (unten) gesehen
+image::working_principles:coordinate-system.svg["Seiten- und Draufsichten des Standard- und des ETR-Gehäuses mit dem Ursprung der Achsen x, y und z, seinem Abstand von der Rückseite und der Unterseite des Gehäuses, dem Versatz der Sichtfeldmitte um 5° sowie dem vertikalen und horizontalen Sichtfeld"]
+
+Die Rohpunktwolke eines Sensors wird in diesem Koordinatensystem angegeben. Die API nennt es das lokale Koordinatensystem, siehe xref:protocol:blickfeld/percept_pipeline/data/coordinate_system.adoc[].
+
+[.not-basic]
+[[_world_coordinate_system_after_alignment]]
+== Weltkoordinatensystem nach der Ausrichtung
+
+Ein Sensor wird selten waagerecht montiert, daher passen seine eigenen Achsen nicht zur Szene.
+Die xref:setup:sensor-setup.adoc[Sensoreinrichtung] speichert für jeden Sensor eine Transformation vom Sensorkoordinatensystem in das Weltkoordinatensystem der Szene: seine Position und seine Drehung.
+
+Nachdem der Sensor am Boden ausgerichtet ist:
+
+* Der Boden liegt in der x-y-Ebene, auf dem Raster der WebGUI.
+* Die z-Achse zeigt nach oben, vom Boden weg. Die z-Position eines Sensors ist seine Höhe über dem Boden.
+* Die x- und die y-Achse sind horizontal. Ihre Richtung in der Szene ergibt sich aus der Drehung des Sensors um die vertikale Achse und aus der Position, die Sie in der Sensoreinrichtung einstellen.
+
+Alle Sensoren einer Einrichtung teilen dieses Weltkoordinatensystem, wodurch ihre Punktwolken zusammenpassen.
+Die API nennt es das Map-Koordinatensystem und die Transformation jedes Sensors `map_from_lidar`, siehe xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+Zonen werden im Weltkoordinatensystem definiert: *x*, *y* und *z* ihrer Position, Drehung und Größe in der xref:setup:zones.adoc#_place_the_zone[Zonenverwaltung] beziehen sich auf diese Achsen, in Metern und Grad.
+Eine Zone hat außerdem eigene Achsen, die sich mit ihr drehen.
+
+[.only-security]
+Die Richtung einer xref:setup:zones.adoc#_direction[Richtungszone] ist entlang der y-Achse der Zone definiert.
+
+[.only-traffic]
+Die Fahrtrichtung in einer xref:manual-qb2:traffic:set-up-lanes.adoc[Fahrspurzone] ist entlang der y-Achse der Zone definiert.

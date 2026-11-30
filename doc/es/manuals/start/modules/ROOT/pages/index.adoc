@@ -1,0 +1,41 @@
+= Documentación de la serie Qb
+:page-lang: es
+:page-translation: ai
+
+La serie Qb consta de cuatro productos: Qb2, QbProtect, QbVolume y QbBasic. Cada producto tiene su propio manual, que explica cómo instalar el sensor, configurarlo en la WebGUI, conectarlo a sus sistemas y mantenerlo.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+image::manual-qb2:ROOT:qb2.png[Qb2,,100]
+
+*xref:manual-qb2::index.adoc[Qb2]*
+
+Monitorización del tráfico, conteo de personas y automatización industrial: plataforma modular para desarrollos a medida.
+
+a|
+image::manual-qbprotect:ROOT:qbprotect.png[QbProtect,,100]
+
+*xref:manual-qbprotect::index.adoc[QbProtect]*
+
+Protección perimetral y de objetos: zonas de seguridad, generación de alarmas y conexión a un VMS.
+
+a|
+image::manual-qbvolume:ROOT:qbvolume.png[QbVolume,,100]
+
+*xref:manual-qbvolume::index.adoc[QbVolume]*
+
+Medición de material a granel: zonas de volumen, medición de volumen e integración con el panel de supervisión.
+
+a|
+image::manual-qbbasic:ROOT:qbbasic.png[QbBasic,,100]
+
+*xref:manual-qbbasic::index.adoc[QbBasic]*
+
+Nube de puntos 3D sin procesar para OEM y sistemas de integradores: patrones de escaneo, API y bibliotecas cliente.
+|===
+
+[[_product_comparison]]
+== Comparación de productos
+
+include::partial$products.adoc[]

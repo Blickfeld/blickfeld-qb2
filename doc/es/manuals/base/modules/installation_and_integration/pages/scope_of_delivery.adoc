@@ -1,0 +1,62 @@
+= Volumen de suministro
+:page-lang: es
+:page-translation: ai
+
+[[_what_is_in_the_box]]
+== Contenido de la caja
+
+* El [.only-security]##QbProtect##[.only-volume]##QbVolume##[.only-qb2]##Qb2##[.only-basic]##QbBasic## en la variante pedida, con tapas protectoras en sus puertos.
+
+//-
+[.not-security]
+* La antena WiFi.
+
+//-
+* El xref:ROOT:attachment$qb2_quick_start_manual_and_safety_information.pdf[Manual de inicio rápido e información de seguridad], que incluye la información de conformidad.
+
+La caja de envío lleva una etiqueta con el número de serie del sensor y un código QR que contiene el número de serie y la contraseña inicial. Ambos están impresos también en la etiqueta de la parte inferior de la carcasa.
+Anótelos antes de montar el sensor, consulte xref:operation:authentication.adoc#_factory_credentials[Credenciales de fábrica].
+
+[[_what_you_order_separately]]
+== Lo que puede pedir por separado a Blickfeld
+
+[cols="1,3",options="header"]
+|===
+| Accesorio | Descripción
+
+| Cable Ethernet
+| Longitudes de 3 m, 7 m y 10 m. Conector M12 de codificación X en el lado del sensor, RJ45 en el otro extremo, categoría 6a, resistente a los rayos UV, libre de halógenos, con cubierta de PUR.
+
+| Soporte de montaje orientable (pan-tilt)
+| Sujeta el sensor en una pared o un poste y permite girarlo e inclinarlo para orientarlo.
+
+| Techo de protección contra la intemperie
+| Complemento para instalaciones en exteriores, que se monta junto con el soporte de montaje orientable.
+
+| [.only-security]#Soporte doble para sensores#
+| Sujeta dos sensores en un mismo poste, uno orientado hacia delante y otro hacia atrás a lo largo de una valla, consulte xref:mounting.adoc#_dual_sensor_mount[Soporte doble para sensores].
+|===
+
+Para accesorios y soluciones de montaje, póngase en contacto con sales@blickfeld.com.
+
+[[_check_the_delivery]]
+== Comprobar la entrega
+
+. Compruebe que la caja no presente daños de transporte antes de abrirla.
+. Compruebe que las piezas enumeradas arriba estén en la caja.
+. Anote el número de serie de la etiqueta de la caja, para distinguir los sensores en el emplazamiento.
+. Compruebe que la carcasa y la ventana no presenten daños. No ponga en funcionamiento un sensor visiblemente dañado.
+
+Si falta algo o está dañado, póngase en contacto con el xref:service_and_maintenance:customer_service.adoc[soporte de Blickfeld] indicando el número de serie de la etiqueta de la caja: support@blickfeld.com.
+
+[[_handle_and_store_the_sensor]]
+== Manipular y almacenar el sensor
+
+* Guarde el sensor en su embalaje original hasta que lo monte y almacénelo en él en un lugar seco.
+* No deje caer el sensor. Los golpes fuertes y las vibraciones pueden dañar de forma permanente su óptica.
+* Mantenga las tapas protectoras en todos los puertos que no tengan nada conectado.
+* Evite tocar la ventana con los dedos.
+* Si la ventana lleva una película protectora, retírela antes de poner el sensor en funcionamiento.
+* Para el transporte, utilice el embalaje original, marque la caja como frágil y elija un transportista fiable con seguro.
+* Guarde el Manual de inicio rápido junto con el sensor.
+

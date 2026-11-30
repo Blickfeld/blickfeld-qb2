@@ -1,0 +1,73 @@
+version: '2.10'
+codename: MARIO
+date: '2025-07-18'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.10
+intro: A configuration dashboard in the WebGUI, replay of alarm events and stricter password rules.
+highlights:
+- title: Configuration dashboard
+  application: platform
+  summary: A configuration dashboard in the WebGUI guides you through setting up the Qb. Each card shows the state of one device function and gives quick access to its main actions and predefined workflows.
+  see:
+  - setup:configuration-dashboard.adoc
+  text: "Introduces a new configuration dashboard to streamline the Qb setup process. \n\nThe dashboard consists of multiple cards, each representing a specific device function. These cards provide a clear overview of the current system state and include quick access to key actions and predefined workflows."
+  image: https://github.com/user-attachments/assets/91d811b8-fdce-41c4-8aeb-9a4f53641ddc
+- title: Polygon security zones
+  application: security
+  summary: Through the API, a security zone can take the shape of a polygon. This covers large areas, for example when an installer walks along their boundaries.
+  see:
+  - setup:zones.adoc#_zones_in_the_api
+  - protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc
+  text: "Introduced a new polygon shape on API level for security zones. \n\nWith this shape, more advanced use-cases can be covered, e.g. where an installer walks the boundaries of large areas."
+  image: https://github.com/user-attachments/assets/577e6873-5855-416f-b14b-e6eac8bf2ec2
+- title: Stricter password rules
+  application: platform
+  summary: You must change the factory password at your first login. The WebGUI shows the strength of a new password and enforces a minimum level.
+  see:
+  - operation:authentication.adoc
+  - working_principles:user-management.adoc
+  text: "Due to cybersecurity requirements and continuous efforts to increase the security, we adapted the password safety.\n\nFactory passwords have to be changed on the first login and a certain level of password strength is shown and enforced."
+  image: https://github.com/user-attachments/assets/a3651bb6-6d29-4bf3-9161-3f460c170411
+- title: Replay alarm events
+  application: security
+  summary: You can replay the events of the alarm history in the WebGUI, to analyse events from remote installations. Exported reference intrusions can be replayed as well, for example in a demonstration.
+  see:
+  - security:event-history.adoc
+  text: "The alarm history events which are available since JACK v2.9 can now be replayed in the WebGUI.\n\nThis can be used to efficiently inspect and analyze events from remote installations. For customer demonstrations, reference intrusions can be exported and visualized."
+  image: https://github.com/user-attachments/assets/514ee8e7-b1a1-4651-a152-9d89bb84fd8b
+- title: ONVIF support for Avigilon Unity and Bosch BVMS
+  application: security
+  summary: Avigilon Unity and Bosch BVMS are supported video management systems. They receive the video stream and the alarm events over ONVIF.
+  see:
+  - operation:onvif/vms/avigilon.adoc
+  - operation:onvif/vms/bosch.adoc
+  text: "We now officially support the VMS Avigilon Unity & Bosch BVMS.\n\nAs for all [supported VMS](https://docs.blickfeld.com/qb2/Qb2/operation/onvif/index.html#_video_management_systems_vms), the video visualization and alarm events are available via ONVIF."
+  image: https://github.com/user-attachments/assets/2d0ce3b0-fefe-48e4-9b02-41505dfede5e
+- title: RTSP over HTTP and HTTPS
+  application: security
+  summary: The ONVIF interface streams RTSP over HTTP and HTTPS, so the video to a VMS can be fully encrypted.
+  see:
+  - operation:onvif/rtsp.adoc
+  text: The RTSP over HTTP/HTTPS is now supported for ONVIF interfaces. This enables full encryption for various VMS systems.
+  image:
+- title: Occupancy zones disable security zones
+  application: security
+  summary: You can link an occupancy zone to a security zone. While the occupancy zone is occupied, the security zone is disabled.
+  see:
+  - setup:zones.adoc#_occupancy
+  - setup:zones.adoc#_output_linked_zones_and_tampering
+  text: Occupancy zones can now be linked to security zones. When they are occupied, the corresponding security zone is disabled.
+  image:
+- title: Faster QbBasic boot
+  application: basic
+  summary: QbBasic devices boot faster.
+  see: []
+  text: The boot duration of QbBasic devices has been significantly reduced.
+  image:
+breaking: []
+fixes:
+- text: Connections in swarm mode are handled correctly (2.10.6).
+  qbbasic: false
+gallery: []
+sections:
+- title: Patch Release v2.10.6
+  text: '* Fix connection handling bug in swarm mode'

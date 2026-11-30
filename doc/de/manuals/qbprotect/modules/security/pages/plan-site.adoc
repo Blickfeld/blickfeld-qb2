@@ -1,0 +1,175 @@
+= Sicherheitsinstallation planen
+:page-lang: de
+:page-translation: ai
+
+Wie gut der Sensor Eindringlinge an einem Standort erkennt, wird entschieden, bevor der erste Sensor montiert wird: wo die Sensoren sitzen, wie sie gedreht sind, welches Scanmuster sie verwenden und welche Zonen sie erhalten.
+
+[IMPORTANT]
+====
+Planen Sie die Zonen zusammen mit den Montagepositionen.
+Eine Zone funktioniert nur dort, wo der Sensor den Boden und die Objekte darin mit genügend Punkten sieht und nichts zwischen Sensor und Zone die Sicht versperrt.
+====
+
+Für die Erkennung wird keine Kamera benötigt. Ist eine angeschlossen, zeigt die xref:event-history.adoc[Ereignishistorie] ihr Video eines Alarms. Die Alarmverifikation im Videomanagementsystem kann den xref:operation:onvif/rtsp.adoc[RTSP-Stream] des Sensors nutzen.
+
+[[_choose_the_scan_pattern]]
+== Scanmuster wählen
+
+Der Sensor scannt etwa 500 Scanlinien pro Sekunde.
+Ein Scanmuster verteilt sie über das Sichtfeld: gleichmäßig oder mit einem dichteren Band in der Mitte, dem foveierten Bereich.
+Ein dichteres Band liefert in diesem Band mehr Punkte pro Objekt auf große Entfernung und weniger Punkte an anderer Stelle.
+
+Die xref:how-it-works.adoc#_applications[Anwendungen] lassen sich in vier Anwendungsfälle einteilen, jeder mit eigenem Scanmuster und eigener Montage. Alle verwenden den Mustertyp *Gleichmäßig*:
+
+[cols="1,2,2",options="header"]
+|===
+| Anwendungsfall | Scanmuster | Montage
+
+| Zaun
+| Ein schmales Sichtfeld, typischerweise 90° × 25°, mit einem dichten Band entlang des Zauns: 3 Hz, Laserenergie *Hoch*, *Frame-Modus* *Aufwärts*, Foveation ein mit Anteil 0,5 und Dichtefaktor 4. Erstellen Sie es einmal als eigenes Muster.
+| Vertikal, etwa 4 m über dem Boden oder 2 m über der Zaunlinie, mit Blick entlang des Zauns. Die 90°-Seite verläuft dann von nah nach fern, und das dichte Band liegt entlang der Zaunlinie.
+
+| Perimeter ohne Zaun, Fassaden
+| Foveation empfohlen. Je länger die Grenze, desto niedriger die Bildrate: Eine höhere Bildrate lässt weniger Scanlinien für jeden Frame übrig, sodass eine Person weniger Punkte liefert und über eine kürzere Entfernung verfolgt wird.
+| Vertikal, an Masten entlang der Grenze oder der Fassade, sodass das dichte Band ihr folgt. Oder horizontal, nahe am Boden, mit Blick entlang der Grenze, wo nur ein niedriger Montagepunkt zur Verfügung steht.
+
+| Tore, Eingänge, Objekte, von oben gesehene Bereiche
+| Das gesamte Sichtfeld von 90° × 50°, Foveation aus, sodass der gesamte Bereich gleichmäßig abgedeckt wird. Ist der relevante Bereich kleiner, verringern Sie das vertikale Sichtfeld: Die Scanlinien liegen dann dichter beieinander.
+| Horizontal, hoch über dem Bereich oder mit Blick auf das Tor.
+
+| Innenraum
+| Das gesamte Sichtfeld, Foveation aus, Laserenergie *Niedrig* für eine dichte Punktwolke auf kurze Entfernung.
+| Horizontal, an der Decke oder hoch an einer Wand.
+|===
+
+Erstellen und übernehmen Sie das Muster wie unter xref:setup:scan-pattern.adoc#_create_a_custom_pattern[Eigenes Muster erstellen] beschrieben, und passen Sie Laserenergie und Bildrate wie unter xref:setup:scan-pattern.adoc#_fine_tune[Feinabstimmung] an die Größe des Bereichs an.
+
+Das Datenblatt nennt die Reichweite für eine Person, 150 cm × 50 cm, bei 25 % Reflektivität unter typischen Bedingungen:
+
+[cols="1,1,1",options="header"]
+|===
+| | Foveiert | Nicht foveiert
+
+| Reichweite für eine Person
+| bis zu 80 m
+| bis zu 60 m
+
+| Scanlinien
+| 304, dreimal dichter in einem Bereich von 8°
+| 240
+
+| Montagehöhe
+| 3 bis 8 m
+| 0,5 bis 25 m
+|===
+
+Planen Sie vor Ort mit weniger: Die Reichweite hängt auch von Reflektivität, Ausrichtung und Oberflächenbeschaffenheit des Objekts, vom Umgebungslicht und von der Temperatur ab, und die objektbasierten Zonen benötigen genügend Punkte auf einer Person, um sie zu verfolgen und ihre Größe zu messen.
+Der Laserfleck wächst mit der Entfernung, von etwa 5 cm bei 10 m auf etwa 23 cm bei 50 m, und benachbarte Punkte rücken in gleicher Weise auseinander.
+Die Größe eines weit entfernten Objekts wird trotzdem korrekt gemessen, aber kleine Objekte am fernen Ende der Reichweite liefern möglicherweise zu wenige Punkte, um verfolgt zu werden.
+
+[[_horizontal_or_vertical_mounting]]
+== Horizontale oder vertikale Montage
+
+Das Sichtfeld ist bis zu 90° breit und bis zu 50° hoch. Es ist nicht rechteckig: In der Mitte ist es am höchsten und wird zum linken und rechten Rand hin schmaler, siehe xref:working_principles:scan_pattern.adoc[]. Ein foveiertes Muster legt sein dichtes Band in die Mitte des vertikalen Sichtfelds.
+
+[cols="1,3,2",options="header"]
+|===
+| Montage | Wie der Sensor sitzt | Einsatz
+
+| Horizontal
+| Aufrecht, mit der 90°-Seite horizontal.
+| Tore, Objekte, Bereiche und Räume, wo die Szene breit ist
+
+| Vertikal
+| Um 90° um seine Blickrichtung gedreht, sodass die 90°-Seite vertikal ist und das dichte Band eines foveierten Musters von nah nach fern verläuft, entlang eines Zauns bis zu seinem fernen Ende.
+| Zäune, Perimeter und Fassaden, wo die Szene lang ist
+|===
+
+.Das Sichtfeld bei horizontaler und vertikaler Montage
+image::shared:explainers/mounting-orientation.svg["Augenförmiges Sichtfeld, 90 Grad breit und 50 Grad hoch bei horizontaler Montage, 50 Grad breit und 90 Grad hoch bei vertikaler Montage, mit dem dichten Band eines foveierten Musters quer dazu oder entlang davon",480]
+
+Die Schwenk-Neige-Halterung ermöglicht beide Ausrichtungen an einer Wand oder einem Mast.
+Nach der Montage wird die Punktwolke in der xref:setup:sensor-setup.adoc[Sensoreinrichtung] am Boden ausgerichtet, unabhängig davon, wie der Sensor gedreht ist.
+
+Über einer Zaunlinie montiert und entlang des Zauns blickend, sieht ein Sensor sowohl die Annäherung außen als auch den Bereich innen. Zeichnen Sie für jede Seite eigene Zonen.
+
+[[_pre_alarm_and_main_alarm]]
+== Voralarm und Hauptalarm
+
+Verwenden Sie mehr als eine Zone, um die Reaktion abzustufen.
+
+[cols="1,4",options="header"]
+|===
+| Zone | Was sie abdeckt
+
+| Voralarmzone
+| Eine Sicherheitszone im Annäherungsbereich, zum Beispiel ein Streifen vor dem Zaun. Sie meldet eine Person, die sich nähert, aber die geschützte Linie noch nicht erreicht hat. Das empfangende System behandelt dies als Frühwarnung.
+
+| Hauptalarmzone
+| Eine Sicherheitszone auf der geschützten Linie selbst, zum Beispiel ein Quader oben auf dem Zaun, den nur eine übersteigende Person betreten kann, oder ein Quader am Fuß des Zauns für das Unterkriechen.
+|===
+
+.Eine Voralarmzone vor dem Zaun, bis zur Hauptalarmzone um ihn herum
+image::shared:explainers/pre-alarm.svg[Animierte Seitenansicht eines Zauns mit Voralarm- und Hauptalarmzone,480]
+
+[[_shadows_and_more_sensors]]
+== Schatten und weitere Sensoren
+
+Hinter einem Objekt sieht der Sensor nichts. Große Objekte im Sichtfeld werfen Schatten, und eine Person im Schatten löst keinen Alarm aus.
+Prüfen Sie jede Zone von der geplanten Position aus auf Schatten.
+Decken Sie jeden Schatten von einer zweiten Sensorposition aus ab, oder verschieben Sie die Zone aus ihm heraus.
+
+Ein zweiter Sensor ist auch dort nötig, wo der Bereich länger ist als die Reichweite, bei der eine Person noch genügend Punkte für die Verfolgung liefert.
+
+Entlang eines langen Zauns sind zwei Anordnungen üblich:
+
+[cols="1,4",options="header"]
+|===
+| Anordnung | Wie sie funktioniert
+
+| Kettenmontage
+| Ein Sensor pro Mast, jeder mit Blick entlang des nächsten Zaunabschnitts. Die Abschnitte überlappen, sodass am Mast keine Lücke entsteht.
+
+| Doppelsensorhalterung
+| Zwei Sensoren an einem Mast, einer mit Blick nach vorn und einer nach hinten entlang des Zauns. Jeder Mast deckt den Zaun in beide Richtungen ab, sodass die Masten doppelt so weit auseinander stehen können. Siehe xref:installation_and_integration:mounting.adoc#_dual_sensor_mount[Doppelsensorhalterung].
+|===
+
+.Kettenmontage: Jeder Sensor auf einem Mast blickt entlang des nächsten Zaunabschnitts
+image::fence-chain-mounting.png["Vorderansicht eines Zauns mit einem Sensor auf jedem zweiten Mast, der jeweils 60 m eines 4 m hohen Zauns abdeckt, und eine 3D-Ansicht zweier überlappender Sichtfelder entlang des Zauns",480]
+
+.Doppelsensorhalterung: Zwei Sensoren auf einem Mast blicken in beide Richtungen entlang des Zauns
+image::fence-dual-mount.png["Vorderansicht eines Zauns mit zwei Sensoren auf einem Mast, die 120 m in beide Richtungen abdecken, und eine 3D-Ansicht der beiden Sichtfelder entlang des Zauns",480]
+
+Wo sich die Punktwolken mehrerer Sensoren überlappen, können sie in eine Szene xref:setup:sensor-setup.adoc#_register_several_sensors[registriert] werden, und die Zonen werden einmal für alle gezeichnet.
+Die Vor- und Nachteile von Einzel- und Mehrsensor-Einrichtungen sind in xref:operation:sensor_setup.adoc[] erklärt.
+
+[[_keep_vegetation_out_of_the_zones]]
+== Vegetation aus den Zonen heraushalten
+
+Sich bewegende und wachsende Vegetation ist im Außenbereich die häufigste Ursache für Falschalarme.
+
+* Platzieren Sie die Zonen so, dass Hecken, Bäume und hohes Gras außerhalb liegen.
+* Wo das nicht möglich ist, legen Sie eine xref:setup:zones.adoc#_exclusion[Ausschlusszone] um die Vegetation. Punkte darin werden von allen anderen Zonen ignoriert.
+* Verwenden Sie im Außenbereich die xref:operation:motion_detection/dynamic.adoc[dynamische Bewegungserkennung], die langsame Änderungen der Szene übernimmt, etwa wachsende Vegetation. Planen Sie bei statischer Bewegungserkennung im Außenbereich ein, den xref:setup:background.adoc[Hintergrund] regelmäßig neu einzulernen.
+
+[[_cabling_and_mounting]]
+== Verkabelung und Montage
+
+Verkabelung::
+* Halten Sie jedes PoE-Kabel unter 80 m.
+* Verwenden Sie Switches mit Gbit-Bandbreite und PoE nach IEEE 802.3af oder 802.3at. Der Sensor nimmt typisch etwa 10 W auf, höchstens 13 W.
+* Drehen Sie den Ring des M12-Steckverbinders fest. Drehen Sie nur den Ring, nicht den Steckverbinder selbst. Der Sensor erreicht IP67 nur bei ordnungsgemäß angeschlossenem Kabel. Lassen Sie die Schutzkappe auf dem Steckverbinder, solange kein Kabel angeschlossen ist.
+* Führen Sie das Kabel im Außenbereich vom Sensor zuerst nach unten, damit kein Wasser am Kabel entlang zum Steckverbinder laufen kann, wo es auch gefrieren kann. Siehe xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Empfehlungen zur Verkabelung] zu Abtropfschlaufe und Überspannungsschutz.
+
+Handhabung::
+* Bewahren Sie die Sensoren so lange wie möglich in ihren Versandkartons auf.
+* Lassen Sie keinen Sensor fallen.
+* Entfernen Sie die Schutzfolie vom Fenster, bevor Sie den Sensor in Betrieb nehmen.
+
+Montage::
+. Montieren Sie die Schwenk-Neige-Halterung mit dem Wetterschutzdach und dem Sensor.
+. Bringen Sie die Baugruppe am Mast oder an der Wand an.
+. Richten Sie den Sensor aus und ziehen Sie die Justierschrauben fest.
+
+Halten Sie um den Sensor einen Abstand von mindestens 20 cm für den Luftstrom am Kühlkörper ein und vermeiden Sie direktes Sonnenlicht auf dem Fenster, vibrierende Strukturen und starke Magnetfelder.
+Die vollständige Liste und die zulässige Betriebstemperatur jedes Modells finden Sie unter *Umgebungsgrenzwerte* in der Montageanleitung.

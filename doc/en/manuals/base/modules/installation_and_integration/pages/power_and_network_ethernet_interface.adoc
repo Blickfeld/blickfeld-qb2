@@ -1,0 +1,158 @@
+= Connect and power up the sensor
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+== Specifications
+
+The sensor has one wired port, which carries both the network connection and the power supply.
+
+=== Ports of the sensor
+
+The back of the sensor carries the M12 Ethernet port: 1000BASE-T Ethernet (1 Gbit/s) and the power supply over PoE, with an 8-pole M12 connector, X-coded (IEC 61076-2-109).
+It also carries a venting membrane. The optical window is on the front.
+
+[.not-security]
+The antenna port on the back takes the WiFi antenna supplied with the sensor: 2.4 GHz, IEEE 802.11b/g/n.
+When the sensor communicates over WiFi, the network settings apply to the WiFi connection, and the Ethernet port mainly powers the sensor.
+The xref:operation:firmware_networking.adoc#_fall_back_ip_address[fallback IP address] stays reachable over Ethernet.
+
+[IMPORTANT.not-security]
+====
+The WiFi certification of the sensor is only valid with this antenna. Do not use another one.
+====
+
+=== Requirements
+
+* Power over Ethernet from equipment that supports Type 1 powered devices according to IEEE 802.3at, and is certified according to the local safety standards and regulations.
+* A shielded Ethernet cable of Cat. 5e or higher, compliant with IEEE 802.3at, with an M12 X-coded connector on the sensor side.
+* A mounting base, see xref:mounting.adoc[].
+
+=== Power over Ethernet
+
+A PoE switch or a PoE injector can power the sensor.
+
+[cols="1,2",options="header"]
+|===
+| Property | Value
+
+| Power class of the sensor
+| Type 1 powered device (PD), IEEE 802.3at, limited to 12.95 W at the device
+
+| Suitable power sourcing equipment (PSE)
+| IEEE 802.3af or IEEE 802.3at
+
+| Power consumption
+| typically 10 W, at most 12.95 W
+|===
+
+[NOTE]
+====
+_Passive_ PoE injectors use other voltages than IEEE 802.3af and 802.3at define, and the sensor may not work with them.
+Use only PoE equipment that complies with the IEEE standards.
+====
+
+==== Choose a switch or an injector
+
+* Ports with 1 Gbit/s (1000BASE-T).
+* PoE according to IEEE 802.3af or 802.3at on every port that powers a sensor.
+* A total PoE budget of 15 W for every sensor, in addition to any other powered devices.
+* Certified to the local electrical safety standards.
+* For outdoor installations, xref:power_and_network_ethernet_interface.adoc#_surge_protection[surge protection].
+
+== Outdoor installation
+
+Outdoors, protect the sensor and the equipment connected to it from water and from surges.
+
+=== Cabling best practices
+
+Cable drip loop::
+Long exposure to moisture shortens the life of the sensor despite IP67. Mount and connect it so that it can dry off quickly.
++
+Lead the cable downwards from the sensor and let it make a turn below the height of the sensor before it goes up or sideways.
++
+.Basic concept of a drip loop
+image::installation_and_integration:drip-loop.svg["Side view of a sensor on a wall bracket whose cable leads down from the connector, makes a loop below the sensor and then goes up; water running along the cable drips off at the lowest point of the loop",width=320]
+
+Connector::
+Turn the ring of the M12 connector until it is tight, not the connector itself, and keep the protective cap on every port without a cable.
+
+Cable::
+Use a cable suitable for outdoor use, for example the Blickfeld cable: 3 m, 7 m or 10 m long, M12 X-coded, 8-pole, to RJ45, straight, Cat. 6a, UV-resistant, halogen-free, with a PUR jacket. Contact sales@blickfeld.com to order it.
+
+Cable length::
+At most 100 m between the sensor and the switch or the injector. For longer distances, use a PoE extender, or place a switch close to the sensor, for example with a fiber-optic link to it.
+
+[.not-basic.not-security]
+If the application needs only the results of the processing and no live point cloud, the sensor can send them over WiFi. It still needs PoE, for example from an injector close to the sensor.
+
+=== Surge protection
+
+Outdoors, and in particular on elevated structures such as lighting poles, lightning can cause surges that damage the equipment connected to the sensor.
+Install surge protection devices (SPDs) close to the sensor and close to the building to which the sensor is connected.
+
+.Surge protection in outdoor installations
+image::installation_and_integration:surge-protection.svg["A Qb device on a pole (1), an outdoor surge protection device (2) on the pole and one at the building, both earthed, the PoE power sourcing equipment (3) inside, and the connection to the building network (4)",width=400]
+
+. Qb device mounted to a pole
+. Outdoor surge protection devices (SPDs)
+. PoE Gigabit power sourcing equipment
+. To the network of the building installation
+
+== Before you start
+
+* Have the Power over Ethernet equipment and the cable ready that the <<_requirements,Ethernet interface>> requires.
+* Custom electrical installations, and permanent installations inside buildings, must be carried out by qualified electricians.
+* Have the serial number and the initial password from the device label at hand.
+
+== Connect the sensor
+
+. Remove the protective cap from the Ethernet port of the sensor.
+. Plug in the M12 connector of the cable. Observe the orientation of the connector.
+. Turn the ring of the connector by hand until it is tight. Turn only the ring, not the connector itself, and do not use tools.
+. Keep the protective caps on every port that stays unused.
+. Route the cable. Outdoors, lead it downwards from the sensor first, in a <<_cabling_best_practices,drip loop>>.
+. Connect the other end of the cable to a PoE port of the switch, or to the PoE output of an injector.
+
+[.not-security]
+To use WiFi, also remove the protective cap from the antenna port, attach the antenna supplied with the sensor and tighten it by hand only.
+
+.Wiring with a PoE network switch
+image::installation_and_integration:wiring-poe-switch.svg["The host computer (1), the PoE network switch (2) and the Qb device (3): one Ethernet cable runs from the computer to the switch and another from a PoE port of the switch to the sensor",width=640]
+
+. Host computer
+. PoE network switch
+. Qb device
+
+.Wiring with a PoE injector
+image::installation_and_integration:wiring-poe-injector.svg["The host computer (1), the PoE injector (2) and the Qb device (3): one Ethernet cable runs from the computer to the data port of the injector and another from its PoE port to the sensor",width=640]
+
+. Host computer
+. PoE injector
+. Qb device
+
+== First power-up
+
+The sensor starts as soon as it receives power. It has no power switch and no status light; you check it over the network.
+
+Wait up to 120 seconds until the sensor is ready. At temperatures below -30 °C the start-up can take up to 30 minutes.
+
+After the start, the sensor is idle: the WebGUI is available, but the laser does not scan yet.
+Scanning starts automatically when a client requests a point cloud or the Viewer of the WebGUI is opened.
+
+== Check the network connection
+
+Out of the box, the sensor gets its address from a DHCP server and is reachable under the hostname `qb2-<serial number>`, for example `qb2-ABC123XYZ`.
+
+. Connect a computer to the same network as the sensor.
+. In a browser, open `https://qb2-ABC123XYZ.local/` with the serial number of your sensor.
++
+The browser warns about the certificate of the sensor; xref:operation:authentication.adoc#_accept_the_certificate[accept it].
+. If the hostname does not resolve, look up the IP address the DHCP server has given to the sensor and open `+https://<IP address>/+`.
+. If the network has no DHCP server, or the sensor is still not reachable, use the fallback IP address:
+.. Connect the computer over Ethernet directly to the sensor, or to the same switch. Make sure that no other sensor is in that network: every sensor has the same fallback IP address.
+.. Give the computer the static address `192.168.26.25` with the subnet mask `255.255.255.0`.
+.. Open `https://192.168.26.26/`.
+. Sign in with the initial password from the device label.
+
+When you use several sensors in one network, give each its own address in xref:operation:firmware_networking.adoc[Network settings]; do not leave them on the fallback IP address.

@@ -14,6 +14,73 @@ option (.blickfeld.base.access_control_file) = {
 
 // A health message that contains information about the pipeline status and the module itself.
 message Health {
+  // Conditions of normal operation, e.g. during start-up, which make the module STATE_BUSY.
+  message StatusFlags {
+    // The processing pipeline is starting, or is being restarted to apply a configuration change.
+    // State: STATE_BUSY.
+    bool starting = 1;
+    // The processing pipeline is shutting down, or is being restarted to apply a configuration change.
+    // State: STATE_BUSY.
+    bool stopping = 2;
+    // The processing pipeline has ended without an error and is started again in a few seconds.
+    // State: STATE_BUSY.
+    bool restarting = 3;
+    // The pipeline waits for the first point cloud, e.g. while the sensor warms up.
+    // State: STATE_BUSY.
+    bool waiting_for_first_frame = 4;
+    // The pipeline captures the background reference frame.
+    // State: STATE_BUSY.
+    bool building_background = 5;
+    // The pipeline waits for its first processing result.
+    // State: STATE_BUSY.
+    bool waiting_for_first_result = 6;
+    // The swarm leader waits for at least one device: it has not been reachable yet to take over the
+    // configuration, it has not delivered data since the pipeline started, or its own pipeline is busy,
+    // e.g. while it starts or builds its background.
+    // State: STATE_BUSY. If it does not end, check the network connection and the health of the devices
+    // concerned.
+    bool waiting_for_device = 7;
+  }
+  // Faults which make the module not OK. STATE_WARNING and STATE_FAILED set at least one.
+  // The per-device and per-camera flags in `data_source` name the devices and cameras concerned.
+  message ErrorFlags {
+    // The processing pipeline stopped with an error, which the state reason describes.
+    // State: STATE_FAILED. The pipeline is restarted after a few seconds.
+    bool pipeline_failed = 1;
+    // The swarm leader could not synchronize the configuration, time or firmware check with its followers.
+    // State: STATE_FAILED. Check that every follower is reachable and runs a compatible firmware.
+    bool swarm_sync_failed = 2;
+    // The device has been stopped manually, so the pipeline receives no point clouds.
+    // State: STATE_WARNING. Start the device again.
+    bool device_stopped_manually = 3;
+    // Point clouds could not be fetched from at least one device.
+    // State: STATE_WARNING. Check the power supply, network and diagnostics of the devices concerned.
+    bool point_cloud_fetch_failed = 4;
+    // Data of at least one swarm device, which has delivered data since the pipeline started, was missing
+    // during stream synchronization.
+    // State: STATE_WARNING. Check the network bandwidth and stability between the devices.
+    bool data_loss = 5;
+    // The firmware of at least one swarm device does not match the firmware of the leader.
+    // State: STATE_WARNING. Update all devices of the swarm to the same firmware version.
+    bool firmware_mismatch = 6;
+    // Security zones and volume zones are configured together; the security zones are not processed.
+    // State: STATE_WARNING. Remove either the security or the volume zones.
+    bool security_zones_with_volume_zones = 7;
+    // Point-based security zones are configured with multiple devices outside of swarm mode; only the
+    // first device is processed.
+    // State: STATE_WARNING. Enable swarm mode or use a single device.
+    bool point_based_security_zones_without_swarm = 8;
+    // Object-based or directional security zones are configured with multiple devices outside of swarm
+    // mode.
+    // State: STATE_WARNING. Enable swarm mode or use a single device.
+    bool object_based_security_zones_without_swarm = 9;
+    // Environmental influences such as fog or rain disqualify the detection.
+    // State: STATE_WARNING.
+    bool environmental_effects = 10;
+    // The connection to at least one camera has failed.
+    // State: STATE_WARNING. Check the power supply, network and credentials of the cameras concerned.
+    bool camera_connect_failed = 11;
+  }
   // Data source related health.
   message DataSource {
     // Configured device.
@@ -47,6 +114,13 @@ message Health {
       }
       // Error flags
       .blickfeld.percept_pipeline.data.Health.DataSource.Device.ErrorFlags error_flags = 1;
+      // Health state of the percept pipeline of the device.
+      //  
+      // [NOTE]
+      // The state of a swarm follower is only known while the leader is connected to it.
+      .blickfeld.base.data.Health.State state = 2;
+      // Reason for given state (user-friendly). Is not set if state is STATE_OK.
+      string state_reason = 3;
     }
     // Configured camera.
     message Camera {
@@ -182,6 +256,10 @@ message Health {
   .blickfeld.percept_pipeline.data.Health.DataSource data_source = 4;
   // Perception related health information.
   .blickfeld.percept_pipeline.data.Health.Statistics statistics = 5;
+  // Faults which make the module not OK. None is set while the state is STATE_OK.
+  .blickfeld.percept_pipeline.data.Health.ErrorFlags error_flags = 6;
+  // Conditions of normal operation which make the module STATE_BUSY.
+  .blickfeld.percept_pipeline.data.Health.StatusFlags status_flags = 7;
   reserved 3;
   reserved "pipeline_state";
 }

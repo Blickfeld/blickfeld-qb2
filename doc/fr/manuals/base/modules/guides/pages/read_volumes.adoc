@@ -1,0 +1,5 @@
+= Lire les volumes
+:page-lang: fr
+:page-translation: ai
+
+include::shared:partial$volume/api-example.adoc[]

@@ -1,0 +1,196 @@
+= Check the health
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The *System > Diagnostics* page shows whether each part of the Qb device works, and why not if it does not.
+[.not-basic]#On the leader of a swarm, it shows every device of the swarm.#
+It also provides the diagnostics report and the self test result for Blickfeld Support.
+Scripts and monitoring systems read the health with the xref:guides:diagnostics_health.adoc[health API].
+
+== Read the health overview
+
+In the sidebar, click *System* > *Diagnostics*. The page shows three panels: *Active incidents*, the dependency graph and the details.
+
+[.not-basic]
+.An incident: the point rate of the sensor is too low, as when the device is covered
+image::ROOT:webgui/diagnostics-incident-overview.png["Diagnostics with the buttons Diagnostics report and Run self test, the button Incident log with the count 1, under Active incidents the line Point cloud since 8:03:24 AM (1 min 12 s) with the reason The device could be covered as the point rate is too low and Details, and the graph with the boxes This device, Sensor marked cause with a warning icon and Processing",800]
+
+[.only-basic]
+.An incident: the point rate of the sensor is too low, as when the device is covered
+image::ROOT:webgui/diagnostics-incident-overview-basic.png["Diagnostics with the buttons Diagnostics report and Run self test, the button Incident log with the count 1, under Active incidents the line Point cloud since 8:03:24 AM (1 min 12 s) with the reason The device could be covered as the point rate is too low and Details, and the graph with the boxes This device and Sensor marked cause with a warning icon",800]
+
+=== Active incidents
+
+An incident is a component that fails or has a warning, and does not do so because of another component: it is the cause.
+Components that are not OK because of it are not listed as incidents of their own; the line reads *Affects 2 more components*, for example.
+
+Each line shows the component, [.not-basic]##the device it is on, ##since when it is not OK, and its reason or its condition with an explanation.
+An acknowledged incident is marked *acknowledged*, with its comment, and listed after the others.
+The panel lists five incidents; click *Show 3 more*, for example, for the rest.
+Without an incident, it reads *All components are healthy*[.not-basic]##, in a swarm *All components of 3 devices are healthy*, for example##.
+
+A self test is an incident while it runs: it stops and restarts the modules of the device.
+[.not-basic]#On the leader of a swarm, a follower that does not answer is an incident.#
+
+=== Dependency graph
+
+[.not-basic]
+The graph has one row per device, with the columns *Device*, *Sensor*, *Processing* and *Integrations*.
+
+[.only-basic]
+The graph shows two boxes: *This device* and *Sensor*.
+
+A line connects a box with the boxes it depends on; it is red when the failure passes along it.
+Each box shows its state icon and, while it is OK, its main figure, for example the point rate of the sensor. Otherwise it names the failing parts.
+
+[cols="1,3",options="header"]
+|===
+| Box | Modules
+
+| [.only-basic]#*This device*#
+| *System*, *Secure*, *Compute Module*
+
+| [.not-basic]#*This device*, or the host name of a follower#
+| *System*, *Secure*, *Compute Module*
+
+| [.not-volume]#*Sensor*#
+| *Laser*, *Detector*, *Horizontal Mirror*, *Vertical Mirror*, *Point cloud*
+
+| [.only-volume]#*Sensor*#
+| *Laser*, *Detector*, *Horizontal Mirror*, *Vertical Mirror*, *Point cloud*, and on a QbVolume Hemispherical *Rotation stage*
+
+| [.not-basic]#*Processing*#
+| The perception pipeline. In a swarm, each follower has its own box, and the box of the leader, *Fusion and zones*, fuses them.
+
+| [.only-volume]#*Push*#
+| The integration of the device, or of the leader in a swarm. The box is shown once Push has a client or reports a problem.
+
+| [.not-volume.not-basic]#*Push*, *ONVIF events*, *RTSP video*#
+| The integrations of the device, or of the leader in a swarm. A box is shown once the integration has a client or reports a problem; *ONVIF events* and *RTSP video* also when an application key with HTTP access exists.
+|===
+
+A label on a box marks the *cause* of an incident or a box *affected* by it[.not-basic]##, the *leader* of a swarm, or a follower that is *not reachable*##.
+
+=== States
+
+[cols="1,1,3",options="header"]
+|===
+| Icon | State | Meaning
+
+| image:state-ok.svg[OK,24]
+| *OK*
+| The item works.
+
+| image:state-warning.svg[Warning,24]
+| *Warning*
+| The item works with a limitation. Read the reason.
+
+| image:state-failed.svg[Failed,24]
+| *Failed*
+| The item does not work. Read the reason.
+
+| image:state-busy.svg[Busy,24]
+| *Busy*
+| The item is starting, stopping or changing its state. Starting and stopping is no incident.
+
+| image:state-unknown.svg[Fetching state,24]
+| None yet
+| The WebGUI is still fetching the state. The tooltip reads *Fetching state*.
+|===
+
+== Look at the details of a box
+
+Click a box. The details panel below the graph lists its modules, each with its state icon, since when it is not OK, its reason and its figures.
+A module that is ignored is marked *ignored* and counts as OK in its box.
+
+.Details of the box Sensor during the incident above
+image::ROOT:webgui/diagnostics-box-details.png["Details panel Sensor with the modules Laser, Detector, Horizontal Mirror and Vertical Mirror with green check marks and their figures, and Point cloud with a warning icon, the reason The device could be covered as the point rate is too low, and its point rate, clients and data rate",800]
+
+== Look into an incident
+
+. In *Active incidents*, click the incident, or click it in the incident log.
++
+.An incident opened, with its cause and the states of the involved components
+image::ROOT:webgui/diagnostics-incident.png["Incident Point cloud with a warning since 08:03:24 AM, the reason The device could be covered as the point rate is too low and the condition Point rate too low, the field Comment and the buttons Acknowledge, Ignore this condition and Export; below it What happened with Point cloud marked root cause, and State of the involved components with the bar of the point cloud over time, the dashed line of the start of the incident and the recorded changes",800]
+. Read the panels:
++
+* The header: the component, since when it is not OK and how long it lasts, how often it came back, its reason and its conditions. Hover over a condition to read its explanation.
+* *What happened*: the cause, marked *root cause*, and below it each component affected by it.
+* *State of the involved components*: the state of each component over time. A dashed line marks the start of the incident, a dotted line its end. *Recorded changes* lists each change of state with its time and conditions.
+* *Metrics of the involved components*: for example point rate, temperatures and CPU load, at least of the last 24 hours, one value per 30 minutes.
+. To keep a record for Blickfeld Support, click *Export*. The browser saves `incident-<serial number>-<component>-<date and time>.zip`.
+. Click *All incidents* to return.
+
+An incident ends when its component is no longer the cause for a minute. When it is the cause again within that minute, the incident continues.
+
+=== Acknowledge an incident
+
+. Open the incident.
+. Optional: type a *Comment*.
+. Click *Acknowledge*.
+
+The incident stays listed, marked *acknowledged*.
+
+=== Ignore a known condition
+
+A condition that is intended, for example a network link of 100 Mbit/s, can be ignored.
+An ignored module keeps its state, but neither changes the state of the device nor causes an incident.
+A worse state or another condition is not ignored.
+
+. Open the incident.
+. Click *Ignore this condition*.
++
+.Ignoring the condition of an incident
+image::ROOT:webgui/diagnostics-ignore-condition.png["Header of the incident Point cloud with the text Ignore Point cloud up to warning from now on, as long as it reports only these conditions, the selected check box Point rate too low with its explanation, the note Protective cover during construction work, and the buttons Ignore and Cancel",800]
+. Select the conditions to ignore. The module is ignored up to the state the incident has.
+. Optional: type why it is ignored.
+. Click *Ignore*.
+
+The rule applies on the device of the module; the leader of a swarm follows what its followers ignore.
+A cause that is not a module, such as *Hardware service*, *Connection* or *Self test*, cannot be ignored.
+The ignored conditions of every device are listed under *Ignored conditions* in the incident log; click *Stop ignoring* to remove one.
+
+.An ignored condition in the incident log
+image::ROOT:webgui/diagnostics-ignored-conditions.png["Panel Ignored conditions with Point cloud up to warning, the condition Point rate too low with its explanation, the note Protective cover during construction work and the button Stop ignoring",800]
+
+== Read the incident log
+
+The device keeps every incident for 90 days, at most 1000; the leader of a swarm keeps those of the swarm.
+
+. In *Active incidents*, click *Incident log*. A number on the button counts the incidents not acknowledged.
+. Read the incidents of the last 7 days, the newest first. An incident that has not ended is marked *ongoing*.
++
+.The newest incident in the incident log
+image::ROOT:webgui/diagnostics-incident-log.png["Incident log of the last 7 days with the buttons Acknowledge all (1) and Export, and the incident Point cloud of Nov 12, 08:03:24 AM, ongoing for 1 min 12 s and marked ongoing, with its condition Point rate too low, Details and the button Acknowledge",800]
+. Click *Acknowledge* next to an incident, or *Acknowledge all*.
+. To send the log to Blickfeld Support, click *Export*. The browser saves `incidents-<serial number>-<date and time>.json`.
+. Click *Active incidents* to return.
+
+== Download a diagnostics report
+
+The diagnostics report holds the health of all modules, the incidents, the health history, the device configuration, and the system and application logs of the current and the previous start.
+It is encrypted on the device, and only Blickfeld can open it. For your own copy of the configuration, use *Export* in *System* > *Maintenance*.
+
+. Open *System > Diagnostics*.
+. Click *Diagnostics report* next to the title of the page.
+. Wait a few seconds until the browser saves the file, named `report-<serial number>-<date and time>.tar.gz`.
++
+[.not-basic]
+On the leader of a swarm, the file is `report-swarm-<serial number>-<date and time>.tar`, with the report of each device. A device that did not deliver its report is named in `errors.txt` in the file.
+. Send the file to xref:service_and_maintenance:customer_service.adoc[Blickfeld Support] together with a description of the problem.
+
+Generate the report while the problem is present, or as soon as possible after it occurred.
+
+== Run the self test
+
+The self test checks, for example, the connection to the laser, the detector and the mirrors, and that the sensor delivers a valid point cloud.
+The point cloud can be interrupted while the test runs.
+
+. Open *System > Diagnostics*.
+. Click *Run self test* next to the title of the page.
+. Wait until the browser saves the result. The file is named `self_test-<serial number>-<date and time>.json`[.not-basic]##, on the leader of a swarm `self_test-swarm-<serial number>-<date and time>.json` with the result of each device##.
+. Read the result of the button:
++
+* image:ROOT:icons/check.svg[Check mark,16]: every test passed.
+* An error with the message `Self test did not succeed. Please provide the JSON report to Blickfeld Support.`: send the JSON file to Blickfeld Support, together with a diagnostics report.

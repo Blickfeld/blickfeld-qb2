@@ -1,0 +1,122 @@
+version: '2.0'
+codename: AEGIS
+date: '2024-04-05'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.0
+intro: This major release introduces object-based security zones, a first ONVIF video stream, new scan patterns and a reworked viewer, and recommends user management for every sensor.
+highlights:
+- title: Object-based security zones
+  text: Object detection and object-based security zones
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/3b90a0fe-8e7f-4cbd-bd25-4c2c096f8ba5
+  application: security
+  summary: QbProtect detects objects in the point cloud, and you can set up security zones that are based on these objects.
+  see:
+  - setup:zones.adoc#_object
+  - operation:object_tracking/detection.adoc
+- title: ONVIF video stream (alpha)
+  text: 'ONVIF ALPHA (this implementation is not yet ONVIF conformant, and intrusions are not yet forwarded): Initial support with RTSP video streaming (tested against Senstar and Milestone VMS)'
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/6fb35ffb-373d-4c91-a583-a1b38a981a75
+  application: security
+  summary: An alpha of ONVIF provides an RTSP video stream, tested with Senstar and Milestone VMS. It is not yet ONVIF conformant and does not forward intrusions yet.
+  see:
+  - operation:onvif/rtsp.adoc
+  - operation:onvif/vms/senstar.adoc
+  - operation:onvif/vms/milestone.adoc
+- title: Region of interest scan pattern
+  text: Implementation of Foveation/Region of Interest scan pattern to improve detection capabilities for fence security use cases
+  image:
+  application: security
+  summary: A foveated scan pattern concentrates on a region of interest and improves detection for fence security.
+  see:
+  - working_principles:scan_pattern.adoc
+  - protocol:blickfeld/system/config/scan_pattern.adoc
+- title: Uniform scan pattern
+  text: Uniform scan pattern implemented with high density and significantly improved distribution of trigger points
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/e03d1891-8dc7-40d6-9d05-73b5efcb0f47
+  application: platform
+  summary: A uniform scan pattern scans at high density and distributes the trigger points much more evenly.
+  see:
+  - working_principles:scan_pattern.adoc
+  - guides:system_scan_pattern.adoc
+- title: Reworked viewer
+  text: "Enhanced viewer featuring augmented reality, object visualization, map integration, and full-screen mode, etc.\nEnhanced zone and label rendering in the viewer"
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/7294ac5a-91e1-4b69-a2d7-3a801eb7ebfc
+  application: platform
+  qbbasic: false
+  summary: The viewer offers augmented reality, object visualization, a map and a full-screen mode, and it renders zones and labels better. It is read-only; you edit zones under Configuration / Zone Management.
+  see:
+  - introduction:viewer.adoc
+  - setup:zones.adoc
+- title: User management for every sensor
+  text: User Management has been moved out of BETA and is now recommended for all sensors
+  image:
+  application: platform
+  summary: User management is out of beta and recommended for all sensors. A sensor without user management raises a warning.
+  see:
+  - working_principles:user-management.adoc
+  - operation:authentication.adoc
+- title: Improved sensor setup
+  text: Improved sensor setup with enhanced error handling, distinct color representation for sensors, and support for application keys
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/5623b1e6-ecba-4409-bc0d-5beeba7fc9a1
+  application: platform
+  qbbasic: false
+  summary: The sensor setup handles errors better, shows each sensor in its own color and supports application keys.
+  see:
+  - setup:sensor-setup.adoc
+  - protocol:blickfeld/secure/services/application_key.adoc
+- title: Recordings with metadata and raw frames
+  text: Extended recording functionality now supports additional metadata and raw point cloud frames.
+  image:
+  application: platform
+  qbbasic: false
+  summary: Recordings can include additional metadata and raw point cloud frames.
+  see:
+  - guides:recording.adoc
+breaking:
+- 'Enable user management: devices without it are deprecated and raise a warning. Follow the migration steps in xref:operation:authentication.adoc[].'
+- text: The former viewer is now Configuration / Zone Management; the new viewer is read-only.
+  qbbasic: false
+- text: Point-based security zones can behave slightly differently, because a voxel filter of 5 cm is applied to the foreground. Validate and calibrate the detection after the update.
+  application: security
+- text: Static backgrounds are not migrated. They are regenerated on the first start.
+  qbbasic: false
+- text: Security zones no longer run together with volume zones. They are disabled, and a warning is raised.
+  application: security
+- text: Security zones use a single sensor. With several sensors, only the first one is used, and a warning is raised.
+  application: security
+- text: From 2.0.9, the API for the static background subtraction is renamed from `octree` to `static`. Update your scripts and integrations.
+  qbbasic: false
+- After updating to 2.0.11, you cannot downgrade to an earlier release.
+fixes:
+- Internal processing is reworked for higher performance and reliability, with better stability and health messages.
+- The recovery mode is improved, and its manual is updated.
+- text: The static background subtraction is less sensitive to noise and artifacts in the point cloud (2.0.9).
+  qbbasic: false
+- The scan pattern configuration applies the right limits when the WebGUI page first loads, and the WebGUI creates application keys with access levels above `AUTHORIZED` (2.0.9).
+- text: The background is stored only when it changes (2.0.11).
+  qbbasic: false
+- text: Configuration views no longer become unresponsive, and the perception pipeline starts and stops reliably (2.0.11).
+  qbbasic: false
+- text: The state of security zones contains `num_detected_points` again (2.0.11).
+  application: security
+gallery:
+- caption: Classic scan pattern (old)
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/f1f70eef-93e3-4c4f-81b7-bb21ff3bbdb9
+- caption: Uniform high density scan pattern (new)
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/e03d1891-8dc7-40d6-9d05-73b5efcb0f47
+- caption: Object-based intrusion detection
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/3b90a0fe-8e7f-4cbd-bd25-4c2c096f8ba5
+- caption: ONVIF Video Stream
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/6fb35ffb-373d-4c91-a583-a1b38a981a75
+- caption: Viewer with map
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/7294ac5a-91e1-4b69-a2d7-3a801eb7ebfc
+- caption: Improved sensor setup
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/5623b1e6-ecba-4409-bc0d-5beeba7fc9a1
+- caption: Application key with ADMIN privileges
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/153072220/d31fe414-a863-414a-bc30-9d748d4064cd
+sections:
+- title: Breaking Changes
+  text: "* Security: A warning is raised when user management is enabled. Devices without user management are deprecated. Refer to the [migration guide](https://docs.blickfeld.com/qb2/Qb2/operation/authentication.html#_advanced) for assistance.\n* WebGUI: The previous \"Viewer\" has been relocated to \"Configuration / Zone Management.\" The revamped viewer is now read-only and solely intended for visualization purposes.\n* Processing: Point-based security zones may exhibit slight behavioral differences due to the application of a voxel filter with a 5cm threshold on the foreground. It is advisable to validate and calibrate the detection system post-upgrade.\n* Processing: Existing static backgrounds cannot be migrated to the major version. They will be automatically regenerated on the initial launch.\n* Processing: Security zones do no longer operate in parallel with volume zones. They are automatically disabled, and a warning is issued.\n* Processing: Security zones now only support a single sensor. If multiple sensors are configured, only the first sensor will be utilized, and a warning will be raised."
+- title: Patch Release v2.0.9
+  text: "* Enhancement: The perception algorithm for subtracting the static background has been improved significantly. Separation of foreground and background is now less sensitive to noise or artifacts in the point cloud acquisition.\n* Breaking change: The API to configure the static background subtraction has been renamed from `octree` to `static`. Please make sure, that scripts or custom integrations of the Qb2 API are upgraded to the new version.\n* Bugfix: Wrong limits were applied for the scan-pattern configuration on initial load of the WebGUI page.\n* Bugfix: Allow creation of application keys with higher access level than `AUTHORIZED` via WebGUI."
+- title: Patch Release v2.0.11
+  text: "* Enhancement: Data handling of the stored background was improved to only be stored when changed.\n* Bugfix: Internal watch calls (e.g. for scan-pattern) handle cancellation properly. This might have resulted in unresponsive configuration views.\n* Bugfix: Start / Stop behavior of perception pipeline stabilized which might have resulted in a high number of clients on core-processing module.\n* Bugfix: State of security zones now contain the `num_detected_points` attribute again.\n\n⚠ Due to security enhancements, downgrading to a previous release is not supported after updating."

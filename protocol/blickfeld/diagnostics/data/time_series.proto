@@ -1,7 +1,10 @@
 syntax = "proto3";
 
+import "blickfeld/base/data/health.proto";
 import "blickfeld/base/options.proto";
 import "blickfeld/base/options/lifetime_diagnostics.proto";
+import "blickfeld/diagnostics/data/error_flags.proto";
+import "google/protobuf/timestamp.proto";
 package blickfeld.diagnostics.data;
 
 option (.blickfeld.base.access_control_file) = {
@@ -48,5 +51,20 @@ message TimeSeries {
   .blickfeld.diagnostics.data.TimeSeries.Binary binary = 1;
   // Meta information
   .blickfeld.diagnostics.data.TimeSeries.Meta meta = 2;
+}
+
+// A change of the health of a module of the device
+//  
+// Only changes are recorded, so a module which is OK for weeks takes up one entry.
+message HealthEvent {
+  // Time of the change
+  .google.protobuf.Timestamp time = 1;
+  // Module, as named in the aggregated health. `diagnostics` marks the start of the diagnostics service:
+  // nothing is known about the time before.
+  string module = 2;
+  // State of the module after the change
+  .blickfeld.base.data.Health.State state = 3;
+  // Error flags of the module which are set after the change
+  .blickfeld.diagnostics.data.ErrorFlags error_flags = 4;
 }
 

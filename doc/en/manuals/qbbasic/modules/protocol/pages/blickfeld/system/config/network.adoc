@@ -1,0 +1,247 @@
+[#_blickfeld_system_config_Network]
+= Network
+
+ 
+The "Network" protocol message allows to define and setup the network configuration of the Qb2 device which can be further applied by 
+"SetConfig()" service API. The message specifies the desired network configuration mode: "dhcp", "link-local","static" or their 
+combination, and allows custom static configuration of the device. Modes "dhcp" and "static" can be applied together. In this scenario, 
+static configuration will be used if DHCP configuration fails. Applied configuration is persistent and will be available at Qb2 device 
+boot up.
+
+.Available fields in blickfeld.system.config.Network
+|===
+| Field | Type | Default | Unit
+
+.2+| *hostname* | string| - | - 
+3+|  
+Specifies the persistent system-wide hostname which should be assigned to the network device
+
+.2+| *dhcp* | bool| true | - 
+3+|  
+This setting enables dynamic "DHCP" network configuration mode. The "DHCP" mode is used to dynamically get IPv4/v6 network 
+configuration from DHCP server in automatic fashion. Can be used standalone or, if required, can be combined with "static" 
+configuration settings. The "dhcp6" setting overrides it for IPv6.
+
+.2+| *manual* | optional xref:blickfeld/system/config/network.adoc#_blickfeld_system_config_Network_Static[Static] | - | - 
+3+|  
+This setting enables manual "Static" configuration. The "Static" mode allows to create custom static configurations for IPv4, IPv6 or 
+their combination.
+
+.2+| *link_local* | bool| true | - 
+3+|  
+This settings enables automatic "Link-local" network configuration mode. In this scenario, device itself selects and assigns IP 
+addresses from a particular range. For IPv4: from 169.254.0.0 through 169.254.255.255, only while no address is obtained via DHCP 
+or DHCP is disabled. The IPv6 link-local prefix is FE80::/10 and is used to create a link-local IPv6 address on an interface. 
+ 
+The IPv6 link-local address is also assigned whenever a static IPv6 configuration is set, as IPv6 requires it on the interface.
+
+.2+| *wireless* | optional xref:blickfeld/system/config/network.adoc#_blickfeld_system_config_Network_Wireless[Wireless] | - | - 
+3+| If the field is set, the device switches from the Ethernet to the WiFi interface.
+
+.2+| *authentication* | optional xref:blickfeld/system/config/network.adoc#_blickfeld_system_config_Network_Authentication[Authentication] | - | - 
+3+| Authentication configuration for joining a network. 
+If this field is set the device starts to communicate with a authentication server (e.g. RADIUS).
+
+.2+| *dhcp6* | bool| - | - 
+3+|  
+This setting enables DHCPv6 for the IPv6 network configuration separately from the "dhcp" setting, which then only applies to IPv4. 
+If unset, DHCPv6 follows the "dhcp" setting.
+
+.2+| *accept_router_advertisements* | bool| true | - 
+3+|  
+This setting controls whether IPv6 addresses and routes are also taken from router advertisements, independently of "dhcp6". 
+If unset, router advertisements are accepted.
+
+|===
+
+[#_blickfeld_system_config_Network_Static]
+== Static
+
+ 
+Static configuration specifies IP settings configuration for IPv4, IPv6 or their combination. Settings deliver the list of supported 
+IP addresses, netmask, gateway, list of DNS servers and DNS search domain.
+
+.Available fields in blickfeld.system.config.Network.Static
+|===
+| Field | Type | Default | Unit
+
+.2+| *ipv4* | optional xref:blickfeld/system/config/network.adoc#_blickfeld_system_config_Network_Static_Ipv4[Ipv4] | - | - 
+3+| Static IPv4 settings
+
+.2+| *ipv6* | optional xref:blickfeld/system/config/network.adoc#_blickfeld_system_config_Network_Static_Ipv6[Ipv6] | - | - 
+3+| Static IPv6 settings
+
+.2+| *dns_domain* | optional string| - | - 
+3+|  
+The DNS domain field combined together with the hostname define FQDN (fully-qualified domain name), that specifies the exact 
+location of Qb2 device in the tree hierarchy of Domain Name System.
+
+|===
+
+[#_blickfeld_system_config_Network_Static_Ipv4]
+=== Ipv4
+
+
+
+.Available fields in blickfeld.system.config.Network.Static.Ipv4
+|===
+| Field | Type | Default | Unit
+
+.2+| *ip* | repeated string| - | - 
+3+|  
+List of IPv4 addresses. Each address should be specified in dot-decimal format (quad-dotted notation of four decimal 
+integers, ranging from 0 to 255 each) including netmask prefix as follows "ip_address/prefix". Where netmask prefix 
+should be set in CIDR notation (integer ranging from 0 to 32).
+
+.2+| *gateway* | optional string| - | - 
+3+| Gateway IPv4 address
+
+.2+| *dns_server* | repeated string| - | - 
+3+| List of IPv4 DNS servers
+
+|===
+
+[#_blickfeld_system_config_Network_Static_Ipv6]
+=== Ipv6
+
+
+
+.Available fields in blickfeld.system.config.Network.Static.Ipv6
+|===
+| Field | Type | Default | Unit
+
+.2+| *ip* | repeated string| - | - 
+3+|  
+List of IPv6 addresses. Each address should be specified as eight groups of four hexadecimal digits separated by colons and 
+include netmask prefix as follows "ip/prefix". Where prefix should be set in CIDR notation (integer ranging from 0 to 128). 
+IPv6 shortening rules are also supported.
+
+.2+| *gateway* | optional string| - | - 
+3+| Gateway IPv6 address
+
+.2+| *dns_server* | repeated string| - | - 
+3+| List of IPv6 DNS servers
+
+|===
+
+[#_blickfeld_system_config_Network_Wireless]
+== Wireless
+
+If set, the device will turn of the Ethernet interface and connect to the given wireless access point. 
+The Ethernet and WiFi interface cannot work simultanously. 
+ 
+[NOTE] 
+Always use the validate method of the network service to ensure that the given credentials are correct. 
+If the credentials are incorrect or the wireless access point is down, the fallback IP address can 
+be used via the Ethernet interface to reset the network configuration.
+
+.Available fields in blickfeld.system.config.Network.Wireless
+|===
+| Field | Type | Default | Unit
+
+.2+| *ssid* | string| - | - 
+3+| SSID of the wireless network
+
+.2+| *password* | optional string| - | - 
+3+| Password of the wireless network 
+ 
+[NOTE] 
+If the password is not set and the SSID did not change, the existing password is used. 
+This mechanism is applied as the password is never returned via the GetConfig API.
+
+|===
+
+[#_blickfeld_system_config_Network_Authentication]
+== Authentication
+
+Authentication for networks 
+ 
+Interface to netplan & networkd, see https://netplan.readthedocs.io/en/latest/netplan-yaml/#authentication.
+
+.Available fields in blickfeld.system.config.Network.Authentication
+|===
+| Field | Type | Default | Unit
+
+.2+| *key_management* | xref:blickfeld/system/config/network.adoc#_blickfeld_system_config_Network_Authentication_KeyManagement[KeyManagement] | - | - 
+3+| Selected key management
+
+.2+| *password* | string| - | - 
+3+| Password in plain text corresponding the the account identity or username
+
+.2+| *eap_method* | xref:blickfeld/system/config/network.adoc#_blickfeld_system_config_Network_Authentication_EapMethod[EapMethod] | - | - 
+3+| Selected preferred EAP method
+
+.2+| *identity* | string| - | - 
+3+| The account identity or username
+
+.2+| *anonymous_identity* | string| - | - 
+3+| anonymous-identity (advanced configuration)
+
+.2+| *ca_certificate* | xref:blickfeld/secure/config/certificate.adoc[secure.config.Certificate] | - | - 
+3+| The RADIUS-server ca-certificate 
+ 
+For EAP-methods TLS, TTLS and PEAP this certificate is loaded and validated 
+against the certificate presented from the server side. 
+ 
+The expected format is a x509, PEM in binary encoding.
+
+.2+| *client_certificate* | xref:blickfeld/secure/config/certificate.adoc[secure.config.Certificate] | - | - 
+3+| The Client-certificate 
+ 
+The certificate to be used by the client during authentication when EAP-TLS is selected.
+
+.2+| *client_key* | xref:blickfeld/secure/config/private_key.adoc[secure.config.PrivateKey] | - | - 
+3+| The client-key 
+ 
+Client key for the configured client certificate.
+
+.2+| *client_key_password* | string| - | - 
+3+| The client-key password 
+ 
+Password to use the configured client key (if encrypted).
+
+.2+| *phase2_auth* | string| - | - 
+3+| phase2-auth (advanced configuration)
+
+|===
+
+[#_blickfeld_system_config_Network_Authentication_KeyManagement]
+=== Key Management
+
+Key management 
+ 
+[NOTE] 
+Only 802.1X for wired network is supported (see https://en.wikipedia.org/wiki/IEEE_802.1X).
+
+.Available values for blickfeld.system.config.Network.Authentication.KeyManagement enum
+[cols='25h,5,~']
+|===
+| Name | Value | Description
+
+| KEY_MANAGEMENT_UNSPECIFIED ^| 0 | default (no key management)
+| KEY_MANAGEMENT_PSK ^| 1 | PSK (WPA with pre-shared key, common for home Wi-Fi).
+| KEY_MANAGEMENT_EAP ^| 2 | EAP (WPA with EAP, common for enterprise Wi-F).
+| KEY_MANAGEMENT_EAPSHA256 ^| 3 | EAP-SHA256 (used with WPA3-Enterprise).
+| KEY_MANAGEMENT_EAPSUITEB192 ^| 4 | EAP-SUITE-B-192 (used with WPA3-Enterprise).
+| KEY_MANAGEMENT_SAE ^| 5 | SAE (used by WPA3)
+| KEY_MANAGEMENT_IEEE8021X ^| 6 | 802.1X (used primarily for wired Ethernet connections).
+|===
+
+[#_blickfeld_system_config_Network_Authentication_EapMethod]
+=== Eap Method
+
+The Extensible Authentication Protocol (EAP) method to use.
+
+.Available values for blickfeld.system.config.Network.Authentication.EapMethod enum
+[cols='25h,5,~']
+|===
+| Name | Value | Description
+
+| EAP_METHOD_UNSPECIFIED ^| 0 | default (unset) - Let the RADIUS server propose a EAP method
+| EAP_METHOD_TLS ^| 1 | Prefer TLS
+| EAP_METHOD_PEAP ^| 2 | Prefer protected EAP (recommended)
+| EAP_METHOD_LEAP ^| 3 | Prefer lightweight EAP
+| EAP_METHOD_PWD ^| 4 | Prefer EAP password
+| EAP_METHOD_TTLS ^| 5 | Prefer tunneled TLS (recommended)
+|===
+

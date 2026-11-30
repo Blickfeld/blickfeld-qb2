@@ -1,0 +1,161 @@
+= Observar la escena en el Visor
+:page-lang: es
+:page-translation: ai
+
+El *Visor* muestra lo que ve el sensor: la nube de puntos en directo en 3D, que puede girar, ampliar y observar desde arriba.
+[.not-basic]##En ella se dibujan las zonas y los resultados del procesamiento.##
+
+[[_the_viewer]]
+== Abrir el Visor
+
+. En la barra lateral, haga clic en image:ROOT:icons/material-visibility.svg[Ojo,16] *Visor*.
+. Arrastre con el botón izquierdo del ratón para girar la escena, arrastre con el botón derecho para desplazarla y gire la rueda del ratón para ampliar o reducir.
+
+[.not-volume.not-basic]
+.El *Visor* con el historial de eventos a la derecha
+image::ROOT:webgui/webgui-viewer.png["Visor con la nube de puntos de una valla, una persona dentro de la zona de seguridad Pre-Alarm dibujada en rojo, la barra con Visor, el signo de interrogación y Grabar, el minimapa y el historial de eventos con la intrusión en curso y otras anteriores",800]
+
+[.only-volume]
+.El *Visor* con los mapas de volumen de dos zonas de volumen
+image::ROOT:webgui/webgui-viewer-volume.png["Visor de un QbVolume con la barra lateral contraída, las barras de estado superior e inferior, la nube de puntos de un búnker y las zonas de volumen Bunker 1 y Bunker 2 con sus mapas de volumen en color y sus volúmenes en las etiquetas",800]
+
+[.only-basic]
+.El *Visor* con la nube de puntos de una sala
+image::ROOT:webgui/webgui-tour-viewer-basic.png["Visor de un QbBasic con la barra lateral contraída, la barra de estado superior con QbBasic, el número de serie, el firmware y la hora, la nube de puntos de una sala vista desde arriba sobre la cuadrícula del suelo y la barra inferior con Avería: OK",800]
+
+El Visor consta de estas partes:
+
+* La escena 3D en el centro muestra la nube de puntos[.only-volume]## y las zonas##[.not-volume.not-basic]##, las zonas y los objetos seguidos##.
+* La barra amarilla superior muestra a la izquierda el producto, el número de serie y el firmware, y a la derecha la hora de los datos mostrados, en la xref:operation:time_synchronization.adoc[zona horaria del sensor]. En el extremo derecho, image:ROOT:icons/fullscreen.svg[Pantalla completa,16] cambia a pantalla completa.
+
+//-
+[.not-basic]
+* La barra amarilla inferior muestra el estado de la detección (*Detección: ACTIVA*) y, tras *Avería:*, el estado general del sensor: *OK*, *ADVERTENCIA*, *ALARMA* o *EN PROCESO*. Haga clic en el estado para abrir *Diagnóstico*; pase el ratón por encima para ver el motivo.
+
+
+[.not-basic]
+El Visor solo muestra datos. Las zonas se editan en xref:setup:zones.adoc[*Configuración* > *Gestión de zonas*].
+
+[[_change_the_view]]
+== Cambiar la vista
+
+. Mueva el ratón sobre la escena 3D. En la parte superior derecha aparece una pequeña barra con image:ROOT:icons/cog.svg[Engranaje,16] *Visor*, image:ROOT:icons/question-mark-circle.svg[Signo de interrogación,16] para la ayuda y *Grabar*.
+. Haga clic en *Visor* para abrir la ventana *Configuración del visor*.
++
+.La ventana *Configuración del visor*
+image::ROOT:webgui/webgui-viewer-configuration.png["Barra con Visor, el signo de interrogación para la ayuda y Grabar sobre la ventana Configuración del visor, que enumera a la izquierda Nube de puntos, Zonas, Cámara y General y muestra Visibilidad, Modo, Color, Escala de grises y Rango de color de la nube de puntos",500]
+. Elija un tema a la izquierda:
++
+* *Nube de puntos*: muestra u oculta la nube de puntos, permite elegir el color (*Color*: *Intensidad*, *Distancia*, *Altura*) y el rango de colores (*Rango de color*). [.not-volume.not-basic]##También el modo (*Modo*: *Estándar*, *Bruta*, *Primer plano*, *Filtrada*), que se mantiene hasta que se cierra la pestaña del navegador; una pestaña nueva se abre con *Estándar*. Un evento pasado se dibuja siempre en *Estándar*.##
+* *Zonas*: muestra u oculta las zonas, sus etiquetas y las zonas desactivadas.
+* *Cámara*: lleva la cámara a una vista predefinida (*Vista*) o permite el movimiento libre (*Movimiento libre*).
+* *General*: muestra u oculta la cuadrícula del suelo (*Cuadrícula*) y el minimapa (*Minimapa*).
+
+La ventana se puede arrastrar a cualquier lugar sobre la escena.
+El botón image:ROOT:icons/reset.svg[Flecha,16] de su barra de título restablece todos los ajustes del visor y la cámara a sus valores predeterminados.
+Estos ajustes solo cambian la visualización en su navegador, no el sensor.
+
+Cuando la nube de puntos dibujada no tiene puntos, la escena indica *La nube de puntos está vacía*, o *No hay nada en movimiento* en el modo *Primer plano*.
+
+[[_minimap]]
+[.not-basic]
+== Minimapa
+
+Active el *Minimapa* en *General*, o pulse kbd:[M]. El minimapa es un mapa 2D visto desde arriba en la esquina inferior izquierda de la escena. Muestra dónde se encuentra el sensor, con una barra de escala[.not-basic]##, y las zonas y los objetos, si los hay##.
+
+[.only-qb2]
+.El minimapa sobre una calle
+image::ROOT:webgui/webgui-viewer-minimap.png["Minimapa visto desde arriba con la calle que ve el sensor en gris, el carril como un rectángulo amarillo estrecho a lo largo de ella, la posición del sensor como un punto amarillo en la parte inferior y una barra de escala de 20 m",340]
+
+[.only-security]
+.El minimapa sobre una valla
+image::ROOT:webgui/webgui-viewer-minimap-security.png["Minimapa visto desde arriba con el área que ve el sensor en gris, la zona de seguridad como un rectángulo rojo estrecho a lo largo de la valla, un objeto dentro de ella como un punto naranja con su trayectoria, la posición del sensor como un punto amarillo en la parte inferior y una barra de escala de 20 m",340]
+
+[.only-volume]
+.El minimapa sobre dos búnkeres
+image::ROOT:webgui/webgui-viewer-minimap-volume.png["Minimapa visto desde arriba con los búnkeres que ve el sensor, las zonas de volumen Bunker 1 y Bunker 2 como rectángulos amarillos sobre ellos, la posición del sensor como un punto amarillo en la parte inferior y una barra de escala de 10 m",340]
+
+[[_keyboard_shortcuts]]
+== Atajos de teclado
+
+[cols="1,3"]
+|===
+| Tecla | Acción
+
+| kbd:[M] | Mostrar u ocultar el minimapa
+| kbd:[G] | Mostrar u ocultar la cuadrícula del suelo
+| kbd:[C] | Cambiar al siguiente modo de color
+| kbd:[U] | Activar o desactivar el movimiento libre de la cámara
+| kbd:[+] / kbd:[-] | Aumentar o reducir el tamaño de los puntos
+| kbd:[F11] | Pantalla completa
+|===
+
+[.not-basic]
+kbd:[Z] muestra u oculta las zonas.
+Mientras se muestra una reproducción, kbd:[Space] la reproduce o la pausa, y kbd:[←] y kbd:[→] retroceden o avanzan un fotograma.
+
+[.not-volume.not-basic]
+[cols="1,3"]
+|===
+| Tecla | Acción
+
+| kbd:[R] | Cambiar al siguiente *Modo* de la nube de puntos: *Estándar*, *Bruta*, *Primer plano*, *Filtrada*
+| kbd:[F] | Mostrar u ocultar los puntos del primer plano
+| kbd:[B] | Mostrar u ocultar los cuadros delimitadores de los objetos
+| kbd:[L] | Mostrar u ocultar las etiquetas de los objetos
+| kbd:[Shift+T] | Mostrar u ocultar las trayectorias de los objetos
+| kbd:[Shift+V] | Copiar la vista actual al xref:manual-qbprotect:operation:onvif/rtsp.adoc[flujo de vídeo RTSP]
+|===
+
+[.not-basic]
+[[_follow_the_events]]
+== Seguir los eventos
+
+El panel *Historial de eventos* de la derecha enumera los eventos del sensor, los más recientes primero, agrupados según cuánto tiempo hace que se produjeron.
+Se muestra para [.only-security]##las zonas de seguridad y para## [.only-qb2]##seguridad y tráfico, y para## las zonas de ocupación que generan eventos.
+
+Cada entrada muestra lo que ocurrió, por ejemplo [.not-volume]##*Intrusión en «Security Zone 1»*##[.only-volume]##*«Bay 1» ocupada*##, y la hora.
+Debajo aparecen detalles como la duración del evento; pase el ratón sobre un detalle para ver su significado.
+
+. Pase el ratón sobre un evento para mostrarlo en la escena. Las barras de estado se vuelven grises mientras la escena muestra un evento pasado en lugar de datos en directo.
+. Haga clic en el evento para mantenerlo en pantalla. Haga clic de nuevo para volver a los datos en directo. Con un evento fijado, las teclas de flecha *Arriba* y *Abajo* pasan al evento anterior o al siguiente.
+. [.not-volume]##Reproduzca el movimiento que provocó el evento en la barra de reproducción situada debajo de la escena.##[.only-volume]##Una instalación de volumen no tiene reproducción del movimiento: la entrada muestra image:ROOT:icons/eye-slash.svg[Ojo tachado,16] con la información sobre herramientas *No hay reproducción del movimiento para este evento*.##
+. Haga clic en *Cargar más* para cargar eventos más antiguos.
++
+[.not-volume]
+.Un evento de intrusión en pantalla
+image::ROOT:webgui/webgui-viewer-event.png["Visor que muestra un evento fijado con barras de estado grises, la zona Pre-Alarm en rojo, la barra de reproducción debajo de la escena y la entrada resaltada en el historial de eventos",800]
+
+El botón image:ROOT:icons/chevron-down.svg[Flecha,16] de la parte superior derecha del panel muestra más herramientas, como la exportación de eventos.
+El botón image:ROOT:icons/chevron-double-left.svg[Flecha doble,16] de la parte inferior izquierda del panel oculta el panel y lo vuelve a mostrar.
+[.not-volume]##La página xref:security:event-history.adoc[historial de eventos] explica cada entrada y cómo exportar y reproducir eventos.##
+
+[.only-security]
+xref:manual-qbprotect:security:understand-alarm.adoc[] explica lo que le indica un evento de alarma.
+
+[[_record_the_point_cloud]]
+[.not-basic]
+== Grabar la nube de puntos
+
+El Visor graba la nube de puntos en un archivo ZIP que descarga su navegador.
+
+. Mueva el ratón sobre la escena 3D.
+. De forma opcional, haga clic en image:ROOT:icons/chevron-down.svg[Flecha,16] junto a *Grabar* para configurar la grabación:
++
+* *Duración*: cuántos minutos dura la grabación antes de detenerse por sí sola; 1 si no lo cambia.
+* *Solo primer plano*: graba solo los puntos del primer plano.
+* *Desactivar estados*: omite los estados.
+* *Desactivar objetos*: omite los objetos seguidos.
+. Haga clic en *Grabar*.
++
+La barra muestra la cuenta atrás del tiempo restante y el tamaño de la grabación en MB.
++
+image::ROOT:webgui/viewer-record-menu.png["Barra del Visor con Visor, el signo de interrogación para la ayuda y Grabar, y debajo el menú Grabar con Duración 1 min, Solo primer plano, Desactivar estados, Desactivar objetos y Reproducir una grabación",260]
+. Espere a que termine la duración o haga clic en *Detener*.
++
+La barra muestra *Finalizando el archivo zip...* y el navegador guarda un archivo con el nombre del sensor y la fecha y la hora, por ejemplo `qb2-ABC123XYZ.local_2026-10-14_09-30-00.zip`.
+
+Para reproducir una grabación, haga clic en *Reproducir una grabación* en el mismo menú y elija su archivo `.zip`. Se reproduce en la barra de reproducción situada debajo de la escena, en el *Modo* de la nube de puntos en que se grabó. *Gestión de zonas* no ofrece reproducción.
+
+El Visor oculta *Grabar* en ventanas del navegador estrechas; amplíe la ventana.
+El contenido del archivo y la grabación desde un programa se describen en xref:guides:recording.adoc[].

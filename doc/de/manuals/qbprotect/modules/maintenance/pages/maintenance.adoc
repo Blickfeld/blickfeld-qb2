@@ -1,0 +1,182 @@
+= Neustarten, zurücksetzen und sichern
+:page-lang: de
+:page-translation: ai
+
+[CAUTION]
+====
+Ein Zurücksetzen auf Werkseinstellungen kann nicht rückgängig gemacht werden. *Alles löschen* löscht zusätzlich die Netzwerkeinstellungen und die Benutzerkonten.
+Exportieren Sie die Konfiguration zuerst, wenn Sie sie eventuell noch benötigen.
+====
+
+Die Seite *System > Wartung* steht Konten mit Schreibzugriff zur Verfügung. Konten mit Lesezugriff sehen sie nicht.
+*Werkseinstellungen* und *Lizenz* erfordern ein Konto mit der Zugriffsstufe `ADMIN`.
+
+[[_reboot_the_device]]
+== Gerät neu starten
+
+. Klicken Sie in der Seitenleiste auf *System* > *Wartung*.
+. Klicken Sie in der Zeile *Neustart* auf *Neustart*.
++
+Das Gerät startet sofort und ohne Bestätigung neu.
+. Warten Sie, während die WebGUI *Gerät wird neu gestartet* anzeigt.
++
+Die WebGUI lädt sich neu, sobald das Gerät wieder erreichbar ist, spätestens nach zweieinhalb Minuten.
+
+.Zeilen Neustart und Werkseinstellungen
+image::ROOT:webgui/maintenance-reboot-factory-reset.png["Zeilen der Wartungsseite: Neustart mit der Schaltfläche Neustart, Werkseinstellungen mit ihrer Beschreibung, der Schaltfläche Zurücksetzen und dem Pfeil, der die Auswahl zwischen Einstellungen zurücksetzen und Alles löschen öffnet",800]
+
+[[_reset_to_the_factory_state]]
+== Auf Werkszustand zurücksetzen
+
+Beim Zurücksetzen auf Werkseinstellungen haben Sie zwei Möglichkeiten. Beide starten das Gerät neu.
+
+*Einstellungen zurücksetzen*, die Standardauswahl::
+Setzt die Konfiguration zurück und behält die Netzwerkeinstellungen, die Zeitsynchronisation, die Benutzerkonten mit ihren Passwörtern und Anwendungsschlüsseln, die Firewall-Einstellungen[.only-security]##, die xref:manual-qbprotect:operation:onvif/events.adoc#legacy-topics[ONVIF-Ereignistopics], die das VMS verwendet,## und ein von Ihnen installiertes TLS-Zertifikat.
+*Alles löschen*::
+Löscht auch diese und die Protokolldateien. Das Gerät verwendet danach seine Standard-Netzwerkeinstellungen und hat kein Benutzerkonto.
+
+. Melden Sie sich mit einem Konto mit der Zugriffsstufe `ADMIN` an. Andere Konten sehen die Zeile *Werkseinstellungen* nicht.
+. Optional: Exportieren Sie die Konfiguration.
+. Öffnen Sie *System > Wartung*.
+. Optional: Um auch die Netzwerkeinstellungen und die Benutzerkonten zu löschen, klicken Sie in der Zeile *Werkseinstellungen* auf image:ROOT:icons/chevron-down.svg[Pfeil,16] neben *Zurücksetzen* und wählen Sie *Alles löschen*.
++
+Die Schaltfläche wird rot und zeigt *Alles löschen*.
++
+.Alles löschen ausgewählt
+image::ROOT:webgui/maintenance-factory-reset-erase.png["Zeile Werkseinstellungen mit der geöffneten Auswahl unter der roten Schaltfläche Alles löschen: Einstellungen zurücksetzen, das die Netzwerkeinstellungen und die Benutzerkonten behält, und das ausgewählte Alles löschen, das sie ebenfalls löscht",800]
+. Halten Sie die Schaltfläche drei Sekunden lang gedrückt, bis der Fortschritt in der Schaltfläche vollständig ist.
++
+Ein kurzer Klick bewirkt nichts. Bewegen Sie den Mauszeiger über die Schaltfläche, um zu sehen, was sie löscht.
++
+.Die gedrückt gehaltene Schaltfläche mit ihrem Tooltip
+image::ROOT:webgui/maintenance-factory-reset-erase-hold.png["Rote Schaltfläche Alles löschen mit halb gefülltem Fortschrittsbalken, während sie gedrückt gehalten wird, und dem Tooltip Gedrückt halten, um alle Einstellungen zu löschen, auch Netzwerkeinstellungen und Benutzerkonten",800]
+. Warten Sie, während die WebGUI *Einstellungen werden zurückgesetzt* oder *Alle Einstellungen werden gelöscht* anzeigt. Das Gerät startet neu.
++
+.Die WebGUI, während das Gerät seine Einstellungen löscht
+image::ROOT:webgui/maintenance-factory-reset-erasing.png["Alle Einstellungen werden gelöscht mit einem Ladekreis und Dies kann einige Minuten dauern",400]
+. Nur nach *Alles löschen*: Verbinden Sie sich mit dem Gerät über seine xref:operation:firmware_networking.adoc[Standard-Netzwerkeinstellungen], unter einer möglicherweise geänderten IP-Adresse.
+Richten Sie dann das Gerät mit einem neuen Administratorkonto ein, siehe xref:operation:authentication.adoc#_set_up_the_device[Gerät einrichten].
+
+[[_upload_a_license]]
+== Lizenz hochladen
+
+Die Lizenz legt fest, als welches Produkt das Gerät läuft, und damit die Funktionen der WebGUI.
+Blickfeld stellt eine signierte Lizenzdatei (`.lic`) für die Seriennummer eines Geräts aus.
+Das Gerät weist eine Lizenz eines anderen Geräts oder eine veränderte Datei zurück; wenden Sie sich für die richtige an den xref:service_and_maintenance:customer_service.adoc[].
+
+. Melden Sie sich mit einem Konto mit der Zugriffsstufe `ADMIN` an. Andere Konten sehen die Zeile *Lizenz* nicht.
+. Öffnen Sie *System > Wartung*.
+. Lesen Sie das aktuelle Produkt hinter *Aktive Lizenz* ab.
++
+Eine Lizenz mit Enddatum zeigt außerdem ihren Status, *Gültig*, *Endet bald*, *Kulanzzeit* oder *Abgelaufen*, und die Daten hinter *Bezahlt bis* und *endet am*.
+. Um eine neue Lizenz zu installieren, klicken Sie auf *Hochladen* und wählen Sie die `.lic`-Datei.
++
+Die Schaltfläche zeigt image:ROOT:icons/check.svg[Häkchen,16], wenn das Gerät die Lizenz angenommen hat, und *Aktive Lizenz* zeigt das neue Produkt.
+
+[.only-qb2]
+.Zeilen Lizenz und Blickfeld Services eines Qb2
+image::ROOT:webgui/maintenance-license-services.png["Zeilen der Wartungsseite: Lizenz mit dem Text Aktive Lizenz: Qb2 und der Schaltfläche Hochladen sowie Blickfeld Services mit ihrer Beschreibung und der Schaltfläche Aktivieren",800]
+
+[.only-security]
+.Zeilen Lizenz und Blickfeld Services eines QbProtect
+image::ROOT:webgui/maintenance-license-services-security.png["Zeilen der Wartungsseite: Lizenz mit dem Text Aktive Lizenz: QbProtect und der Schaltfläche Hochladen sowie Blickfeld Services mit ihrer Beschreibung und der Schaltfläche Aktivieren",800]
+
+[.only-volume]
+.Zeilen Lizenz und Blickfeld Services eines QbVolume
+image::ROOT:webgui/maintenance-license-services-volume.png["Zeilen der Wartungsseite: Lizenz mit dem Text Aktive Lizenz: QbVolume und der Schaltfläche Hochladen sowie Blickfeld Services mit ihrer Beschreibung und der Schaltfläche Aktivieren",800]
+
+[.only-basic]
+.Zeilen Lizenz und Blickfeld Services eines QbBasic
+image::ROOT:webgui/maintenance-license-services-basic.png["Zeilen der Wartungsseite: Lizenz mit dem Text Aktive Lizenz: QbBasic und der Schaltfläche Hochladen sowie Blickfeld Services mit ihrer Beschreibung und der Schaltfläche Aktivieren",800]
+
+[[_allow_remote_access_for_blickfeld_support]]
+== Fernzugriff für den Blickfeld-Support erlauben
+
+Wenn *Blickfeld Services* aktiviert ist, öffnet das Gerät einen ausgehenden Tunnel, über den Blickfeld Services und der Blickfeld-Support aus der Ferne auf den Sensor zugreifen können.
+Es muss kein eingehender Port geöffnet werden.
+Blickfeld Services sind standardmäßig [.only-volume]#aktiviert# [.not-volume]#deaktiviert#.
+Ein Zurücksetzen auf Werkseinstellungen stellt diesen Standard wieder her.
+
+[[_enable_blickfeld_services]]
+=== Blickfeld Services aktivieren
+
+. Stellen Sie sicher, dass Ihre Firewall dem Gerät ausgehende HTTPS-Verbindungen (Port `443`) zu `qb2.services.blickfeld.com` erlaubt.
+. Öffnen Sie *System > Wartung*.
+. Klicken Sie in der Zeile *Blickfeld Services* auf *Aktivieren*.
+. Prüfen Sie das Zustandssymbol neben der Schaltfläche:
++
+* image:state-ok.svg[OK,16]: Der Tunnel ist verbunden.
+* image:state-busy.svg[Beschäftigt,16]: Der Tunnel wird verbunden.
+* image:state-warning.svg[Warnung,16] oder image:state-failed.svg[Fehlgeschlagen,16]: Der Tunnel hat ein Problem. Bewegen Sie den Mauszeiger über das Symbol, um den Grund zu lesen. Meist kann das Gerät `qb2.services.blickfeld.com` nicht erreichen: Prüfen Sie sein Standard-Gateway, seinen DNS-Server und die Firewall.
+
+[[_disable_blickfeld_services]]
+=== Blickfeld Services deaktivieren
+
+. Öffnen Sie *System > Wartung*.
+. Klicken Sie in der Zeile *Blickfeld Services* auf *Deaktivieren*.
++
+Das Gerät schließt den Tunnel. Der Blickfeld-Support kann das Gerät nicht mehr aus der Ferne erreichen.
+
+Für Standorte mit hohen Sicherheitsanforderungen kann die API den tokenbasierten Zugriff des Blickfeld-Supports auch dauerhaft untersagen, siehe xref:guides:security_hardening.adoc[].
+Ein Zurücksetzen auf Werkseinstellungen macht dies nicht rückgängig.
+
+[[_export_and_import_the_configuration]]
+== Konfiguration exportieren und importieren
+
+Der Export ist eine ZIP-Datei mit den folgenden Gruppen:
+
+[cols="1,3",options="header"]
+|===
+| Gruppe | Inhalt
+
+| *Scanmuster*
+| Das aktive Scanmuster und die gespeicherten Scanmuster
+
+| *Netzwerkeinrichtung*
+| Netzwerkeinstellungen und Zeitsynchronisation
+
+| [.not-basic]#*Sensoreinrichtung*#
+| Datenquelle und Bezugssystem der Sensoreinrichtung
+
+| [.not-basic]#*Zonenverwaltung*#
+| Zonen, Erkennungseinstellungen, Zustandseinstellungen der Kernverarbeitung und der Punktwolkenfilter
+
+| [.not-basic]#*Push*#
+| Push-Konfigurationen
+
+| [.not-basic]#*Flow*#
+| Flows und ihre Daten
+|===
+
+Benutzerkonten sind nicht Teil des Exports.
+
+[[_export]]
+=== Export
+
+. Öffnen Sie *System > Wartung*.
+. Klicken Sie in der Zeile *Export & Import* auf *Export*.
+. Der Browser lädt eine Datei namens `export_<host>_<date>_<time>.zip` herunter. Bewahren Sie sie an einem sicheren Ort auf: Sie enthält zum Beispiel die Netzwerkeinstellungen des Geräts.
+
+.Zeile Export & Import
+image::ROOT:webgui/maintenance-export-import.png["Zeile Export & Import der Wartungsseite mit den Schaltflächen Export und Import",800]
+
+[[_import]]
+=== Import
+
+. Öffnen Sie *System > Wartung* auf dem Gerät, das die Konfiguration erhalten soll.
+. Klicken Sie in der Zeile *Export & Import* auf *Import* und wählen Sie die exportierte ZIP-Datei.
+. Die WebGUI listet die in der Datei gefundenen Gruppen auf, jede mit einem Schalter. Alle Schalter sind aus.
+. Schalten Sie jede Gruppe ein, die Sie importieren möchten, oder klicken Sie auf *Alle auswählen*.
++
+.Die Gruppen einer Exportdatei, bereit zur Auswahl
+image::ROOT:webgui/maintenance-import-groups.png["Zeile Export & Import der Wartungsseite mit den Gruppen Flow, Scanmuster und Sensoreinrichtung der ausgewählten Datei, jede mit ihrem Inhalt und einem ausgeschalteten Schalter, dem Hinweis, dass bestehende Konfigurationen überschrieben werden, und den Schaltflächen Übernehmen, Alle auswählen und Abbrechen",800]
+. Klicken Sie auf *Übernehmen*.
++
+WARNING: Vorhandene Konfigurationen der ausgewählten Gruppen werden überschrieben.
++
+Ein Import mit *Netzwerkeinrichtung* übernimmt die Netzwerkeinstellungen der Datei; lassen Sie sie ausgeschaltet, wenn Sie eine Konfiguration auf ein zweites Gerät übertragen.
+Eine Gruppe, die nicht importiert werden konnte, zeigt den Fehler in Rot neben ihrem Schalter.
+. Klicken Sie auf *Abbrechen*, um die Liste ohne Import zu schließen.
+
+[.not-basic]
+TIP: Sie können auch eine mit dem Gerät erstellte Aufzeichnung importieren. Die WebGUI bietet dann die in der Aufzeichnung gespeicherte Sensoreinrichtung, die Erkennungseinstellungen und das Scanmuster an.

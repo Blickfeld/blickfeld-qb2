@@ -1,0 +1,157 @@
+= Leer las mediciones de volumen
+:page-lang: es
+:page-translation: ai
+
+Cada zona de volumen notifica dos valores con cada medición:
+
+[cols="1,4",options="header"]
+|===
+| Valor | Qué significa
+
+| Volumen
+| El volumen de material en la zona, en m³, menos el *Volumen en vacío* de la zona.
+
+| Cobertura
+| La proporción del mapa de volumen de la zona que el sensor ha medido realmente. El resto se ha rellenado a partir de las celdas vecinas o se ha estimado con el ángulo de reposo.
+|===
+
+La WebGUI muestra el volumen y el mapa de volumen en el *Visor*.
+Los ajustes de una zona de volumen abierta muestran la cobertura de la medición actual debajo de *Cobertura mínima*, por ejemplo `61 % cubierta`. La API y Push la notifican con cada medición.
+
+[[_read_the_volume_in_the_viewer]]
+== Leer el volumen en el visor
+
+. En la barra lateral, haga clic en image:ROOT:icons/material-visibility.svg[Ojo,16] *Visor*.
+. Busque la etiqueta de la zona en una esquina inferior de su caja. Muestra el nombre de la zona y, debajo, el volumen de la última medición, por ejemplo `178.76 m³`.
++
+Si las etiquetas están ocultas, active *Etiquetas* en *Zonas* en la *Configuración del visor*, consulte xref:introduction:viewer.adoc#_change_the_view[Cambiar la vista].
+. Para obtener una vista en planta de todas las zonas, haga clic en el botón *Visor* de la parte superior derecha de la escena y luego en *Cámara* > *Superior*.
+
+.Dos zonas de volumen sobre un búnker, cada una con su mapa de volumen y el volumen en la etiqueta
+image::ROOT:webgui/volume-viewer.png["Visor en 3D con dos cajas de zona amarillas una junto a otra sobre un búnker, el mapa de volumen de cada una coloreado desde el azul en la parte delantera, pasando por el verde y el amarillo, hasta el naranja y el rojo donde el material se acumula contra la pared trasera, y las etiquetas Bunker 1 178.76 m³ y Bunker 2 en las esquinas inferiores de las cajas",760]
+
+El valor solo cambia cuando el sensor mide, cada 10 segundos salvo que se haya ajustado un intervalo en *Configuración del sensor*.
+
+Una zona que no notifica ningún valor se dibuja en gris y su etiqueta solo muestra su nombre.
+Esto ocurre cuando:
+
+* Su cobertura está por debajo de su *Cobertura mínima*.
+* Una de sus zonas de ocupación vinculadas está ocupada.
+* No hay puntos dentro de ella.
+* El sensor no ha medido desde que se aplicó la zona.
+
+Un volumen medido de exactamente 0 m³ tampoco muestra ningún valor en la etiqueta.
+
+Espere a la siguiente medición, retire lo que oculta el material o reduzca la *Cobertura mínima* si la cobertura de la zona se mantiene siempre por debajo de ella.
+
+[[_read_the_volume_map]]
+== Leer el mapa de volumen
+
+El mapa de volumen se dibuja como una superficie de celdas de colores dentro de cada zona de volumen.
+Cada celda se sitúa a la altura que el sensor ha medido o estimado para ella.
+
+El color indica la altura respecto a la parte superior de la zona: azul en el suelo, pasando por el cian, el verde y el amarillo, hasta el naranja y el rojo en la parte superior de la zona.
+El material que llega a la parte superior de la zona es rojo.
+
+.Mapas de volumen de dos búnkeres vistos desde arriba
+image::ROOT:webgui/volume-map-top.png["Vista superior de dos zonas de volumen rectangulares una junto a otra con las etiquetas Bunker 1 178.74 m³ y Bunker 2 150.54 m³, los mapas de volumen en azul en la parte delantera, después en verde y amarillo, y de naranja a rojo hacia la pared trasera",560]
+
+Cuando la zona no notifica ningún valor, el mapa de volumen se dibuja en tonos de gris.
+Las celdas siguen mostrando la última superficie que calculó el sensor.
+
+En *Configuración* > *Gestión de zonas*, el cubo junto a una zona de volumen, *Mostrar u ocultar el mapa de volumen*, oculta o muestra su mapa de volumen mientras trabaja en las zonas. El mapa de volumen de la zona que está editando permanece oculto. En el visor, todos los mapas de volumen se muestran siempre.
+
+[[_what_the_coverage_tells_you]]
+== Qué indica la cobertura
+
+La cobertura es un valor entre 0 y 1 en la API, que la mayoría de las herramientas muestran como porcentaje.
+
+[cols="1,3,3",options="header"]
+|===
+| Cobertura | Qué significa | Qué hacer
+
+| Alta
+| La mayor parte de la superficie se ha medido. El volumen es fiable.
+| Nada.
+
+| Baja durante un tiempo
+| Algo ha ocultado parte del material: una pala cargadora, un camión, una persona, polvo. Un salto repentino del volumen junto con una caída de la cobertura es una perturbación de este tipo, no un cambio real de las existencias.
+| Vincule una zona de ocupación o ajuste una *Cobertura mínima*.
+
+| Baja todo el tiempo
+| Partes del material nunca son visibles para el sensor, por ejemplo la parte trasera de un montón alto. El volumen de estas partes depende del *Ángulo de reposo*.
+| Compruebe las posiciones de los sensores o añada un sensor que vea el lado oculto.
+|===
+
+[[_get_the_values_into_your_systems]]
+== Llevar los valores a sus sistemas
+
+La WebGUI solo muestra el último valor. Para registrar las existencias a lo largo del tiempo o transmitirlas, lea los valores del sensor:
+
+[cols="1,3,2",options="header"]
+|===
+| Vía | Qué hace | Cómo
+
+| Push por MQTT
+| El sensor envía por sí mismo los estados de las zonas a un broker MQTT. Cada mensaje contiene el volumen y la cobertura de cada zona de volumen.
+| Elija el origen `STATES` en xref:operation:push.adoc[Push].
+
+| API de Python
+| Un script breve lee el volumen de cada zona.
+| Consulte la xref:guides:read_volumes.adoc[guía de volumen].
+
+| Blickfeld Flow
+| Un flujo en el sensor reenvía los valores por MQTT, REST, Websocket o Kafka, por ejemplo a un sistema ERP o como aviso cuando se alcanzan unas existencias mínimas.
+| Consulte xref:operation:blickfeld_flow.adoc[Blickfeld Flow].
+|===
+
+Los valores forman parte del estado de la zona, definido en la xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_Volume[referencia de la API].
+Una zona que no notifica ningún valor no aparece en el estado de esa medición.
+
+[[_troubleshooting]]
+== Solución de problemas
+
+[cols="2,2,3,3",options="header"]
+|===
+| Síntoma | Causa | Qué comprobar | Qué cambiar
+
+| El volumen es demasiado alto, también cuando la zona está vacía
+| Hay algo dentro de la zona que no es material: el suelo, una pared, un pilar, una máquina.
+| Celdas del mapa de volumen donde no hay material, por ejemplo a lo largo de una pared.
+| Desplace la zona o cambie su tamaño, cubra el objeto con una xref:setup:zones.adoc#_exclude_walls_and_machines[zona de exclusión] o tare la zona vacía.
+
+| El volumen salta aunque no se ha movido material
+| Un vehículo, una persona, una lona o el polvo han ocultado parte del material, o se han medido como material.
+| Una caída de la cobertura al mismo tiempo, o un bulto con forma de vehículo en el mapa de volumen.
+| xref:setup:zones.adoc#_suppress_disturbed_measurements[Vincule una zona de ocupación] donde circulan los vehículos o ajuste una *Cobertura mínima*.
+
+| El volumen no es plausible en el lado opuesto al sensor
+| Ese lado está oculto para todos los sensores, y el mapa de volumen lo estima con el *Ángulo de reposo*.
+| Una meseta plana o un acantilado abrupto en el lado lejano del mapa de volumen, y una cobertura que se mantiene baja.
+| Ajuste el *Ángulo de reposo* del material o xref:plan-site.adoc#_cover_piles_from_two_sides[cubra el lado oculto con otro sensor].
+
+| La cobertura disminuye lentamente a lo largo de las semanas
+| Polvo en la ventana, algo que bloquea la vista o un sensor que se ha desplazado.
+| La ventana del sensor y la posición de la nube de puntos en el visor.
+| xref:service_and_maintenance:cleaning.adoc[Limpie la ventana] y vuelva a alinear el sensor en *Configuración del sensor* si se ha desplazado.
+
+| La cobertura disminuye y partes del mapa de volumen se rellenan, con varios sensores
+| Uno de los sensores de la configuración no está disponible, por lo que su parte de la escena no se mide.
+| El estado de salud del sensor en xref:maintenance:diagnostics.adoc[Diagnóstico]. Con *Permitir fallos* activado, muestra una advertencia con la lista de los sensores no disponibles.
+| Restablezca la alimentación y la conexión de red de ese sensor. Active *Permitir fallos* en *Configuración del sensor* para mantener la configuración en funcionamiento mientras un sensor no esté disponible temporalmente, consulte xref:setup:sensor-setup.adoc#_add_another_sensor[Añadir otro sensor].
+
+| El volumen no cambia aunque se ha añadido o retirado material
+| El sensor mide a intervalos, no de forma continua.
+| *Modo de disparo* en *Configuración* > *Configuración del sensor*.
+| Espere a la siguiente medición o xref:setup:sensor-setup.adoc#_process_at_an_interval[ajuste un intervalo más corto].
+
+| El volumen es negativo
+| El *Volumen en vacío* es mayor que lo que mide ahora la zona. La tara se tomó con material dentro de la zona, o la zona se modificó después.
+| El *Volumen en vacío* de la zona.
+| Restablezca la tara y vuelva a xref:setup:zones.adoc#_tare_an_empty_zone[tarar la zona vacía].
+
+| No hay historial de eventos junto al visor
+| Las mediciones de volumen no son eventos. Una configuración de volumen solo enumera eventos de zonas de ocupación con *Generar eventos* activado.
+| *Generar eventos* en *Salida* de las zonas de ocupación.
+| Active *Generar eventos* en las zonas de ocupación cuyos cambios deban enumerarse. Los eventos de una configuración de volumen no se pueden reproducir, consulte xref:security:event-history.adoc#_replay_an_event[Reproducir un evento].
+|===

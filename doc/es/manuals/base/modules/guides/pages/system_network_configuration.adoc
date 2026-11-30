@@ -1,0 +1,57 @@
+= Configurar la red
+:page-lang: es
+:page-translation: ai
+
+Lea y modifique la configuración de red a través de la API. En la WebGUI, consulte xref:operation:firmware_networking.adoc[].
+Los ejemplos utilizan la xref:developer:client_libraries/python.adoc[biblioteca de Python] e inician sesión con una xref:working_principles:authentication.adoc#_application_key[clave de aplicación]. Sustituya `qb2-xxxxxxxxx` por el nombre de host o la dirección IP de su sensor y `application-key-for-qb2-xxxxxxxxx` por el secreto de su clave.
+
+[[_get_the_network_configuration]]
+== Obtener la configuración de red
+
+El método xref:protocol:blickfeld/system/services/network.adoc#GetConfig[GetConfig] devuelve la configuración de red establecida en el sensor.
+
+[source,python]
+----
+include::example$network_get_config.py[]
+----
+
+Salida:
+
+[,console]
+----
+include::example$network_get_config.out[]
+----
+
+Un sensor en el que no se ha establecido ninguna configuración de red devuelve una configuración vacía y utiliza DHCP y el direccionamiento de enlace local.
+El método xref:protocol:blickfeld/system/services/network.adoc#GetStatus[GetStatus] devuelve en `active_config` la configuración en uso, con las direcciones.
+
+[[_set_a_static_network_configuration]]
+== Establecer una configuración de red estática
+
+En una red sin servidor DHCP, ajuste la dirección IPv4 manualmente. El ejemplo ajusta dos direcciones, la puerta de enlace y dos servidores DNS.
+
+[WARNING]
+====
+Después del cambio, el sensor solo es accesible en la nueva dirección. Si ya no puede acceder a él, conéctese a través de la xref:operation:firmware_networking.adoc#_fall_back_ip_address[dirección IP de respaldo] `192.168.26.26`.
+====
+
+[source,python]
+----
+include::example$network_static.py[]
+----
+
+[.not-security]
+[[_set_a_wireless_configuration]]
+== Establecer una configuración inalámbrica
+
+Este ejemplo conecta el sensor a una red WiFi. Primero prueba la configuración con `validate` y solo la aplica cuando el sensor ha obtenido una dirección en la red WiFi.
+
+[WARNING]
+====
+`validate` aplica la configuración durante un momento, hasta aproximadamente un minuto, y después vuelve a la actual. Mientras tanto, el sensor abandona su red actual y no es accesible en su dirección actual.
+====
+
+[source,python]
+----
+include::example$network_wireless.py[]
+----

@@ -1,0 +1,99 @@
+= Genetec Security Center
+:page-lang: es
+:page-translation: ai
+
+Añada el sensor a Genetec Security Center a través de ONVIF y active alarmas en Security Desk cuando se produzca una intrusión en una zona de seguridad o cuando el sensor se cubra o se desplace.
+Necesita el nombre de usuario y la contraseña de la xref:onvif/quick_setup.adoc[configuración ONVIF] del sensor.
+
+[NOTE]
+====
+Los pasos se probaron con:
+
+* Genetec Security Desk 5.13.3.0 (build 3132.18)
+* Genetec Config Tool 5.13.3.0 (build 3132.18)
+* Genetec Security Center Drivers 13.3.0
+====
+
+[[add-device]]
+== Añadir el sensor
+
+. Inicie Config Tool e inicie sesión.
+. Vaya a *Tasks* > *Administration* > *Video* > *Roles and units*.
+. Haga clic con el botón derecho en el *Archiver*, haga clic en *Add an entity* y seleccione *Video unit*.
++
+.Añadir una unidad de vídeo
+image::operation:onvif/vms/genetec/add/video_unit.png["Config Tool con el menú contextual del Archiver, Add an entity y Video unit",800]
+. En *Manufacturer*, seleccione *ONVIF*. En *Product type*, seleccione *All*.
+. Introduzca el nombre de host o la dirección IP del sensor y el nombre de usuario y la contraseña ONVIF.
+. Ajuste el puerto HTTP a `80` y haga clic en *Add and close*.
++
+.Los ajustes de la unidad de vídeo
+image::operation:onvif/vms/genetec/add/video_unit_onvif.png["Diálogo de adición manual de Config Tool con el fabricante ONVIF, la dirección IP, el puerto HTTP 80 y las credenciales",800]
+. Asigne al dispositivo un nombre como `QbProtect` y haga clic en *Apply*.
+. Compruebe la información del dispositivo en la pestaña *Identity* y la vista previa en directo.
++
+.La información del dispositivo del sensor
+image::operation:onvif/vms/genetec/add/video_unit_added.png["Pestaña Identity de la unidad de vídeo en Config Tool con el fabricante Blickfeld GmbH y el tipo de producto QbProtect",800]
++
+.La vista previa en directo del sensor
+image::operation:onvif/vms/genetec/add/video_unit_live_preview.png["Pestaña Identity de la cámara QbProtect en Config Tool con la vista previa en directo de la nube de puntos",800]
+. Inicie Genetec Security Desk e inicie sesión.
+. Vaya a *Tasks* > *Operation* > *Monitoring*.
+. Haga doble clic en el sensor para ver el vídeo de la nube de puntos.
++
+.El vídeo del sensor en Security Desk
+image::operation:onvif/vms/genetec/add/video_unit_rtsp.png["Tarea Monitoring en Security Desk con el vídeo en directo del sensor",800]
+
+[[_use_the_events]]
+== Utilizar los eventos
+
+En este ejemplo hay una zona de seguridad llamada `Security Zone 1` configurada en la WebGUI.
+
+.El Visor de la WebGUI y la supervisión de Security Desk con una zona de seguridad
+image::operation:onvif/vms/genetec/events/events_webgui.png["El Visor de la WebGUI con Security Zone 1 junto al vídeo del sensor en Security Desk",800]
+
+[NOTE]
+====
+Genetec Security Center solo utiliza los xref:onvif/events.adoc[eventos] de los espacios de nombres ONVIF estándar: `ObjectsInside` para la intrusión en una zona y `GlobalSceneChange` para un sensor cubierto o desplazado. El sabotaje de una zona de seguridad individual no tiene topic en estos espacios de nombres y no puede activar una alarma en Genetec Security Center.
+====
+
+[[configure-alarms]]
+=== Configurar las alarmas
+
+. Si Config Tool no está abierto, inícielo e inicie sesión.
+. Vaya a *Tasks* > *Administration* > *Alarms*.
+. Haga clic en *Alarm* para crear una alarma para la intrusión y asígnele un nombre. Las capturas de pantalla utilizan el nombre `Security Zone 1 - Intruded`.
++
+.La alarma para la intrusión en una zona
+image::operation:onvif/vms/genetec/events/alarms_intrusion.png["Identidad de la alarma Security Zone 1 - Intruded en Config Tool",800]
+. Haga clic en *Alarm* para crear una alarma para un sensor cubierto o desplazado y asígnele un nombre. Las capturas de pantalla utilizan el nombre `Security Zones - Tampered`.
++
+.La alarma para un sensor cubierto o desplazado
+image::operation:onvif/vms/genetec/events/alarms_tampering.png["Identidad de la alarma Security Zones - Tampered en Config Tool con el destinatario Admin y la acción Play a sound",800]
+. Asigne un destinatario a cada alarma, por ejemplo `Admin`.
+. Seleccione la acción de cada alarma, por ejemplo *Play a sound*, y haga clic en *Apply*.
+
+[[configure-events]]
+=== Configurar el tratamiento de eventos
+
+[IMPORTANT]
+====
+Genetec Security Center identifica una zona de seguridad por su nombre, que usted introduce manualmente en la relación evento-acción. Introdúzcalo exactamente como lo muestra la WebGUI, incluidos los espacios. Si renombra una zona, cambie también su nombre en la relación.
+====
+
+. Si Config Tool no está abierto, inícielo e inicie sesión.
+. Vaya a *Tasks* > *Administration* > *Video* y seleccione el sensor.
+. En la pestaña *Identity*, vaya a *Relationships* > *Actions* y haga clic en el signo más para crear una relación evento-acción.
+. Seleccione `RuleEngine/FieldDetector/ObjectsInside` e introduzca `Security Zone 1` como origen de la intrusión. En *Action*, seleccione *Trigger an alarm*; en *Alarm*, seleccione la alarma de intrusión. Haga clic en *Save*.
++
+.La relación evento-acción para la intrusión en una zona
+image::operation:onvif/vms/genetec/events/relationship_intrusion.png["Diálogo evento-acción en Config Tool con RuleEngine/FieldDetector/ObjectsInside, Security Zone 1, Trigger an alarm y Security Zone 1 - Intruded",800]
+. Seleccione `VideoSource/GlobalSceneChange/AnalyticsService` como evento para un sensor cubierto o desplazado. En *Action*, seleccione *Trigger an alarm*; en *Alarm*, seleccione la alarma de sabotaje. Haga clic en *Save*.
++
+.La relación evento-acción para un sensor cubierto o desplazado
+image::operation:onvif/vms/genetec/events/relationship_tampering.png["Diálogo evento-acción en Config Tool con VideoSource/GlobalSceneChange/AnalyticsService, Trigger an alarm y Security Zones - Tampered",800]
+
+Una intrusión en `Security Zone 1` activa ahora la alarma de intrusión en el monitor de alarmas de Security Desk, y cubrir o desplazar el sensor activa la alarma de sabotaje.
+
+.Las alarmas de intrusión y de sabotaje en el monitor de alarmas
+image::operation:onvif/vms/genetec/events/alarm_raised.png["Supervisión de alarmas en Security Desk con las alarmas Security Zones - Tampered y Security Zone 1 - Intruded y el vídeo del sensor",800]

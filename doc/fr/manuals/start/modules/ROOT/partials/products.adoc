@@ -1,0 +1,46 @@
+.Fonctions des produits de la série Qb
+[width="100%",cols="60%,10%,10%,10%,10%",options="header",]
+|===
+| Fonction |Qb2 |QbProtect |QbVolume |QbBasic
+5+h|Nuage de points
+|Génération de données LiDAR 3D |✅ |✅ |✅ |✅
+|Visualiseur de nuage de points 3D |✅ |✅ |✅ |✅
+|Enregistreur de nuage de points 3D |✅ |✅ |✅ |❌
+|Alignement du nuage de points 3D dans la WebGUI |✅ |✅ |✅ |❌
+|Fusion de nuages de points de plusieurs capteurs dans la WebGUI |✅ |✅ |✅ |❌
+|Configuration du motif de balayage dans la WebGUI |✅ |✅ |✅ |✅
+|Données de géolocalisation |✅ |✅ |✅ |❌
+
+5+h|Perception
+|Logiciel de perception embarqué |✅ |✅ |✅ |❌
+|Détection et suivi d'objets |✅ |✅ |❌ |❌
+|Classification des objets par taille (petit, moyen, grand) |✅ |✅ |❌ |❌
+|Réglage fin des paramètres de détection |✅ |✅ |❌ |❌
+
+5+h|Zones
+|Zones de sécurité |✅ |✅ |❌ |❌
+|Zones de volume |✅ |❌ |✅ |❌
+|Zones de voie de circulation |✅ |❌ |❌ |❌
+|Zones d'occupation |✅ |✅ |✅ |❌
+|Zones d'exclusion |✅ |✅ |✅ |❌
+
+5+h|Événements
+|Historique des événements des alarmes de sécurité |✅ |✅ |❌ |❌
+|Historique des événements des zones d'occupation qui génèrent des événements |✅ |✅ |✅ |❌
+|Historique des événements des véhicules dans les zones de voie de circulation |✅ |❌ |❌ |❌
+|Événements compatibles ONVIF |✅ |✅ |❌ |❌
+
+5+h|Intégration et administration
+|Flux RTSP pour l'intégration VMS |✅ |✅ |❌ |❌
+|Outil low-code intégré (Blickfeld Flow) |✅ |✅ |✅ |❌
+|Tableau de bord de surveillance des volumes hébergé par Blickfeld (en option) |✅ |❌ |✅ |❌
+|Configuration de la télémétrie MQTT dans la WebGUI |✅ |✅ |✅ |❌
+|Accès à l'API gRPC |✅ |✅ |✅ |✅
+|Gestion des utilisateurs |✅ |✅ |✅ |✅
+|===
+
+[NOTE]
+====
+Une licence Qb2 comprend toutes les fonctions de QbProtect, QbVolume et QbBasic, et y ajoute la zone de voie de circulation. Un seul type de traitement s'exécute à la fois sur un capteur : sécurité, volume ou trafic.
+Une licence QbProtect S comprend les fonctions de QbProtect, et une licence QbVolume Hemispherical comprend les fonctions de QbVolume.
+====

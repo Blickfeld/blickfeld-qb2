@@ -1,0 +1,35 @@
+= QbBasic
+:page-lang: fr
+:page-translation: ai
+:page-pagination: next
+
+image::qbbasic.png[QbBasic,210,float=right]
+
+include::basic:page$index.adoc[tag=lead]
+
+[.cards,cols="1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:installation_and_integration:mounting.adoc[L'installer]*
+
+Montez le capteur, raccordez-le et connectez-vous pour la première fois.
+
+a|
+*xref:setup:scan-pattern.adoc[Le configurer]*
+
+Créez le motif de balayage dont votre logiciel a besoin et vérifiez le nuage de points dans le Visualiseur.
+
+a|
+*xref:developer:client_libraries/index.adoc[Le connecter]*
+
+Récupérez le nuage de points avec les bibliothèques clientes pour Python et C++, ou avec le pilote ROS 2.
+|===
+
+include::basic:page$index.adoc[tag=details]
+
+Les changements récents figurent dans xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+Ces pages complètent le xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[guide de démarrage rapide] livré avec chaque appareil. Ses consignes de sécurité s'appliquent en permanence et prévalent sur la présente documentation.
+====

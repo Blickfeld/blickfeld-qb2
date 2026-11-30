@@ -1,0 +1,109 @@
+version: '3.2'
+codename:
+date:
+url:
+intro: The WebGUI speaks five languages and opens help from the manual of the product, the diagnostics explain every incident, a lost password no longer needs the factory credentials, and events replay in the Viewer.
+highlights:
+- title: The WebGUI in five languages, with help from the manual
+  application: platform
+  summary: The WebGUI is available in English, German, French, Spanish and Japanese; the language button at the bottom of the sidebar switches it, and the sign-in and setup pages offer it too. Each view and many settings have a help button that opens the matching page of the manual of the product, which is stored on the sensor.
+  see:
+  - operation:webgui-tour.adoc#_help_and_documentation
+- title: Incidents with their cause, for the whole swarm
+  application: platform
+  qbbasic: false
+  summary: The diagnostics page shows each incident with the component that caused it and the parts it affects, keeps a log of the last 90 days and lets a known condition be ignored. On the leader of a swarm it covers every device.
+  see:
+  - maintenance:diagnostics.adoc
+  - guides:diagnostics_health.adoc
+- title: Incidents with their cause
+  application: basic
+  summary: The diagnostics page shows each incident with the component that caused it and the parts it affects, keeps a log of the last 90 days and lets a known condition be ignored.
+  see:
+  - maintenance:diagnostics.adoc
+  - guides:diagnostics_health.adoc
+- title: Forgot password and setup without factory credentials
+  application: platform
+  summary: The sign-in page offers Forgot password? to regain access by tapping the device and resetting it, or with a one-time token from Blickfeld Support that keeps the configuration. A device without an administrator opens a setup in which you create the first account.
+  see:
+  - operation:authentication.adoc#_forgot_password
+  - operation:authentication.adoc#_set_up_the_device
+- title: Replay events and recordings in the Viewer
+  application: security
+  summary: Click an event to replay the 10 seconds before and after it in the Viewer, with a player bar for play, frame steps, speed and coloured alarm marks. A recording made in the Viewer opens in it again and replays the same way.
+  see:
+  - security:event-history.adoc#_replay_an_event
+  - introduction:viewer.adoc#_record_the_point_cloud
+- title: Officially ONVIF Profile S conformant
+  application: security
+  summary: The sensor is officially conformant with ONVIF Profile S, the profile for video streaming, so a video management system with Profile S support adds it like a camera.
+  see:
+  - operation:onvif/index.adoc
+- title: Replay recordings in the Viewer
+  application: platform
+  qbbasic: false
+  hide: [security]
+  summary: A recording made in the Viewer opens in it again and replays there, with a player bar for play, frame steps and speed.
+  see:
+  - introduction:viewer.adoc#_record_the_point_cloud
+- title: QbVolume Hemispherical
+  application: volume
+  summary: On a rotation stage, the QbVolume captures the whole upper hemisphere and measures the volume on each capture. Sensor Setup calibrates the mounting of the sensor on the stage.
+  see:
+  - volume:plan-site.adoc#_qbvolume_hemispherical
+  - setup:sensor-setup.adoc
+- title: IPv6 for the WebGUI, ONVIF and the video stream
+  application: platform
+  qbbasic: false
+  summary: The sensor serves the WebGUI, ONVIF and the RTSP stream over IPv6 as well as IPv4, including its link-local address, and takes time servers from DHCP and DHCPv6.
+  see:
+  - operation:firmware_networking.adoc
+  - operation:time_synchronization.adoc
+- title: IPv6 for the WebGUI
+  application: basic
+  summary: The sensor serves the WebGUI over IPv6 as well as IPv4, including its link-local address, and takes time servers from DHCP and DHCPv6.
+  see:
+  - operation:firmware_networking.adoc
+  - operation:time_synchronization.adoc
+- title: Recordings with tracked objects
+  application: platform
+  qbbasic: false
+  summary: Recordings include the tracked objects and the state of the dynamic background.
+  see:
+  - guides:recording.adoc
+- title: Sensors with certificates of your own
+  application: platform
+  qbbasic: false
+  summary: Sensors that you gave certificates of one issuer connect to each other in the Sensor Setup and in a swarm.
+  see:
+  - protocol:blickfeld/secure/services/device_credentials.adoc
+breaking:
+- After *Erase everything*, the device has no administrator account. Create one in the setup that opens in the WebGUI; the password on the device label is no longer needed.
+fixes:
+- text: A security zone no longer reports tampering because its own intruder blocks the view; if the zone is still covered once the alarm has ended, the tampering follows.
+  application: security
+- text: A VMS receives the current state of every topic as soon as it subscribes, and discovery keeps answering after a network change.
+  application: security
+- text: The video stream keeps running when the sensor sees no points, and Bosch BVMS signs in to it again.
+  application: security
+- The self test is available to accounts with the access level AUTHORIZED.
+- The CPU load warning is judged over 20 seconds, so short peaks no longer raise it.
+- The diagnostics report leaves out passwords and other secrets and is ready within seconds.
+- The network health warns when network settings could not be applied within 60 seconds.
+- text: Flow port forwardings accept only IPv4 networks.
+  qbbasic: false
+- text: Blickfeld Services are enabled by default with a QbVolume Hemispherical license.
+  application: volume
+- text: While a security zone is set up, its settings show the coverage and warn when the sensor observes too little of the zone for a reliable tampering alarm.
+  application: security
+- text: Swarm is no longer marked as experimental.
+  qbbasic: false
+- text: The traffic lane zone is no longer marked as experimental.
+  application: traffic
+- text: The setup of a QbProtect creates the ONVIF credentials for the video management system in the WebGUI; their username is the name of the administrator.
+  application: security
+- Application keys offer ONVIF and RTSP access only on products with ONVIF.
+- The ROS 2 driver no longer loses its connection every 60 seconds.
+- On a device that is set up already, Sign in on the setup page opens the sign-in page instead of returning to the setup.
+- text: The Flow method node reconnects to a sensor that was unreachable within its reconnect interval.
+  qbbasic: false

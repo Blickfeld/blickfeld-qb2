@@ -1,0 +1,28 @@
+<script src="{{{uiRootPath}}}/js/vendor/lunr.js"></script>
+{{#if env.SITE_SEARCH_LANGUAGES}}
+<script src="{{{uiRootPath}}}/js/vendor/lunr-languages.js"></script>
+{{/if}}
+<script src="{{{uiRootPath}}}/js/search-ui.js" id="search-ui-script" data-site-root-path="{{{siteRootPath}}}" data-snippet-length="100" data-stylesheet="{{{uiRootPath}}}/css/search.css"></script>
+<script>
+// The search index of a language is several megabytes: it loads when the reader turns to the search field
+(function () {
+  var field = document.getElementById('search-field')
+  var input = document.getElementById('search-input')
+  if (!field || !input) return
+  input.disabled = false
+  input.title = ''
+  var script
+  function load () {
+    if (script) return
+    script = document.createElement('script')
+    script.src = '{{{siteRootPath}}}/search-index.js'
+    script.onload = function () {
+      if (input.value) input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Unidentified' }))
+    }
+    document.body.appendChild(script)
+  }
+  ;['pointerenter', 'touchstart', 'focusin'].forEach(function (type) {
+    field.addEventListener(type, load, { passive: true })
+  })
+})()
+</script>

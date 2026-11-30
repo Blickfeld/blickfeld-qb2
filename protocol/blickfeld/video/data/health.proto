@@ -24,6 +24,21 @@ message Health {
     // rate at which point cloud is pushed to the sink (video pipeline)
     float push_frequency = 3 [(.blickfeld.base.unit) = "Hz"];
   }
+  // Status flags, each naming one condition of normal operation that makes the module STATE_BUSY
+  message StatusFlags {
+    // RTSP clients are connected but no point cloud has arrived yet, as the sensor is warming up or the video
+    // pipeline is starting. Causes STATE_BUSY.
+    bool waiting_for_point_cloud = 1;
+    // The point cloud stream was stopped because the visuals switched between the local and the transformed
+    // coordinate system. Causes STATE_BUSY until a client reconnects.
+    bool coordinate_system_changed = 2;
+  }
+  // Error flags, each naming one fault that makes the module not OK
+  message ErrorFlags {
+    // The point cloud stream from the perception module failed while RTSP clients are connected. Causes
+    // STATE_FAILED until a client reconnects. Check the health of the perception module.
+    bool point_cloud_stream_failed = 1;
+  }
   // High-level health state of module
   .blickfeld.base.data.Health.State state = 1;
   // Reason for a given state. Only set if state is not STATE_OK
@@ -32,5 +47,9 @@ message Health {
   map<string, .blickfeld.video.data.Health.Client> clients = 3;
   // The performance of the video processing pipeline
   .blickfeld.video.data.Health.Performance performance = 4;
+  // Error flags which name the conditions behind the state
+  .blickfeld.video.data.Health.ErrorFlags error_flags = 5;
+  // Status flags which name the condition behind STATE_BUSY
+  .blickfeld.video.data.Health.StatusFlags status_flags = 6;
 }
 

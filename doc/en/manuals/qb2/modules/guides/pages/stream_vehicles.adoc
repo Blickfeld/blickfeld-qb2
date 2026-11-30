@@ -1,0 +1,6 @@
+= Stream vehicles
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+include::shared:partial$traffic/api-example.adoc[]

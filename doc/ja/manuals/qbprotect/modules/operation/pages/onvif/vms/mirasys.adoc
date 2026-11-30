@@ -1,0 +1,98 @@
+= Mirasys VMS
+:page-lang: ja
+:page-translation: ai
+
+ONVIF経由でセンサーをMirasys VMSに追加し、セキュリティゾーンへの侵入時にMirasys Spotterでアラームを発生させます。
+センサーのxref:onvif/quick_setup.adoc[ONVIFセットアップ]で得たユーザー名とパスワードが必要です。
+
+[NOTE]
+====
+手順は以下の環境でテストされています。
+
+* Mirasys System Manager Enterprise Plus 9.9.6.1
+* Mirasys Spotter Enterprise Plus 9.9.6.1
+* Onvifipcapture driver 1.9.19.0
+====
+
+[[add-device]]
+== センサーの追加
+
+[IMPORTANT]
+====
+Mirasys VMSは、センサーの追加時にセキュリティゾーンのイベントトピックを読み込みます。先にWebGUIですべてのセキュリティゾーンを作成してください。後からゾーンを追加した場合は、System Managerでセンサーを再度初期化してください。**Hardware** でセンサーを選択し、**Edit IP Camera** アイコンをクリックして、何も変更せずに *OK* をクリックします。
+====
+
+. System Managerを起動し、稼働中のレコーディングサーバーに接続します。
+. *VMS Servers* タブで、**Local Recorder** の下の *Hardware* をダブルクリックし、**Add Device** アイコンをクリックします。
++
+.レコーダーのハードウェア設定
+image::operation:onvif/vms/mirasys/add/add_hardware.png["デバイスの一覧が空の、System Managerのローカルレコーダーのハードウェア設定",800]
+. *Driver* を *OnvifIPCapture* に設定し、**Address** にセンサーのホスト名またはIPアドレスを入力して、**Port** を `443` に設定します。
++
+.IPカメラの設定
+image::operation:onvif/vms/mirasys/add/add_device.png["ドライバーOnvifIPCapture、センサーのアドレス、ポート443、認証情報を入力したConfigure IP Cameraダイアログ",800]
+. ONVIFのユーザー名とパスワードを入力し、**OK** をクリックします。
+. IPカメラドライバーを承認し、**OK** をクリックします。センサーがカメラとして検出されます。``QbProtect`` などの名前を付けて *OK* をクリックします。
++
+.検出されたセンサー
+image::operation:onvif/vms/mirasys/add/accept_device.png["モデルBlickfeld GmbH QbProtectのカメラQbProtectを表示したハードウェア設定",800]
+. *VMS Servers* タブで、**Local Recorder** の下の *Cameras* をダブルクリックします。センサーが *General* タブに表示され、**TransportType** が *RTP over HTTP* に設定されていることを確認します。**Reference image** にポイントクラウドの映像が表示されます。
++
+.センサーのトランスポート
+image::operation:onvif/vms/mirasys/add/added_device.png["トランスポートタイプRTP over HTTPと参照画像を表示したQbProtectのカメラ設定",800]
+. Mirasys Spotterを起動し、稼働中のレコーディングサーバーに接続します。
+. *Cameras* からセンサーをビューアにドラッグします。
++
+.Mirasys Spotterに表示されたセンサーの映像
+image::operation:onvif/vms/mirasys/add/added_spotter.png["センサーのライブ映像を表示したMirasys Spotter",800]
+
+[[_use_the_events]]
+== イベントの使用
+
+この例では、WebGUIで `Security Zone 1` という名前のセキュリティゾーンが1つ設定されています。
+
+.セキュリティゾーンが1つあるWebGUIのビューアとMirasys Spotter
+image::operation:onvif/vms/mirasys/events/events_webgui.png["Security Zone 1を表示したWebGUIのビューアと、その横のMirasys Spotterに表示されたセンサーの映像",800]
+
+[[configure-events]]
+=== イベント処理の設定
+
+. System Managerが開いていない場合は起動し、稼働中のレコーディングサーバーに接続します。
+. *VMS Servers* タブで、**Local Recorder** の下の *Alarm Triggers* をダブルクリックし、**Add new alarm trigger** アイコンをクリックします。
+. タイプを *ONVIF* に設定します。トピックの一覧にセンサーのxref:onvif/events.adoc[イベント]が表示されます。トピック `IntrusionZoneSecurityZone1` を選択し、トリガーに名前（例：``Security Zone 1``）を付けて、プラスアイコンをクリックしてフィルターを追加します。
++
+.アラームトリガーの作成
+image::operation:onvif/vms/mirasys/events/alarm_trigger.png["タイプONVIF、デバイスQbProtect、センサーのトピック一覧を表示したAdd new alarm triggerダイアログ",800]
+. *Add Parameter* をクリックします。パラメーター名を ``State``、値を ``True``、演算を *Equal* に設定し、**OK** をクリックします。
++
+.アラームトリガーのフィルター
+image::operation:onvif/vms/mirasys/events/alarm_trigger_filter.png["パラメーターState、値True、演算Equalを設定したFilter by source and parameterダイアログ",800]
+. `Security Zone 1` がアラームトリガーの一覧にあり、**Enable alarm triggering API** がオンになっていることを確認します。**OK** をクリックします。
++
+.`Security Zone 1` のアラームトリガー
+image::operation:onvif/vms/mirasys/events/alarm_trigger_configured.png["カメラQbProtectのONVIFトリガーSecurity Zone 1と、オンになったEnable alarm triggering APIを表示したAlarm Triggers",800]
+
+[[configure-alarms]]
+=== アラームルールチェーンの設定
+
+. *VMS Servers* タブで、**Local Recorder** の下の *Alarms* をダブルクリックし、**New Alarm** アイコンをクリックします。
+. *General* タブで、アラームに名前を付け、優先度を *High* に設定し、**Service** プロファイルでアラームを *Visible* にします。スクリーンショットでは `Security Zone 1 - Intrusion Alarm` という名前を使用しています。
++
+.アラームの一般設定
+image::operation:onvif/vms/mirasys/events/alarm_rule_chain_configuration.png["名前Security Zone 1 - Intrusion Alarm、優先度High、Serviceプロファイルを表示に設定したAlarm Configuration",800]
+. *Trigger* タブで、タイプを *Metadata* に設定し、ゾーンペインに `Security Zone 1` があることを確認します。
++
+.アラームのトリガー
+image::operation:onvif/vms/mirasys/events/alarm_rule_chain_trigger.png["タイプMetadata、カメラQbProtect、ゾーンSecurity Zone 1を表示したアラームのTriggerタブ",800]
+. *Actions* タブで、アラームとともに実行するアクションを追加します。**Type** ペインでアクションを選択し、右矢印をクリックして *Visible* ペインに移動し、オプションを設定します。スクリーンショットは、アクションが *Visible* ペインにどのように表示されるかを示しています。
++
+.アラームのアクション
+image::operation:onvif/vms/mirasys/events/alarm_rule_chain_action.png["VisibleペインにアクションDisable alarms - Lowを表示したアラームのActionsタブ",800]
+. *OK* をクリックします。
++
+.完成したアラーム
+image::operation:onvif/vms/mirasys/events/alarm_rule_chain_configured.png["Security Zone 1 - Intrusion Alarm、そのメタデータトリガー、アクションを表示したローカルレコーダーのAlarms",800]
+. これで、``Security Zone 1`` への侵入により、Mirasys Spotterでアラームが作動します。
++
+.セキュリティゾーンへの侵入によりMirasys Spotterでアラームが作動
+image::operation:onvif/vms/mirasys/events/alarm_triggered.png["センサーの映像とSecurity Zone 1 - Intrusion Alarmのエントリー一覧を表示したMirasys Spotter",800]

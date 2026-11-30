@@ -1,0 +1,145 @@
+= Mettre à jour le micrologiciel
+:page-lang: fr
+:page-translation: ai
+
+[CAUTION]
+====
+Maintenez l'alimentation et la connexion réseau de l'appareil Qb stables jusqu'à ce que la mise à jour soit terminée et que l'appareil ait redémarré.
+Une mise à jour du micrologiciel interrompue fait passer l'appareil en xref:recovery.adoc[mode de récupération].
+====
+
+Blickfeld publie chaque version du micrologiciel sur la https://github.com/Blickfeld/blickfeld-qb2/releases[page des versions sur GitHub].
+La page *Système > Micrologiciel* installe une version depuis Internet ou depuis un paquet chargé.
+La mise à jour conserve la configuration de l'appareil. Avant une mise à jour majeure, xref:maintenance.adoc#_export_and_import_the_configuration[exportez la configuration].
+Les scripts mettent à jour de nombreux appareils avec l'xref:guides:system_firmware_update.adoc[API de mise à jour du micrologiciel].
+
+La page *Micrologiciel* est accessible aux comptes disposant d'un accès en écriture. Les comptes en lecture seule ne la voient pas.
+
+[[_check_the_installed_firmware]]
+== Vérifier le micrologiciel installé
+
+. Dans la barre latérale, cliquez sur *Système* > *Micrologiciel*.
+. Lisez l'indication du micrologiciel sous le nom du produit, par exemple `Micrologiciel : LOA v3.1.8`.
++
+Si une version plus récente est disponible, la carte affiche un badge indiquant le type de mise à jour, `Mise à jour majeure disponible`, `Mise à jour mineure disponible` ou `Correctif disponible`.
+
+[.only-qb2]
+.Page Micrologiciel d'un Qb2
+image::ROOT:webgui/firmware-update-options.png["Page Micrologiciel affichant l'image du Qb2, le nom de produit Qb2 avec le micrologiciel installé, le commutateur Installer la mise à jour automatiquement, la ligne Récupérer et installer avec la dernière version et son bouton, et la ligne Mise à jour manuelle avec le bouton Téléverser",800]
+
+[.only-security]
+.Page Micrologiciel d'un QbProtect
+image::ROOT:webgui/firmware-update-options-security.png["Page Micrologiciel affichant l'image du QbProtect, le nom de produit QbProtect avec le micrologiciel installé, le commutateur Installer la mise à jour automatiquement, la ligne Récupérer et installer avec la dernière version et son bouton, et la ligne Mise à jour manuelle avec le bouton Téléverser",800]
+
+[.only-volume]
+.Page Micrologiciel d'un QbVolume
+image::ROOT:webgui/firmware-update-options-volume.png["Page Micrologiciel affichant l'image du QbVolume, le nom de produit QbVolume avec le micrologiciel installé, le commutateur Installer la mise à jour automatiquement, la ligne Récupérer et installer avec la dernière version et son bouton, et la ligne Mise à jour manuelle avec le bouton Téléverser",800]
+
+[.only-basic]
+.Page Micrologiciel d'un QbBasic
+image::ROOT:webgui/firmware-update-options-basic.png["Page Micrologiciel affichant l'image du QbBasic, le nom de produit QbBasic avec le micrologiciel installé, le commutateur Installer la mise à jour automatiquement, la ligne Récupérer et installer avec la dernière version et son bouton, et la ligne Mise à jour manuelle avec le bouton Téléverser",800]
+
+[[_update_from_the_internet]]
+== Mettre à jour depuis Internet
+
+Utilisez cette méthode lorsque l'appareil Qb lui-même peut accéder à Internet, et pas seulement votre ordinateur.
+L'appareil télécharge le paquet depuis GitHub par HTTPS ; le pare-feu doit l'autoriser.
+
+. Ouvrez *Système > Micrologiciel*.
+. Vérifiez la version dans la ligne *Récupérer et installer*, par exemple `Récupérer et installer v3.1.8`. Il s'agit de la version corrective la plus récente de la dernière version.
+. Cliquez sur *Mettre à jour vers le dernier micrologiciel*.
++
+Si l'appareil exécute déjà cette version ou une version plus récente, le bouton indique *Réinstaller le dernier micrologiciel* à la place.
+. Patientez pendant que la boîte de dialogue *Installation en cours* affiche la progression.
+. Lorsque la boîte de dialogue affiche *Installation terminée.*, l'appareil redémarre. La WebGUI se recharge d'elle-même au bout de deux minutes.
+. Vérifiez l'indication du micrologiciel. Connectez-vous d'abord si la WebGUI le demande.
+
+[[_update_with_a_bundle_file]]
+== Mettre à jour avec un fichier de paquet
+
+Utilisez cette méthode lorsque l'appareil Qb n'a pas accès à Internet.
+Vous avez besoin d'un ordinateur qui peut accéder à la fois à Internet et à l'appareil.
+
+. Ouvrez la https://github.com/Blickfeld/blickfeld-qb2/releases[page des versions sur GitHub] et choisissez la version.
+. Sous *Assets*, téléchargez le paquet correspondant au micrologiciel que l'appareil exécute actuellement. Les paquets sont des fichiers portant l'extension `.raucb`.
++
+[cols="2,3",options="header"]
+|===
+| Micrologiciel installé | Paquet à télécharger
+
+| v2.17.8 ou plus récent
+| `qb-family-bundle-v<version>.raucb`
+
+| antérieur à v2.17.8, mise à jour vers une version 3.x
+| `qb-bundle-legacy-v<version>.raucb`
+
+| antérieur à v2.17.8, mise à jour vers 2.17
+| `qb2-bundle-v<version>.raucb`
+|===
++
+Un appareil en v2.17.8 ou plus récent refuse un `qb2-bundle` ou un `qb-bundle-legacy`.
+Prenez la `<version>` la plus élevée de la version, par exemple `qb-family-bundle-v3.0.9.raucb`.
+. Dans la WebGUI, ouvrez *Système > Micrologiciel*.
+. Dans la ligne *Mise à jour manuelle*, cliquez sur *Téléverser* et sélectionnez le fichier de paquet.
++
+Une barre en bas de la ligne indique la progression du chargement. L'appareil vérifie le paquet après le chargement.
++
+.Chargement d'un paquet en cours
+image::ROOT:webgui/firmware-upload-progress.png["Lignes Récupérer et installer et Mise à jour manuelle avec leurs boutons, et la barre de progression jaune à mi-chemin en bas de Mise à jour manuelle",800]
+. Une carte *Micrologiciel* apparaît avec l'indication du micrologiciel chargé. Vérifiez cette indication et cliquez sur *Installer*.
++
+.Le paquet chargé, prêt à être installé
+image::ROOT:webgui/firmware-uploaded-bundle.png["Sous les lignes Récupérer et installer et Mise à jour manuelle avec des boutons grisés, la carte Micrologiciel avec la version du paquet chargé et les boutons Annuler et Installer",800]
++
+Cliquez plutôt sur *Annuler* si vous ne souhaitez pas l'installer. L'appareil conserve le paquet chargé jusqu'à son redémarrage ; la carte réapparaît donc lorsque vous rechargez la page.
+. Patientez pendant que la boîte de dialogue *Installation en cours* affiche la progression.
+. Lorsque la boîte de dialogue affiche *Installation terminée.*, l'appareil redémarre. La WebGUI se recharge d'elle-même au bout de deux minutes.
+. Vérifiez l'indication du micrologiciel. Connectez-vous d'abord si la WebGUI le demande.
+
+[[_install_a_specific_release]]
+== Installer une version spécifique
+
+La liste *Versions* affiche les versions de la https://github.com/Blickfeld/blickfeld-qb2/releases[page des versions], de la plus récente à la plus ancienne.
+L'ordinateur qui exécute le navigateur charge cette liste depuis GitHub (`api.github.com`) ; la liste, les versions et les notes de version n'apparaissent donc que si cet ordinateur a accès à Internet.
+L'installation elle-même est un téléchargement effectué par l'appareil, comme lors d'une mise à jour depuis Internet.
+
+. Ouvrez *Système > Micrologiciel* et faites défiler jusqu'à *Versions*.
+. Cliquez sur une version, par exemple `LOA v3.1`, pour lire ses notes de version. Cliquez à nouveau dessus pour les fermer.
++
+.Notes de version d'une version, dépliées dans la liste Versions
+image::ROOT:webgui/firmware-release-notes.png["Liste Versions avec la version LOA v3.1 dépliée, affichant le bouton Installer v3.1.8 et les notes de version avec le titre Highlights et les éléments ONVIF camera integration et Occupancy zone events in alarm history",800]
+. Maintenez *Installer <version>* enfoncé pendant trois secondes, jusqu'à ce que la progression dans le bouton soit complète.
++
+Un clic bref n'a aucun effet. L'infobulle indique *Maintenez pour installer*.
+. Attendez les boîtes de dialogue *Installation en cours* et *Installation terminée.* comme ci-dessus.
+
+Une version ne comporte un bouton *Installer* que si l'appareil est autorisé à l'installer.
+Les versions inférieures à la limite de rétrogradation du micrologiciel installé, ainsi que les versions sans `qb-family-bundle`, n'en ont pas.
+
+.Liste Versions : seule v3.1 peut être installée, les versions plus anciennes ne le peuvent pas
+image::ROOT:webgui/firmware-releases-list.png["Liste Versions avec l'entrée LOA v3.1 avec le bouton Installer v3.1.8, et AMINA v3.0, MIRIAM v2.17, SILVIO v2.16 et CLEO v2.15 sans bouton d'installation",800]
+
+[[_downgrade_limits]]
+== Limites de rétrogradation
+
+Chaque micrologiciel définit la version la plus ancienne vers laquelle il peut être rétrogradé.
+L'appareil refuse un paquet inférieur à cette version, que vous le chargiez ou que vous l'installiez depuis la liste *Versions*.
+
+* Après une mise à jour vers 3.0, vous pouvez rétrograder vers v2.17.8 ou plus récent, mais pas au-delà.
+* Après une mise à jour vers 2.17, vous ne pouvez pas rétrograder vers une version antérieure.
+
+La section « Avant la mise à jour » de chaque version dans les xref:releases:whats-new.adoc[] indique ses limites et ses changements incompatibles.
+
+[[_troubleshooting]]
+== Dépannage
+
+L'appareil exécute un micrologiciel plus récent que la dernière version::
++
+Le support Blickfeld a installé une préversion. La ligne indique alors, par exemple, `Récupérer et installer v3.0.9` avec le bouton *Réinstaller le dernier micrologiciel*, qui installe ce micrologiciel plus ancien.
++
+WARNING: Ne cliquez dessus que si vous souhaitez revenir à cette version.
+
+Le navigateur a été fermé pendant l'installation::
++
+L'installation s'exécute sur l'appareil et ne nécessite pas le navigateur.
+Ouvrez à nouveau *Système > Micrologiciel* : tant que l'installation est en cours, la WebGUI affiche la boîte de dialogue *Installation en cours* avec la progression actuelle.

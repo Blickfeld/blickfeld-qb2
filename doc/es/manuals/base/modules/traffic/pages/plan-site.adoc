@@ -1,0 +1,69 @@
+= Planificar una instalación de tráfico
+:page-lang: es
+:page-translation: ai
+
+Cada carril es una zona de carril, y cada vehículo que sale de una zona se notifica como un evento.
+Prevea un sensor propio para los carriles, consulte xref:manual-qb2:people:how-it-works.adoc#_one_processing_per_sensor[Un procesamiento por sensor].
+
+[[_choose_the_mounting]]
+== Elegir el montaje
+
+El seguimiento espera que los vehículos circulen hacia el sensor, en la dirección en la que mira el sensor, y la parte más densa del patrón de escaneo debe quedar sobre el carril.
+El patrón de escaneo para tráfico tiene una banda densa a baja elevación, la línea central foveada, consulte xref:setup:scan-pattern.adoc#_which_pattern_to_choose[Elegir según la aplicación]. La forma en que se gira el sensor determina dónde queda esa banda sobre la calzada.
+
+.Tres formas de montar un Qb2 para tráfico
+image::shared:explainers/traffic-mounting.svg["Tres paneles: un sensor sobre el carril con la banda densa a lo largo del centro del carril, un sensor en el borde de la calzada girado lateralmente para que la banda densa siga también el centro del carril, y un sensor montado en horizontal inclinado hacia abajo sobre dos carriles",720]
+
+[cols="1,2,2",options="header"]
+|===
+| Montaje | Dónde | Qué alinear
+
+| Vertical, sobre el carril
+| Sobre el carril, por ejemplo en un poste de semáforo o un pórtico, con el sensor girado a orientación vertical.
+| La línea central foveada discurre a lo largo del carril. Alinéela con el centro del carril.
+
+| Vertical, desde el lateral
+| En el borde de la calzada, también girado a orientación vertical.
+| Gire lateralmente el sensor (alabeo) hacia el carril, de modo que la línea central foveada siga el centro del carril, como desde arriba.
+
+| Horizontal
+| Sobre la calzada o junto a ella, en orientación normal. Observa dos carriles.
+| Incline el sensor hacia abajo, de modo que la banda densa quede transversal a la calzada y cubra ambos carriles.
+|===
+
+En todas las configuraciones:
+
+* Mire en sentido contrario a la marcha, de modo que los vehículos se acerquen al sensor.
+* Compruebe la alineación en el Visor antes de dibujar las zonas: los puntos más densos deben quedar sobre el carril, y sobre ambos carriles en un montaje horizontal.
+* Un vehículo en un carril cercano al sensor puede ocultar un vehículo en un carril más alejado. El montaje sobre el carril lo evita.
+
+Cada vehículo debe verse en varios fotogramas para poder estimar su velocidad.
+Cuanto más rápido es el tráfico y más corta la zona, menos fotogramas ven cada vehículo. Planifique la zona tan larga como lo permita el campo de visión y utilice la alta frecuencia de fotogramas del patrón de tráfico. El modo de fotograma *Subida* deforma los objetos rápidos de forma más uniforme que *Subida y bajada*.
+
+[[_lay_out_one_zone_per_lane]]
+== Disponer una zona por carril
+
+Cada carril que desee notificar por separado necesita su propia zona de carril.
+
+* Dibuje la zona a lo largo del carril, a lo largo del eje y del sensor, con la etiqueta de la zona mirando hacia el sensor. Los vehículos se mueven en la dirección y negativa, hacia el sensor.
+* Haga que el extremo más cercano al sensor termine donde termina el campo de visión del sensor. Un vehículo se notifica cuando sale de la zona por ahí.
+* Haga cada zona tan ancha como su carril y no deje que las zonas de carriles vecinos se solapen.
+
+.Disposición de varias zonas, una por carril
+image::operation:traffic-lane-placement.svg[Vista en planta de un sensor con varias zonas de carril que se alejan de él,480]
+
+.Disposición de una sola zona, centrada en el campo de visión
+image::operation:traffic-lane-placement-single.svg[Vista en planta de un sensor con una sola zona de carril en el centro de su campo de visión,480]
+
+Cada zona tiene una *Velocidad esperada*, la velocidad habitual en su carril.
+
+[[_cabling_and_mounting]]
+== Cableado y montaje
+
+Las recomendaciones de cableado y montaje son las mismas que para cualquier dispositivo Qb en exteriores:
+
+* Mantenga cada cable PoE por debajo de 80 m y utilice switches PoE con ancho de banda Gbit según IEEE 802.3af o 802.3at.
+* Gire el anillo del conector M12 hasta que quede apretado. Gire solo el anillo, no el propio conector. El sensor solo tiene protección IP67 cuando el cable está correctamente conectado.
+* Lleve primero el cable hacia abajo desde el sensor, consulte xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Buenas prácticas de cableado], y prevea protección contra sobretensiones en los postes.
+* Monte el sensor en una estructura que no vibre, consulte xref:installation_and_integration:mounting.adoc[]. Un movimiento del sensor desplaza las zonas respecto a la calzada.
+

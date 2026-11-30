@@ -1,0 +1,49 @@
+= Limpiar la ventana
+:page-lang: es
+:page-translation: ai
+
+El dispositivo Qb mide a través de su ventana óptica situada en la parte frontal.
+El polvo, la suciedad, las manchas de agua o las huellas dactilares en la ventana degradan la medición.
+
+[[_when_to_clean]]
+== Cuándo limpiar
+
+* Compruebe periódicamente si la ventana está sucia. En emplazamientos con mucho polvo, por ejemplo en el almacenamiento de material a granel, compruébela con más frecuencia y planifique el acceso al sensor para ello.
+* Compruébela cuando la nube de puntos tenga menos puntos de lo habitual o presente huecos que ningún objeto explique.
+
+//-
+[.only-security]
+* Compruébela cuando una zona de seguridad genere una xref:manual-qbprotect:security:understand-alarm.adoc#_when_a_tampering_alarm_is_raised[alarma de sabotaje].
+
+[[_what_you_need]]
+== Qué necesita
+
+* Un paño de microfibra limpio.
+* Un limpiacristales suave.
+
+Limpie la ventana únicamente con estos productos.
+
+CAUTION: No utilice productos de limpieza agresivos ni disolventes, ni toallas de papel: pueden rayar la ventana.
+
+[[_clean_the_window]]
+== Limpiar la ventana
+
+. Humedezca el paño de microfibra con el limpiacristales suave.
+. Limpie la ventana con suavidad, sin rayarla ni frotarla y sin tocarla con los dedos.
+. Si es necesario, limpie la carcasa de la misma manera.
+. Compruebe la nube de puntos en el *Visor* de la WebGUI.
+
+[CAUTION]
+====
+Superficie caliente.
+Durante el funcionamiento y poco después, la carcasa y la superficie de montaje pueden alcanzar una temperatura suficiente para quemar la piel.
+Deje que el sensor se enfríe antes de limpiarlo o evite el contacto con la carcasa.
+====
+
+WARNING: No mire de cerca a la ventana mientras el sensor esté encendido.
+
+[.not-basic]
+Si el sensor se ha girado o desplazado durante la limpieza, compruebe su alineación en xref:setup:sensor-setup.adoc[].
+
+[.only-basic]
+Si el sensor se ha girado o desplazado durante la limpieza, compruebe su orientación en el xref:introduction:viewer.adoc[Visor].

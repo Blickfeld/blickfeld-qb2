@@ -1,0 +1,9 @@
+ScanPatternListResponse(
+    named_scan_patterns={
+        'TestScanPattern': ScanPattern(
+            vertical=ScanPatternVertical(field_of_view=0.8726646304130554, scanlines_up=36, scanlines_down=36),
+            pulse=ScanPatternPulse(angle_spacing=0.008726646192371845),
+            frame_rate=ScanPatternFrameRate(maximum=7.431110858917236, actual=7.431110858917236)
+        )
+    }
+)

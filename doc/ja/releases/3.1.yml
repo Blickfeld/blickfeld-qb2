@@ -1,0 +1,77 @@
+version: '3.1'
+codename: LOA
+date: '2026-09-23'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v3.1
+intro: PTZ cameras join the security integration, and multi-sensor setups become easier to register.
+highlights:
+- title: PTZ cameras over ONVIF
+  application: security
+  summary: Add a PTZ camera in the WebGUI and calibrate it against the point cloud. Its video is then captured together with every event, so an alarm can be reviewed with the camera's view.
+  see:
+  - protocol:blickfeld/percept_pipeline/services/camera.adoc
+  - protocol:blickfeld/percept_pipeline/config/data_source.adoc
+- title: Full HD, MJPEG and event filters for ONVIF
+  application: security
+  summary: The ONVIF video stream is available in Full HD resolution and with MJPEG encoding, and a VMS can filter the events it subscribes to.
+  see:
+  - operation:onvif/rtsp.adoc
+  - operation:onvif/events.adoc
+- title: Registration reports its result
+  application: platform
+  qbbasic: false
+  summary: When several sensors are registered into one scene, the sensor setup reports how well the result fits and offers to move the existing zones along with the sensors.
+  see:
+  - setup:sensor-setup.adoc
+- title: Zone management on the new 3D viewer
+  application: platform
+  qbbasic: false
+  summary: Zone management uses the new 3D viewer and warns when the sensor setup has not been completed yet.
+  see:
+  - setup:zones.adoc
+- title: Swarm event export with every background
+  application: security
+  summary: An event exported from a swarm replays the background of every sensor, not only of the leader.
+  see:
+  - security:event-history.adoc
+- title: QbVolume Hemispherical
+  application: volume
+  summary: The QbVolume Hemispherical variant for stockpile management from a rotation stage is supported. Its license includes every QbVolume feature.
+  see:
+  - volume:plan-site.adoc
+- title: Bicycles and vehicle speed
+  application: traffic
+  summary: A bicycle riding next to a car, or closely behind another bicycle, is tracked and reported as a vehicle of its own, and the speed of a vehicle is measured from its rear.
+  see:
+  - traffic:read-vehicles.adoc
+- title: Occupancy events in the event history
+  application: platform
+  qbbasic: false
+  summary: Occupancy zones can report when they become occupied and free again. The events appear in the event history together with the points that raised them.
+  see:
+  - setup:zones.adoc#_occupancy
+- title: Viewer labels without internet access
+  application: platform
+  summary: The 3D viewer renders its labels without loading anything from the internet, so it works the same on isolated networks.
+  see:
+  - introduction:viewer.adoc
+- title: ONVIF access levels and ONVIF users
+  application: security
+  summary: A VMS works as an Administrator, an Operator or a User, depending on the access level and the read-only access of its ONVIF key. Keys with the access level ADMIN can carry ONVIF / RTSP access, and a VMS with administrator rights manages ONVIF users of its own, which the account page lists with their usernames.
+  see:
+  - operation:onvif/authentication.adoc
+  - working_principles:authentication.adoc
+breaking:
+- text: ONVIF follows the default access policy of ONVIF (3.1.4). Existing ONVIF keys, including the ones Setup on the ONVIF card created, have the access level AUTHORIZED and work as Operators. Video, events and media settings keep working, but a VMS that sets the time or the network, reboots the sensor, restores the factory settings or manages users needs a new ONVIF key with the access level ADMIN.
+  application: security
+fixes:
+- text: A disabled distortion correction is now reported in the sensor setup, and the correction is kept across a factory reset (3.1.2).
+  qbbasic: false
+- text: ONVIF answers the DNS queries of a VMS correctly and supports a factory reset (3.1.2).
+  application: security
+- text: Setting only the IPv6 DHCP mode over ONVIF keeps IPv4 DHCP on (3.1.4).
+  application: security
+- The *Active server* tile of the time synchronization shows the time server with its address again (3.1.4).
+- A scan pattern change right after the sensor started no longer leaves it without a point cloud (3.1.3).
+- text: Deleting a Push configuration stops its client (3.1.3).
+  qbbasic: false
+- Energy Efficient Ethernet is switched off, as in firmware before 3.0, so that the Ethernet link keeps its speed after a reboot (3.1.3).

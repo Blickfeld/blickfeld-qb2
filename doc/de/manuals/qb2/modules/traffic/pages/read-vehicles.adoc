@@ -1,0 +1,181 @@
+= Fahrzeugdaten auswerten
+:page-lang: de
+:page-translation: ai
+
+Jede Fahrspur meldet zwei Arten von Daten:
+
+[cols="1,4",options="header"]
+|===
+| Daten | Was sie enthalten
+
+| Zustand
+| Die Fahrzeuge, die sich gerade auf der Fahrspur befinden, mit Position, Größe, Geschwindigkeit, Klasse und Punkten. Er wird mit jedem Frame aktualisiert.
+
+| Ereignis
+| Ein Ereignis für jedes Fahrzeug, wenn es die Fahrspur verlässt, mit seiner endgültigen Klasse, Geschwindigkeit, Größe und den auf seinem Weg gesammelten Punkten.
+|===
+
+Die WebGUI zeigt beides in der *Ansicht*: den Zustand als Fahrzeuge, die sich durch die Fahrspuren bewegen, die Ereignisse in der *Ereignishistorie*.
+Wie der Sensor die Fahrzeuge verfolgt, ist in xref:how-it-works.adoc[] erklärt.
+
+[[_watch_the_vehicles_in_the_viewer]]
+== Fahrzeuge in der Ansicht beobachten
+
+. Klicken Sie in der Seitenleiste auf image:ROOT:icons/material-visibility.svg[Auge,16] *Ansicht*.
++
+Jedes Fahrzeug auf einer Fahrspur wird als blaue Punktwolke dargestellt. Die Punkte eines Fahrzeugs werden gesammelt, während es durch die Fahrspur fährt, daher füllen sich lange Fahrzeuge auf, je näher sie kommen.
+. Drücken Sie kbd:[B], um einen Quader um jedes Fahrzeug zu zeichnen. Drücken Sie die Taste erneut, um die Quader auszublenden.
+. Für eine Draufsicht auf alle Fahrspuren klicken Sie oben rechts in der Szene auf die Schaltfläche *Ansicht* und dann auf *Kamera* > *Oben*, siehe xref:introduction:viewer.adoc#_change_the_view[Die Darstellung ändern].
+
+.Ein Fahrzeug auf einer Fahrspur, mit seinem Quader
+image::ROOT:webgui/traffic-viewer-vehicles.png[Ansicht in 3D mit einer langen gelben Fahrspurzone und einem als blaue Punktwolke in einem blauen Quader dargestellten Fahrzeug,640]
+
+Ein Fahrzeug verschwindet aus dem Bild, sobald es seine Fahrspur verlässt. Es erscheint dann in der Ereignishistorie.
+
+[[_read_the_event_history]]
+== Ereignishistorie lesen
+
+Die *Ereignishistorie* rechts in der Ansicht listet einen Eintrag für jedes Fahrzeug, das eine Fahrspur verlassen hat, das neueste zuerst.
+Sie wird angezeigt, wenn *Ereignishistorie* in den Erkennungseinstellungen eingeschaltet ist, siehe xref:setup:background.adoc#_further_settings_in_the_same_panel[Weitere Einstellungen].
+
+.Ereignishistorie mit mehreren Fahrzeugen
+image::ROOT:webgui/traffic-event-history.png["Ereignishistorie mit Einträgen für einen Lastwagen, zwei Autos, einen Lieferwagen, ein weiteres Auto und ein Motorrad, jeweils mit Uhrzeit, Geschwindigkeit, Länge und Höhe",380]
+
+Jeder Eintrag zeigt:
+
+[cols="1,4",options="header"]
+|===
+| Feld | Was es zeigt
+
+| Titel
+| Die Klasse des Fahrzeugs, zum Beispiel *Pkw* oder *Sattelzug*. Siehe xref:how-it-works.adoc#_classification[Klassifizierung].
+
+| Zeit
+| Wann das Fahrzeug die Fahrspur verlassen hat. Bewegen Sie den Mauszeiger darüber, um Datum und Zeitzone zu sehen.
+
+| Geschwindigkeit
+| Die Geschwindigkeit in km/h. Ein Blitz statt des Tachometers, mit dem Tooltip *Geschwindigkeit über der für die Fahrspur erwarteten*, markiert ein Fahrzeug, das mehr als etwa 3 % schneller ist als die *Erwartete Geschwindigkeit* seiner Fahrspur.
+
+| Länge
+| Die Länge des Fahrzeugs in m, neben einem Lineal.
+
+| Höhe
+| Die Höhe des Fahrzeugs über dem Boden in m, neben einem Pfeil nach oben und unten.
+
+| Regen, Nebel
+| Wird angezeigt, wenn das Wetter die Messung gestört hat. *Regen* bedeutet, dass der Regenfilter Punkte dieses Fahrzeugs entfernt hat.
+|===
+
+Der Eintrag nennt die Fahrspur nicht. Um die Fahrspur zu sehen, zeigen Sie das Fahrzeug in der Punktwolke an.
+
+Lesen, Anheften, Laden älterer Einträge und Exportieren funktionieren für alle Ereignisse gleich und sind in xref:security:event-history.adoc[] beschrieben.
+
+[[_show_a_vehicle_in_the_point_cloud]]
+=== Fahrzeug in der Punktwolke anzeigen
+
+. Bewegen Sie die Maus über einen Eintrag.
++
+Die Ansicht zeigt das Fahrzeug, wie es die Fahrspur verlassen hat: am Ende seiner Fahrspur, mit allen auf seinem Weg gesammelten Punkten.
+. Klicken Sie auf den Eintrag, um ihn anzuheften. Klicken Sie erneut darauf oder auf image:ROOT:icons/cross.svg[Kreuz,16] in der Wiedergabeleiste, um zur Live-Ansicht zurückzukehren.
+
+.Ein angeheftetes Fahrzeug: Die Ansicht zeigt es, wie es die Fahrspur verlassen hat
+image::ROOT:webgui/traffic-viewer-pinned.png["Ansicht mit dem hervorgehobenen Eintrag eines Autos in der Ereignishistorie, das Auto als blaue Punktwolke in einem blauen Quader am nahen Ende der gelben Fahrspurzone und die Wiedergabeleiste unter der Szene",900]
+
+[[_replay_a_vehicle]]
+=== Fahrzeug wiedergeben
+
+. Klicken Sie auf den Eintrag, um ihn anzuheften.
+. Klicken Sie auf image:ROOT:icons/material-play-arrow.svg[Abspielen,16] in der Wiedergabeleiste unter der Szene, oder drücken Sie kbd:[Space].
++
+Die Ansicht gibt die 10 Sekunden vor und nach dem Verlassen der Fahrspur wieder: Das Fahrzeug fährt wie aufgezeichnet durch die Fahrspur.
+. Klicken Sie auf image:ROOT:icons/cross.svg[Kreuz,16] in der Wiedergabeleiste, um anzuhalten.
+
+Die Wiedergabeleiste ist in xref:security:event-history.adoc#_replay_an_event[Ereignis wiedergeben] ausführlicher beschrieben.
+
+Nutzen Sie die Wiedergabe, um eine zweifelhafte Klasse, Geschwindigkeit oder Länge zu prüfen.
+
+[[_count_vehicles]]
+== Fahrzeuge zählen
+
+Zählen Sie die Ereignisse, nicht die Fahrzeuge im Zustand.
+Ein Fahrzeug ist für jeden Frame, den es auf der Fahrspur verbringt, im Zustand enthalten, löst aber genau ein Ereignis aus, wenn es sie verlässt.
+
+* Um pro Fahrspur zu zählen, zählen Sie die Ereignisse nach ihrer `zone_uuid`, der Fahrspur, aus der sie stammen.
+* Um pro Klasse zu zählen, zählen Sie sie nach der Klasse des Fahrzeugs.
+* Um über einen Zeitraum zu zählen, zählen Sie sie nach ihrer Zeit.
+
+Die Ereignishistorie dient zum Prüfen einzelner Fahrzeuge, nicht zum Zählen. Zählen Sie auf einem der unten beschriebenen Wege.
+
+[[_get_the_data_into_your_system]]
+== Daten in Ihr System übernehmen
+
+[cols="1,3,2",options="header"]
+|===
+| Weg | Was er bewirkt | Wie
+
+| Push über MQTT
+| Der Sensor sendet jedes Ereignis selbstständig an einen MQTT-Broker.
+| Wählen Sie die Quelle `EVENT`, siehe xref:operation:push.adoc[].
+
+| Python-API
+| Ein kurzes Skript streamt jedes Fahrzeug, das eine Fahrspur verlässt.
+| Siehe xref:guides:stream_vehicles.adoc[].
+
+| Blickfeld Flow
+| Ein Flow auf dem Sensor leitet die Ereignisse über MQTT, REST, Websocket oder Kafka weiter, zum Beispiel an ein Verkehrsmanagementsystem.
+| Siehe xref:operation:blickfeld_flow.adoc[].
+|===
+
+In den Daten wird die Geschwindigkeit in m/s und werden Größen in m angegeben.
+Positionen werden im Koordinatensystem der Fahrspur angegeben, nicht in dem des Sensors, und die Position entlang der Fahrspur ist die der Fahrzeugfront.
+Die Nachrichten sind in der API-Referenz definiert: das xref:protocol:blickfeld/percept_processing/data/event.adoc#_blickfeld_percept_processing_data_Event_Traffic[Verkehrsereignis], der xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_TrafficLane[Zustand der Fahrspur] und das xref:protocol:blickfeld/percept_processing/data/vehicle.adoc[Fahrzeug].
+
+[[_troubleshooting]]
+== Fehlerbehebung
+
+Prüfen Sie ein zweifelhaftes Fahrzeug zuerst anhand seines Eintrags in der Ereignishistorie: Zeigen Sie es in der Punktwolke an und geben Sie es wieder.
+
+[cols="2,2,3,3",options="header"]
+|===
+| Symptom | Ursache | Was Sie prüfen | Was Sie ändern
+
+| Die Zählungen sind zu hoch
+| Die Fahrzeuge in den Zuständen werden gezählt. Ein Fahrzeug erscheint im Zustand jedes Frames, den es auf der Fahrspur verbringt.
+| Ob Ihr System die Zustände oder die Ereignisse zählt.
+| Zählen Sie die Ereignisse, siehe <<_count_vehicles>>.
+
+| Die Zählungen auf benachbarten Fahrspuren sind zu hoch
+| Die Zonen benachbarter Fahrspuren überlappen sich.
+| Die Zonen von oben, mit *Kamera* > *Oben* unter der Schaltfläche *Ansicht* oben rechts in der Szene.
+| Machen Sie jede Zone so breit wie ihre Fahrspur, ohne Überlappung, siehe xref:plan-site.adoc#_lay_out_one_zone_per_lane[Eine Zone pro Fahrspur anordnen].
+
+| Es werden überhaupt keine Fahrzeuge gemeldet
+| Der Sensor führt die Verkehrsverarbeitung nicht aus, weil eine Volumenzone aktiviert ist. Oder die Fahrzeuge fahren in der falschen Richtung durch die Zone, oder die Zone ist zu klein, als dass die Fahrzeuge hineinpassen.
+| Die *Zonenliste*, die Richtung der Zone und ihre Höhe in der 3D-Ansicht.
+| Deaktivieren Sie die Volumenzone. Drehen Sie die Zone um 180° um *z*, wenn die Fahrzeuge in die andere Richtung fahren, und lassen Sie sie auf dem Boden stehen, höher als das höchste Fahrzeug. Siehe xref:set-up-lanes.adoc#_place_the_zone_along_the_lane[Zone entlang der Fahrspur platzieren].
+
+| Einzelne Fahrzeuge fehlen
+| Die Zone reicht weiter, als der Sensor sieht, daher verschwindet das Fahrzeug, bevor es die Zone verlässt. Ein Fahrzeug auf einer sensornahen Fahrspur kann außerdem eines auf einer weiter entfernten Fahrspur verdecken.
+| Wo das Sichtfeld auf der Straße endet, verglichen mit dem sensornahen Ende der Zone, und ob Fahrzeuge auf der nahen Fahrspur die ferne Fahrspur verdecken.
+| Lassen Sie die Zone dort enden, wo das Sichtfeld endet. Montieren Sie den Sensor über den Fahrspuren, um verdeckte Fahrzeuge zu vermeiden, siehe xref:plan-site.adoc#_choose_the_mounting[Montage wählen].
+
+| Fahrzeuge werden zu kurz gemeldet
+| Das sensornahe Ende der Zone liegt vor dem Ende des Sichtfelds, daher verlassen die Fahrzeuge die Zone, bevor der Sensor sie vollständig gesehen hat.
+| Das Ende der Zone mit der Beschriftung, verglichen damit, wo das Sichtfeld endet.
+| Verschieben Sie dieses Ende näher an den Sensor, siehe xref:set-up-lanes.adoc#_place_the_zone_along_the_lane[Zone entlang der Fahrspur platzieren].
+
+| Fahrzeuge haben die falsche Klasse
+| Das Fahrzeug wurde zu kurz gemeldet, der Regenfilter hat einige seiner Punkte entfernt, oder das Klassifizierungsmodell war sich nicht sicher, was *Sonstige* ergibt.
+| Die Länge des Eintrags und eine Markierung *Regen*.
+| Korrigieren Sie das Ende der Zone wie bei zu kurz gemeldeten Fahrzeugen. Siehe xref:how-it-works.adoc#_classification[Klassifizierung].
+
+| Jeder Eintrag zeigt einen Blitz
+| Die *Erwartete Geschwindigkeit* der Fahrspur ist niedriger als die Geschwindigkeit des Verkehrs oder noch 0 km/h.
+| Die *Erwartete Geschwindigkeit* unter *Verfolgung* in den Einstellungen der Fahrspur.
+| Stellen Sie sie auf die übliche Geschwindigkeit auf der Fahrspur ein, siehe xref:set-up-lanes.adoc#_set_the_expected_velocity[Erwartete Geschwindigkeit einstellen].
+
+| Die Geschwindigkeit stimmt nicht
+| Das Fahrzeug wurde in zu wenigen Frames gesehen, um seine Geschwindigkeit zu schätzen: Der Verkehr ist schnell und die Zone kurz, oder die Bildrate ist niedrig.
+| Die Länge der Zone und die *Zielbildrate* des aktiven Scanmusters.
+| Machen Sie die Zone so lang, wie das Sichtfeld es zulässt, und verwenden Sie die hohe Bildrate des Verkehrsscanmusters, siehe xref:setup:scan-pattern.adoc[].
+|===

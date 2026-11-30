@@ -1,0 +1,40 @@
+= QbVolume
+:page-lang: es
+:page-translation: ai
+:page-pagination: next
+
+image::qbvolume.png[QbVolume,210,float=right]
+
+QbVolume mide el volumen de materiales a granel en montones independientes, búnkeres, silos y otras zonas de almacenamiento. El sensor calcula el volumen y un mapa de la superficie en el dispositivo, a un intervalo configurable, y transmite los resultados a sus sistemas a través de MQTT, Blickfeld Flow o la API. Este manual también se aplica a un Qb2 que se utiliza para la medición de volumen.
+
+QbVolume se puede utilizar en una amplia variedad de aplicaciones, consulte xref:volume:how-it-works.adoc#_applications[Aplicaciones]. Este manual acompaña a un QbVolume desde la planificación de la instalación hasta la primera medición de volumen en su sistema.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:volume:plan-site.adoc[Instalarlo]*
+
+Especifique lo que necesita, simule la instalación, planifique y monte los sensores.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Configurarlo]*
+
+Alinee los sensores, compruebe la nube de puntos en el Visor, dibuje las zonas de volumen, tárelas y ajuste el intervalo de medición.
+
+a|
+*xref:operation:push.adoc[Conectarlo]*
+
+Envíe la información de volumen a su sistema a través de MQTT, con Blickfeld Flow o a través de la API, o utilice el Blickfeld Dashboard.
+
+a|
+*xref:volume:read-measurements.adoc[Operarlo]*
+
+Lea el volumen, el mapa de volumen y la cobertura de cada zona.
+|===
+
+¿Es la primera vez que usa el sensor? xref:volume:how-it-works.adoc[] explica cada paso desde la nube de puntos hasta el resultado. Los cambios recientes se encuentran en xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+Estas páginas complementan el xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Manual de inicio rápido] que se suministra con cada unidad. Su información de seguridad se aplica en todo momento y prevalece sobre esta documentación.
+====

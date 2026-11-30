@@ -1,0 +1,706 @@
+= Create and edit zones
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+A zone is a box in the scene that evaluates what happens inside it.
+
+[.not-basic]
+You create and edit zones in *Configuration* > *Zone Management*, on top of the live point cloud.
+
+[IMPORTANT.not-basic]
+====
+Zones are placed relative to the ground. The *Create Zone* buttons stay greyed out with *Sensor setup not completed* until the sensor has been aligned in xref:sensor-setup.adoc[Sensor Setup].
+====
+
+[.not-basic]
+== The Zone Management view
+
+The left panel holds *Create Zone* and the *List of Zones*[.not-volume]#, and below them the *Detection* row#. The point cloud shows every zone as a box. When you select a zone, its settings open on the right.
+
+[.only-security]
+.Zone Management panel
+image::ROOT:webgui/zone-management-panel.png["Zone Management panel with the help icon next to the title, the Create Zone buttons Security, Exclusion and Occupancy, the List of Zones with the test and duplicate icons, two disabled zones drawn hatched, and the Detection row at the bottom",290]
+
+[.only-volume]
+.Create Zone buttons, with the heap for a volume zone
+image::ROOT:webgui/volume-create-zone.png["Zone Management with its Help button and the Create Zone section with three buttons: the scissors for an exclusion zone, the heap for a volume zone and the eye for an occupancy zone",288]
+
+=== Create Zone buttons
+
+Hover over a button to read its description.
+The sensor runs one application at a time, so create the zones of your application only.
+
+[.only-security]
+image:ROOT:icons/shield-check.svg[Shield with a check mark,16] *Security*:: Detects whether an intrusion has occurred or not. See <<_set_a_security_zone>>.
+
+[.only-qb2]
+image:ROOT:icons/shield-check.svg[Shield with a check mark,16] *Security*:: Detects whether an intrusion has occurred or not. With the strategy *Direction* it counts the persons who cross it, and with the strategy *Object* it lists the persons inside it, see xref:manual-qb2:people:how-it-works.adoc[].
+
+[.only-volume]
+image:ROOT:icons/volume-zone-icon-v2.svg[Heap,16] *Volume*:: Measures the quantity of a pile of material. See <<_set_a_volume_zone>>.
+
+[.only-traffic]
+image:ROOT:icons/truck.svg[Truck,16] *Traffic Lane*:: Tracks and classifies vehicles in the specified area. See xref:manual-qb2:traffic:set-up-lanes.adoc[].
+
+[.not-basic]
+image:ROOT:icons/scissors.svg[Scissors,16] *Exclusion*:: Excludes points inside the zone from further processing. See <<_exclusion>>.
+
+[.not-basic]
+image:ROOT:icons/eye.svg[Eye,16] *Occupancy*:: Detects whether a region is occupied or not. See <<_occupancy>>.
+
+[.only-traffic]
+While a traffic lane zone is enabled, the sensor evaluates only traffic lane and exclusion zones, see xref:manual-qb2:people:how-it-works.adoc#_one_processing_per_sensor[One processing per sensor].
+
+=== List of Zones
+
+Every zone is listed by name; a disabled zone is greyed out. The button image:ROOT:icons/copy.svg[Copy,16] duplicates a zone.
+[.only-security]#On security zones, image:ROOT:icons/science.svg[Flask,16] raises a <<_test_a_security_zone,test event>>.#
+[.only-volume]#On volume zones, image:ROOT:icons/cube.svg[Cube,16] shows or hides the volume map and image:ROOT:icons/tare.svg[Scale,16] <<_tare_an_empty_zone,tares the volume>>.#
+
+[.not-basic]
+== Create a zone
+
+. In the sidebar, click *Configuration* > *Zone Management*.
+. Under *Create Zone*, click the button of the zone type.
++
+The new zone is added to the list with a name such as `Exclusion Zone 1` and its settings open on the right. It exists only in the browser until you apply it.
+. Set name, position and size, see <<_place_the_zone>>.
+. Set the conditions of the zone type.
+. Click *Apply*.
+
+[.only-security]
+A new security zone starts as an *Object* zone that raises an alarm for *Large objects* and *Medium objects*, with a tampering *Minimum coverage* of 50 % and a *Hold duration* of 3 s.
+
+[.only-volume]
+A new volume zone is named `Volume Zone 1` and starts as a box of 1 × 1 × 1 m standing on the ground at the origin, with *Zone Shape* *Box* and a *Resolution* of 0.2 m.
+
+[.not-basic]
+== Edit a zone
+
+. In the *List of Zones*, click the zone. Its box is highlighted in the point cloud and its settings open on the right.
+. Change what you need.
+. Click *Apply* to store the changes and close the panel.
+
+The buttons at the bottom of the panel:
+
+[cols="1,4",options="header"]
+|===
+| Button | What it does
+
+| *Apply*
+| Stores the zone on the sensor and closes the panel. Greyed out while the name is empty or a value is invalid.
+
+| *Close*
+| Closes the panel. For a zone that was never applied, *Close* is greyed out; apply it or delete it.
+
+| *Undo*
+| Replaces *Close* once you have changed something. Restores the last applied state.
+
+| image:ROOT:icons/delete.svg[Red bin,16]
+| Click and hold to delete the zone. A zone that was never applied is simply discarded.
+|===
+
+Clicking another zone applies the changes of the current one first. If they cannot be applied, the WebGUI asks whether to discard them.
+
+[.not-basic]
+== Place the zone
+
+. Click the field at the top of the panel and enter a name. A zone needs a name.
+. Leave the enable switch next to the name on. A disabled zone stays in the list but is not evaluated.
+. Under *Transformation*, click *Translate*, *Rotate* or *Scale*, then set *x*, *y* and *z* with the sliders or type the values:
++
+[cols="1,3,2",options="header"]
+|===
+| Mode | What *x*, *y* and *z* set | Range
+
+| *Translate*
+| The position of the zone centre, in m.
+| -25 to 25 m on the sliders
+
+| *Rotate*
+| The rotation around each axis, in degrees.
+| -180 to 180°
+
+| *Scale*
+| The size of the box along each axis, in m.
+| 0.1 to 50 m
+|===
++
+You can also drag the arrows drawn on the selected zone in the point cloud.
++
+[.not-volume]
+.A selected zone with its handles in the point cloud, *Scale* active
+image::ROOT:webgui/zone-transform-scale.png["Zone Management with the security zone Pre-Alarm selected: its points are drawn in yellow, a red, a green and a blue handle pair sits at one corner of the box, and the settings on the right show Transformation Scale with x 1.18 m, y 25.5 m and z 2.18 m",800]
+
+A zone with a polygon shape cannot be transformed in the WebGUI.
+
+[.only-volume]
+A volume zone can only be rotated around *z*.
+
+[.not-volume.not-basic]
+A *Direction* security zone cannot be scaled along *y*, since its depth does not matter for the crossing.
+
+The axes follow the xref:working_principles:coordinate_system.adoc[coordinate system].
+
+[.only-volume]
+== Set a volume zone
+
+A volume zone measures the material inside it: a pile, a bunker or a stock area.
+Every point inside the zone counts as material, so the zone must hold the material and nothing else.
+
+. In the *List of Zones*, click the volume zone, or create one under *Create Zone* with image:ROOT:icons/volume-zone-icon-v2.svg[Heap,16] *Volume*. Its description reads *Measure the quantity of a pile of material*.
+. <<_place_the_zone_around_the_material,Place the zone around the material>>, for example under the name `Bunker 1`.
+. Choose the <<_choose_the_zone_shape,*Zone Shape*>>.
+. Set the <<_set_the_volume_map,*Volume Map*>> and <<_suppress_disturbed_measurements,*Output*>> settings.
+. Click *Apply*.
++
+Its value appears with the next measurement.
+
+.Settings of a cone-shaped volume zone
+image::ROOT:webgui/volume-zone-settings.png["Volume zone settings of Bunker 1 with the name and the switch to disable the zone, Transformation Translate x y z, Zone Shape Box and Cone with Cone selected, Cylinder Height 1 m, Volume Map with Resolution, Angle of repose and Tare volume, below it the volume measured right now and the button Tare to the current measurement, Output with Minimum coverage and the coverage measured right now, Link occupancy zones and the Delete, Close and Apply buttons",384]
+
+=== Place the zone around the material
+
+Draw one volume zone for each bunker, pile or area you want a separate value for.
+
+. Under *Transformation*, click *Scale* and set the size: *x* and *y* to the floor area of the bunker or pile, *z* to its highest possible fill level.
+. Click *Translate* and move the zone over the material. The zone should stand on the ground.
+. Click *Rotate* to turn the zone around *z* if the bunker is not aligned with the axes.
+. Check from the side, in the 3D view, that the floor of the zone lies on the ground and its top above the highest material.
+
+Keep walls, pillars, conveyor belts and machines out of the zone. They are measured as material.
+Where something cannot be kept out, <<_exclude_walls_and_machines,cover it with an exclusion zone>>.
+
+=== Choose the zone shape
+
+*Zone Shape* decides which part of the zone is measured: *Box* or *Cone*.
+
+[cols="1,3,2",options="header"]
+|===
+| Shape | What it does | Use it for
+
+| *Box*
+| Everything inside the box is measured.
+| Rectangular bunkers and open stock areas.
+
+| *Cone*
+a| Only a cone fitted into the box is measured. Its base fills the floor of the box and its tip touches the top.
+
+[[help-volume-zone-cylinder-height]]*Cylinder Height*:: The height in m of a cylinder below the cone. The cone narrows only above this height. At 0 m, the zone is a plain cone. The value has to be lower than the height of the zone; otherwise the field shows *Value has to be lower than <height>m.*
+| Conical piles; with a *Cylinder Height*, a round silo or a round pile on a vertical base.
+|===
+
+In the Viewer, the cylinder of a cone zone is drawn as a transparent shell inside the box.
+
+=== Set the volume map
+
+The floor of the zone is divided into square tiles, the <<_how_the_volume_is_computed,volume map>>.
+
+[cols="2,5,1",options="header"]
+|===
+| Setting | What it does | New zones
+
+| [[help-volume-zone-tile-size]]*Resolution*
+| The edge length of a tile, in m, from 0.1 to 0.5 m. Smaller tiles follow the surface more closely and capture small heaps and edges, but each needs points of its own, so more tiles stay without points and are filled in. 0.2 m suits most piles.
+| 0.2 m
+
+| [[help-volume-zone-angle-of-repose]]*Angle of repose*
+| The steepest slope the material holds, in degrees from 0 to 90. The sensor uses it to fill in the sides it cannot see. Dry wheat, for example, holds about 27°. Take it from the data sheet of the material, or measure it on a freshly dumped pile. Set it for every pile with a side the sensor cannot see; when the zone is seen from all sides and the coverage is high, it has little effect.
+| 0°
+
+| [[help-volume-zone-tare]]*Tare volume*
+| The volume, in m³, that is subtracted from every measurement.
+| 0 m³
+|===
+
+=== Tare an empty zone
+
+Some zones measure a volume even when they are empty, for example because the bunker floor is raised.
+The tare subtracts it from every measurement.
+
+. Empty the zone, or wait until it is empty.
+. In the *List of Zones*, close the zone if it is open. The buttons next to a zone are only shown when it is not selected.
+. Click the scale next to the zone, *Tare volume*.
++
+The sensor takes the volume of the next measurement as *Tare volume* and stores it immediately. With a long measurement interval this takes up to one interval. The scale then turns yellow.
++
+.A zone with a tare: the scale is yellow
+image::ROOT:webgui/volume-zone-tare.png["List of Zones with Bunker 1, Bunker 2 and Driveway, the yellow scale next to Bunker 1 under the mouse pointer and its tooltip Click to reset tare volume",312]
+
+To remove the tare, click the yellow scale again, *Click to reset tare volume*. *Tare volume* returns to 0.
+
+You can also tare in the settings of the open zone: click *Tare to the current measurement* below *Tare volume*, then *Apply*. It adds the volume measured right now to the tare.
+
+[NOTE]
+====
+Tare only while the zone holds no material. Material inside it at that moment is subtracted from every following measurement.
+====
+
+When you move, resize or reshape a zone that has a tare, or change its *Resolution*, the WebGUI sets *Tare volume* back to 0 when you click *Apply*, unless you also changed *Tare volume* yourself. Tare the empty zone again afterwards.
+
+=== Suppress disturbed measurements
+
+Wheel loaders, trucks and people in or in front of a zone hide part of the material or are measured as material.
+Two settings keep such measurements from being reported:
+
+[cols="2,4,1",options="header"]
+|===
+| Setting | What it does | New zones
+
+| [[help-volume-zone-minimum-coverage]]*Minimum coverage*
+| Under *Output*, in %. The coverage is the share of tiles that the sensor actually measured, as opposed to filled in. When the coverage of a measurement is below this value, the zone reports no value. 0 % reports every measurement.
+| 0 %
+
+| *Link occupancy zones*
+| The zone reports no value while one of the linked occupancy zones is occupied.
+| None
+|===
+
+To link an occupancy zone:
+
+. Create an <<_occupancy,occupancy zone>> where the vehicles drive or stand, with image:ROOT:icons/eye.svg[Eye,16] *Occupancy* under *Create Zone*, and click *Apply*.
+. Open the volume zone.
+. Under *Link occupancy zones*, choose the occupancy zone under *Add*.
+. Click *Apply*.
+
+To remove a link, click the name of the linked zone; its tooltip reads *Remove link*.
+
+.Output of a volume zone with a minimum coverage and a linked occupancy zone
+image::ROOT:webgui/volume-zone-output.png["Output section of the zone settings with Minimum coverage 50 %, and Link occupancy zones with the linked zone Driveway and the Add list Select occupancy zone",379]
+
+=== Exclude walls and machines
+
+An <<_exclusion,exclusion zone>> removes the points inside it before any volume is measured.
+Use it for parts of the scene that lie inside a volume zone or in front of it but are not material: a wall, a pillar, a hopper, a parked machine.
+
+. Under *Create Zone*, click image:ROOT:icons/scissors.svg[Scissors,16] *Exclusion*.
+. Place and scale the exclusion zone tightly around the object; material inside it is removed too.
+. Click *Apply*.
+
+=== Check the zone
+
+. In the sidebar, click image:ROOT:icons/material-visibility.svg[Eye,16] *Viewer*.
+. Wait for the next measurement.
+. Check that the label of the zone shows a volume and that the xref:volume:read-measurements.adoc[volume map] covers the material.
+
+[#_how_the_volume_is_computed%collapsible]
+.How the volume is computed
+====
+At every measurement, the zone takes the points inside its shape, after the exclusion zones have removed theirs. When it holds no points, it reports no value.
+
+. The floor of the zone is divided into the square tiles of the volume map, with the edge length of the *Resolution*. The height of each tile is the average height of the points above it, after a filter has removed outliers.
+. Tiles without points are filled in. Tiles inside the area of measured tiles get a height interpolated from the measured tiles around them. Tiles outside that area are extrapolated from the nearest measured tiles with the *Angle of repose*. This gives a good estimate for a pile dumped from above, but material removed from a side no sensor sees is not detected.
+. Tile heights that reach beyond the zone shape, such as the wall of a cone, are cut to the shape.
+. The volume is the sum of the volumes of all tiles, in m³, minus the *Tare volume*. The coverage is the share of tiles inside the zone shape that are based on measured points.
+
+The volume, the coverage and the height of every tile are shown in the xref:volume:read-measurements.adoc[Viewer] and available through the API: the settings in xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc#_blickfeld_percept_pipeline_config_ZoneAlgorithm_Volume[ZoneAlgorithm.Volume], the result in xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_Volume[State.Volume].
+====
+
+[.not-volume.not-basic]
+[[_set_a_security_zone]]
+== Set a security zone
+
+*Strategy* selects how the zone detects an intrusion.
+
+[cols="1,3",options="header"]
+|===
+| Strategy | Detects
+
+| <<_object,*Object*>>
+| tracked objects of a selected size inside the zone
+
+| <<_points,*Points*>>
+| a number of moving points inside the zone
+
+| <<_direction,*Direction*>>
+| tracked objects crossing the zone in the direction of its arrow; not for polygon zones
+|===
+
+*Object* and *Direction* work on the objects that xref:operation:object_tracking/index.adoc[object tracking] detects.
+With several sensors in a setup, a security zone is only evaluated over the combined field of view when the sensors run as a swarm, see xref:sensor-setup.adoc#_add_another_sensor[Add another sensor].
+
+. In the *List of Zones*, click the security zone, or create one with *Security* under *Create Zone*.
+. Under *Transformation*, place the zone.
+. Under *Strategy*, click *Points*, *Object* or *Direction*.
++
+The *Intrusion conditions* below change with the strategy.
++
+.Name, Transformation and Strategy at the top of the settings
+image::ROOT:webgui/zone-config-top.png["Settings of the security zone Pre-Alarm with name, enable switch, Transformation Translate with x, y and z, Strategy Points Object Direction with Object selected, the Intrusion conditions and the Delete, Close and Apply buttons",384]
+. Under *Intrusion conditions*, set the conditions of the strategy, described below.
+. Under *Output*, set the *Hold duration*.
+. Optionally, under *Link occupancy zones*, choose an occupancy zone that mutes this zone while it is occupied.
+. Under *Tampering*, set the *Minimum coverage*.
++
+While you set up the zone, the panel shows its current coverage below the field, for example *Coverage 99 %*.
+When the sensor observes less than 20 % of the zone area, a warning takes its place, for example *The sensor observes only 5 % of the zone area, too little for a reliable tampering alarm. Move the zone where more of the scene behind it is in view.* The field and *Apply* turn red, and applying the zone asks for a confirmation.
+Move or reshape the zone until the warning is gone.
++
+.Lower part of the settings of an object-based security zone
+image::ROOT:webgui/zone-config-bottom.png["Intrusion conditions with object sizes, Movement Direction, Intrusion point Center Any, Minimum track length, Minimum lifetime, Minimum intensity, Minimum intruding duration, Output Hold duration 3 s, Link occupancy zones and Tampering Minimum coverage 50 % with the measured coverage below it",384]
+. Click *Apply*.
+. Walk through the zone, or have someone walk through it, and watch the zone turn red in the point cloud. Check the alarm in the xref:security:event-history.adoc[event history] of the Viewer.
+
+=== Object
+
+Under *Intrusion conditions*, an object must fulfil all conditions to raise an intrusion.
+
+[cols="2,5,1",options="header"]
+|===
+| Setting | What it does | New zones
+
+| [[help-security-zone-object-sizes]]*Object size*
+| The switches *Large objects*, *Medium objects* and *Small objects* select the object sizes that raise an alarm. At least one must be on. Large: cars, groups of people, large animals. Medium: a single person standing free. Small: small animals, birds.
+| Large and Medium
+
+| [[help-security-zone-movement-direction]]*Movement Direction*
+| When on, only movement in the direction of the arrow of the zone raises an intrusion. Rotate the zone to change the direction.
+| Off
+
+| [[help-security-zone-turnaround-detection]]*Turnaround Detection*
+| Shown when *Movement Direction* is on. A person turning around inside the zone also raises an intrusion, at the price of more false alarms.
+| Off
+
+| [[help-security-zone-intrusion-point]]*Intrusion point*
+| *Center* uses the centre point of the object. *Any* uses any single point of the object and is more sensitive.
+| *Center*
+
+| [[help-security-zone-minimum-track-length]]*Minimum track length*
+| Distance in m the object must have been tracked before an alarm is raised.
+| 0 m
+
+| [[help-security-zone-minimum-lifetime]]*Minimum lifetime*
+| Time in s the object must have existed before an alarm is raised.
+| 0 s
+
+| [[help-security-zone-minimum-intensity]]*Minimum intensity*
+| Minimum average intensity of the object for an alarm. It filters false alarms whose intensity differs clearly from that of real objects. 0 accepts every object.
+| 0
+
+| [[help-security-zone-minimum-intruding-duration]]*Minimum intruding duration*
+| Time in s the intrusion must last before the alarm is raised. 0 raises the alarm at the first detection.
+| 0 s
+
+| [[help-security-zone-intrusion-confidence]]*Intrusion confidence*
+| Shown when *Minimum intruding duration* is above 0. The share of the frames within that duration, from 5 to 100 % in steps of 5, in which the intrusion must be present before the alarm is raised. Below 100 %, short gaps are tolerated.
+| 100 %
+|===
+
+[#_how_the_object_zone_decides.only-security%collapsible]
+.How the object zone decides
+====
+The zone takes the tracked objects from xref:operation:object_tracking/index.adoc[object tracking] as input and decides in two stages.
+
+*Filter intruding objects.* An object intrudes when its centre, or with the *Intrusion point* *Any* any of its points, lies inside the box of the zone, and when it meets the intrusion conditions:
+
+* Its size is one of the selected object sizes. The limits between the sizes can be xref:operation:object_tracking/classification.adoc#_size_based_classification[adjusted].
+* Its average intensity reaches the *Minimum intensity*.
+* It is not marked as part of the background. Only the API can let such objects count too.
+* At least one sensor currently sees it.
+* With *Movement Direction* on: it moves horizontally at least at 0.1 km/h, a minimum the API can change, and its direction lies within 60° of the arrow. Without *Turnaround Detection*, an object that was inside the zone without intruding does not start to intrude by turning into this direction.
+
+The intrusion state of the zone is on while at least one object intrudes.
+
+*Alarm filtering.* The alarm is raised when at least one intruding object has reached the *Minimum lifetime* and the *Minimum track length*, and when the intrusion confidence over the *Minimum intruding duration* reaches the *Intrusion confidence*.
+After the conditions end, the alarm is held for the *Hold duration*.
+====
+
+=== Points
+
+The zone counts the moving points inside it and needs no object tracking. This makes it the fallback where intruders cannot be detected as objects, for example because visibility is very poor or the shape of the objects varies.
+Its settings are hard to tune and it can raise many false alarms; use <<_object>> wherever possible.
+
+Under *Intrusion conditions*:
+
+[cols="2,5,1",options="header"]
+|===
+| Setting | What it does | New zones
+
+| [[help-security-zone-minimum-points]]*Minimum points*
+| Number of moving points inside the zone from which an intrusion is raised. At least 1.
+| 15
+
+| [[help-security-zone-maximum-points]]*Maximum points*
+| Number of points above which the intrusion ends again. 0 switches the limit off. Otherwise it must be higher than *Minimum points*.
+| 0
+
+| *Minimum intruding duration*, *Intrusion confidence*
+| As for <<_object>>.
+| 0 s, 100 %
+|===
+
+[#_how_the_point_zone_decides.only-security%collapsible]
+.How the point zone decides
+====
+The zone takes the part of the xref:operation:motion_detection/index.adoc[foreground point cloud] inside it as input and decides in two stages.
+
+*Count points.* The foreground points inside the box of the zone are counted. The count is smoothed with two filters:
+
+* Moving average: the average of the last three counts.
+* Hysteresis: the count only changes when it differs from its last value by more than a threshold, 10 % of the minimum points but no more than 10 points.
+
+The zone intrudes while the smoothed count reaches the *Minimum points*, stays at or below the *Maximum points* if one is set, and the current frame has at least one point in the zone.
+
+*Alarm filtering.* While the zone intrudes, the alarm is raised when the intrusion confidence over the *Minimum intruding duration* reaches the *Intrusion confidence*.
+After the intrusion ends, the alarm is held for the *Hold duration*.
+====
+
+=== Direction
+
+Under *Intrusion conditions*, choose the object sizes as for <<_object>>. The zone raises an alarm for objects crossing it in the direction of its arrow, the positive y-axis of the zone, and ignores objects crossing it the other way. Rotate it until the arrow points the way that must raise an alarm.
+
+[#_how_the_directional_zone_decides.only-security%collapsible]
+.How the directional zone decides
+====
+The zone takes the tracked objects from xref:operation:object_tracking/index.adoc[object tracking] as input and decides in two stages.
+
+*Filter objects.* The zone selects the tracked objects near it: objects whose centre lies within 5 m of its box.
+Of these, it keeps the objects whose size is one of the selected object sizes, that at least one sensor currently sees, and that have a track history of at least three positions.
+
+*Detect direction.* For each remaining object, the zone checks whether the most recent segment of its xref:operation:object_tracking/tracking.adoc#_algorithm[path] crosses the middle plane of the zone, the x-z plane through its centre, within the zone.
+An object that crosses it in the direction of the positive y-axis of the zone is an intruder, and the alarm of the zone is raised.
+
+The object stays an intruder as long as it is tracked and seen by a sensor, unless it crosses the plane again in the opposite direction.
+When no intruder is left, the alarm ends after the *Hold duration*.
+====
+
+=== Output, linked zones and tampering
+
+[cols="2,5,1",options="header"]
+|===
+| Setting | What it does | New zones
+
+| [[help-security-zone-hold-duration]]*Hold duration*
+| Under *Output*. The alarm stays active this long, in s, after the intrusion has ended. With 0, it ends as soon as its conditions are no longer met. With a *Minimum coverage* above 0 it must be at least 3 s.
+| 3 s
+
+| [[help-security-zone-link-occupancy-zones]]*Link occupancy zones*
+| Disables the state of this zone while one of the linked occupancy zones is occupied. Next to *Add*, choose a zone in the list *Select occupancy zone*. To remove a link, click the linked zone and then *Remove link*.
+| None
+
+| [[help-security-zone-tampering]]*Minimum coverage*
+| Under *Tampering*. A tampering alarm is raised when less of the zone than this, in %, is visible to the sensor. 0 % switches the tampering alarm off.
+| 50 %
+|===
+
+[#_how_tampering_is_detected.only-security%collapsible]
+.How tampering is detected
+====
+The coverage is the share of the laser rays that reach the zone in the empty scene and still reach it.
+It stays close to 100 % while nothing blocks the sensor, however little of the zone the sensor sees, so a zone of which the sensor observes only a small part cannot detect a blocked sensor reliably. The WebGUI therefore warns when the sensor observes less than 20 % of the zone area, see the *Tampering* step above.
+
+An intruder blocks the view of the zone it is in. A coverage that drops while an intrusion is detected or its alarm is held therefore raises no tampering; if the coverage is still too low when the alarm ends, the tampering alarm is raised then.
+A tampering alarm that was on before the intrusion stays on.
+A coverage that drops before the intrusion is detected, for example because the intruder blocks the view on the way in, raises a tampering alarm as well as the intrusion alarm.
+
+While at least one zone sets a minimum coverage, the sensor detects that it is covered from the coverage of these zones. Otherwise it uses the rate of points it returns as a whole, one verdict for the whole sensor.
+
+In a swarm, the leader raises the tampering alarm only when *every* sensor that observes the zone is below the minimum coverage. Sensors that see only a small part of the zone are left out, so a sensor that only clips a corner of the zone cannot suppress the alarm of a sensor whose view is fully blocked.
+====
+
+[.not-basic]
+== Zone types
+
+Each zone evaluates its own input, for example the points inside it or the tracked objects, with the algorithm of its type, and reports a state.
+
+[.not-basic]
+=== Exclusion
+
+An exclusion zone has only a name, the enable switch and its transformation, and no state.
+It removes the points inside it from the processing: every other zone[.not-volume]##, and the object tracking,## sees only the rest of the point cloud.
+[.only-traffic]#For traffic lanes, the points are removed from the foreground before the vehicles are detected.#
+
+[.only-volume]
+How to use it in a volume zone is described in <<_exclude_walls_and_machines>>.
+
+[#_where_to_use_an_exclusion_zone.not-basic%collapsible]
+.Where to use an exclusion zone
+====
+[.not-volume]
+[cols="2,4",options="header"]
+|===
+| Application | What the zone does
+
+| Vegetation: trees, hedges and tall grass that move in the wind
+| Keeps the moving leaves from being detected as objects or adding noise to a zone.
+
+| Flags, banners, water surfaces and other things that move all the time
+| Keeps their movement out of the object tracking and the zones.
+
+| Areas outside the protected site, for example a public road or footpath next to a fence, or a neighbouring property
+| Ignores the people and vehicles there.
+
+| Machines and doors that move in normal operation
+| Ignores their movement inside a zone that is still evaluated around them.
+|===
+
+[.not-volume]
+Slow changes such as growing vegetation are also taken into the background over time by xref:operation:motion_detection/dynamic.adoc[dynamic motion detection].
+
+[.only-volume]
+[cols="2,4",options="header"]
+|===
+| Application | What the zone does
+
+| Ceilings, roofs, walls and pillars inside a volume zone
+| Removes them from the measurement, so that they do not add a constant offset to the volume.
+
+| Machines, conveyors and chutes above or inside the material
+| Removes them from the measurement, whether they stand still or move.
+
+| Vegetation at the edge of an open yard
+| Keeps moving leaves out of the volume map.
+|===
+====
+
+[.not-basic]
+=== Occupancy
+
+An occupancy zone reports whether it is occupied or free, from the number of points inside its box, moving or not. It also reports things that stand still, does not need the change to be detected as an object, and can switch other zones off while it is occupied.
+
+It has a name, the enable switch, its transformation and these settings:
+
+[.not-basic]
+[cols="2,5,1",options="header"]
+|===
+| Setting | What it does | New zones
+
+| [[help-occupancy-zone-minimum-points]]*Minimum points*
+| Under *Occupancy conditions*. The points needed for the zone to count as occupied.
+| 15
+
+| *Invert state*
+| Under *Output*. Reports the zone as occupied while it holds fewer points than *Minimum points*, and as free otherwise. Use it, for example, to detect that a crane is in its home position.
+| Off
+
+| *Generate events*
+| Under *Output*. Emits an event when the zone becomes occupied and another one when it becomes free again, and lists them in the event history[.not-volume]##, where they can be replayed##. They do not raise the device alarm.
+| Off
+|===
+
+The zone counts the points inside it, moving or not, reduced to one point per 5 cm cube, so that the count does not depend on the distance to the sensor.
+
+[.only-volume]
+Its events are listed in the *Event history* next to the Viewer, but cannot be replayed in a volume setup: the entry shows image:ROOT:icons/eye-slash.svg[Crossed-out eye,16] with the tooltip *No motion replay for this event*.
+
+[#_where_to_use_an_occupancy_zone.not-basic%collapsible]
+.Where to use an occupancy zone
+====
+[cols="2,4,2",options="header"]
+|===
+| Application | What the zone does | Settings that fit
+
+| [.only-security]#Mute a security zone at a gate while the gate is open, or while a machine works in an area#
+| While the occupancy zone is occupied, the linked <<_set_a_security_zone,security zone>> raises no alarm. Place it where the open gate wing or the machine stands.
+| Link it under *Link occupancy zones* of the security zone.
+
+| [.only-security]#Report that a door, a gate or a roller shutter has been opened#
+| Reports the change of state without detecting it as an object, and lists it in the event history without raising the device alarm.
+| *Generate events* on; *Invert state* when the closed door is what fills the zone.
+
+| [.only-security]#Report that an object has been removed, for example a vehicle from its parking space or goods from their place#
+| Reports the zone as occupied as soon as the object is no longer there.
+| *Invert state* and *Generate events* on.
+
+| [.only-qb2]#Report whether a waiting area or a section of a platform is occupied#
+| Reports the area as occupied, also while the people in it stand still. See xref:manual-qb2:people:how-it-works.adoc#_know_whether_an_area_is_occupied_with_an_occupancy_zone[Know whether an area is occupied].
+| *Invert state* to report when the area has become empty.
+
+| [.only-qb2]#Report the state of a gate, a door or a roller shutter#
+| Reports the change without detecting it as an object.
+| *Generate events* on to list each change in the event history.
+
+| [.only-volume]#Skip volume measurements while a wheel loader or a truck covers the material#
+| While the occupancy zone is occupied, a linked volume zone reports no value. See <<_suppress_disturbed_measurements>>.
+| Place it over the driveway in front of the pile, and link it under *Link occupancy zones* of the volume zone.
+
+| [.only-volume]#Report whether a truck stands in a loading bay#
+| Reports the bay as occupied while the truck stands in it.
+| *Generate events* on to list each stay in the event history.
+
+| [.only-volume]#Report the state of a gate, a door or a roller shutter#
+| Reports the change without detecting it as an object.
+| *Invert state* when the closed door is what fills the zone.
+|===
+====
+
+[#_how_the_occupancy_zone_counts.not-basic%collapsible]
+.How the occupancy zone counts
+====
+The zone takes the points inside it as input, after the <<_exclusion,exclusion zones>> have removed theirs.
+
+. The points are https://www.open3d.org/docs/latest/tutorial/geometry/pointcloud.html#Voxel-downsampling[downsampled on a uniform voxel grid] of 5 cm, a voxel size the API can change. Every occupied voxel keeps one point, the average of the points in it.
+. The points left are counted.
+[.not-volume]#In the security processing, the count is smoothed: it is averaged over the last three frames and only changes when it moves by more than a small threshold.#
+. The zone is occupied when the count reaches the *Minimum points*. With an adaptive baseline, which only the API switches on, the current baseline is subtracted from the count first.
+. The result sets the state. With *Invert state* on, the `occupied` flag is inverted.
+. With the adaptive baseline on, the baseline is then updated with an exponential filter of the count, using the time constant set through the API. After a restart, the baseline starts at the current count.
+====
+
+[.only-traffic]
+=== Traffic Lane
+
+A traffic lane zone has a name, the enable switch, its transformation and the *Expected Velocity* under *Tracking*. Set it up as in xref:manual-qb2:traffic:set-up-lanes.adoc[]. How a lane tracks, measures and classifies the vehicles is explained in xref:manual-qb2:traffic:how-it-works.adoc[].
+
+[.not-basic]
+== Duplicate a zone
+
+. In the *List of Zones*, click image:ROOT:icons/copy.svg[Copy,16] of the zone. Its tooltip reads *Duplicate zone*.
++
+A copy with all settings and the same position is added to the list, with the next free number in its name, and its settings open.
+. Move the copy where you need it.
+. Click *Apply*. Until then the copy exists only in the browser.
+
+[.only-security]
+== Test a security zone
+
+A test event checks the path from the zone to a video management system or anything else connected, without anyone walking into the zone.
+
+[CAUTION]
+====
+The test event overwrites the state of the zone and reaches everything connected to the sensor. Tell whoever monitors the alarms of this site first.
+====
+
+. In the *List of Zones*, click image:ROOT:icons/science.svg[Flask,16] next to the security zone. Its tooltip reads *Inject a test event (intrusion or tampering)*.
++
+A menu with *Intrusion* and *Tampering* opens.
++
+image::ROOT:webgui/zone-test-menu.png["List of Zones with the flask menu of the security zone Pre-Alarm open, showing Intrusion and Tampering",320]
+. Click *Intrusion* or *Tampering*.
+. Check that the event arrives where it should, for example in the video management system.
+. In the event history of the Viewer, the test event is marked with image:ROOT:icons/science.svg[Flask,16] and has no replay.
+
+[.not-volume.not-basic]
+== Detection settings
+
+The *Detection* row at the bottom of the left panel xref:background.adoc[resets the background] and opens the detection settings with image:ROOT:icons/cog.svg[Gear,16], which is greyed out while a zone is selected.
+
+[.not-basic]
+== Troubleshooting
+
+A button under *Create Zone* is missing::
+The license of the sensor does not include that zone type. See xref:manuals::index.adoc#_product_comparison[Product comparison].
+
+[.only-volume]
+*Apply* is greyed out for a volume zone::
+The zone has no name, *Resolution* is 0, or *Cylinder Height* is not lower than the height of the zone.
+
+[.only-volume]
+The scale for the tare is missing next to the zone::
+The zone is selected or disabled. Close the zone with *Close*, or enable it.
+
+Leaving Zone Management asks about unsaved changes::
+The open zone has changes that are not applied. Click *Okay* to discard them, or *Cancel* to stay and apply them.
+
+[.only-security]
+A security zone shows *Please select at least one object size.*::
+Switch on at least one of *Large objects*, *Medium objects* and *Small objects*.
+
+[.only-security]
+A point-based zone shows *Minimum points should be less than maximum points, or set maximum points to 0 to disable it.*::
+Lower *Minimum points*, or set *Maximum points* to 0.
+
+[.only-security]
+The event history is not shown next to Zone Management::
+It is folded away while you edit zones. Open the Viewer to review events.

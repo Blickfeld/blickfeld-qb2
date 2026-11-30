@@ -1,0 +1,89 @@
+= Plan people counting
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+How well a Qb2 counts people is decided before mounting: where the sensor sits, how it looks at the passage, its scan pattern and its zones.
+The applications are listed in xref:how-it-works.adoc#_applications[How the Qb2 counts people].
+
+[IMPORTANT]
+====
+A sensor with an enabled traffic lane or volume zone does not count people. Plan a sensor of its own for people counting.
+====
+
+== Collect the facts of the site
+
+* What to count: entries, exits or both, through which doors, gates or security checks, and which areas should report occupancy.
+* How people pass: one after the other, as through a turnstile, or in groups side by side.
+* The width of each passage and the height of the ceiling or structure above it.
+* What else passes or stands there: trolleys, prams, cleaning machines, benches, signs.
+* Where network and Power over Ethernet come from, and the cable length.
+* Which system receives the counts: Blickfeld Flow, an MQTT broker or your own program.
+
+== Choose the mounting
+
+Mount the sensor high above the passage, looking down. From the side, persons walking one behind the other hide each other and merge into one object more often.
+
+[cols="1,4",options="header"]
+|===
+| Aspect | What to plan
+
+| Distance to the heads
+| At least 1 m from the heads of the tallest persons. The data sheet gives an application range from 1 m, with reduced accuracy close to the sensor.
+
+| Mounting height
+| 0.5 to 25 m for the full field of view, per data sheet. Higher sees more floor, but each person returns fewer points. Check in the Viewer that every person is tracked as one object of the expected class.
+
+| Floor before and after the line
+| At least 1 m of floor in view on both sides of the counting line, better more. A crossing needs about 1 m of track before the line and up to about 1 m after it.
+
+| Orientation
+a| The field of view is 90° × 50°. Turn the 90° side along the walking direction.
+
+Looking straight down, with the heads at a distance _d_ below the sensor, it covers about 2 × _d_ along the 90° side and 0.9 × _d_ along the 50° side at head height. With the sensor 4 m above the floor and persons 1.9 m tall, _d_ is 2.1 m: about 4.2 m along the walking direction and 2 m across it.
+
+| Width of the passage
+| If the passage is wider than the field of view, mount higher or plan a second sensor. Several sensors that count in one zone need to work as a swarm, see xref:setup:sensor-setup.adoc[].
+|===
+
+Sensor Setup levels the point cloud to the ground, whichever way the sensor is turned.
+
+== Choose the scan pattern
+
+Use *Uniform* over the full field of view with *Foveation* off. Indoors, at short range, choose *Laser energy* *Low*.
+See xref:setup:scan-pattern.adoc#_which_pattern_to_choose[Choose by application].
+
+== Lay out the zones
+
+[cols="1,4",options="header"]
+|===
+| What to count | Layout
+
+| One entrance
+| One directional zone per passage, as wide as the passage. People passing beside it are not counted. Zones of neighbouring passages must not overlap. One sensor can count every door in its field of view.
+
+| Entries and exits
+| Two directional zones over the same passage, with opposite arrows.
+
+| The counting line
+| The middle plane of the directional zone. Place it where people walk straight through, not where they stop, turn or queue.
+
+| Areas
+| One occupancy zone per area that reports occupancy, such as a platform section. Keep benches, signs and other fixed objects out of the box, and let it start above the floor. Use occupancy zones for crowded areas; a second sensor does not separate persons in a crowd.
+|===
+
+== Cabling and mounting
+
+* Keep each PoE cable under 80 m, and use PoE switches with Gbit bandwidth according to IEEE 802.3af or 802.3at.
+* Turn the ring of the M12 connector until it is tight. Turn only the ring, not the connector itself. The sensor is only IP67 when the cable is properly connected.
+* Keep a gap of at least 20 cm around the sensor for the airflow at the heat sink, and mount it on a structure that does not vibrate.
+* Keep the sensor reachable for cleaning and service, and only for trained and authorized personnel.
+
+The full list is in xref:installation_and_integration:mounting.adoc[].
+
+== Check the installation
+
+. Walk through each passage one at a time, in both directions, and compare the events with your own count.
+. Walk through two at a time, close behind each other and side by side, and note how they are counted.
+. Check the *Size class* of the persons in the event history. If persons are *Small* or *Large*, switch on *Small objects* or *Large objects* under *Intrusion conditions* of the zone, or adjust the mounting.
+. Compare again at a busy time.

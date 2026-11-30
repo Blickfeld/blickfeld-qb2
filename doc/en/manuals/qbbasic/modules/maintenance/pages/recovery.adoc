@@ -1,0 +1,84 @@
+= Recovery mode
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+[IMPORTANT]
+====
+In recovery mode the Qb device does not scan, delivers no point cloud and runs none of its applications until it boots its normal firmware again.
+====
+
+Recovery mode is a minimal system that keeps the device reachable over the network, to boot the firmware again or to install a new one.
+It does not delete the configuration of the device.
+
+== Why a device enters recovery mode
+
+Multiple aborted startups::
+The device counts startups that do not complete, for example because the power is cut while the device boots.
+After four such startups in a row, it starts in recovery mode at the next startup.
+An unstable or insufficient power supply is the most common cause.
+
+Failed firmware update::
+A firmware update was interrupted, for example by a power loss, or did not complete successfully.
+
+== Recognize recovery mode
+
+Open the WebGUI of the device as usual.
+In recovery mode it shows the page *Recovery Mode*, and the browser tab is titled `! Recovery Mode !`.
+The sidebar only contains *Recovery Mode* and *Firmware*.
+
+The red card *Recovery mode* states `This device booted in RECOVERY mode. Normal operation is not possible.` and lists the possible reasons.
+At its end, *Detected reason* tells you which reason applies:
+
+[cols="1,2",options="header"]
+|===
+| Detected reason | What to do
+
+| `Multiple aborted startups`
+| Fix the power supply, then boot the existing firmware.
+
+| `Failed firmware update`
+| Install firmware.
+
+| `Unknown reason`
+| Install firmware. If this does not help, contact xref:service_and_maintenance:customer_service.adoc[Blickfeld Support].
+|===
+
+.Recovery mode after a failed firmware update
+image::ROOT:webgui/recovery-mode.png["Recovery Mode page: the red card Recovery mode with This device booted in RECOVERY mode, the possible reasons and Detected reason: Failed firmware update, and below it the card Upload firmware",800]
+
+API clients get the error `Device is in recovery mode` with the reason for every call that is not available in recovery mode.
+
+== Boot the existing firmware
+
+The card *Boot firmware* is only shown when the detected reason is `Multiple aborted startups`.
+After a failed firmware update, neither the WebGUI nor the API boots the existing firmware; install firmware instead.
+
+. Check that the xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_power_over_ethernet[power supply] of the device is stable and sufficient, and the cabling.
+. Open the WebGUI of the device. It shows the *Recovery Mode* page.
+. In the card *Boot firmware*, check the version after `Boot into existing firmware:`.
+. Click *Boot into firmware*.
+. Wait while the WebGUI shows *Rebooting device*. It reloads as soon as the device is reachable again, at the latest after two and a half minutes.
+. Check that the WebGUI shows the normal dashboard.
+
+If the startup is interrupted four times in a row again, the device returns to recovery mode.
+
+WARNING: Do not switch the device off while it boots.
+
+If the device returns to recovery mode although its power supply is stable and sufficient, contact xref:service_and_maintenance:customer_service.adoc[].
+
+== Install firmware from recovery mode
+
+A successful firmware installation ends recovery mode. It is the only way out after a failed firmware update.
+
+. Open the WebGUI of the device. It shows the *Recovery Mode* page.
+. Click the card *Upload firmware*, or select *Firmware* in the sidebar.
+. Install the firmware:
++
+* xref:firmware.adoc#_update_from_the_internet[From the internet], if the device can reach the internet.
+* xref:firmware.adoc#_update_with_a_bundle_file[With a bundle file], if it cannot.
+* From the xref:firmware.adoc#_install_a_specific_release[Releases list], to install a specific release.
+. Wait until the installation is completed and the device has rebooted.
+. Check that the WebGUI shows the normal dashboard, then xref:diagnostics.adoc[check the health].
+
+Scripts check the recovery state and boot the firmware with the xref:guides:hardware_recovery_mode.adoc[recovery mode API].

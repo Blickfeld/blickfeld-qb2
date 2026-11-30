@@ -1,0 +1,77 @@
+= Clasificación
+:page-lang: es
+:page-translation: ai
+:stem: latexmath
+
+La clasificación es el tercer paso del xref:object_tracking/index.adoc[seguimiento de objetos]. Añade una clase a cada objeto detectado y seguido, en uno de dos modos:
+
+. *Clasificación por tamaño*, la predeterminada: los objetos se ordenan por el tamaño de su cuadro delimitador.
+. *Clasificación basada en modelo*: un modelo de aprendizaje automático asigna la clase.
+
+Para la API, consulte xref:protocol:blickfeld/percept_pipeline/config/classification.adoc[Classification].
+
+[.only-security]
+Las zonas de seguridad solo activan alarmas con las clases activadas en ellas, por ejemplo solo con objetos medianos y grandes en una xref:setup:zones.adoc#_how_the_object_zone_decides[zona de seguridad basada en objetos].
+
+[.only-security]
+.Solo los objetos de los tamaños seleccionados activan una alarma
+image::shared:explainers/intrusion-detection.svg[Vista en planta animada de una zona de seguridad en la que se ignora un animal pequeño y una persona activa una alarma,480]
+
+[.only-traffic]
+Los carriles de tráfico clasifican vehículos con un modelo, no por superficie: el modelo de tráfico predeterminado del sensor, o un modelo configurado a través de la API que lo sustituye. *Superficie mínima del objeto* en los ajustes de detección no les afecta. Consulte <<_vehicles_in_traffic_lanes>>.
+
+[[_size_based_classification]]
+== Clasificación por tamaño
+
+Sin un modelo de clasificación, a cada objeto se le asigna una categoría de tamaño a partir de la superficie de su cuadro delimitador.
+La superficie utilizada es la mayor de las dos caras verticales del cuadro delimitador.
+
+Los límites se ajustan en *Superficie mínima del objeto* dentro de los xref:setup:background.adoc#_further_settings_in_the_same_panel[Ajustes de detección]: la superficie del cuadro delimitador, en m², a partir de la cual un objeto cuenta como *Pequeño*, *Mediano* o *Grande*. Cada límite debe ser mayor que el anterior; la WebGUI aumenta un límite que no lo sea.
+
+[cols="1,1,2,3",options="header"]
+|===
+| Ajuste | Valor predeterminado | Rango | Qué hace
+
+| *Pequeño*
+| 0,01 m²
+| 0 a 0,05 m²
+| Límite inferior para objetos pequeños. Los objetos más pequeños se descartan. En la API: `small_min_size`.
+
+| *Mediano*
+| 0,16 m²
+| 0 a 0,5 m²
+| Límite inferior para objetos medianos. En la API: `medium_min_size`.
+
+| *Grande*
+| 1,6 m²
+| 0,02 a 5 m²
+| Límite inferior para objetos grandes. En la API: `large_min_size`.
+|===
+
+.Limitaciones
+* Solo cuenta la cara vertical mayor del cuadro delimitador. La forma y la orientación del objeto se ignoran.
+* Es posible que los límites fijos no se adapten a todas las instalaciones de sensor o entornos.
+
+[[_model_based_classification]]
+== Clasificación basada en modelo
+
+Cuando se configura un modelo de clasificación, sustituye a la clasificación por tamaño.
+
+* El modelo es una https://scikit-learn.org/stable/modules/svm.html[máquina de vectores de soporte (SVM)] preentrenada.
+* Para cada objeto seguido se calcula un xref:protocol:blickfeld/percept_pipeline/config/classification.adoc#_blickfeld_percept_pipeline_config_Classification_Model_FeatureGenerator[vector de características] a partir de propiedades como las dimensiones del objeto y la distribución de sus puntos.
+* El vector de características se pasa al modelo.
+* El resultado se almacena en el xref:protocol:blickfeld/percept_processing/data/detected_object.adoc#_blickfeld_percept_processing_data_DetectedObject_Properties[objeto detectado].
+
+.Limitaciones
+* Requiere un modelo preentrenado. Los modelos no pueden entrenarse en el dispositivo.
+* La calidad de la clasificación depende en gran medida de las características y de los datos de entrenamiento.
+* Solo se admiten las xref:protocol:blickfeld/percept_pipeline/config/object_class.adoc[clases de objeto] predefinidas.
+
+[[_vehicles_in_traffic_lanes]]
+[.only-traffic]
+=== Vehículos en carriles de tráfico
+
+Los carriles de tráfico no utilizan esta clasificación. Cada carril clasifica sus vehículos con un modelo propio: el modelo de tráfico predeterminado instalado con el firmware asigna una de las clases de vehículo, y un modelo configurado a través de la API lo sustituye, consulte la xref:manual-qb2:traffic:how-it-works.adoc#_classification[clasificación de los carriles de tráfico].
+
+.Cada vehículo sale del carril con su clase
+image::shared:explainers/traffic-lane.svg["Vista en planta animada de una zona de carril en la que se notifican un coche y un camión con su clase, velocidad y longitud",480]

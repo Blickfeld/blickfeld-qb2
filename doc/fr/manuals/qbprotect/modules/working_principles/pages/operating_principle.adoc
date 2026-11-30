@@ -1,0 +1,42 @@
+= Comment le LiDAR mesure
+:page-lang: fr
+:page-translation: ai
+:imagesdir: ../assets/images
+:stem: latexmath
+
+L'appareil Qb est un capteur LiDAR (Light Detection and Ranging) à balayage.
+Il mesure la distance à tout ce qui se trouve dans son champ de vision et fournit le résultat sous forme de nuage de points 3D, image par image.
+La manière dont le trajet du faisceau forme une image est expliquée dans xref:scan_pattern.adoc[].
+
+[[_time_of_flight]]
+== Temps de vol
+
+Le capteur émet de courtes impulsions laser et détecte la petite part de lumière qu'un objet réfléchit.
+Il mesure le temps entre l'émission d'une impulsion et la détection de sa réflexion, le temps de vol.
+La distance stem:[d] est la vitesse de la lumière stem:[c] multipliée par le temps aller-retour mesuré stem:[t], divisée par 2 :
+
+[stem]
+++++
+d = \frac{c \times t}{2}
+++++
+
+La source laser est une diode laser d'une longueur d'onde de 905 nm et d'une divergence de faisceau de 0,25° x 0,25°. Le laser est de classe 1 et sans danger pour les yeux.
+La densité de tir du capteur le long d'une ligne de balayage dépend du motif de balayage.
+Un motif Uniforme calcule le nuage de points le plus homogène qu'il peut produire à partir de ses paramètres ; un motif Classique tire avec un espacement horizontal fixe de 0,25°, 0,5° ou 0,75°. Voir xref:setup:scan-pattern.adoc[].
+
+[[_mems_scanner]]
+== Scanner MEMS
+
+Le capteur dévie le faisceau laser avec le scanner MEMS de Blickfeld : deux unités de déviation du faisceau, montées perpendiculairement l'une à l'autre.
+Le premier miroir dévie le faisceau verticalement, le second horizontalement.
+Pendant le fonctionnement du scanner, les deux miroirs oscillent. Leur mouvement combiné définit le trajet du faisceau laser et crée le motif de balayage en forme d'œil caractéristique des appareils Qb.
+
+.Principe de fonctionnement du capteur
+[[WORKING_PRINCIPLE]]
+image::working_principles:lidar-operating-principle.svg["Schéma de la source laser, du séparateur de faisceau, des deux unités de déviation du faisceau, d'un objet dans le champ de vision et du photodétecteur"]
+. Source laser
+. Impulsion laser
+. Séparateur de faisceau
+. Unités de déviation du faisceau
+. Objet dans le champ de vision
+. Photodétecteur

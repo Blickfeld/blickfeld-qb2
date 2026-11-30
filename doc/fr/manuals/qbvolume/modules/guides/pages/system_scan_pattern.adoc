@@ -1,0 +1,82 @@
+= Définir le motif de balayage
+:page-lang: fr
+:page-translation: ai
+
+Le service `ScanPattern` définit le champ de vision, le nombre de lignes de balayage et l'espacement angulaire, c'est-à-dire la densité des points sur une ligne de balayage. Pour choisir un motif de balayage et le régler dans la WebGUI, voir xref:setup:scan-pattern.adoc[].
+Les exemples utilisent la xref:developer:client_libraries/python.adoc[bibliothèque Python] et se connectent avec une xref:working_principles:authentication.adoc#_application_key[clé d'application]. Remplacez `qb2-xxxxxxxxx` par le nom d'hôte ou l'adresse IP de votre capteur et `application-key-for-qb2-xxxxxxxxx` par le secret de votre clé.
+
+[[_set_the_scan_pattern]]
+== Définir le motif de balayage
+
+La méthode xref:protocol:blickfeld/system/services/scan_pattern.adoc#Set[Set] applique un motif de balayage. L'exemple définit un champ de vision vertical de 50°, 36 lignes de balayage vers le haut et autant vers le bas et un espacement angulaire horizontal de 0,5°.
+
+NOTE: Le motif de balayage détermine la fréquence d'images maximale du flux du nuage de points.
+
+[source,python]
+----
+include::example$scan_pattern_set.py[]
+----
+
+[[_store_a_scan_pattern]]
+== Enregistrer un motif de balayage
+
+La méthode xref:protocol:blickfeld/system/services/scan_pattern.adoc#Store[Store] enregistre le motif de balayage sur le capteur sous un nom sans l'appliquer, pour l'appliquer ultérieurement via l'API, voir <<_apply_a_stored_scan_pattern>>, ou dans la WebGUI. L'exemple prolonge le précédent et enregistre son `scan_pattern`.
+
+[source,python]
+----
+include::example$scan_pattern_store.py[]
+----
+
+[[_get_the_active_scan_pattern]]
+== Obtenir le motif de balayage actif
+
+La méthode xref:protocol:blickfeld/system/services/scan_pattern.adoc#Get[Get] renvoie le motif de balayage utilisé par le capteur.
+
+[source,python]
+----
+include::example$scan_pattern_get.py[]
+----
+
+Sortie après les exemples ci-dessus, un champ par ligne :
+
+[,console]
+----
+include::example$scan_pattern_get.out[]
+----
+
+[[_list_the_stored_scan_patterns]]
+== Lister les motifs de balayage enregistrés
+
+La méthode xref:protocol:blickfeld/system/services/scan_pattern.adoc#List[List] renvoie les motifs de balayage enregistrés.
+
+[source,python]
+----
+include::example$scan_pattern_list.py[]
+----
+
+Sortie après les exemples ci-dessus, un champ par ligne :
+
+[,console]
+----
+include::example$scan_pattern_list.out[]
+----
+
+[[_apply_a_stored_scan_pattern]]
+== Appliquer un motif de balayage enregistré
+
+La méthode xref:protocol:blickfeld/system/services/scan_pattern.adoc#Set[Set] applique aussi un motif de balayage enregistré, désigné par son `name`. L'exemple applique le motif de balayage enregistré ci-dessus.
+
+[source,python]
+----
+include::example$scan_pattern_set_stored.py[]
+----
+
+[[_delete_a_stored_scan_pattern]]
+== Supprimer un motif de balayage enregistré
+
+La méthode xref:protocol:blickfeld/system/services/scan_pattern.adoc#Delete[Delete] supprime un motif de balayage enregistré. L'exemple supprime celui enregistré ci-dessus. Le motif de balayage qu'exécute le capteur reste inchangé : comme l'exemple ci-dessus a appliqué celui qui a été supprimé, `get` renvoie toujours son `name`, bien qu'aucun motif de balayage enregistré ne porte plus ce nom.
+
+[source,python]
+----
+include::example$scan_pattern_delete.py[]
+----

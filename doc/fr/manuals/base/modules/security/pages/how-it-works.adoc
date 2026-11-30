@@ -1,0 +1,159 @@
+= Comment QbProtect détecte les intrus
+:page-lang: fr
+:page-translation: ai
+
+Le capteur transforme le nuage de points 3D en alarmes directement sur l'appareil, sans serveur ni unité de traitement externe.
+Chaque image passe par la même chaîne :
+
+. La *détection de mouvement* sépare l'arrière-plan statique de la scène du premier plan qui bouge.
+. Le *suivi d'objets* regroupe les points du premier plan en objets, mesure leur taille et suit leur trajectoire.
+. Les *zones de sécurité* déterminent à partir de ces objets, ou des points bruts du premier plan, si une alarme est déclenchée.
+. Les *événements et l'historique des événements* enregistrent la scène avant et après chaque alarme et transmettent l'alarme aux systèmes raccordés.
+
+Comme le LiDAR mesure la distance de chaque point, la taille d'un objet est connue quelle que soit sa distance : une personne et un lapin sont distingués à 50 m.
+
+.La taille de l'objet détermine ce qui déclenche une alarme
+image::shared:explainers/intrusion-detection.svg[Vue en plan animée d'une zone de sécurité dans laquelle un petit animal est ignoré et une personne déclenche une alarme,480]
+
+[[_applications]]
+== Applications
+
+Ce que QbProtect signale dans ses applications typiques :
+
+Clôtures:: Une personne qui s'approche de la clôture, l'escalade ou passe en dessous. Les petits animaux sont ignorés grâce à leur taille.
+Périmètres sans clôture:: Un mouvement vers l'intérieur du site à travers une clôture virtuelle. Marcher le long de la limite ou quitter le site n'est pas signalé.
+Portails et entrées:: Toute personne qui entre sur le site. La sortie n'est pas signalée.
+Portails empruntés par des véhicules:: Les personnes à pied, tandis que les véhicules qui passent sont ignorés grâce à leur taille.
+Portes et passages de sortie uniquement:: Toute personne qui marche dans le mauvais sens.
+Façades et bords de toit:: Une personne qui s'approche d'une fenêtre ou d'une porte, ou qui escalade un mur.
+Objets et locaux de valeur:: Une personne qui s'approche d'un objet ou y passe la main.
+Zones qui doivent rester vides:: Toute personne présente dans la zone, par exemple sur une scène après la fermeture.
+
+[[_motion_detection]]
+== Détection de mouvement
+
+La xref:operation:motion_detection/index.adoc[détection de mouvement] compare chaque image à un modèle appris de la scène, l'arrière-plan.
+Les points qui correspondent à l'arrière-plan, comme le sol, les murs et les clôtures, sont écartés. Les points restants forment le premier plan.
+
+[cols="1,2,2",options="header"]
+|===
+| Type | Gestion de l'arrière-plan | À utiliser pour
+
+| Dynamique
+| S'adapte en permanence et intègre lentement les changements durables. Réappris lorsque le motif de balayage change et lorsque le traitement démarre sans arrière-plan enregistré au cours des cinq dernières minutes.
+| Scènes extérieures et changeantes
+
+| Statique
+| Appris une fois et conservé jusqu'à ce que vous le réinitialisiez. Tout changement de la scène reste au premier plan.
+| Scènes intérieures fixes
+|===
+
+Tout ce qui se trouve dans la scène pendant l'apprentissage de l'arrière-plan en devient partie intégrante ; xref:setup:background.adoc[apprenez donc l'arrière-plan] avec la scène vide.
+
+[[_object_tracking]]
+== Suivi d'objets
+
+Le xref:operation:object_tracking/index.adoc[suivi d'objets] s'effectue en trois étapes :
+
+[cols="1,4",options="header"]
+|===
+| Étape | Ce qu'elle fait
+
+| Détection
+| Regroupe les points du premier plan d'une image en objets. Chaque objet reçoit une boîte englobante.
+
+| Suivi
+| Suit chaque objet d'une image à l'autre sous un identifiant unique. Sa durée de vie, sa vitesse et sa trajectoire, la piste, sont déduites de ses positions.
+
+| Classification
+| Attribue à chaque objet une xref:operation:object_tracking/classification.adoc[classe de taille], *Petit*, *Moyen* ou *Grand*, à partir de la surface du plus grand des deux côtés verticaux de sa boîte englobante.
+|===
+
+La boîte englobante n'entoure que les points que le capteur mesure sur l'objet.
+Une personne partiellement masquée, ou si éloignée que peu de points reviennent, peut tomber dans une classe inférieure à celle d'une personne debout et dégagée en terrain découvert.
+
+[[_security_zones]]
+== Zones de sécurité
+
+Une zone de sécurité est une boîte dans la scène. Trois variantes déterminent de manière différente si quelque chose pénètre dans la zone :
+
+[cols="1,3,2",options="header"]
+|===
+| Variante | Déclenche une alarme lorsque | À utiliser pour
+
+| xref:setup:zones.adoc#_object[Objet]
+| Un objet d'une classe de taille sélectionnée se trouve à l'intérieur de la zone. D'autres conditions, comme le sens de déplacement, la durée de vie minimale ou la longueur de piste minimale, filtrent ce qui ne doit pas déclencher d'alarme.
+| La plupart des espaces : clôtures, périmètres, façades, objets, salles
+
+| xref:setup:zones.adoc#_direction[Direction]
+| Un objet d'une classe de taille sélectionnée traverse la zone dans le sens de sa flèche. Les déplacements dans l'autre sens sont ignorés.
+| Portails, entrées et passages
+
+| xref:setup:zones.adoc#_points[Points]
+| Un certain nombre de points du premier plan se trouvent à l'intérieur de la zone, sans suivi d'objets. Elle nécessite davantage de réglages et provoque davantage de fausses alarmes.
+| Scènes dans lesquelles les intrus ne peuvent pas être détectés en tant qu'objets
+|===
+
+.Ce à quoi réagit chaque variante
+image::shared:explainers/zone-variants.svg["Trois vues en plan animées : une zone Objet ignore un renard de la classe Small et déclenche une alarme pour une personne de la classe Medium, une zone Direction ignore une personne qui la traverse contre sa flèche et déclenche une alarme pour une personne qui la traverse dans son sens, et une zone Points ignore quelques points épars et déclenche une alarme pour un groupe dense de points",720]
+
+Les xref:setup:zones.adoc#_exclusion[zones d'exclusion] retirent des points avant qu'une zone de sécurité ne les voie, par exemple autour de la végétation.
+
+[[_from_intrusion_to_alarm]]
+=== De l'intrusion à l'alarme
+
+Chaque zone de sécurité signale trois états :
+
+[cols="1,4",options="header"]
+|===
+| État | Signification
+
+| intrusion
+| Activé dès que les conditions de la zone sont remplies dans une image, avant tout filtrage temporel. Il réagit en premier et peut osciller. Un système récepteur peut l'afficher comme pré-alarme et n'agir que sur l'alarme.
+
+| alarme
+a| L'intrusion après les filtres temporels :
+
+* *Durée minimale d'intrusion* : l'intrusion doit durer au moins ce temps avant que l'alarme ne soit déclenchée.
+* *Confiance d'intrusion* : la part des images, sur cette durée, dans lesquelles l'intrusion doit être présente. En dessous de 100 %, de brèves interruptions sont tolérées.
+* *Durée de maintien* : l'alarme reste active pendant ce temps après la fin de l'intrusion.
+
+| sabotage
+| La zone ne peut pas être évaluée, car la part de la zone visible par le capteur est inférieure à la *Couverture minimale*.
+|===
+
+.Les filtres dans le temps entre l'intrusion et l'alarme
+image::shared:explainers/alarm-timeline.svg["Chronologie animée : l'intrusion commence, s'interrompt brièvement et reprend ; l'alarme est déclenchée une fois que l'intrusion a duré la durée minimale et se termine une durée de maintien après la fin de l'intrusion",480]
+
+Une zone distincte sur l'approche fournit un second type d'alerte précoce, voir xref:plan-site.adoc#_pre_alarm_and_main_alarm[Pré-alarme et alarme principale].
+
+[[_tampering]]
+=== Sabotage
+
+Pour chaque zone dont la *Couverture minimale* est supérieure à 0 %, le capteur compte combien de ses rayons laser atteignent encore la zone ; le fait de couvrir le capteur ou de placer un objet entre le capteur et la zone est ainsi détecté.
+Lorsque la part visible passe en dessous de la couverture minimale, la zone signale un sabotage.
+
+.Un objet entre le capteur et la zone
+image::shared:explainers/tampering.svg["Vue en plan animée : une personne pose une planche entre le LiDAR et une zone de sécurité, les rayons laser derrière la planche n'atteignent plus la zone, la couverture passe de 100 % à 23 %, sous le minimum, et la zone signale un sabotage",480]
+
+Dans un essaim, chaque capteur mesure sa propre couverture de la zone. La zone n'est sabotée que lorsque chaque capteur qui l'observe est en dessous de la couverture minimale.
+
+[[_events_and_the_event_history]]
+== Événements et historique des événements
+
+Chaque alarme d'intrusion et chaque sabotage d'une zone constitue un événement.
+Lorsque *Historique des événements* est activé dans les paramètres de détection, le capteur enregistre les états des zones et les objets suivis de 10 secondes avant à 10 secondes après chaque événement.
+L'xref:event-history.adoc[historique des événements] du Visualiseur liste les événements et les rejoue dans le nuage de points.
+
+.Une alarme épinglée : la zone de sécurité en rouge, l'objet qui l'a provoquée et l'événement dans l'historique des événements
+image::ROOT:webgui/event-history-pinned.png["Visualiseur affichant une alarme de sécurité épinglée avec la zone Pre-Alarm en rouge, la personne qui l'a provoquée, et son entrée dans l'historique des événements avec la durée, la classe de taille Moyen et la distance parcourue",800]
+
+Le LiDAR n'enregistre pas d'images des personnes : il mesure des distances et la réflectivité, et le nuage de points montre la silhouette d'une personne, pas son visage ni d'autres détails permettant de l'identifier.
+Si une caméra fait partie de la configuration du capteur, l'historique des événements enregistre également la vidéo de la caméra autour de chaque événement, et cette vidéo peut montrer des personnes.
+
+Les alarmes sont également transmises hors du capteur :
+
+* Vers un système de gestion vidéo par xref:operation:onvif/index.adoc[ONVIF].
+* Vers votre propre programme via l'API, voir xref:guides:fetch_events.adoc#_stream_alarms[Diffuser les alarmes de toutes les zones de sécurité].
+* Avec un xref:operation:blickfeld_flow.adoc[Blickfeld Flow] par MQTT, HTTP ou TCP, avec votre propre logique.
+* Vers un broker MQTT avec xref:operation:push.adoc[Blickfeld Push].

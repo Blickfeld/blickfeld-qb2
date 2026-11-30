@@ -1,0 +1,67 @@
+version: '2.12'
+codename: CAROLIN
+date: '2025-10-07'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.12
+intro: Directional intrusion detection in object-based security zones and a pause for the alarm history.
+highlights:
+- title: Directional intrusion detection in object-based zones
+  application: security
+  summary: You set the direction in which objects may move through an object-based security zone and a minimum speed. This detects intrusions in complex scenes, for example a person leaving a restricted airport security area. An arrow in the WebGUI shows the direction while you configure it.
+  see:
+  - setup:zones.adoc#_direction
+  - setup:zones.adoc#_object
+  text: Object-based security zones now offer more robust directional intrusion detection. By defining an allowed movement direction and a minimum movement speed, users can reliably detect intrusions in complex scenarios, e.g., when someone exits a restricted airport security area. A visual arrow in the GUI helps configure the monitored direction easily.
+  image: https://github.com/user-attachments/assets/eb90f47a-b631-4429-b7d6-2fd139c44789
+- title: Pause the alarm history
+  application: security
+  summary: A pause mode stops storing alarm events for a while without disabling zones or the alarm history. Events stored earlier, for example during night-time monitoring, are then not overwritten during inactive periods.
+  see:
+  - security:event-history.adoc
+  - protocol:blickfeld/percept_pipeline/config/history.adoc
+  text: A new pause mode allows users to temporarily stop storing alarm events without disabling zones or alarm history. This helps preserve relevant event data (e.g. from nighttime monitoring) and prevents it from being overwritten during inactive periods.
+  image: https://github.com/user-attachments/assets/4224f1ed-4608-4526-9dae-7bf6888305af
+- title: Vehicle fronts in traffic lanes
+  text: 'Improved front detection of vehicles in traffic lane zone: Vehicle front detection in traffic lane zones has been refined for higher accuracy.'
+  image: https://github.com/user-attachments/assets/fedfa745-68aa-425c-83b7-803cce73356b
+  application: traffic
+  summary: The traffic lane zone finds the front of a vehicle more accurately.
+  see:
+  - traffic:how-it-works.adoc
+- title: Tracking of faster objects
+  text: 'Improved object tracking: Tracking has been optimized to handle higher object velocities more reliably.'
+  image:
+  application: platform
+  qbbasic: false
+  summary: Object tracking follows objects at higher speeds more reliably.
+  see:
+  - operation:object_tracking/tracking.adoc
+- title: Progress of firmware downloads
+  text: 'Add download status progress during fetch & install: The update process now displays progress information when fetching and installing firmware bundles.'
+  image:
+  application: platform
+  summary: A firmware update shows its progress while it fetches and installs the bundle.
+  see:
+  - guides:system_firmware_update.adoc
+breaking: []
+fixes:
+- text: The event stream of the traffic lane zone restarts more reliably (2.12.7).
+  application: traffic
+- text: The WebGUI viewer shows the event history on small screens and at high zoom levels (2.12.8).
+  qbbasic: false
+- text: RTSP over HTTP tunneling works better with ONVIF clients (2.12.8).
+  application: security
+- You can disable the pre-pulse to fix issues with retroreflectors (2.12.10).
+- text: Vehicle detection in traffic lanes aggregates detections better (2.12.10).
+  application: traffic
+- text: Detected objects can be filtered by their average intensity (2.12.10).
+  qbbasic: false
+- text: The volatile event history stores the foreground point cloud (2.12.10).
+  qbbasic: false
+gallery: []
+sections:
+- title: Patch Release v2.12.7
+  text: '* Bugfix: Improved restart stability for traffic lane zone event stream'
+- title: Patch Release v2.12.8
+  text: "* WebGUI: Show event history in viewer for smaller screen size or high zoom levels\n* Improve RTSP-over-HTTP tunneling for ONVIF clients"
+- title: Patch Release v2.12.10
+  text: "* Added option to disable pre-pulse as a fix for retroreflector issue\n* Improved aggregation logic for traffic vehicle detection\n* Added option to filter detected objects based on their average intensity\n* Store foreground point cloud in volatile event history"

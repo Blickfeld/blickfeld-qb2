@@ -1,0 +1,89 @@
+= HxGN dC3
+:page-lang: de
+:page-translation: ai
+
+Fügen Sie den Sensor über ONVIF zu Hexagon HxGN dC3 hinzu und lösen Sie in HxGN dC3 Video Client einen Alarm aus, wenn der Sensor bewegt wird.
+Sie benötigen den Benutzernamen und das Passwort aus der xref:onvif/quick_setup.adoc[ONVIF-Einrichtung] des Sensors.
+
+[NOTE]
+====
+Die Schritte wurden getestet mit:
+
+* HxGN dC3 Server 9.0.1.216
+* HxGN dC3 Video Client 9.0
+====
+
+[[add-device]]
+== Sensor hinzufügen
+
+[IMPORTANT]
+====
+HxGN dC3 liest die Ereignis-Topics der Sicherheitszonen, wenn der Sensor hinzugefügt wird. Legen Sie zuerst alle Sicherheitszonen in der WebGUI an. Wenn Sie später eine Zone hinzufügen, fügen Sie den Sensor erneut hinzu oder klicken Sie unter *Configuration Mode* > *Encoder/camera* > *General* auf *Query Device*.
+====
+
+. Starten Sie HxGN dC3 Video Client und verbinden Sie sich mit dem aktiven HxGN dC3 Server.
+. Klicken Sie auf dem Tab *Configuration Mode* auf *Create camera* und geben Sie dem Gerät einen Namen wie `QbProtect`.
+. Setzen Sie *Manufacturer* auf *Onvif* und *Type* auf *ONVIF Smart Driver*.
+. Schalten Sie *Use authorization* ein. Geben Sie den Hostnamen oder die IP-Adresse des Sensors in das Host-Feld sowie den ONVIF-Benutzernamen und das Passwort ein.
++
+.Die Kamera anlegen
+image::operation:onvif/vms/hexagon/add/add.png["Dialog Create camera mit dem Namen QbProtect, dem Hersteller Onvif, dem Typ ONVIF Smart Driver, den Zugangsdaten und dem Host des Sensors",800]
+. Schalten Sie *Validate settings before device creation* aus, klicken Sie auf *OK* und dann auf *Apply*.
+. Prüfen Sie die Geräteinformationen unter *Encoder/camera* > *General*. Das Gerät erscheint außerdem unter *Cameras*.
++
+.Die Geräteinformationen des Sensors
+image::operation:onvif/vms/hexagon/add/add_general.png["Kamerakonfiguration von QbProtect mit den allgemeinen Geräteinformationen und der Schaltfläche Query Device",800]
+. Der Tab *Surveillance Mode* zeigt das Video der Punktwolke.
++
+.Das Video des Sensors in HxGN dC3
+image::operation:onvif/vms/hexagon/add/add_result.png["Überwachungsmodus von HxGN dC3 Video Client mit dem Live-Video des Sensors",800]
+
+[[_use_the_events]]
+== Ereignisse nutzen
+
+In diesem Beispiel löst das xref:onvif/events.adoc[Ereignis] `TamperingMoved` des Sensors den Alarm aus.
+
+[[configure-events]]
+=== Ereignisbehandlung konfigurieren
+
+. Ist HxGN dC3 Video Client nicht geöffnet, starten Sie ihn und verbinden Sie sich mit dem aktiven HxGN dC3 Server.
+. Klicken Sie auf dem Tab *Configuration Mode* im rechten Bereich auf *Cameras* und dann auf den Sensor.
++
+.Die ONVIF-Ereignisse der Kamera
+image::operation:onvif/vms/hexagon/events/event_configure.png["Kamera-Bewegungserkennung von QbProtect mit dem Ereignis TamperingMovedEvent, zugeordnet zum ONVIF-Ereignis TamperingMoved",800]
+. Gehen Sie im linken Bereich zu *Camera side functions* > *Motion detection*.
+. Wählen Sie in der Spalte *ONVIF events* `TamperingMoved` und benennen Sie das Ereignis, zum Beispiel `TamperingMovedEvent`. Klicken Sie auf *Apply* und *Save*.
+. Wählen Sie auf dem Tab *Configuration Mode* im Bereich *Company* die Option *Cameras* und klicken Sie auf die Kamera `QbProtect`. Gehen Sie zu *General* > *Encoder/camera* > *General* und klicken Sie auf *Query Device*.
+
+[[configure-alarms]]
+=== Alarm-Regelkette konfigurieren
+
+. Klicken Sie auf dem Tab *Configuration Mode* auf *Create Alarm*, benennen Sie den Alarm, zum Beispiel `TamperingMovedAlarm`, und klicken Sie auf *OK*.
+. Schalten Sie unter *General* in der Alarmkonfiguration *Activated* ein und wählen Sie die *Validity* und die Farbe des Alarms.
++
+.Die allgemeinen Einstellungen des Alarms
+image::operation:onvif/vms/hexagon/events/alarm_general.png["Alarmkonfiguration mit eingeschaltetem Activated, dem Namen, der Gültigkeit Always und der Farbe",800]
+. Gehen Sie zu *Start* > *Events that trigger the alarm* und klicken Sie auf *Edit*. Schalten Sie unter *Company* > `QbProtect` das Ereignis `TamperingMovedEvent` ein.
++
+.Der Beginn des Alarms
+image::operation:onvif/vms/hexagon/events/alarm_start.png["Alarmkonfiguration TamperingMovedAlarm in HxGN dC3 Video Client",800]
+. Gehen Sie zu *End*. Fügen Sie eine Bedingung hinzu, die den Alarm beendet, in diesem Beispiel leer gelassen, und setzen Sie *Maximum server alarm duration*, in diesem Beispiel 2 Sekunden.
++
+.Das Ende des Alarms
+image::operation:onvif/vms/hexagon/events/alarm_end.png["Endeinstellungen des Alarms mit einer maximalen Serveralarmdauer von 2 Sekunden",800]
+. Gehen Sie zu *Visualization* und schalten Sie *Alarm camera* und *Alarm view* ein.
++
+.Die Visualisierung des Alarms
+image::operation:onvif/vms/hexagon/events/alarm_visualization.png["Visualisierungseinstellungen des Alarms mit eingeschaltetem Alarm camera und Alarm view für QbProtect",800]
+. Gehen Sie zu *Persons involved* und schalten Sie die Benutzer-*Profiles* ein, für die der Alarm gilt, in diesem Beispiel `administrator`.
++
+.Die Profile des Alarms
+image::operation:onvif/vms/hexagon/events/alarm_persons.png["Einstellungen Persons involved des Alarms mit eingeschalteten Administratorprofilen",800]
+. Gehen Sie zu *Server*. Fügen Sie die *Actions at start of alarm* und *Actions at end of alarm* hinzu, in diesem Beispiel `AlarmWatchDog` und keine, und setzen Sie *Pre-alarm duration for camera recordings*, in diesem Beispiel 0 Sekunden. Klicken Sie auf *Apply* und *Save*.
++
+.Die Aktionen des Alarms
+image::operation:onvif/vms/hexagon/events/alarm_server.png["Servereinstellungen des Alarms mit AlarmWatchDog als Aktion zu Beginn des Alarms",800]
+. Wechseln Sie zum Tab *Surveillance Mode*. Wird der Sensor bewegt, löst das Ereignis `TamperingMoved` den Alarm in HxGN dC3 Video Client aus.
++
+.Das Bewegen des Sensors löst den Alarm in HxGN dC3 Video Client aus
+image::operation:onvif/vms/hexagon/events/alarm_result.png["Überwachungsmodus mit dem Video des Sensors und dem Alarm TamperingMovedAlarm in der Alarmliste",800]

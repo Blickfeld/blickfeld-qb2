@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="480" height="330" data-i18n="true"
+     role="img" aria-label="Ein LiDAR scannt die nahe Seite einer Halde, darunter wachsen gemessene Kacheln empor, geschätzte Kacheln folgen auf der verdeckten Seite dem Schüttwinkel, und das Ergebnis lautet 812 Kubikmeter, 58 Prozent gemessen.">
+  <title>Wie ein Volumen gemessen wird</title>
+  <desc>
+    Seitenansicht. Ein Qb2 an einer Deckenhalterung blickt auf eine Schüttguthalde in einer Volumenzone hinab. Seine Scanlinien überstreichen die ihm zugewandte Seite der Halde; die abgewandte Seite liegt in seinem Schatten. Kacheln wachsen vom Boden empor: Unter der gescannten Oberfläche übernehmen sie die gemessene Höhe, im Schatten wird ihre Höhe entlang des Schüttwinkels geschätzt. Die Kacheln ergeben zusammen das Volumen, und der Anteil gemessener Kacheln wird mit ihm angezeigt.
+  </desc>
+
+  <defs>
+    <!-- air the lidar sees: above the floor, outside the pile and its shadow -->
+    <mask id="vm-seen" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="330">
+      <rect x="0" y="0" width="480" height="280" fill="#fff"/>
+      <path d="M100 280 C130 272 160 240 190 205 C214 176 236 160 258 157 C274 155 284 162 298 174 C326 200 358 250 388 280 Z" fill="#000"/>
+      <path d="M278.84 160.3 L480 257.18 L480 280 L278.84 280 Z" fill="#000"/>
+    </mask>
+    <!-- the sensor's shadow behind the crest, outside the pile -->
+    <mask id="vm-shadow" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="330">
+      <path d="M278.84 160.3 L480 257.18 L480 280 L278.84 280 Z" fill="#fff"/>
+      <path d="M100 280 C130 272 160 240 190 205 C214 176 236 160 258 157 C274 155 284 162 298 174 C326 200 358 250 388 280 Z" fill="#000"/>
+    </mask>
+    <!-- field of view -->
+    <clipPath id="vm-fov"><path d="M54 52 L486.26 209.33 A460 460 0 0 1 165.28 498.34 Z"/></clipPath>
+    <!-- hatch of the estimated tiles -->
+    <pattern id="vm-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#FFDF63" fill-opacity=".3"/>
+      <path d="M0 0 L0 6" stroke="#FFDF63" stroke-width="3"/>
+    </pattern>
+    <!-- hatch of the shadow -->
+    <pattern id="vm-shade" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-45)">
+      <path d="M0 0 L0 7" stroke="currentColor" stroke-width="1" opacity=".18"/>
+    </pattern>
+  </defs>
+  <!-- field of view: light wedge, dotted outline, only where the lidar sees -->
+  <g mask="url(#vm-seen)">
+    <path fill="currentColor" opacity=".08" d="M54 52 L486.26 209.33 A460 460 0 0 1 165.28 498.34 Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity=".55" d="M54 52 L486.26 209.33 A460 460 0 0 1 165.28 498.34 Z"/>
+  </g>
+
+  <!-- shadow behind the crest -->
+  <g mask="url(#vm-shadow)" clip-path="url(#vm-fov)">
+    <path d="M278.84 160.3 L480 257.18 L480 280 L278.84 280 Z" fill="currentColor" opacity=".05"/>
+    <path d="M278.84 160.3 L480 257.18 L480 280 L278.84 280 Z" fill="url(#vm-shade)"/>
+  </g>
+  <path fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity=".35" d="M278.84 160.3 L480 257.18"/>
+
+  <!-- volume zone -->
+  <rect x="84" y="96" width="320" height="184" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4" opacity=".6"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="398" y="112" text-anchor="end" opacity=".75">Volumenzone</text>
+
+  <!-- pile of bulk material -->
+  <path d="M100 280 C130 272 160 240 190 205 C214 176 236 160 258 157 C274 155 284 162 298 174 C326 200 358 250 388 280 Z" fill="currentColor" opacity=".1"/>
+  <!-- what the animation adds, faded out together before the loop restarts -->
+  <g>
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+
+    <!-- scan lines sweeping the lit side -->
+    <g mask="url(#vm-seen)">
+      <g transform="translate(54 52)">
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.02;0.04;0.25;0.28;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="78.06;78.06;25.72;25.72" keyTimes="0;0.03;0.25;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+            <path d="M0 0 L420 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+            <path d="M0 0 L420 0" stroke="currentColor" stroke-width="1" opacity=".35" transform="rotate(2.2)"/>
+            <path d="M0 0 L420 0" stroke="currentColor" stroke-width="1" opacity=".18" transform="rotate(4.4)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <!-- measured points on the lit surface -->
+    <g fill="currentColor">
+      <circle cx="104.05" cy="278.78" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.05;0.06;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="115.53" cy="273.83" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.07;0.08;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="127" cy="266.89" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.08;0.09;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="138.47" cy="258.22" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.08;0.1;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="150.18" cy="247.88" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.09;0.1;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="161.65" cy="236.53" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.1;0.11;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="173.12" cy="224.23" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.1;0.12;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="184.6" cy="211.26" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.11;0.12;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="196.26" cy="197.69" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.12;0.13;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="207.66" cy="185.69" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.13;0.14;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="219.16" cy="175.48" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.14;0.16;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="230.8" cy="167.25" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.16;0.17;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="242.3" cy="161.34" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.18;0.19;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="253.87" cy="157.71" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.2;0.21;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="265.37" cy="156.72" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.22;0.23;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+      <circle cx="276.87" cy="159.4" r="2" opacity="0"><animate attributeName="opacity" values="0;0;0.85;0.85" keyTimes="0;0.25;0.26;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1"/></circle>
+    </g>
+    <!-- measured tiles, from the scanned height -->
+    <g>
+      <rect x="101" y="280" width="22" height="0" fill="#64CDBF" fill-opacity="0.6" stroke="#64CDBF" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;275.6;275.6;280" keyTimes="0;0.28;0.33;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;4.4;4.4;0" keyTimes="0;0.28;0.33;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="125" y="280" width="22" height="0" fill="#64CDBF" fill-opacity="0.6" stroke="#64CDBF" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;260.22;260.22;280" keyTimes="0;0.31;0.36;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;19.78;19.78;0" keyTimes="0;0.31;0.36;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="149" y="280" width="22" height="0" fill="#64CDBF" fill-opacity="0.6" stroke="#64CDBF" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;238.15;238.15;280" keyTimes="0;0.34;0.39;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;41.85;41.85;0" keyTimes="0;0.34;0.39;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="173" y="280" width="22" height="0" fill="#64CDBF" fill-opacity="0.6" stroke="#64CDBF" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;212.04;212.04;280" keyTimes="0;0.36;0.41;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;67.96;67.96;0" keyTimes="0;0.36;0.41;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="197" y="280" width="22" height="0" fill="#64CDBF" fill-opacity="0.6" stroke="#64CDBF" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;185.35;185.35;280" keyTimes="0;0.39;0.44;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;94.65;94.65;0" keyTimes="0;0.39;0.44;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="221" y="280" width="22" height="0" fill="#64CDBF" fill-opacity="0.6" stroke="#64CDBF" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;166.54;166.54;280" keyTimes="0;0.42;0.47;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;113.46;113.46;0" keyTimes="0;0.42;0.47;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="245" y="280" width="22" height="0" fill="#64CDBF" fill-opacity="0.6" stroke="#64CDBF" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;157.31;157.31;280" keyTimes="0;0.44;0.49;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;122.69;122.69;0" keyTimes="0;0.44;0.49;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+    </g>
+
+    <!-- angle of repose: the line the estimate follows from the crest -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5;0.54;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      <path d="M278.84 160.3 L392 280" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round"/>
+      <path d="M362 280 A30 30 0 0 1 371.39 258.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="394" y="298" text-anchor="middle">Schüttwinkel</text>
+    </g>
+    <!-- estimated tiles, along the angle of repose -->
+    <g>
+      <rect x="269" y="280" width="22" height="0" fill="url(#vm-hatch)" fill-opacity="1" stroke="#FFDF63" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;161.52;161.52;280" keyTimes="0;0.55;0.6;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;118.48;118.48;0" keyTimes="0;0.55;0.6;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="293" y="280" width="22" height="0" fill="url(#vm-hatch)" fill-opacity="1" stroke="#FFDF63" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;186.91;186.91;280" keyTimes="0;0.58;0.63;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;93.09;93.09;0" keyTimes="0;0.58;0.63;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="317" y="280" width="22" height="0" fill="url(#vm-hatch)" fill-opacity="1" stroke="#FFDF63" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;212.3;212.3;280" keyTimes="0;0.6;0.65;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;67.7;67.7;0" keyTimes="0;0.6;0.65;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="341" y="280" width="22" height="0" fill="url(#vm-hatch)" fill-opacity="1" stroke="#FFDF63" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;237.69;237.69;280" keyTimes="0;0.63;0.68;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;42.31;42.31;0" keyTimes="0;0.63;0.68;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="365" y="280" width="22" height="0" fill="url(#vm-hatch)" fill-opacity="1" stroke="#FFDF63" stroke-width="1.4" stroke-linejoin="round">
+        <animate attributeName="y" values="280;280;263.07;263.07;280" keyTimes="0;0.65;0.7;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="height" values="0;0;16.93;16.93;0" keyTimes="0;0.65;0.7;0.99;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+    </g>
+
+    <!-- result -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.73;0.77;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 6;0 6;0 0;0 0" keyTimes="0;0.73;0.77;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+        <rect x="279.0" y="22" width="186" height="28" rx="14" fill="#33383A"/>
+        <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#F4F5F6" x="372" y="40.5" text-anchor="middle">812 m³, 58 % gemessen</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- pile outline: lit side solid, side in the shadow faint -->
+  <path d="M100 280 C130 272 160 240 190 205 C214 176 236 160 258 157 C274 155 284 162 298 174 C326 200 358 250 388 280" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45" stroke-linejoin="round"/>
+  <path d="M100 280 C130 272 160 240 190 205 C214 176 236 160 258 157 C274 155 284 162 298 174 C326 200 358 250 388 280" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="225.24 2000"/>
+
+  <!-- floor with its tile grid -->
+  <path d="M16 280 L464 280" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M100 280 L100 285 M124 280 L124 285 M148 280 L148 285 M172 280 L172 285 M196 280 L196 285 M220 280 L220 285 M244 280 L244 285 M268 280 L268 285 M292 280 L292 285 M316 280 L316 285 M340 280 L340 285 M364 280 L364 285 M388 280 L388 285" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+
+  <!-- ceiling and bracket -->
+  <path d="M16 14 L150 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20 14 L28 6 M32 14 L40 6 M44 14 L52 6 M56 14 L64 6 M68 14 L76 6 M80 14 L88 6 M92 14 L100 6 M104 14 L112 6 M116 14 L124 6 M128 14 L136 6 M140 14 L148 6" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+  <path d="M46 14 L46 43" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- lidar -->
+  <g data-device="side" data-x="54" data-y="52" data-scale="0.36" data-rotate="48">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M51.44 38.32 L50.41 37.17 L48.72 38.68 L49.76 39.84 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M42.51 46.36 L40.51 44.14 L36.89 47.39 L38.89 49.62 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M55.78 34.42 L57.73 36.58 L58.03 36.31 L59.24 37.64 C59.58 38.02 59.68 38.51 59.44 38.72 L67.44 47.94 Q68.17 48.74 67.36 49.46 L50.08 65.02 Q49.28 65.75 48.55 64.94 L40.23 56.02 C39.99 56.24 39.51 56.08 39.17 55.71 L37.97 54.37 L38.28 54.09 L36.33 51.93 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M63.8 49.44 L65.41 51.22 L50.56 64.59 L48.96 62.81 Z" fill="#CDD2D5"/>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="80" y="38" text-anchor="start">Qb2</text>
+
+  <!-- legend -->
+  <g>
+    <rect x="18" y="301" width="14" height="14" rx="2" fill="#64CDBF" fill-opacity=".6" stroke="#64CDBF" stroke-width="1.4"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="38" y="312.5" text-anchor="start">gemessen</text>
+    <rect x="128" y="301" width="14" height="14" rx="2" fill="url(#vm-hatch)" stroke="#FFDF63" stroke-width="1.4"/>
+    <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="148" y="312.5" text-anchor="start">geschätzt</text>
+  </g>
+</svg>

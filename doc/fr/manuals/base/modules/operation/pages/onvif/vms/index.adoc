@@ -1,0 +1,119 @@
+= Systèmes de gestion vidéo pris en charge
+:page-lang: fr
+:page-translation: ai
+
+Le capteur fonctionne avec les systèmes de gestion vidéo (VMS) et les systèmes de gestion des informations de sécurité physique (PSIM) qui prennent en charge ONVIF Profile S, ainsi qu'avec les systèmes qui s'y connectent via leur propre intégration.
+Blickfeld a testé les systèmes qui disposent d'un guide, dans les versions indiquées en haut du guide. Les systèmes sans guide ont été signalés comme fonctionnant avec le capteur ; ajoutez-les comme décrit dans <<_add_the_sensor_to_another_system>>.
+
+TIP: Pour afficher dans le VMS la même perspective que dans le *Visualiseur* de la WebGUI, réglez-y la vue et appuyez sur kbd:[Shift+V], voir xref:onvif/rtsp.adoc#_set_the_perspective[Définir la perspective].
+
+[[vms-table]]
+.Systèmes connus pour fonctionner avec le capteur
+[options="header",cols="2,3,3"]
+|===
+| Fabricant | Système | Guide
+
+| Accellence
+| https://www.accellence.de/[vimacc]
+| Pas de guide
+
+| Advancis
+| https://advancis.net/winguard/[WinGuard] (PSIM)
+| Pas de guide
+
+| Avigilon
+| https://www.avigilon.com/vms/on-premise[Avigilon Unity]
+| xref:onvif/vms/avigilon.adoc[]
+
+| Bosch
+| https://www.iqsight.com/en/products/software/video-management-software[Bosch BVMS]
+| xref:onvif/vms/bosch.adoc[]
+
+| Dallmeier
+| https://www.dallmeier.com/products/software/semsy-compact/[Hemisphere SeMSy Compact]
+| xref:onvif/vms/dallmeier.adoc[], vidéo uniquement
+
+| Digifort
+| https://www.digifort.com/[Digifort]
+| Pas de guide
+
+| Genetec
+| https://www.genetec.com/products/unified-security/security-center[Genetec Security Center], avec sa gestion vidéo Omnicast
+| xref:onvif/vms/genetec.adoc[]
+
+| Geutebrück
+| https://www.geutebrueck.com/solutions-and-products/software/g-core-video-management[G-Core]
+| xref:onvif/vms/geutebrueck.adoc[]
+
+| Geutebrück
+| https://www.geutebrueck.com/solutions-and-products/software/g-sim-security-management[G-SIM] (PSIM)
+| Pas de guide
+
+| Hexagon
+| https://hxgnsecurity.com/products/hxgn-dc3/[HxGN dC3]
+| xref:onvif/vms/hexagon.adoc[]
+
+| Kentima
+| https://www.kentima.com/[Ethiris]
+| Pas de guide
+
+| Milestone Systems
+| https://www.milestonesys.com/products/xprotect/[Milestone XProtect]
+| xref:onvif/vms/milestone.adoc[]
+
+| Mirasys
+| https://www.mirasys.com/video-management-system/[Mirasys VMS]
+| xref:onvif/vms/mirasys.adoc[]
+
+| Senstar
+| https://senstar.com/products/video-management/senstar-symphony-common-operating-platform/[Senstar Symphony]
+| xref:onvif/vms/senstar.adoc[]
+|===
+
+[[_add_the_sensor_to_another_system]]
+== Ajouter le capteur à un autre système
+
+Un VMS ou un PSIM qui ne figure pas dans le tableau fonctionne avec le capteur s'il prend en charge les éléments suivants :
+
+[cols="1,2",options="header"]
+|===
+| Le système prend en charge | Pourquoi
+
+| ONVIF https://www.onvif.org/profiles/profile-s/[Profile S]
+| Le capteur s'annonce comme un appareil Profile S : le VMS reçoit le flux vidéo par ce biais.
+
+| Authentification HTTP Digest ou WS-UsernameToken
+| Le capteur accepte ces deux méthodes, pas HTTP Basic, voir xref:onvif/authentication.adoc[].
+
+| Abonnement aux événements ONVIF avec Pull-Point ou Base Notification
+| Les alarmes parviennent au VMS sous forme d'événements ONVIF. Un VMS qui reçoit les événements uniquement par le flux de métadonnées RTSP obtient la vidéo mais aucune alarme, voir xref:onvif/events.adoc[].
+|===
+
+Pour ajouter le capteur, vous avez besoin de :
+
+* Le nom d'hôte ou l'adresse IP du capteur. Les VMS qui utilisent la découverte ONVIF trouvent eux-mêmes le capteur sur le réseau local.
+* Le pilote ONVIF du VMS, souvent appelé ONVIF, ONVIF conformant device ou ONVIF encoder.
+* Le nom d'utilisateur et le mot de passe de la carte *ONVIF*, voir xref:onvif/quick_setup.adoc[].
+* Les zones de sécurité, créées dans la WebGUI avant l'ajout du capteur. Le VMS lit leurs topics d'événements lors de l'ajout du capteur.
+
+Suivez ensuite le guide d'un VMS au fonctionnement similaire.
+
+[[legacy-topics]]
+== Topics d'événements des capteurs configurés avec le micrologiciel 2.9 ou antérieur
+
+Pour faire passer le capteur aux topics actuels, suivez xref:onvif/events.adoc#legacy-topics[Événements ONVIF], puis ajoutez de nouveau le capteur au VMS.
+
+[[_advanced]]
+== Avancé
+
+Le VMS ne liste qu'une partie des événements::
+Certains VMS n'utilisent que les topics des espaces de noms ONVIF standard, par exemple Genetec Security Center. Voir xref:onvif/events.adoc[].
+
+Le VMS n'affiche pas les événements d'une nouvelle zone de sécurité::
+Ajoutez de nouveau le capteur au VMS après avoir créé ou renommé des zones de sécurité dans la WebGUI. Chaque guide indique comment son VMS relit les topics.
+
+Les topics indiqués dans un guide sont absents ou commencent par `tnsblickfeld:`::
+Le capteur publie les topics d'événements du micrologiciel 2.9 ou antérieur, voir <<legacy-topics>>.
+
+La vidéo s'arrête ou est refusée pendant qu'un autre client la lit::
+Le capteur ne fournit pas simultanément du RTSP direct et du RTSP tunnelisé. Réglez tous les VMS et lecteurs vidéo sur le même type de transport, voir xref:onvif/rtsp.adoc#_transports[Transports].

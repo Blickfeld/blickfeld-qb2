@@ -1,0 +1,94 @@
+= Planifier le comptage de personnes
+:page-lang: fr
+:page-translation: ai
+
+La qualité du comptage de personnes d'un Qb2 se décide avant le montage : l'emplacement du capteur, la manière dont il observe le passage, son motif de balayage et ses zones.
+Les applications sont listées dans xref:how-it-works.adoc#_applications[Comment le Qb2 compte les personnes].
+
+[IMPORTANT]
+====
+Un capteur sur lequel une zone de voie de circulation ou une zone de volume est activée ne compte pas les personnes. Prévoyez un capteur dédié au comptage de personnes.
+====
+
+[[_collect_the_facts_of_the_site]]
+== Recueillir les données du site
+
+* Ce qui doit être compté : les entrées, les sorties ou les deux, par quelles portes, quels portillons ou quels contrôles de sécurité, et quels espaces doivent signaler s'ils sont occupés.
+* La manière dont les personnes passent : l'une après l'autre, comme à un tourniquet, ou en groupes côte à côte.
+* La largeur de chaque passage et la hauteur du plafond ou de la structure située au-dessus.
+* Ce qui passe ou se trouve également à cet endroit : chariots, poussettes, machines de nettoyage, bancs, panneaux.
+* La provenance du réseau et du Power over Ethernet, et la longueur de câble.
+* Le système qui reçoit les comptages : Blickfeld Flow, un broker MQTT ou votre propre programme.
+
+[[_choose_the_mounting]]
+== Choisir le montage
+
+Montez le capteur bien au-dessus du passage, orienté vers le bas. De côté, les personnes qui marchent l'une derrière l'autre se masquent mutuellement et forment plus souvent un seul objet.
+
+[cols="1,4",options="header"]
+|===
+| Aspect | Ce qu'il faut prévoir
+
+| Distance par rapport aux têtes
+| Au moins 1 m par rapport à la tête des personnes les plus grandes. La fiche technique indique une plage d'application à partir de 1 m, avec une précision réduite à proximité du capteur.
+
+| Hauteur de montage
+| 0,5 à 25 m pour l'ensemble du champ de vision, selon la fiche technique. Plus haut, le capteur voit plus de sol, mais chaque personne renvoie moins de points. Vérifiez dans le Visualiseur que chaque personne est suivie comme un seul objet de la classe attendue.
+
+| Sol avant et après la ligne
+| Au moins 1 m de sol visible de chaque côté de la ligne de comptage, idéalement davantage. Un passage nécessite environ 1 m de piste avant la ligne et jusqu'à environ 1 m après.
+
+| Orientation
+a| Le champ de vision mesure 90° × 50°. Alignez le côté de 90° sur le sens de marche.
+
+En visée verticale vers le bas, avec les têtes à une distance _d_ sous le capteur, le champ de vision couvre à hauteur de tête environ 2 × _d_ le long du côté de 90° et 0,9 × _d_ le long du côté de 50°. Avec le capteur à 4 m au-dessus du sol et des personnes de 1,9 m, _d_ vaut 2,1 m : environ 4,2 m dans le sens de marche et 2 m en travers.
+
+| Largeur du passage
+| Si le passage est plus large que le champ de vision, montez le capteur plus haut ou prévoyez un second capteur. Plusieurs capteurs qui comptent dans une même zone doivent fonctionner en essaim, voir xref:setup:sensor-setup.adoc[].
+|===
+
+La Configuration du capteur met le nuage de points à l'horizontale par rapport au sol, quelle que soit l'orientation du capteur.
+
+[[_choose_the_scan_pattern]]
+== Choisir le motif de balayage
+
+Utilisez *Uniforme* sur l'ensemble du champ de vision avec *Fovéation* désactivé. En intérieur, à courte portée, choisissez *Énergie laser* *Faible*.
+Voir xref:setup:scan-pattern.adoc#_which_pattern_to_choose[Choisir selon l'application].
+
+[[_lay_out_the_zones]]
+== Disposer les zones
+
+[cols="1,4",options="header"]
+|===
+| Ce qu'il faut compter | Comment disposer les zones
+
+| Une entrée
+| Une zone directionnelle par passage, aussi large que le passage. Les personnes qui passent à côté ne sont pas comptées. Les zones de passages voisins ne doivent pas se chevaucher. Un capteur peut compter chaque porte située dans son champ de vision.
+
+| Entrées et sorties
+| Deux zones directionnelles sur le même passage, avec des flèches opposées.
+
+| La ligne de comptage
+| Le plan médian de la zone directionnelle. Placez-la à un endroit où les personnes passent en ligne droite, et non là où elles s'arrêtent, font demi-tour ou font la queue.
+
+| Espaces
+| Une zone d'occupation par espace qui doit signaler s'il est occupé, comme une section de quai. Laissez les bancs, les panneaux et les autres objets fixes en dehors de la boîte, et faites-la commencer au-dessus du sol. Utilisez des zones d'occupation pour les espaces très fréquentés ; un second capteur ne sépare pas les personnes dans une foule.
+|===
+
+[[_cabling_and_mounting]]
+== Câblage et montage
+
+* Maintenez chaque câble PoE en dessous de 80 m, et utilisez des switches PoE à bande passante Gbit conformes à IEEE 802.3af ou 802.3at.
+* Tournez la bague du connecteur M12 jusqu'à ce qu'elle soit serrée. Ne tournez que la bague, pas le connecteur lui-même. Le capteur n'est IP67 que si le câble est correctement raccordé.
+* Laissez un espace d'au moins 20 cm autour du capteur pour la circulation de l'air au niveau du dissipateur thermique, et montez-le sur une structure qui ne vibre pas.
+* Assurez-vous que le capteur reste accessible pour le nettoyage et l'entretien, et uniquement pour un personnel formé et autorisé.
+
+La liste complète figure dans xref:installation_and_integration:mounting.adoc[].
+
+[[_check_the_installation]]
+== Vérifier l'installation
+
+. Traversez chaque passage une personne à la fois, dans les deux sens, et comparez les événements avec votre propre comptage.
+. Traversez à deux, l'un juste derrière l'autre puis côte à côte, et notez comment ils sont comptés.
+. Vérifiez la *Classe de taille* des personnes dans l'historique des événements. Si certaines personnes sont classées comme *Petit* ou *Grand*, activez *Petits objets* ou *Grands objets* dans les *Conditions d'intrusion* de la zone, ou ajustez le montage.
+. Comparez à nouveau à une heure d'affluence.

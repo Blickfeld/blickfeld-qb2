@@ -1,0 +1,49 @@
+version: '2.7'
+codename: MATHILDA
+date: '2025-03-04'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.7
+intro: The ONVIF interface supports a Geutebrueck VMS, and MQTT telemetry can send events.
+highlights:
+- title: Geutebrueck VMS and further ONVIF standards
+  text: ''
+  image: https://github.com/user-attachments/assets/7ad83c18-8418-44bb-b583-eefad988916f
+  application: security
+  summary: QbProtect works with a Geutebrueck VMS over ONVIF. The ONVIF interface accepts WS-UsernameToken authorization and can transmit alarms with WS-BaseNotification.
+  see:
+  - operation:onvif/vms/geutebrueck.adoc
+  - operation:onvif/authentication.adoc
+  - operation:onvif/events.adoc
+- title: Perception starts with the alarm history
+  text: ''
+  image:
+  application: security
+  summary: When the alarm history is enabled, the perception pipeline starts automatically.
+  see:
+  - security:event-history.adoc
+- title: Events over MQTT
+  text: ''
+  image:
+  application: platform
+  qbbasic: false
+  summary: MQTT telemetry can send events as its payload, so you receive a message for each event.
+  see:
+  - protocol:blickfeld/push/config/payload.adoc
+  - guides:fetch_events.adoc
+breaking: []
+fixes:
+- Recovery mode is more stable (2.7.3).
+- text: A race condition that stopped the lifetime counter and made the alarm history show wrong data is fixed (2.7.4).
+  application: security
+- text: A Milestone VMS no longer receives duplicate events on pull-point subscriptions (2.7.4).
+  application: security
+- The WebGUI loads quickly in restricted networks because it makes fewer DNS lookups (2.7.4).
+- text: Blickfeld Flow renews the access token of external devices before it expires (2.7.4).
+  qbbasic: false
+gallery:
+- caption: Qb2 integrated with Geutebrueck VMS
+  image: https://github.com/user-attachments/assets/7ad83c18-8418-44bb-b583-eefad988916f
+sections:
+- title: Patch Release v2.7.3
+  text: '* Bugfix: Improved stability of recovery mode'
+- title: Patch Release v2.7.4
+  text: "* Bugfix: Fix race condition where lifetime counter stopped incrementing leading to wrong alarm history visualization.\n* Flow: Automatic renewal of access token for external devices ahead of expiration.\n* ONVIF: Fix duplicate events being delivered on pull-point subscriptions in Milestone VMS.\n* Bugfix: Avoid slow loading WebGUI in restricted networks by limiting DNS-lookups."

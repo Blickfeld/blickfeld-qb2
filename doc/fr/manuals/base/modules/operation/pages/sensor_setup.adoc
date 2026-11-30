@@ -1,0 +1,95 @@
+= Un ou plusieurs capteurs
+:page-lang: fr
+:page-translation: ai
+
+Avant de monter quoi que ce soit, déterminez combien de capteurs le site nécessite et comment ils fonctionnent ensemble.
+
+[[_when_one_sensor_is_enough]]
+== Quand un seul capteur suffit
+
+Un seul capteur suffit lorsque :
+
+* La zone à surveiller tient dans le champ de vision du capteur.
+* Rien à l'intérieur de la zone n'en masque une partie au capteur, de sorte qu'il n'y a pas d'angles morts.
+
+[[_when_to_plan_several_sensors]]
+== Quand prévoir plusieurs capteurs
+
+Prévoyez un deuxième capteur, ou davantage, dans l'un des cas suivants :
+
+* La zone est trop grande ou comporte des recoins qu'un seul capteur ne peut pas voir.
+* La zone est éloignée du capteur. L'espacement des points augmente avec la distance ; les petits objets renvoient donc moins de points et peuvent passer entre deux lignes de balayage. Un deuxième capteur placé du côté opposé les voit de plus près.
+* Les positions de montage sont difficiles. Un capteur monté en hauteur couvre une grande zone mais voit les parties éloignées avec un large espacement des points. Un capteur monté bas manque les objets proches de lui, situés en deçà de sa portée minimale ou derrière des objets placés devant lui.
+* Des murs, des piliers, des véhicules garés ou d'autres objets projettent des ombres dans la zone. Un capteur placé sous un autre angle voit à l'intérieur de celles-ci.
+
+.Deux capteurs placés face à face couvrent leurs ombres mutuelles
+image::operation:multi-sensor-shadows.svg["Vue en plan de deux capteurs sur des murs opposés avec un pilier entre eux : l'ombre de chaque capteur derrière le pilier se trouve dans le champ de vision de l'autre",480]
+
+[[_several_sensors_work_as_a_swarm]]
+== Plusieurs capteurs fonctionnent en essaim
+
+[.not-volume]
+Avec plus d'un capteur dans l'installation, activez *Swarm* dans la xref:setup:sensor-setup.adoc#_add_another_sensor[Configuration du capteur].
+Les capteurs fonctionnent alors comme un seul système avec un leader : chaque capteur traite son propre nuage de points, et le leader combine les résultats.
+
+[.not-volume]
+.Un essaim : chaque capteur détecte dans son propre nuage de points, le leader combine les résultats
+image::operation:multi-sensor-swarm.svg["Deux suiveurs envoient au leader le premier plan et les objets de leurs propres nuages de points ; le leader, qui a son propre nuage de points, les fusionne tous et les suit, évalue les zones et signale les événements et les alarmes ; le leader envoie ses paramètres aux suiveurs",480]
+
+[.not-volume]
+[[_how_a_swarm_works]]
+=== Fonctionnement d'un essaim
+
+Le leader est le capteur sur lequel vous ajoutez les autres capteurs dans la Configuration du capteur et activez *Swarm*.
+Les autres capteurs deviennent ses suiveurs.
+
+* Le leader distribue ses paramètres à tous les suiveurs : le motif de balayage, les paramètres de détection, les zones d'exclusion et les zones de sécurité dotées d'une alarme de sabotage.
+* Chaque capteur détecte le premier plan et les objets dans son propre nuage de points. Le leader fusionne les points de premier plan et les listes d'objets de tous les capteurs, suit les objets dans le champ de vision combiné et évalue les zones.
+* Les événements, les états des zones et les alarmes proviennent du leader.
+* Avec *NTP*, chaque capteur de l'essaim se synchronise sur les serveurs de temps saisis sur le leader. Si aucun n'y est saisi, chaque capteur utilise les serveurs de temps annoncés par son serveur DHCP. Avec *Manuel*, le leader fournit sa propre heure aux suiveurs, pour les réseaux sans serveur de temps. Voir xref:time_synchronization.adoc[].
+
+Un essaim nécessite :
+
+* Un réseau à faible latence et à large bande passante entre tous les capteurs.
+* Le même micrologiciel sur tous les capteurs. Sinon, le leader signale une incohérence de micrologiciel, et le suivi et les alarmes de zone ne fonctionnent pas comme prévu.
+* Un xref:setup:scan-pattern.adoc[motif de balayage] de type Uniforme.
+
+[.not-volume]
+[[_zones_in_a_swarm]]
+=== Zones dans un essaim
+
+Vous dessinez les zones une seule fois, sur le leader, dans la scène combinée.
+Les zones de sécurité basées sur les objets et directionnelles suivent un objet du champ de vision d'un capteur à celui du suivant.
+
+[.only-security]
+[[_tampering_in_a_swarm]]
+=== Sabotage dans un essaim
+
+Dans un essaim, une zone de sécurité ne déclenche une alarme de sabotage que lorsque la vue de chaque capteur qui voit la zone est masquée. Tant qu'un capteur voit encore la zone, elle continue de fonctionner.
+
+La couverture minimale se règle dans la xref:setup:zones.adoc#_output_linked_zones_and_tampering[zone de sécurité].
+
+[[_when_a_sensor_drops_out]]
+=== Lorsqu'un capteur fait défaut
+
+Par défaut, une installation de plusieurs capteurs échoue lorsque l'un d'eux n'est pas disponible.
+*Tolérer les défaillances* dans la Configuration du capteur permet de continuer à fonctionner avec les capteurs restants.
+Une fois l'installation opérationnelle, exportez la configuration de chaque capteur afin de pouvoir reconfigurer un capteur remplacé, voir xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Exporter et importer la configuration].
+
+[.not-volume]
+Les caméras sont configurées à côté des capteurs et utilisent la sortie de suivi du leader, mais elles ne peuvent pas faire partie de l'essaim : elles ne participent ni à la synchronisation ni à la fusion.
+
+[[_plan_the_overlap]]
+== Planifier le chevauchement
+
+Plusieurs capteurs sont combinés en une seule scène dans la xref:setup:sensor-setup.adoc[Configuration du capteur] : chacun est aligné sur le sol, puis le recalage les met en correspondance sur les parties de la scène qu'ils voient tous les deux.
+Planifiez les positions de montage de sorte que les nuages de points des capteurs voisins se chevauchent.
+Les capteurs dont les nuages de points ne se chevauchent pas ne peuvent pas être recalés. Leurs nuages de points restent là où vous les placez manuellement ; mesurez donc précisément leurs positions sur site.
+
+Une scène vide aux surfaces lisses et uniformes offre peu d'éléments au recalage. Prévoyez un moment où la scène est vide et où vous pouvez placer quelques objets de référence dans les zones que partagent les capteurs.
+
+[[_plan_the_mounting_positions]]
+== Planifier les positions de montage
+
+Établissez un plan d'implantation indiquant la position, la hauteur et l'orientation de chaque capteur avant de les monter.
+Pour vérifier l'orientation sur site, placez un objet de référence, tel qu'une boîte ou une personne, à une position calculée d'après le plan, et ajustez l'inclinaison du capteur jusqu'à ce que la face de l'objet tournée vers le capteur soit entièrement visible.

@@ -1,0 +1,75 @@
+= 検出
+:page-lang: ja
+:page-translation: ai
+include::partial$blickfeld_urls.adoc[]
+:stem: latexmath
+
+検出は、xref:object_tracking/index.adoc[オブジェクト追跡]の最初のステップです。前景のポイントクラウドの各フレームからオブジェクトを見つけます。
+フィルターは、xref:setup:background.adoc#_further_settings_in_the_same_panel[検出設定]の **前景近傍フィルター** で設定します。
+
+. フィルターが、ノイズなどの https://www.open3d.org/docs/latest/tutorial/geometry/pointcloud_outlier_removal.html#Point-cloud-outlier-removal[外れ値ポイントを除去]します。
+. https://ieeexplore.ieee.org/document/9356727[DBSCANクラスタリングアルゴリズム]の一種が、残ったポイントをまとまりのあるクラスタ、つまり検出オブジェクトに分割します。
+
+[.only-traffic]
+車線も同じフィルターと同じクラスタリングを、それぞれの車線内の前景ポイントに対して使用します。
+
+[[_parameters]]
+== パラメーター
+
+[[_foreground_neighbor_filter]]
+=== 前景近傍フィルター
+
+APIについては、xref:protocol:blickfeld/percept_pipeline/config/point_cloud_filter.adoc#_blickfeld_percept_pipeline_config_PointCloudFilter_RadiusOutlier[RadiusOutlier]を参照してください。
+
+[cols="2,5,1,2",options="header"]
+|===
+| 設定 | 処理内容 | デフォルト | 範囲
+
+| **最小ポイント数**
+| ポイントが保持されるために、**近傍半径** 内に必要な近傍ポイントの数です。近傍ポイントがこれより少ないポイントは、ノイズとして除去されます。値を大きくすると、より多くのノイズポイントが除去されます。APIでは `min_neighbor_points` です。
+| 3
+| 1～30
+
+| **近傍半径**
+| 近傍ポイントを数える半径です。半径を小さくすると、より多くのノイズポイントが除去されます。APIでは `neighbor_radius` です。
+| 0.5 m
+| 0.1～3.0 m
+|===
+
+[[_dbscan_clustering]]
+=== DBSCANクラスタリング
+
+クラスタリングには、WebGUIでの設定はありません。
+高度な使い方については、APIのxref:protocol:blickfeld/percept_pipeline/config/clustering.adoc#_blickfeld_percept_pipeline_config_Clustering_DBScan[DBScan]を参照してください。
+
+[[_limitations]]
+== 制限事項
+
+[cols="1,3",options="header"]
+|===
+| 制限事項 | 意味
+
+| オブジェクトが結合して見える
+| オブジェクト同士が近接している場合や重なっている場合、たとえば走行中の車の前を人が歩いている場合、それらが1つのオブジェクトとして見えることがあります。並んで歩く2人や人の集団も、1つのオブジェクトになります。
+|===
+
+[[_algorithm]]
+== アルゴリズム
+
+[[_foreground_neighbor_filter_2]]
+=== 前景近傍フィルター
+
+フィルターの前に、前景は5 cmのボクセルごとに1ポイントに削減されます。
+次に、 https://www.open3d.org/docs/latest/tutorial/geometry/pointcloud_outlier_removal.html#Radius-outlier-removal[半径外れ値フィルター]が、**近傍半径** 内の近傍ポイントが **最小ポイント数** より少ないポイントを除去します。
+
+[[_clustering]]
+=== クラスタリング
+
+DBSCANは、ポイント間のユークリッド距離を使用する密度ベースのクラスタリングアルゴリズムです。
+2つのポイントの間隔が半径0.2 mより小さい場合、それらは同じクラスタに属します。この半径は、センサーからの距離1 mごとに0.025 mずつ大きくなります。クラスタには少なくとも10ポイントが必要です。どのクラスタにも属さないポイントは破棄されます。
+これらは、APIパラメーター ``radius``、``distance_dependent_radius``、``min_points`` のデフォルト値です。
+
+[[_post_processing]]
+=== 後処理
+
+各クラスタは、そのポイントクラウドとバウンディングボックスを持つ検出オブジェクトになります。xref:object_tracking/classification.adoc[分類]に使用されるサイズは、バウンディングボックスから計算されます。

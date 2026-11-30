@@ -1,0 +1,38 @@
+= Point clouds with Open3D
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:imagesdir: ../assets/images
+
+Show a point cloud of the sensor in https://www.open3d.org/[Open3D].
+The examples use the xref:developer:client_libraries/python.adoc[Python library] and sign in with an xref:working_principles:authentication.adoc#_application_key[application key]. Replace `qb2-xxxxxxxxx` with the hostname or IP address of your sensor and `application-key-for-qb2-xxxxxxxxx` with the secret of your key.
+
+Install Open3D first:
+
+[,console]
+----
+pip install open3d
+----
+
+Fetch a point cloud frame:
+
+[source,python]
+----
+include::example$point_cloud_get.py[]
+----
+
+Take the Cartesian coordinates and the intensity of each point of that `frame`. The intensity becomes a grey value from 0 to 1:
+
+[source,python]
+----
+include::example$open3d_points.py[]
+----
+
+Save the point cloud `pcd` to a file and show it:
+
+[source,python]
+----
+include::example$open3d_show.py[]
+----
+
+Turn the view in the window with the mouse. The parameters `front`, `lookat`, `up` and `zoom` of `draw_geometries` set the camera before the window opens.

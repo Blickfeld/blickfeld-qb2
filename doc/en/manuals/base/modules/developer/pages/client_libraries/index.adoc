@@ -1,0 +1,29 @@
+= Client libraries
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The client libraries encrypt the connection and authenticate it with an application key by default.
+They are lightweight and give access to the whole xref:protocol:index.adoc[], with the methods generated from the Protobuf definitions of the sensor.
+
+[cols="1,2,4",options="header"]
+|===
+| Language | Library | Use it for
+
+| xref::./python.adoc[]
+| https://pypi.org/project/blickfeld-qb2/[blickfeld_qb2]
+| Rapid prototyping, data evaluation, live streaming and processing of point clouds, and maintenance tools.
+
+| xref::./cpp.adoc[]
+| https://github.com/Blickfeld/blickfeld-qb2/tree/main/cpp[C++ CMake client library]
+| Client applications in C++, and real-time streaming and processing of point clouds from several sensors with high performance.
+
+| ROS 2
+| https://github.com/Blickfeld/blickfeld_qb2_ros2_driver[Qb2 ROS 2 driver]
+| Integration into ROS 2 processing networks.
+
+| https://grpc.io/docs/languages/[Other languages]
+| https://github.com/Blickfeld/blickfeld-qb2/tree/main/protocol[Protobuf protocol]
+| The raw gRPC Protobuf files on https://github.com/Blickfeld/blickfeld-qb2[GitHub], which you compile for your platform.
+You then add the security features yourself, such as TLS and authentication, and decode the binary data into the types of your platform.
+|===

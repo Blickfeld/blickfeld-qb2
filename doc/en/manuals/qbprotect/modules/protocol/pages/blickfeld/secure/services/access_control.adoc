@@ -1,0 +1,67 @@
+= Service: Access Control
+
+NOTE: This API is officially released and maintained.
+
+Service to configure the access control behaviour.
+
+.Available methods
+|===
+| Method | Request | Response
+
+| *xref:#ProhibitSupportAccess[]* | https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]| https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]
+| *xref:#SetFactoryResetRecovery[]* | xref:blickfeld/secure/services/access_control.adoc#_blickfeld_secure_services_AccessControlSetFactoryResetRecoveryRequest[AccessControlSetFactoryResetRecoveryRequest]| https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]
+| *xref:#Get[]* | https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]| xref:blickfeld/secure/services/access_control.adoc#_blickfeld_secure_services_AccessControlGetResponse[AccessControlGetResponse]
+|===
+[#ProhibitSupportAccess]
+== ProhibitSupportAccess
+
+If called, token-based access is permanently prohibited for Blickfeld support. 
+This can be enabled to harden the security of the device. 
+ 
+[WARNING] 
+When the password to the admin account is lost, Blickfeld support can not recover it any more. 
+If factory reset recovery is disabled as well, the device is bricked and can only be recovered with a full 
+erase during rework.
+
+[#SetFactoryResetRecovery]
+== SetFactoryResetRecovery
+
+Enable or disable the recovery of a device by factory reset (start_factory_reset on Recovery/Recover). 
+ 
+[WARNING] 
+When the password to the admin account is lost and support access is prohibited as well, the device is bricked 
+and can only be recovered with a full erase during rework.
+
+[#_blickfeld_secure_services_AccessControlSetFactoryResetRecoveryRequest]
+=== Request
+
+Request to enable or disable factory reset recovery
+
+.Available fields in blickfeld.secure.services.AccessControlSetFactoryResetRecoveryRequest
+|===
+| Field | Type | Default | Unit
+
+.2+| *enabled* | bool| - | - 
+3+| whether a factory reset recovery can be requested
+
+|===
+
+[#Get]
+== Get
+
+Get current access control config.
+
+[#_blickfeld_secure_services_AccessControlGetResponse]
+=== Response
+
+Response to access control get method
+
+.Available fields in blickfeld.secure.services.AccessControlGetResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *access_control* | xref:blickfeld/secure/config/access_control.adoc[config.AccessControl] | - | - 
+3+| Access control config
+
+|===
+

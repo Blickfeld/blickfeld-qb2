@@ -1,0 +1,204 @@
+= Qb-Methodenknoten
+:page-lang: de
+:page-translation: ai
+
+Der Knoten *Blickfeld Qb Method* von xref:operation:blickfeld_flow.adoc[Blickfeld Flow] ruft Methoden der gRPC-API auf. Er spricht entweder den Sensor an, auf dem der Flow läuft, oder andere Sensoren im Netzwerk; Anfrage und Antwort werden als Nachrichten innerhalb des Flows festgelegt und verarbeitet.
+
+[[_the_node_editor]]
+== Der Knoteneditor
+
+Ziehen Sie einen Knoten *blickfeld-qb2-method* in einen Flow und doppelklicken Sie darauf, um den Editor zu öffnen.
+
+.Der Editor des Knotens Blickfeld Qb Method
+image::ROOT:webgui/flow-method-edit.png["Bearbeitungsdialog eines Knotens blickfeld-qb2-method namens Event/Stream mit Connection Local device, Method percept_processing.Event/Stream, Request, Response, Response Format JSON, Timeout, Auto reconnect server-side streams on error und Reconnect interval",520]
+
+[[_connect_to_a_sensor]]
+== Mit einem Sensor verbinden
+
+*Connection* legt fest, wie der Knoten den Sensor erreicht:
+
+[cols="1,3",options="header"]
+|===
+| Verbindung | Wirkung
+
+| *Local device*
+| Die Standardeinstellung. Verbindet sich als `qb2.local` mit dem Sensor, auf dem der Flow läuft; dieser Name wird nur auf dem Sensor selbst aufgelöst. Es ist kein Schlüssel erforderlich.
+
+| *Device configuration*
+| Verwendet einen gemeinsamen Konfigurationsknoten *blickfeld-device*. Verwenden Sie sie für einen anderen Sensor im Netzwerk oder wenn mehrere Methodenknoten mit demselben Sensor kommunizieren.
+
+| *Legacy configuration*
+| Zeigt die Felder *IP or FQDN* und *Key* direkt am Methodenknoten, für ältere Flows.
+|===
+
+Bei *Local device* und *Legacy configuration* kann die eingehende Nachricht die Verbindung überschreiben:
+
+* `msg.fqdn` spricht einen anderen Sensor an statt des Sensors, auf dem der Flow läuft. Bei *Legacy configuration* gilt dies nur, solange *IP or FQDN* leer ist.
+* `msg.key` setzt den Anwendungsschlüssel.
+
+Bei *Device configuration* ignoriert der Knoten beides.
+
+TIP: Wenn Sie einen anderen Sensor im Netzwerk ansprechen, geben Sie einen xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssel] dieses Sensors an, in einem Knoten *blickfeld-device* oder in `msg.key`.
+
+[[_the_blickfeld_device_configuration_node]]
+=== Der Konfigurationsknoten blickfeld-device
+
+Ein Knoten *blickfeld-device* speichert die Verbindungsdaten eines Sensors, die beliebig viele Methodenknoten verwenden können.
+Fügen Sie ihn über das Feld *Device* eines Methodenknotens hinzu (wählen Sie _Add new blickfeld-device..._ und klicken Sie auf image:ROOT:icons/fa-pencil.svg[Stift,16]) oder über image:ROOT:icons/fa-bars.svg[Menü,16] > *Configuration nodes*.
+
+.Der Konfigurationsknoten blickfeld-device
+image::ROOT:webgui/flow-device-config.png["Dialog zum Hinzufügen eines Konfigurationsknotens blickfeld-device mit Name, IP or FQDN, Serial, Key mit einer Schaltfläche Test und Auth timeout, darunter Username, Password und Generate application key",640]
+
+[cols="1,3,1",options="header"]
+|===
+| Einstellung | Wirkung | Standard
+
+| *IP or FQDN*
+| Die Adresse des Sensors. Sobald sie eingetragen ist, verbindet sich der Knoten und liest die *Serial* des Sensors aus.
+| Leer
+
+| *Serial*
+| Wird vom Sensor übernommen, sobald *IP or FQDN* eingetragen ist; Sie müssen nichts eingeben. Der Knoten prüft damit die TLS-Identität des Sensors.
+| Erkannt
+
+| *Key*
+| Der Anwendungsschlüssel, gespeichert als verschlüsselte Zugangsdaten und nie in exportierte Flows geschrieben. Klicken Sie auf btn:[Test], um ihn zu prüfen; der Knoten prüft ihn auch beim Öffnen des Dialogs.
+| Leer
+
+| *Auth timeout*
+| Wie lange auf die Anmeldung gewartet wird, in Sekunden.
+| `10`
+|===
+
+Wie Sie einen Anwendungsschlüssel erhalten, lesen Sie unter xref:working_principles:authentication.adoc#_create_an_application_key[Anwendungsschlüssel erstellen].
+
+[[_select_a_method]]
+== Eine Methode auswählen
+
+Wählen Sie die API-Methode im Feld *Method* (zum Beispiel `diagnostics.Health/Get`).
+Unter dem Feld zeigt eine kurze Zusammenfassung die Aufrufart, die Beschreibung der Methode und einen Link *View request / response schema*, der das vollständige Schema in einem Dialog öffnet.
+Die Aufrufart ist _Single request / response_, _Server stream (multiple responses)_, _Client stream (multiple requests)_ oder _Bi-directional stream_.
+
+[[_view_the_request_and_response_schema]]
+=== Das Anfrage- und Antwortschema anzeigen
+
+Das Schema der ausgewählten Methode finden Sie in der Seitenleiste *Help* (der Registerkarte *Help* der Seitenleiste oder kbd:[Ctrl+H]) unter *API reference* am Ende der Hilfe des Knotens oder in einem Dialog über den Link *View request / response schema*.
+Es listet die verschachtelten Anfrage- und Antwortfelder mit ihren Typen, Enum-Werten, den Kennzeichnungen `repeated`/`oneof` und der Dokumentation jedes Felds aus dem Protokoll auf.
+
+.Das Methodenschema in der Seitenleiste Help
+image::ROOT:webgui/flow-method-help-schema.png["Seitenleiste Help mit der API reference von diagnostics.Health/Get: die Beschreibung der Methode und die verschachtelten Felder der Antwort mit ihren Typen und Enum-Werten",300]
+
+[[_build_the_request_interactively]]
+== Die Anfrage interaktiv erstellen
+
+Wenn *Request* auf *JSON* gesetzt ist, wird die API-Referenz interaktiv: Jedes Anfragefeld erhält ein Symbol *⊕*.
+Ein Klick darauf fügt das Feld mit seinem vollständigen Pfad in das Anfrage-JSON ein, mit allen übergeordneten Objekten und einem Platzhalterwert. Stellen Sie die Anfrage durch Anklicken von Feldern zusammen und passen Sie dann das JSON an.
+Dafür empfiehlt sich der JSON-Vollbildeditor: Öffnen Sie ihn mit der Schaltfläche btn:[...] des Felds *Request*; jedes angeklickte Feld erscheint sofort darin.
+
+.Interaktiver Anfrage-Builder in der Seitenleiste Help
+image::ROOT:webgui/flow-method-request-builder.png["Seitenleiste Help mit der API reference von percept_processing.Event/Stream: die Anfragefelder id und reverse, jeweils mit einem Plus-Symbol davor",300]
+
+[[_map_the_request_and_the_response]]
+== Anfrage und Antwort zuordnen
+
+[cols="1,3,1",options="header"]
+|===
+| Einstellung | Wirkung | Standard
+
+| *Request*
+a| Was der Knoten als Anfrage sendet:
+
+* *Forward complete message*: `msg.payload` als vollständige Anfrage.
+* *JSON*: einen festen, am Knoten eingestellten JSON-Wert, siehe <<_build_the_request_interactively>>.
+* `request.` mit einem Feldpfad: `msg.payload` in diesem Anfragefeld.
+
+Eine Methode ohne Anfragefelder bietet nur *Empty request* an.
+|
+
+| *Response*
+| Was der Knoten in `msg.payload` der ausgehenden Nachricht schreibt: ein Feld der Antwort mit `response.` und einem Feldpfad oder die vollständige Antwort mit *Forward complete message*.
+|
+
+| *Response Format*
+| *JSON*, *Protobuf-ts Object* oder *Protobuf Binary Buffer*.
+| *JSON*
+
+| *Timeout*
+| In Sekunden, für Aufrufe, die keine Streams sind. Leer bei serverseitigen Streams.
+| `10`
+|===
+
+NOTE: Mit dem *Response Format* *JSON* lässt die vollständige Antwort jedes Feld weg, das seinen Standardwert hat, etwa `false`, `0` oder einen leeren Text. Ein Flow, der `msg.payload` aus *Forward complete message* liest, muss ein fehlendes Feld als diesen Standardwert behandeln. Mit `response.` und einem Feldpfad wird das Feld auch dann übernommen, wenn es seinen Standardwert hat.
+
+[[_test_a_method_in_the_editor]]
+== Eine Methode im Editor testen
+
+Klicken Sie auf btn:[Test method], um den Aufruf gegen den Sensor auszuführen, ohne den Flow bereitzustellen. Der Dialog zeigt die Antwort oder den Fehler.
+Das funktioniert für eigenständige Aufrufe, deren Anfrage leer ist oder hier als JSON angegeben wird; ein Aufruf, der eine eingehende `msg` benötigt, lässt sich nicht für sich allein testen.
+Bei einem Stream zeigt der Dialog die erste Nachricht.
+
+.Eine Methode im Editor testen
+image::ROOT:webgui/flow-method-test.png["Bearbeitungsdialog eines Methodenknotens mit Method diagnostics.Health/Get, unter Test method das Ergebnis Success und die Antwort als JSON",520]
+
+[[_trigger_with_a_button]]
+== Auslösen per Schaltfläche
+
+Aktivieren Sie bei einem eigenständigen Aufruf *Show a trigger button on the node (replaces the input)*.
+Der Knoten zeigt dann auf der Arbeitsfläche eine Schaltfläche, wie ein Inject-Knoten, die beim Klicken den bereitgestellten Aufruf ausführt, zum Beispiel um den Zustand auszulesen oder eine Einstellung umzuschalten.
+
+.Ein Methodenknoten mit Auslöseschaltfläche
+image::ROOT:webgui/flow-method-inject-button.png["Methodenknoten diagnostics.Health/Get auf der Arbeitsfläche mit einer Schaltfläche links anstelle eines Eingangs, verbunden mit einem Debug-Knoten",470]
+
+[[_streaming_and_auto_reconnect]]
+== Streaming und automatische Wiederverbindung
+
+Serverseitige Streaming-Methoden (wie `Health/Watch` oder `Event/Stream`) bleiben geöffnet und geben pro empfangenem Element eine Nachricht aus.
+
+Um einen laufenden Stream zu beenden, senden Sie eine Nachricht, in der `msg.reset` auf `true` gesetzt ist, zum Beispiel von einem Inject-Knoten. Der Knoten beendet den Aufruf und verbindet sich nicht erneut.
+
+*Auto reconnect server-side streams on error* hält einen Stream aufrecht: Nach einem Fehler oder einem unerwarteten Ende versucht der Knoten im unter *Reconnect interval* eingestellten Abstand, die Verbindung wiederherzustellen.
+Er meldet dennoch den Fehler jedes fehlgeschlagenen Versuchs an einen verbundenen *catch*-Knoten und im Status des Knotens.
+Die Einstellung ist standardmäßig aktiviert und erscheint nur, wenn eine serverseitige Streaming-Methode ausgewählt ist.
+
+[[_examples]]
+== Beispiele
+
+So importieren Sie einen Beispiel-Flow des Knotens:
+
+. Öffnen Sie den Dialog *Import*: image:ROOT:icons/fa-bars.svg[Menü,16] oben rechts > *Import* oder kbd:[Ctrl+I].
+. Wählen Sie links die Registerkarte *Examples*.
+. Klappen Sie *flows* > *node-red-contrib-blickfeld-qb2-method* auf und wählen Sie ein Beispiel.
+. Wählen Sie *current flow* oder *new flow* und klicken Sie auf btn:[Import].
+
+.Import eines Beispiel-Flows aus der Registerkarte Examples
+image::ROOT:webgui/flow-examples-import.png["Dialog Import nodes mit geöffneter Registerkarte Examples, events_fetching unter flows und node-red-contrib-blickfeld-qb2-method ausgewählt und Import to auf new flow gesetzt",600]
+
+events_fetching:: Importiert den Flow *Fetch perception events*, der die Erkennungsereignisse mit automatischer Wiederverbindung streamt.
+
+[.not-basic]
+pause_alarm_history:: Importiert den Flow *Pause alarm history*, der die xref:security:event-history.adoc#_pause_the_event_history[Ereignishistorie] nach einem täglichen Zeitplan pausiert und fortsetzt, indem er die aktuelle Konfiguration liest, `history.pause` umschaltet und sie zurückschreibt.
+
+Der Flow *Fetch perception events* enthält einen Inject-Knoten, der den Stream startet, den Methodenknoten und einen Catch-Knoten, der Fehler bei der Wiederverbindung meldet:
+
+.Der importierte Beispiel-Flow zum Abrufen von Ereignissen
+image::ROOT:webgui/flow-examples-flow.png["Arbeitsfläche mit einem Kommentar Fetch perception events, einem Inject-Knoten Start streaming, verbunden mit dem Methodenknoten Event/Stream und einem Debug-Knoten event, sowie einem Catch-Knoten stream errors, verbunden mit einem Debug-Knoten reconnect error",600]
+
+Sein JSON:
+
+[source,json]
+----
+[
+    {"id":"ex_events_inject","type":"inject","z":"f","name":"Start streaming","props":[],"once":true,"onceDelay":0.5,"topic":"events","x":200,"y":120,"wires":[["ex_events_method"]]},
+    {"id":"ex_events_method","type":"blickfeld-qb2-method","z":"f","name":"Event/Stream","device":"","fqdn":"qb2.local","key":"","method":"/blickfeld.percept_processing.services.Event/Stream","request":"","request-type":"*","response":"","response-type":"*","response-format":"json","timeout":"","autoReconnect":true,"reconnectInterval":"5","x":430,"y":120,"wires":[["ex_events_debug"]]},
+    {"id":"ex_events_debug","type":"debug","z":"f","name":"event","active":true,"tosidebar":true,"complete":"payload","x":650,"y":120,"wires":[]},
+    {"id":"ex_events_catch","type":"catch","z":"f","name":"stream errors","scope":["ex_events_method"],"uncaught":false,"x":210,"y":200,"wires":[["ex_events_error"]]},
+    {"id":"ex_events_error","type":"debug","z":"f","name":"reconnect error","active":true,"tosidebar":true,"complete":"error","x":440,"y":200,"wires":[]}
+]
+----
+
+[[_references]]
+== Referenzen
+
+* https://nodered.org/docs/[Node-RED-Dokumentation] und https://nodered.org/docs/tutorials/first-flow[Tutorials]
+* Die xref:protocol:index.adoc[API-Referenz] mit allen gRPC-Diensten, Methoden und Nachrichten
+* https://github.com/Blickfeld/blickfeld-qb2/tree/main/protocol/blickfeld[Blickfeld-Qb-Protokolldefinitionen] auf GitHub

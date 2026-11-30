@@ -1,0 +1,77 @@
+= Python
+:page-lang: es
+:page-translation: ai
+
+El paquete de Python `blickfeld_qb2` está disponible precompilado en https://pypi.org/project/blickfeld-qb2/[PyPI].
+Devuelve las nubes de puntos como matrices NumPy sin copiar los datos, lo bastante rápidas para transmitirlas y procesarlas en directo.
+
+[[_install_the_library]]
+== Instalar la biblioteca
+
+[,console]
+----
+pip install -U blickfeld_qb2
+----
+
+.Importar la biblioteca
+[source,python]
+----
+import blickfeld_qb2
+----
+
+[[_connecting_to_qb2]]
+== Conectarse al sensor
+
+El `Channel` abre una conexión gRPC cifrada con el nombre de host o la dirección IP del sensor. La `TokenFactory` inicia sesión con una clave de aplicación.
+
+.Un canal cifrado y autenticado con el sensor
+[source,python]
+----
+include::example$connect.py[]
+----
+
+[NOTE]
+====
+Cree primero una xref:working_principles:authentication.adoc#_application_key[clave de aplicación].
+En el ejemplo, sustituya `application-key-for-qb2-xxxxxxxxx` por su secreto y `qb2-xxxxxxxxx` por el nombre de host o la dirección IP de su sensor.
+
+Si la clave de aplicación no es válida, la primera llamada a la API en el canal falla con el https://grpc.github.io/grpc/core/md_doc_statuscodes.html[código de estado gRPC 5, `NOT_FOUND`].
+====
+
+NOTE: Indique también el `serial_number` del sensor para comprobar que el canal se conecta precisamente a ese sensor. Sin él, el canal solo comprueba que se conecta a un dispositivo Blickfeld.
+
+[[_send_a_request]]
+== Enviar una solicitud
+
+Este ejemplo lee la versión del firmware con `get_status()` del servicio `Firmware` de `blickfeld_qb2.system.services`.
+
+[source,python]
+----
+include::example$firmware_version.py[]
+----
+
+Cada respuesta es un objeto con objetos anidados, tal como se define en la xref:protocol:index.adoc[referencia de la API]. Un canal atiende cualquier número de solicitudes. Salida, un campo por línea:
+
+[,console]
+----
+include::example$firmware_version.out[]
+----
+
+La versión de un firmware publicado muestra además `is_release=True`.
+
+[[_send_requests_asynchronously]]
+== Enviar solicitudes de forma asíncrona
+
+La variante asíncrona de cada método lleva el prefijo `async_`:
+
+[source,python]
+----
+include::example$firmware_version_async.py[]
+----
+
+Salida, un campo por línea:
+
+[,console]
+----
+include::example$firmware_version_async.out[]
+----

@@ -32,6 +32,9 @@ service Settings {
   option (.blickfeld.base.access_control_service) = {
     level: LEVEL_AUTHORIZED
   };
+  option (.blickfeld.base.protocol_maturity_service) = {
+    level: LEVEL_MAINTAINED
+  };
   // Set settings
   //  
   // Used by https://nodered.org/docs/api/storage/methods/#storagesavesettingssettings

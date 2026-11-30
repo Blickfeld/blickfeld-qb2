@@ -1,0 +1,154 @@
+= Configurer depuis le tableau de bord de configuration
+:page-lang: fr
+:page-translation: ai
+
+Le *Tableau de bord de configuration* résume la configuration du capteur sous forme de cartes, dans l'ordre dans lequel vous la réalisez, et indique d'un coup d'œil si chaque étape est terminée.
+Certaines cartes portent également l'action principale de leur étape.
+
+[IMPORTANT]
+====
+Les commandes des cartes agissent immédiatement sur le capteur.
+La sélection d'un autre motif de balayage sous *Actif* change le motif de balayage du capteur.
+====
+
+[[_open_the_configuration_dashboard]]
+== Ouvrir le tableau de bord de configuration
+
+. Dans la barre latérale, cliquez sur *Configuration*.
++
+Le *Tableau de bord de configuration* s'ouvre, et le groupe *Configuration* de la barre latérale affiche ses vues.
+
+[.not-volume.not-basic]
+.Le *Tableau de bord de configuration*
+image::ROOT:webgui/webgui-configuration-dashboard.png["Tableau de bord de configuration d'un capteur partiellement configuré, avec Aide et les colonnes Installation avec les cartes Motif de balayage, son anneau vert, le curseur Fréquence d'images cible sur 4 et l'Énergie laser Moyenne, et Configuration du capteur, non configurée, Détection avec Zones, aucune configurée, Détection de mouvement et Suivi d'objets, et Sortie avec ONVIF et Flow, aucun des deux configuré",800]
+
+[.only-volume]
+.Le *Tableau de bord de configuration* d'un capteur configuré
+image::ROOT:webgui/webgui-tour-configuration-volume.png["Tableau de bord de configuration avec les colonnes Installation avec les cartes Motif de balayage, avec sa fréquence d'images et son énergie laser, et Configuration du capteur avec la hauteur du capteur, Détection avec Zones et une zone de volume, et Sortie avec Flow, chaque carte avec un anneau vert",800]
+
+[.only-basic]
+.Le *Tableau de bord de configuration* avec son unique carte
+image::ROOT:webgui/webgui-tour-configuration-basic.png["Tableau de bord de configuration avec la colonne Installation et la carte Motif de balayage, sans motif de balayage configuré, qui propose le curseur Fréquence d'images cible et l'Énergie laser Faible, Moyenne et Élevée",800]
+
+[[_use_a_card]]
+== Utiliser une carte
+
+Toutes les cartes fonctionnent de la même manière :
+
+* Cliquez sur le titre de la carte avec image:ROOT:icons/material-arrow-outward.svg[Flèche,16], par exemple *Motif de balayage*, pour ouvrir la vue de configuration correspondante.
+* Cliquez sur image:ROOT:icons/material-book-5.svg[Livre,16] dans le coin supérieur droit pour ouvrir la page correspondante de cette documentation.
+* L'anneau sous l'icône de la carte indique son état : vert lorsque l'étape est terminée, jaune pulsant pendant que la carte travaille, rouge en cas d'erreur.
+* En cas de problème, la carte affiche l'erreur dans une ligne rouge en bas. Le bouton image:ROOT:icons/wrench.svg[Clé,16] dans cette ligne, *Reconfigurer*, exécute à nouveau l'action de la carte.
+
+[.not-basic]
+Les cartes sont réparties dans les colonnes *INSTALLATION*, *DÉTECTION* et *SORTIE*.
+
+[[_check_and_switch_the_scan_pattern]]
+== Vérifier et changer le motif de balayage
+
+Lorsque le capteur dispose de motifs de balayage enregistrés, la carte affiche :
+
+[cols="1,4",options="header"]
+|===
+| Champ | Ce qu'il affiche
+
+| *Actif*
+| Le motif de balayage que le capteur exécute. Choisissez un autre motif enregistré dans la liste pour basculer immédiatement sur celui-ci. La liste reste vide tant que le capteur exécute un motif qui n'est pas enregistré sous un nom.
+
+| *Fréquence d'images actuelle*
+| La fréquence d'images que le capteur atteint avec le motif actif, en Hz.
+|===
+
+.La carte Motif de balayage
+image::ROOT:webgui/configuration-card-scan-pattern.png["Carte Motif de balayage avec son anneau vert, Actif Dashboard et Fréquence d'images actuelle 4.00 Hz",330]
+
+Lorsque le capteur ne dispose d'aucun motif de balayage enregistré, la carte indique *Aucun motif de balayage configuré. Réglez la fréquence d'images et l'énergie laser souhaitée ci-dessous.* et propose deux commandes :
+
+[cols="1,4",options="header"]
+|===
+| Commande | Effet
+
+| *Fréquence d'images cible*
+| Images par seconde. Une faible fréquence d'images donne un nuage de points dense, une fréquence élevée un nuage grossier. La plage du curseur découle de l'énergie laser.
+
+| *Énergie laser*
+| *Faible*, *Moyenne* ou *Élevée*, voir xref:scan-pattern.adoc#_fine_tune[Ajuster finement].
+|===
+
+Chaque modification enregistre un motif Uniforme couvrant l'ensemble du champ de vision sous le nom `Dashboard` et en fait le motif actif.
+La carte continue de proposer les deux commandes tant que vous n'avez pas enregistré votre propre motif dans *Configuration* > *Motif de balayage*.
+
+[NOTE.only-security]
+====
+La carte n'enregistre pas le motif Fence. Créez-le une fois dans *Configuration* > *Motif de balayage* avec les paramètres indiqués dans xref:manual-qbprotect:security:plan-site.adoc#_choose_the_scan_pattern[Planifier une installation de sécurité].
+====
+
+[.not-basic]
+[[_check_the_sensor_setup]]
+== Vérifier la configuration du capteur
+
+[cols="1,4",options="header"]
+|===
+| Ligne | Ce qu'elle affiche
+
+| *Hauteur*
+| La hauteur de montage du capteur au-dessus du sol, en m.
+
+| *Masqué*
+| *Masqué* en rouge lorsque le capteur mesure trop peu de points, par exemple parce que quelque chose couvre sa fenêtre. Sinon *Non masqué*.
+
+| *Déplacé*
+| *Déplacé* en rouge lorsque l'orientation du capteur diffère de la référence enregistrée lors de la configuration du capteur. Sinon *Non déplacé*. [.only-volume]#Un QbVolume Hemispherical ne signale jamais *Déplacé*.#
+|===
+
+.La carte Configuration du capteur
+image::ROOT:webgui/configuration-card-sensor-setup.png["Carte Configuration du capteur indiquant La configuration du capteur n'est pas effectuée, avec le bouton Configurer, Masqué : Non masqué et Déplacé : Non déplacé",330]
+
+Tant que le capteur n'est pas orienté, la carte indique *La configuration du capteur n'est pas effectuée*.
+*Configurer* oriente le capteur par rapport au sol avec la stratégie *Auto*, enregistre le résultat et enregistre l'orientation actuelle comme référence pour *Déplacé*.
+Pour vérifier le résultat et définir la position, utilisez la xref:sensor-setup.adoc#_align_a_sensor_to_the_ground[Configuration du capteur].
+
+[.not-basic]
+[[_count_the_zones]]
+== Compter les zones
+
+La carte *Zones* compte les zones configurées par type : [.not-volume]##*Sécurité*,## [.not-security]##*Volume*,## *Occupation* et *Exclusion*.
+
+Sans zones, la carte indique *Aucune zone configurée.* Son bouton *Créer* ouvre *Gestion des zones*.
+
+[.not-volume.not-basic]
+[[_reset_the_background_and_watch_the_tracking]]
+== Réinitialiser l'arrière-plan et observer le suivi
+
+La colonne *DÉTECTION* contient également ces cartes :
+
+[cols="1,4",options="header"]
+|===
+| Carte | Effet
+
+| *Détection de mouvement*
+| image:ROOT:icons/refresh.svg[Flèches circulaires,16] à côté de *Réinitialiser l'arrière-plan* reconstruit entièrement le xref:background.adoc[modèle d'arrière-plan]. Ne cliquez dessus que lorsque la scène est vide.
+
+| *Suivi d'objets*
+| *Objets* compte les objets suivis à cet instant. Voir xref:operation:object_tracking/index.adoc[].
+|===
+
+[.not-basic]
+[[_set_up_the_output]]
+== Configurer la sortie
+
+La colonne *SORTIE* mène aux interfaces qui envoient les résultats à vos systèmes.
+
+[.not-volume.not-basic]
+*ONVIF*:: Indique si l'interface ONVIF pour les systèmes de gestion vidéo est configurée. *Configurer* crée les identifiants pour le VMS. Voir xref:manual-qbprotect:operation:onvif/quick_setup.adoc[].
+
+//-
+[.not-basic]
+*Flow*:: Ouvre l'éditeur Blickfeld Flow. Tant que le capteur ne dispose d'aucun flow propre, la carte indique *Aucun flow personnalisé n'est configuré*. *Configurer* enregistre alors un flow d'exemple qui diffuse les états des zones dans les *Debug messages* de l'éditeur, puis ouvre l'éditeur. Voir xref:operation:blickfeld_flow.adoc[].
+
+[.not-basic]
+[[_troubleshooting]]
+== Dépannage
+
+Une carte est absente::
+La licence du capteur ne l'inclut pas. *Système* > *Maintenance* affiche la licence active.

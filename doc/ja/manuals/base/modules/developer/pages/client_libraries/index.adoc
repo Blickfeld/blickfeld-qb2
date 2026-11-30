@@ -1,0 +1,28 @@
+= クライアントライブラリ
+:page-lang: ja
+:page-translation: ai
+
+クライアントライブラリは、デフォルトで接続を暗号化し、アプリケーションキーで認証します。
+ライブラリは軽量で、xref:protocol:index.adoc[]全体にアクセスでき、メソッドはセンサーのProtobuf定義から生成されています。
+
+[cols="1,2,4",options="header"]
+|===
+| 言語 | ライブラリ | 用途
+
+| xref::./python.adoc[]
+| https://pypi.org/project/blickfeld-qb2/[blickfeld_qb2]
+| ラピッドプロトタイピング、データ評価、ポイントクラウドのライブストリーミングと処理、メンテナンスツール。
+
+| xref::./cpp.adoc[]
+| https://github.com/Blickfeld/blickfeld-qb2/tree/main/cpp[C++ CMakeクライアントライブラリ]
+| C++のクライアントアプリケーション、および複数のセンサーからのポイントクラウドの高性能なリアルタイムストリーミングと処理。
+
+| ROS 2
+| https://github.com/Blickfeld/blickfeld_qb2_ros2_driver[Qb2 ROS 2ドライバー]
+| ROS 2処理ネットワークへの統合。
+
+| https://grpc.io/docs/languages/[その他の言語]
+| https://github.com/Blickfeld/blickfeld-qb2/tree/main/protocol[Protobufプロトコル]
+| https://github.com/Blickfeld/blickfeld-qb2[GitHub]上の生のgRPC Protobufファイルです。お使いのプラットフォーム向けにコンパイルしてください。
+その場合、TLSや認証などのセキュリティ機能はご自身で追加し、バイナリデータをプラットフォームの型にデコードする必要があります。
+|===

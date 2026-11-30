@@ -1,0 +1,359 @@
+= MQTTでデータをプッシュする
+:page-lang: ja
+:page-translation: ai
+
+センサーは、自らデータをMQTTブローカーへ送信できます。送信できるのは、イベント、ゾーンの状態、追跡中のオブジェクト、またはセンサーの健康状態です。
+お客様のシステムはブローカーのトピックを購読するだけでよく、センサーのAPIに対してプログラミングする必要はありません。
+推奨される方法はxref:blickfeld_flow.adoc[Blickfeld Flow]のフローです。<<_push,プッシュ>>の設定でも同じことができますが、TLSは使用できません。
+
+[[_publish_with_blickfeld_flow]]
+== Blickfeld Flowでパブリッシュする
+
+センサー上のフローが、センサーのAPIからデータをストリーミングし、**mqtt out**ノードでパブリッシュします。
+ブローカーへの接続にはTLSを使用できます。データと認証情報は暗号化され、センサーはブローカーの証明書を検証します。
+
+[[_example_flow]]
+=== サンプルフロー
+
+サンプルフローは、ソース**EVENT**と**STATES**、エンコーディング**JSON**のプッシュ設定が送信するものと同じデータをパブリッシュします。
+
+* **inject**ノードが、フローのデプロイ時に両方のストリームを1回開始します。
+* 1つの**blickfeld-qb2-method**ノードが``percept_processing.Event/Stream``を、もう1つが``percept_processing.States/Stream``をストリーミングします。どちらもレスポンスをすべてJSONとして渡します。
+* 2つの**mqtt out**ノードが、イベントを``blickfeld/events``に、ゾーンの状態を``blickfeld/zone-states``に、ポート``8883``のTLSでパブリッシュします。ブローカーの証明書は検証されます。
+
+.サンプルフロー
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-publish-to-mqtt.json[]
+----
+====
+
+[[_import_and_deploy_the_flow]]
+=== フローをインポートしてデプロイする
+
+. サイドバーで**設定** > **Flow**をクリックします。
+. エディター右上のメインメニューimage:ROOT:icons/fa-bars.svg[メニュー,16]で**Import**をクリックし、サンプルフローを貼り付けて**Import**をクリックします。フローが専用のタブ**Publish to MQTT**で開きます。
+. いずれかの**mqtt out**ノードをダブルクリックし、**Server**の横にあるimage:ROOT:icons/fa-pencil.svg[鉛筆,16]をクリックします。
+* **Connection**タブで、**Server**にブローカーのホスト名を、**Port**にそのTLSポート（通常は``8883``）を入力します。
+* **Use TLS**はチェックを入れたままにし、**TLS Configuration**の横にあるimage:ROOT:icons/fa-pencil.svg[鉛筆,16]をクリックします。ブローカーの証明書に独自の認証局が署名している場合は、**CA Certificate**でその認証局の証明書をアップロードします。**Verify server certificate**はチェックを入れたままにし、**Update**をクリックします。
+* ブローカーが認証情報を求める場合は、**Security**タブで**Username**と**Password**を入力します。
+* **Update**をクリックし、**Done**をクリックします。
+. **Deploy**をクリックします。
+
+センサーがブローカーに到達すると、エディターの各**mqtt out**ノードの下に``connected``と表示されます。
+2つの**mqtt out**ノードは同じブローカー設定を使用するため、設定は両方に適用されます。
+
+ゾーンの状態は、センサーのフレームごとに送信されることがあります。メッセージ数を減らすには、**Rate Limit**に設定した**delay**ノード、または**filter**ノードをメソッドノードと**mqtt out**ノードの間に接続します。xref:blickfeld_flow.adoc[]を参照してください。
+プッシュのその他のソースについては、同じ方法で``percept_processing.Objects/Stream``または``diagnostics.Health/Watch``をストリーミングします。
+
+[[_flow_messages]]
+[.not-basic]
+=== ブローカーが受信する内容
+
+ブローカーは、APIの各レスポンスを1つのJSONメッセージとして受信します。フィールド名は、プッシュのエンコーディング**JSON**と同じです。
+プッシュとは異なり、メソッドノードは``false``、``0``、空のテキストなど、デフォルト値を持つフィールドを省略し、小数をより多くの桁数で書き出します。
+サンプルでは長いリストとバイナリデータが省略されています。省略箇所には、省略された量を示すテキストが入っています。
+サンプルは、[.only-qb2]##車線ゾーンを設定した道路##[.only-security]##セキュリティゾーンを設定したフェンス##[.only-volume]##体積ゾーンを設定した2つのバンカー##を監視するセンサーで記録したものです。
+
+[.only-qb2]
+.``blickfeld/events``のメッセージ
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-events-qb2.json[]
+----
+====
+
+[.only-security]
+.``blickfeld/events``のメッセージ
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-events-security.json[]
+----
+====
+
+[.only-qb2]
+.``blickfeld/zone-states``のメッセージ
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-zone-states-qb2.json[]
+----
+====
+
+[.only-security]
+.``blickfeld/zone-states``のメッセージ
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-zone-states-security.json[]
+----
+====
+
+[.only-volume]
+.``blickfeld/zone-states``のメッセージ
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-zone-states-volume.json[]
+----
+====
+
+[[_push]]
+== プッシュ
+
+[WARNING]
+====
+**プッシュ**は非推奨です。新しい連携にはxref:blickfeld_flow.adoc[Blickfeld Flow]を使用してください。上記の<<_publish_with_blickfeld_flow,サンプルフロー>>は同じデータを送信し、TLSでブローカーに接続します。
+
+プッシュは、暗号化されていないMQTTでのみブローカーに接続します。TLSには対応しておらず、データと認証情報は暗号化されずに送信されます。プッシュは信頼できるネットワーク内でのみ使用してください。
+====
+
+各プッシュ設定は、1種類のデータを1つのブローカーへ送信します。複数の設定を作成できます。たとえば、イベントをあるブローカーへ、健康状態を別のブローカーへ送信できます。
+プッシュは、APIのxref:protocol:blickfeld/push/services/push.adoc[Pushサービス]でも設定できます。
+
+[[_create_a_configuration]]
+=== 設定を作成する
+
+. サイドバーで**設定** > **プッシュ**をクリックします。
+. 一覧の上部にあるimage:ROOT:icons/plus.svg[プラス,16]をクリックします。
+. 各項目を入力します。
++
+.デフォルト値が入った新しい設定
+image::ROOT:webgui/push-new-configuration.png["名前、ソース、出力エンコーディング、出力ターゲット、エンドポイント、ユーザー認証、トピックを含む新しいプッシュ設定",500]
++
+[cols="2,4,1",options="header"]
+|===
+| 設定項目 | 機能 | デフォルト
+
+| **名前**
+| 設定の名前です。必須で、ほかの設定の名前と異なる必要があります。
+| 空
+
+| 名前の横のスイッチ
+| オン：設定が適用されるとセンサーがデータを送信します。オフ：設定は保持されますが、送信はされません。
+| オン
+
+| **ソース**
+| 送信するデータです。<<_sources>>を参照してください。
+| **HEALTH**
+
+| **出力エンコーディング**
+| メッセージの形式です。<<_output_encodings>>を参照してください。
+| **JSON**
+
+| **出力ターゲット**
+| データの送信先です。送信先は**Mqtt**のみです。
+| **Mqtt**
+
+| **エンドポイント** > **ホスト名**
+| MQTTブローカーのホスト名またはIPアドレスです（例：``mqtt.example.com``）。必須です。
+| 空
+
+| **エンドポイント** > **ポート**
+| ブローカーのポートです。
+| ``1883``
+
+| **エンドポイント** > **クライアント識別子**
+| センサーがブローカーで使用するクライアント識別子です。ブローカーが特定の識別子を求める場合に設定します。
+| 空
+
+| **ユーザー認証**
+| ブローカーが認証情報なしでクライアントを受け付ける場合は**なし**を選択します。**認証情報**を選択すると、ブローカーのアカウントの**ユーザー名**と**パスワード**を入力できます。image:ROOT:icons/password-eye.svg[目,16]のボタンでパスワードを表示します。
+| **なし**
+
+| **トピック**
+| パブリッシュ先のMQTTトピックです。空の場合：<<_topics,デフォルトのトピック>>。
+| 空
+|===
++
+.設定のエンドポイント
+image::ROOT:webgui/push-endpoint-reachable.png["フォームのエンドポイント部分。ホスト名mqtt.example.com、ポート1883、エンドポイントの横のチェックマーク、空のクライアント識別子、ユーザー認証なし、トピックが表示されています",400]
+. **適用**をクリックします。センサーはこの時点で初めて設定を保存します。
++
+**適用**は、何かを変更し、かつすべての必須項目が有効な場合にのみ有効になります。マウスポインターを重ねると、まだ対応が必要な項目が表示されます。
+
+[[_sources]]
+=== ソース
+
+選択したストリーム上の各メッセージが、それぞれ1つのMQTTメッセージになります。
+
+[cols="1,3",options="header"]
+|===
+| ソース | 送信内容
+
+| **EVENT**
+| 処理のイベントごとに、発生した時点で1つのメッセージです。開始と終了があるイベントは、それぞれにメッセージを送信します。
+[.only-security]##イベントは、シーン内の侵入、タンパリング、動き、各セキュリティゾーンの侵入とタンパリング、各占有ゾーンの占有です。##[.only-traffic]##イベントは、車線ゾーンから出る車両と雨です。##[.only-volume]##イベントは、各占有ゾーンの占有です。##
+
+| **HEALTH**
+| センサーの健康状態です。ソフトウェアモジュール全体を集約したもので、警告やエラーの理由も含みます。
+
+| **OBJECTS**
+| 処理が検出し、追跡するオブジェクトです。
+
+| **STATES**
+| 設定されたゾーンの状態です[.only-security]##。たとえば、セキュリティゾーンに侵入があるかどうかです##[.only-volume]##。たとえば、体積ゾーンで測定された体積です##。
+|===
+
+メッセージの内容は、APIのxref:protocol:blickfeld/percept_processing/services/event.adoc[Event]、xref:protocol:blickfeld/diagnostics/services/health.adoc[Health]、xref:protocol:blickfeld/percept_processing/services/objects.adoc[Objects]、xref:protocol:blickfeld/percept_processing/services/states.adoc[States]の各サービスで定義されています。
+
+[[_output_encodings]]
+=== 出力エンコーディング
+
+[cols="1,3",options="header"]
+|===
+| エンコーディング | 形式
+
+| **JSON**
+| メッセージをJSONテキストとして送信します。
+
+| **JSON_FLATTENED**
+| メッセージを1階層のみのJSONテキストとして送信します。入れ子のフィールドはドットで連結されて1つのキーになり（例：``states.states.<zone id>.volume.volume``）、リストの要素には``0``から番号が付けられます。空のリストとマップはキーを残しません。
+
+| **PROTOBUF**
+| メッセージをバイナリのProtocol Buffersとして送信します。最もコンパクトなエンコーディングです。デコードするにはBlickfeldのプロトコル定義が必要です。
+|===
+
+[[_example_messages]]
+[.not-basic]
+=== メッセージの例
+
+[.not-volume]
+次は、[.only-qb2]##車線ゾーンを設定した道路##[.only-security]##セキュリティゾーンを設定したフェンス##を監視するセンサーで記録した、ソース**EVENT**の1つのメッセージを、**JSON**と**JSON_FLATTENED**で示します。フラット化したメッセージには、その上のJSONメッセージと同じ値が含まれています。
+
+[.only-volume]
+体積ゾーンを設定した2つのバンカーを監視するセンサーで記録した、ソース**STATES**の1つのメッセージを、**JSON**と**JSON_FLATTENED**で示します。フラット化したメッセージには、その上のJSONメッセージと同じ値が含まれています。
+
+その他のソースも、それぞれのサービスのメッセージを同じ形式で送信します。
+長いリストは3つ目の要素の後で省略されています。4つ目の要素の位置にあるテキストが、省略された要素の数を示します。
+**PROTOBUF**のメッセージは、同じフィールドをバイナリ形式で保持します。
+
+[.only-qb2]
+.**JSON**の**EVENT**
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-event-json-qb2.json[]
+----
+====
+
+[.only-qb2]
+.**JSON_FLATTENED**の**EVENT**
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-event-flattened-qb2.json[]
+----
+====
+
+[.only-security]
+.**JSON**の**EVENT**
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-event-json-security.json[]
+----
+====
+
+[.only-security]
+.**JSON_FLATTENED**の**EVENT**
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-event-flattened-security.json[]
+----
+====
+
+[.only-volume]
+.**JSON**の**STATES**
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-states-json-volume.json[]
+----
+====
+
+[.only-volume]
+.**JSON_FLATTENED**の**STATES**
+[%collapsible]
+====
+[source,json]
+----
+include::example$push-states-flattened-volume.json[]
+----
+====
+
+[[_topics]]
+=== トピック
+
+**トピック**を空のままにすると、設定を適用したときにセンサーがデフォルトのトピックを設定します。デフォルトのトピックは、``blickfeld/``の後に設定名を続けたもので、設定名は小文字に変換され、スペースはハイフンに置き換えられ、特殊文字は削除されます。
+``Zone events``という名前の設定は``blickfeld/zone-events``にパブリッシュします。
+
+適用後、**トピック**には使用中のトピックが表示されます。フィールド内のimage:ROOT:icons/copy.svg[コピー,16]をクリックするとコピーできます。
+
+センサーはサブトピック``<topic>/status``にもパブリッシュします。データの送信を開始したときは``OK``、送信に失敗したときは問題の説明です。
+
+[[_change_disable_or_delete_configurations]]
+=== 設定を変更、無効化、削除する
+
+[[_one_configuration]]
+==== 1つの設定
+
+. 一覧で設定をクリックすると開きます。もう一度クリックすると閉じます。
+. 設定を変更し、**適用**をクリックします。
+
+**リセット**は、まだ適用していない変更を破棄します。
+**削除**は、センサーから設定をただちに削除します。
+
+設定内容を失わずに送信を停止するには、名前の横のスイッチをオフにして**適用**をクリックします。
+
+[[_several_configurations_at_once]]
+==== 複数の設定をまとめて
+
+一覧で各設定の左にあるチェックボックスをオンにし、一覧の下にある**削除**、**無効化**、または**有効化**をクリックします。**無効化**は送信を停止し、設定内容は保持します。
+一覧の上にある**検索**フィールドを使用すると、設定を名前で絞り込めます。
+
+.一覧でチェックを入れた2つの設定
+image::ROOT:webgui/push-list-selected.png["設定Health、Objects、Zone statesの一覧。各設定に状態、最終送信メッセージ、メッセージ数、データレートが表示され、HealthとZone statesにチェックが入り、一覧の下に削除、無効化、有効化のボタンがあります",500]
+
+[[_read_the_status_of_a_configuration]]
+=== 設定の状態を確認する
+
+一覧の各項目には、接続の状態、送信したメッセージの数（**メッセージ数：**）、および**最終送信メッセージ：**が表示されます。
+
+[cols="1,3",options="header"]
+|===
+| 状態 | 意味
+
+| `DISABLED` | 設定がオフになっており、何も送信しません。
+| `CONNECTING` | センサーがブローカーに接続中です。
+| `CONNECTED` | センサーがブローカーに接続されています。
+| `PUSHING` | センサーがブローカーに接続され、データを送信しています。項目にはデータレートも表示されます。
+| `DISCONNECTED` | ブローカーとの接続が失われています。
+|===
+
+[[_troubleshooting]]
+=== トラブルシューティング
+
+状態が``CONNECTING``または``DISCONNECTED``のまま変わらない::
+センサーがブローカーに到達できないか、ブローカーが接続を拒否しています。**ホスト名**と**ポート**、**ユーザー認証**の認証情報、およびセンサーからxref:firmware_networking.adoc[ブローカーへのルート]があるかどうかを確認してください。プッシュは、``8883``などTLSを前提とするポートには接続できません。センサーは5秒ごとに自動で再試行します。
+
+接続はできているが、メッセージが届かない::
+クライアントが**トピック**に表示されたトピックを購読しているかどうかを確認し、``<topic>/status``にエラーがないか確認してください。ソースが**EVENT**の場合、メッセージはイベントが発生したときにのみ送信されます。
+
+設定の名前を変更した後、トピックが変わらない::
+センサーがデフォルトのトピックを設定するのは、**トピック**が空の状態で設定を初めて適用したときの1回だけです。新しい名前に対応するデフォルトのトピックにするには、**トピック**を空にして**適用**をクリックします。

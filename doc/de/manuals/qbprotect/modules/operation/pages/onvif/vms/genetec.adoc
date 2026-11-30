@@ -1,0 +1,99 @@
+= Genetec Security Center
+:page-lang: de
+:page-translation: ai
+
+Fügen Sie den Sensor über ONVIF zu Genetec Security Center hinzu und lösen Sie in Security Desk Alarme aus, wenn in eine Sicherheitszone eingedrungen oder der Sensor abgedeckt oder bewegt wird.
+Sie benötigen den Benutzernamen und das Passwort aus der xref:onvif/quick_setup.adoc[ONVIF-Einrichtung] des Sensors.
+
+[NOTE]
+====
+Die Schritte wurden getestet mit:
+
+* Genetec Security Desk 5.13.3.0 (Build 3132.18)
+* Genetec Config Tool 5.13.3.0 (Build 3132.18)
+* Genetec Security Center Drivers 13.3.0
+====
+
+[[add-device]]
+== Sensor hinzufügen
+
+. Starten Sie Config Tool und melden Sie sich an.
+. Gehen Sie zu *Tasks* > *Administration* > *Video* > *Roles and units*.
+. Klicken Sie mit der rechten Maustaste auf den *Archiver*, klicken Sie auf *Add an entity* und wählen Sie *Video unit*.
++
+.Eine Videoeinheit hinzufügen
+image::operation:onvif/vms/genetec/add/video_unit.png["Config Tool mit dem Kontextmenü des Archiver, Add an entity und Video unit",800]
+. Wählen Sie unter *Manufacturer* die Option *ONVIF*. Wählen Sie unter *Product type* die Option *All*.
+. Geben Sie den Hostnamen oder die IP-Adresse des Sensors sowie den ONVIF-Benutzernamen und das Passwort ein.
+. Setzen Sie den HTTP-Port auf `80` und klicken Sie auf *Add and close*.
++
+.Die Einstellungen der Videoeinheit
+image::operation:onvif/vms/genetec/add/video_unit_onvif.png["Dialog zum manuellen Hinzufügen in Config Tool mit dem Hersteller ONVIF, der IP-Adresse, HTTP-Port 80 und den Zugangsdaten",800]
+. Geben Sie dem Gerät einen Namen wie `QbProtect` und klicken Sie auf *Apply*.
+. Prüfen Sie die Geräteinformationen auf dem Tab *Identity* und die Live-Vorschau.
++
+.Die Geräteinformationen des Sensors
+image::operation:onvif/vms/genetec/add/video_unit_added.png["Tab Identity der Videoeinheit in Config Tool mit dem Hersteller Blickfeld GmbH und dem Produkttyp QbProtect",800]
++
+.Die Live-Vorschau des Sensors
+image::operation:onvif/vms/genetec/add/video_unit_live_preview.png["Tab Identity der Kamera QbProtect in Config Tool mit der Live-Vorschau der Punktwolke",800]
+. Starten Sie Genetec Security Desk und melden Sie sich an.
+. Gehen Sie zu *Tasks* > *Operation* > *Monitoring*.
+. Doppelklicken Sie auf den Sensor, um das Video der Punktwolke anzusehen.
++
+.Das Video des Sensors in Security Desk
+image::operation:onvif/vms/genetec/add/video_unit_rtsp.png["Aufgabe Monitoring in Security Desk mit dem Live-Video des Sensors",800]
+
+[[_use_the_events]]
+== Ereignisse nutzen
+
+In diesem Beispiel ist in der WebGUI eine Sicherheitszone namens `Security Zone 1` konfiguriert.
+
+.Die Ansicht der WebGUI und das Monitoring von Security Desk mit einer Sicherheitszone
+image::operation:onvif/vms/genetec/events/events_webgui.png["Die Ansicht der WebGUI mit Security Zone 1 neben dem Video des Sensors in Security Desk",800]
+
+[NOTE]
+====
+Genetec Security Center verwendet nur die xref:onvif/events.adoc[Ereignisse] der Standard-ONVIF-Namespaces: `ObjectsInside` für das Eindringen in eine Zone und `GlobalSceneChange` für das Abdecken oder Bewegen des Sensors. Sabotage einer einzelnen Sicherheitszone hat in diesen Namespaces kein Topic und kann in Genetec Security Center keinen Alarm auslösen.
+====
+
+[[configure-alarms]]
+=== Alarme konfigurieren
+
+. Ist Config Tool nicht geöffnet, starten Sie es und melden Sie sich an.
+. Gehen Sie zu *Tasks* > *Administration* > *Alarms*.
+. Klicken Sie auf *Alarm*, um einen Alarm für das Eindringen anzulegen, und benennen Sie ihn. Die Screenshots verwenden den Namen `Security Zone 1 - Intruded`.
++
+.Der Alarm für das Eindringen in eine Zone
+image::operation:onvif/vms/genetec/events/alarms_intrusion.png["Identität des Alarms Security Zone 1 - Intruded in Config Tool",800]
+. Klicken Sie auf *Alarm*, um einen Alarm für das Abdecken oder Bewegen des Sensors anzulegen, und benennen Sie ihn. Die Screenshots verwenden den Namen `Security Zones - Tampered`.
++
+.Der Alarm für das Abdecken oder Bewegen des Sensors
+image::operation:onvif/vms/genetec/events/alarms_tampering.png["Identität des Alarms Security Zones - Tampered in Config Tool mit dem Empfänger Admin und der Aktion Play a sound",800]
+. Weisen Sie jedem Alarm einen Empfänger zu, zum Beispiel `Admin`.
+. Wählen Sie die Aktion jedes Alarms, zum Beispiel *Play a sound*, und klicken Sie auf *Apply*.
+
+[[configure-events]]
+=== Ereignisbehandlung konfigurieren
+
+[IMPORTANT]
+====
+Genetec Security Center identifiziert eine Sicherheitszone anhand ihres Namens, den Sie in der Ereignis-Aktions-Beziehung manuell eingeben. Geben Sie ihn genau so ein, wie die WebGUI ihn anzeigt, einschließlich Leerzeichen. Wenn Sie eine Zone umbenennen, ändern Sie ihren Namen auch in der Beziehung.
+====
+
+. Ist Config Tool nicht geöffnet, starten Sie es und melden Sie sich an.
+. Gehen Sie zu *Tasks* > *Administration* > *Video* und wählen Sie den Sensor aus.
+. Gehen Sie auf dem Tab *Identity* zu *Relationships* > *Actions* und klicken Sie auf das Pluszeichen, um eine Ereignis-Aktions-Beziehung anzulegen.
+. Wählen Sie `RuleEngine/FieldDetector/ObjectsInside` und geben Sie `Security Zone 1` als Quelle des Eindringens ein. Wählen Sie unter *Action* die Option *Trigger an alarm* und unter *Alarm* den Eindringalarm. Klicken Sie auf *Save*.
++
+.Die Ereignis-Aktions-Beziehung für das Eindringen in eine Zone
+image::operation:onvif/vms/genetec/events/relationship_intrusion.png["Ereignis-Aktions-Dialog in Config Tool mit RuleEngine/FieldDetector/ObjectsInside, Security Zone 1, Trigger an alarm und Security Zone 1 - Intruded",800]
+. Wählen Sie `VideoSource/GlobalSceneChange/AnalyticsService` als Ereignis für das Abdecken oder Bewegen des Sensors. Wählen Sie unter *Action* die Option *Trigger an alarm* und unter *Alarm* den Sabotagealarm. Klicken Sie auf *Save*.
++
+.Die Ereignis-Aktions-Beziehung für das Abdecken oder Bewegen des Sensors
+image::operation:onvif/vms/genetec/events/relationship_tampering.png["Ereignis-Aktions-Dialog in Config Tool mit VideoSource/GlobalSceneChange/AnalyticsService, Trigger an alarm und Security Zones - Tampered",800]
+
+Ein Eindringen in `Security Zone 1` löst nun den Eindringalarm im Alarmmonitor von Security Desk aus, und das Abdecken oder Bewegen des Sensors löst den Sabotagealarm aus.
+
+.Die Eindring- und Sabotagealarme im Alarmmonitor
+image::operation:onvif/vms/genetec/events/alarm_raised.png["Alarmüberwachung in Security Desk mit den Alarmen Security Zones - Tampered und Security Zone 1 - Intruded und dem Video des Sensors",800]

@@ -1,0 +1,169 @@
+= Sensor anschließen und einschalten
+:page-lang: de
+:page-translation: ai
+
+[[_specifications]]
+== Technische Daten
+
+Der Sensor hat einen kabelgebundenen Anschluss, über den sowohl die Netzwerkverbindung als auch die Stromversorgung laufen.
+
+[[_ports_of_the_sensor]]
+=== Anschlüsse des Sensors
+
+Die Rückseite des Sensors trägt den M12-Ethernet-Anschluss: 1000BASE-T-Ethernet (1 Gbit/s) und die Stromversorgung über PoE, mit einem 8-poligen M12-Steckverbinder, X-codiert (IEC 61076-2-109).
+Außerdem befindet sich dort eine Belüftungsmembran. Das optische Fenster liegt auf der Vorderseite.
+
+[.not-security]
+Der Antennenanschluss auf der Rückseite nimmt die mit dem Sensor gelieferte WLAN-Antenne auf: 2,4 GHz, IEEE 802.11b/g/n.
+Wenn der Sensor über WLAN kommuniziert, gelten die Netzwerkeinstellungen für die WLAN-Verbindung, und der Ethernet-Anschluss dient hauptsächlich der Stromversorgung des Sensors.
+Die xref:operation:firmware_networking.adoc#_fall_back_ip_address[Fallback-IP-Adresse] bleibt über Ethernet erreichbar.
+
+[IMPORTANT.not-security]
+====
+Die WLAN-Zertifizierung des Sensors gilt nur mit dieser Antenne. Verwenden Sie keine andere.
+====
+
+[[_requirements]]
+=== Anforderungen
+
+* Power over Ethernet von Geräten, die Endgeräte vom Typ 1 nach IEEE 802.3at unterstützen und nach den örtlichen Sicherheitsnormen und Vorschriften zertifiziert sind.
+* Ein geschirmtes Ethernet-Kabel der Kategorie Cat. 5e oder höher, konform zu IEEE 802.3at, mit einem X-codierten M12-Steckverbinder auf der Sensorseite.
+* Eine Montagebasis, siehe xref:mounting.adoc[].
+
+[[_power_over_ethernet]]
+=== Power over Ethernet
+
+Ein PoE-Switch oder ein PoE-Injektor kann den Sensor versorgen.
+
+[cols="1,2",options="header"]
+|===
+| Eigenschaft | Wert
+
+| Leistungsklasse des Sensors
+| Gespeistes Gerät (Powered Device, PD) vom Typ 1, IEEE 802.3at, begrenzt auf 12,95 W am Gerät
+
+| Geeignete speisende Geräte (Power Sourcing Equipment, PSE)
+| IEEE 802.3af oder IEEE 802.3at
+
+| Leistungsaufnahme
+| typisch 10 W, höchstens 12,95 W
+|===
+
+[NOTE]
+====
+_Passive_ PoE-Injektoren verwenden andere Spannungen als in IEEE 802.3af und 802.3at festgelegt, und der Sensor funktioniert damit möglicherweise nicht.
+Verwenden Sie nur PoE-Geräte, die den IEEE-Normen entsprechen.
+====
+
+[[_choose_a_switch_or_an_injector]]
+==== Switch oder Injektor auswählen
+
+* Anschlüsse mit 1 Gbit/s (1000BASE-T).
+* PoE nach IEEE 802.3af oder 802.3at an jedem Anschluss, der einen Sensor versorgt.
+* Ein PoE-Gesamtbudget von 15 W für jeden Sensor, zusätzlich zu allen anderen gespeisten Geräten.
+* Zertifiziert nach den örtlichen Normen für elektrische Sicherheit.
+* Für Außeninstallationen ein xref:power_and_network_ethernet_interface.adoc#_surge_protection[Überspannungsschutz].
+
+[[_outdoor_installation]]
+== Außeninstallation
+
+Schützen Sie im Außenbereich den Sensor und die daran angeschlossenen Geräte vor Wasser und Überspannungen.
+
+[[_cabling_best_practices]]
+=== Empfehlungen zur Verkabelung
+
+Abtropfschlaufe::
+Lang anhaltende Feuchtigkeit verkürzt die Lebensdauer des Sensors trotz IP67. Montieren und schließen Sie ihn so an, dass er schnell abtrocknen kann.
++
+Führen Sie das Kabel vom Sensor nach unten und lassen Sie es unterhalb der Höhe des Sensors einen Bogen machen, bevor es nach oben oder zur Seite verläuft.
++
+.Grundprinzip einer Abtropfschlaufe
+image::installation_and_integration:drip-loop.svg["Seitenansicht eines Sensors an einer Wandhalterung, dessen Kabel vom Stecker nach unten führt, unter dem Sensor eine Schlaufe bildet und dann nach oben geht; am Kabel entlanglaufendes Wasser tropft am tiefsten Punkt der Schlaufe ab",width=320]
+
+Steckverbinder::
+Drehen Sie den Ring des M12-Steckverbinders fest, nicht den Steckverbinder selbst, und lassen Sie die Schutzkappe auf jedem Anschluss ohne Kabel.
+
+Kabel::
+Verwenden Sie ein für den Außeneinsatz geeignetes Kabel, zum Beispiel das Blickfeld-Kabel: 3 m, 7 m oder 10 m lang, M12 X-codiert, 8-polig, auf RJ45, gerade, Cat. 6a, UV-beständig, halogenfrei, mit PUR-Mantel. Wenden Sie sich zur Bestellung an sales@blickfeld.com.
+
+Kabellänge::
+Höchstens 100 m zwischen dem Sensor und dem Switch oder Injektor. Für größere Entfernungen verwenden Sie einen PoE-Extender oder platzieren einen Switch in der Nähe des Sensors, zum Beispiel mit einer Glasfaserverbindung dorthin.
+
+[.not-basic.not-security]
+Benötigt die Anwendung nur die Ergebnisse der Verarbeitung und keine Live-Punktwolke, kann der Sensor diese über WLAN senden. Er benötigt trotzdem PoE, zum Beispiel von einem Injektor in der Nähe des Sensors.
+
+[[_surge_protection]]
+=== Überspannungsschutz
+
+Im Außenbereich, insbesondere an erhöhten Strukturen wie Lichtmasten, kann Blitzschlag Überspannungen verursachen, die die am Sensor angeschlossenen Geräte beschädigen.
+Installieren Sie Überspannungsschutzgeräte (SPDs) in der Nähe des Sensors und in der Nähe des Gebäudes, an das der Sensor angeschlossen ist.
+
+.Überspannungsschutz bei Außeninstallationen
+image::installation_and_integration:surge-protection.svg["Ein Qb-Gerät an einem Mast (1), ein Überspannungsschutzgerät für außen (2) am Mast und eines am Gebäude, beide geerdet, die PoE-Stromquelle (3) innen und die Verbindung zum Gebäudenetzwerk (4)",width=400]
+
+. An einem Mast montiertes Qb-Gerät
+. Überspannungsschutzgeräte (SPDs) für den Außenbereich
+. Speisendes PoE-Gigabit-Gerät
+. Zum Netzwerk der Gebäudeinstallation
+
+[[_before_you_start]]
+== Bevor Sie beginnen
+
+* Halten Sie die Power-over-Ethernet-Geräte und das Kabel bereit, die die <<_requirements,Ethernet-Schnittstelle>> erfordert.
+* Kundenspezifische Elektroinstallationen und feste Installationen in Gebäuden müssen von qualifizierten Elektrofachkräften ausgeführt werden.
+* Halten Sie die Seriennummer und das Initialpasswort vom Geräteetikett bereit.
+
+[[_connect_the_sensor]]
+== Sensor anschließen
+
+. Entfernen Sie die Schutzkappe vom Ethernet-Anschluss des Sensors.
+. Stecken Sie den M12-Steckverbinder des Kabels ein. Achten Sie auf die Ausrichtung des Steckverbinders.
+. Drehen Sie den Ring des Steckverbinders von Hand fest. Drehen Sie nur den Ring, nicht den Steckverbinder selbst, und verwenden Sie kein Werkzeug.
+. Lassen Sie die Schutzkappen auf jedem Anschluss, der ungenutzt bleibt.
+. Verlegen Sie das Kabel. Im Außenbereich führen Sie es vom Sensor zuerst nach unten, in einer <<_cabling_best_practices,Abtropfschlaufe>>.
+. Schließen Sie das andere Ende des Kabels an einen PoE-Anschluss des Switches oder an den PoE-Ausgang eines Injektors an.
+
+[.not-security]
+Um WLAN zu nutzen, entfernen Sie zusätzlich die Schutzkappe vom Antennenanschluss, bringen Sie die mit dem Sensor gelieferte Antenne an und ziehen Sie sie nur von Hand fest.
+
+.Anschluss über einen PoE-Netzwerk-Switch
+image::installation_and_integration:wiring-poe-switch.svg["Der Host-Computer (1), der PoE-Netzwerk-Switch (2) und das Qb-Gerät (3): Ein Ethernet-Kabel führt vom Computer zum Switch, ein weiteres von einem PoE-Port des Switches zum Sensor",width=640]
+
+. Host-Computer
+. PoE-Netzwerk-Switch
+. Qb-Gerät
+
+.Anschluss über einen PoE-Injektor
+image::installation_and_integration:wiring-poe-injector.svg["Der Host-Computer (1), der PoE-Injektor (2) und das Qb-Gerät (3): Ein Ethernet-Kabel führt vom Computer zum Datenport des Injektors, ein weiteres von seinem PoE-Port zum Sensor",width=640]
+
+. Host-Computer
+. PoE-Injektor
+. Qb-Gerät
+
+[[_first_power_up]]
+== Erstes Einschalten
+
+Der Sensor startet, sobald er mit Strom versorgt wird. Er hat keinen Netzschalter und keine Statusleuchte; Sie prüfen ihn über das Netzwerk.
+
+Warten Sie bis zu 120 Sekunden, bis der Sensor bereit ist. Bei Temperaturen unter -30 °C kann der Start bis zu 30 Minuten dauern.
+
+Nach dem Start befindet sich der Sensor im Leerlauf: Die WebGUI ist verfügbar, aber der Laser scannt noch nicht.
+Das Scannen startet automatisch, wenn ein Client eine Punktwolke anfordert oder die Ansicht der WebGUI geöffnet wird.
+
+[[_check_the_network_connection]]
+== Netzwerkverbindung prüfen
+
+Im Auslieferungszustand bezieht der Sensor seine Adresse von einem DHCP-Server und ist unter dem Hostnamen `qb2-<serial number>` erreichbar, zum Beispiel `qb2-ABC123XYZ`.
+
+. Verbinden Sie einen Computer mit demselben Netzwerk wie den Sensor.
+. Öffnen Sie in einem Browser `https://qb2-ABC123XYZ.local/` mit der Seriennummer Ihres Sensors.
++
+Der Browser warnt vor dem Zertifikat des Sensors; xref:operation:authentication.adoc#_accept_the_certificate[akzeptieren Sie es].
+. Wenn der Hostname nicht aufgelöst wird, ermitteln Sie die IP-Adresse, die der DHCP-Server dem Sensor zugewiesen hat, und öffnen Sie `+https://<IP-Adresse>/+`.
+. Wenn das Netzwerk keinen DHCP-Server hat oder der Sensor weiterhin nicht erreichbar ist, verwenden Sie die Fallback-IP-Adresse:
+.. Verbinden Sie den Computer über Ethernet direkt mit dem Sensor oder mit demselben Switch. Stellen Sie sicher, dass kein anderer Sensor in diesem Netzwerk ist: Jeder Sensor hat dieselbe Fallback-IP-Adresse.
+.. Geben Sie dem Computer die statische Adresse `192.168.26.25` mit der Subnetzmaske `255.255.255.0`.
+.. Öffnen Sie `https://192.168.26.26/`.
+. Melden Sie sich mit dem Initialpasswort vom Geräteetikett an.
+
+Wenn Sie mehrere Sensoren in einem Netzwerk verwenden, geben Sie jedem in den xref:operation:firmware_networking.adoc[Netzwerkeinstellungen] eine eigene Adresse; belassen Sie sie nicht auf der Fallback-IP-Adresse.

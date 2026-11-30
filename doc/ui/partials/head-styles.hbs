@@ -1,0 +1,28 @@
+    <link rel="stylesheet" href="{{{uiRootPath}}}/css/site.css">
+    <link rel="stylesheet" href="{{{uiRootPath}}}/css/i18n.css">
+    <script>
+    if (new URLSearchParams(location.search).has('embed')) {
+      document.documentElement.classList.add('embed');
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('article.doc a[href]').forEach(function (link) {
+          if (link.getAttribute('href').charAt(0) === '#') return;
+          var url;
+          try {
+            url = new URL(link.href, location.href);
+          } catch (error) {
+            return;
+          }
+          if (url.origin !== location.origin) {
+            link.target = '_blank';
+            link.rel = 'noopener';
+            return;
+          }
+          if (!/\.html$/.test(url.pathname)) return;
+          url.searchParams.set('embed', '');
+          var app = new URLSearchParams(location.search).get('app');
+          if (app && !link.closest('[class*="set-app-"]')) url.searchParams.set('app', app);
+          link.href = url.href;
+        });
+      });
+    }
+    </script>

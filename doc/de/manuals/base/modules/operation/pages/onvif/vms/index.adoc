@@ -1,0 +1,119 @@
+= Unterstützte Videomanagementsysteme
+:page-lang: de
+:page-translation: ai
+
+Der Sensor funktioniert mit Videomanagementsystemen (VMS) und PSIM-Systemen (Physical Security Information Management), die ONVIF Profile S unterstützen, und mit Systemen, die sich über eine eigene Integration mit ihm verbinden.
+Blickfeld hat die Systeme getestet, die eine Anleitung haben, in den Versionen, die oben in der Anleitung genannt sind. Für die Systeme ohne Anleitung wurde gemeldet, dass sie mit dem Sensor funktionieren; fügen Sie sie wie in <<_add_the_sensor_to_another_system>> beschrieben hinzu.
+
+TIP: Um im VMS dieselbe Perspektive wie in der *Ansicht* der WebGUI zu zeigen, stellen Sie die Ansicht dort ein und drücken Sie kbd:[Shift+V], siehe xref:onvif/rtsp.adoc#_set_the_perspective[Perspektive festlegen].
+
+[[vms-table]]
+.Systeme, die bekanntermaßen mit dem Sensor funktionieren
+[options="header",cols="2,3,3"]
+|===
+| Hersteller | System | Anleitung
+
+| Accellence
+| https://www.accellence.de/[vimacc]
+| Keine Anleitung
+
+| Advancis
+| https://advancis.net/winguard/[WinGuard] (PSIM)
+| Keine Anleitung
+
+| Avigilon
+| https://www.avigilon.com/vms/on-premise[Avigilon Unity]
+| xref:onvif/vms/avigilon.adoc[]
+
+| Bosch
+| https://www.iqsight.com/en/products/software/video-management-software[Bosch BVMS]
+| xref:onvif/vms/bosch.adoc[]
+
+| Dallmeier
+| https://www.dallmeier.com/products/software/semsy-compact/[Hemisphere SeMSy Compact]
+| xref:onvif/vms/dallmeier.adoc[], nur Video
+
+| Digifort
+| https://www.digifort.com/[Digifort]
+| Keine Anleitung
+
+| Genetec
+| https://www.genetec.com/products/unified-security/security-center[Genetec Security Center], mit seinem Videomanagement Omnicast
+| xref:onvif/vms/genetec.adoc[]
+
+| Geutebrück
+| https://www.geutebrueck.com/solutions-and-products/software/g-core-video-management[G-Core]
+| xref:onvif/vms/geutebrueck.adoc[]
+
+| Geutebrück
+| https://www.geutebrueck.com/solutions-and-products/software/g-sim-security-management[G-SIM] (PSIM)
+| Keine Anleitung
+
+| Hexagon
+| https://hxgnsecurity.com/products/hxgn-dc3/[HxGN dC3]
+| xref:onvif/vms/hexagon.adoc[]
+
+| Kentima
+| https://www.kentima.com/[Ethiris]
+| Keine Anleitung
+
+| Milestone Systems
+| https://www.milestonesys.com/products/xprotect/[Milestone XProtect]
+| xref:onvif/vms/milestone.adoc[]
+
+| Mirasys
+| https://www.mirasys.com/video-management-system/[Mirasys VMS]
+| xref:onvif/vms/mirasys.adoc[]
+
+| Senstar
+| https://senstar.com/products/video-management/senstar-symphony-common-operating-platform/[Senstar Symphony]
+| xref:onvif/vms/senstar.adoc[]
+|===
+
+[[_add_the_sensor_to_another_system]]
+== Sensor zu einem anderen System hinzufügen
+
+Ein VMS oder PSIM, das nicht in der Tabelle steht, funktioniert mit dem Sensor, wenn es Folgendes unterstützt:
+
+[cols="1,2",options="header"]
+|===
+| Das System unterstützt | Warum
+
+| ONVIF https://www.onvif.org/profiles/profile-s/[Profile S]
+| Der Sensor weist sich als Gerät nach Profile S aus: Das VMS erhält darüber den Videostream.
+
+| HTTP-Digest- oder WS-UsernameToken-Authentifizierung
+| Der Sensor akzeptiert diese beiden, nicht HTTP Basic, siehe xref:onvif/authentication.adoc[].
+
+| ONVIF-Ereignisabonnement mit Pull-Point oder Base Notification
+| Die Alarme erreichen das VMS als ONVIF-Ereignisse. Ein VMS, das Ereignisse nur über den RTSP-Metadatenstream empfängt, erhält das Video, aber keine Alarme, siehe xref:onvif/events.adoc[].
+|===
+
+Um den Sensor hinzuzufügen, benötigen Sie:
+
+* Den Hostnamen oder die IP-Adresse des Sensors. VMS, die die ONVIF-Geräteerkennung nutzen, finden den Sensor im lokalen Netzwerk selbst.
+* Den ONVIF-Treiber des VMS, oft ONVIF, ONVIF conformant device oder ONVIF encoder genannt.
+* Den Benutzernamen und das Passwort von der Karte *ONVIF*, siehe xref:onvif/quick_setup.adoc[].
+* Die Sicherheitszonen, in der WebGUI angelegt, bevor Sie den Sensor hinzufügen. Das VMS liest ihre Ereignis-Topics, wenn Sie den Sensor hinzufügen.
+
+Folgen Sie dann der Anleitung eines VMS mit ähnlichem Ablauf.
+
+[[legacy-topics]]
+== Ereignis-Topics von Sensoren, die mit Firmware 2.9 oder älter eingerichtet wurden
+
+Um den Sensor auf die aktuellen Topics umzustellen, folgen Sie xref:onvif/events.adoc#legacy-topics[ONVIF-Ereignisse] und fügen Sie den Sensor dann erneut zum VMS hinzu.
+
+[[_advanced]]
+== Weiterführend
+
+Das VMS listet nur einige der Ereignisse auf::
+Einige VMS verwenden nur die Topics der Standard-ONVIF-Namespaces, zum Beispiel Genetec Security Center. Siehe xref:onvif/events.adoc[].
+
+Das VMS zeigt die Ereignisse einer neuen Sicherheitszone nicht an::
+Fügen Sie den Sensor erneut zum VMS hinzu, nachdem Sie Sicherheitszonen in der WebGUI angelegt oder umbenannt haben. Jede Anleitung nennt den Weg, auf dem ihr VMS die Topics erneut liest.
+
+Die in einer Anleitung genannten Topics fehlen oder beginnen mit `tnsblickfeld:`::
+Der Sensor stellt die Ereignis-Topics von Firmware 2.9 oder älter bereit, siehe <<legacy-topics>>.
+
+Das Video stoppt oder wird abgewiesen, während ein anderer Client es abspielt::
+Der Sensor stellt einfaches und getunneltes RTSP nicht gleichzeitig bereit. Stellen Sie jedes VMS und jeden Videoplayer auf dieselbe Art von Transport ein, siehe xref:onvif/rtsp.adoc#_transports[Transportarten].

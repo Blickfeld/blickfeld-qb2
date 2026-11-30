@@ -1,0 +1,78 @@
+version: '2.2'
+codename: AMELIE
+date: '2024-08-02'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.2
+intro: This release lets you export and import the whole configuration and adds alarm conditions and movement data for tracked objects.
+highlights:
+- title: Export and import the configuration
+  text: 'System: Export & import all configurations (zones, scan-patterns, flows etc.).'
+  image: https://github.com/user-attachments/assets/0ed56c7e-8f5d-4ef0-a2b7-9d7d96aa5171
+  application: platform
+  summary: You can export the whole configuration of the sensor and import it again.
+  see: []
+- title: Recording duration
+  text: 'WebGUI: Configurable point cloud recording duration (default: 1 minute).'
+  image:
+  application: platform
+  qbbasic: false
+  summary: You set the duration of a point cloud recording in the WebGUI. It is one minute by default.
+  see:
+  - guides:recording.adoc
+  - protocol:blickfeld/toolkit/services/record.adoc
+- title: Network diagnostics
+  text: 'Diagnostics: Gather detailed information about network link speed and settings obtained via DHCP.'
+  image: https://github.com/user-attachments/assets/c70c4cb4-f22b-471a-b9a2-2454009b781c
+  application: platform
+  summary: The diagnostics show the network link speed and the settings the sensor obtained via DHCP.
+  see:
+  - operation:firmware_networking.adoc
+  - guides:diagnostics_health.adoc
+- title: Ground plane alignment from the point cloud
+  text: 'Sensor Setup: Compute ground plane alignment using plane segmentation on point cloud.'
+  image:
+  application: platform
+  qbbasic: false
+  summary: The sensor setup computes the alignment to the ground plane by segmenting the plane in the point cloud.
+  see:
+  - setup:sensor-setup.adoc
+- title: More alarm conditions for object-based zones
+  text: 'Percept: Expose more alarm conditions of the object-based zone in the WebGUI'
+  image:
+  application: security
+  summary: 'The WebGUI exposes more alarm conditions of the object-based zone: the minimum lifetime of an object, the minimum distance it has to travel, and the minimum time it has to intrude the zone before an alarm is raised.'
+  see:
+  - setup:zones.adoc#_object
+- title: Distance, direction and velocity of tracked objects
+  text: "Percept: Estimate covered distance of tracked objects.\nPercept: Derive movement direction and velocity of tracked objects."
+  image:
+  application: security
+  summary: Tracked objects report the distance they have covered, their movement direction and their velocity.
+  see:
+  - operation:object_tracking/tracking.adoc
+  - protocol:blickfeld/percept_processing/services/objects.adoc
+- title: Foreground highlighting in the video stream
+  text: 'ONVIF / RTSP: Non-static points in the point cloud (foreground) are colored with the highlighting color.'
+  image: https://github.com/user-attachments/assets/ed0eb937-d1c7-4e69-8726-3cb164aca462
+  application: security
+  summary: In the ONVIF and RTSP video stream, the points that are not static, the foreground, are colored with the highlighting color.
+  see:
+  - operation:onvif/rtsp.adoc
+breaking: []
+fixes:
+- The default network gateway is set via DHCP reliably.
+- text: Cone-shaped volume zones are interpolated better (2.2.4).
+  application: volume
+- text: Untracked objects are visualized again (2.2.4).
+  qbbasic: false
+- text: The percept streaming API forwards errors when the pipeline raises an exception (2.2.4).
+  qbbasic: false
+gallery:
+- caption: Import & Export
+  image: https://github.com/user-attachments/assets/0ed56c7e-8f5d-4ef0-a2b7-9d7d96aa5171
+- caption: Network Diagnostics
+  image: https://github.com/user-attachments/assets/c70c4cb4-f22b-471a-b9a2-2454009b781c
+- caption: Video Stream with motion highlighting
+  image: https://github.com/user-attachments/assets/ed0eb937-d1c7-4e69-8726-3cb164aca462
+sections:
+- title: Patch Release v2.2.4
+  text: "* Bugfix: Improve interpolation for cone-shaped volume zones\n* Bugfix: Untracked objects were not visualized\n* Bugfix: Percept streaming API did not forward errors on pipeline exceptions"

@@ -1,0 +1,39 @@
+= オブジェクト追跡
+:page-lang: ja
+:page-translation: ai
+include::partial$blickfeld_urls.adoc[]
+:stem: latexmath
+
+オブジェクト追跡は、前景ポイントをオブジェクトにまとめ、各オブジェクトをフレームからフレームへと追跡します。
+設定はxref:setup:background.adoc#_further_settings_in_the_same_panel[検出設定]で行います。
+
+[.only-security]
+オブジェクトベースのセキュリティゾーンと方向性のセキュリティゾーンは、これらのオブジェクトからアラームを発報します。これにより誤報率が低く抑えられます。
+
+[.only-traffic]
+車線は検出を共有します。各車線内で、前景近傍フィルターとDBSCANクラスタリングが車両を検出します。各車線は車両を独自に追跡および分類します。xref:manual-qb2:traffic:how-it-works.adoc#_processing_chain[車線の処理チェーン]を参照してください。
+
+[.only-qb2]
+xref:manual-qb2:people:how-it-works.adoc[人数カウント]では、方向性のセキュリティゾーンとオブジェクトベースのセキュリティゾーンが、追跡されたオブジェクトから人数をカウントします。
+
+.オブジェクト追跡処理の概要
+image::object-tracking.svg["前景のポイントクラウドは検出ステップで3つのオブジェクトにまとめられ、追跡ステップでは各オブジェクトがID、位置、向き、存続時間、移動距離とともに一覧表示されます"]
+
+[cols="1,3,2",options="header"]
+|===
+| ステップ | 処理内容 | 設定場所
+
+| xref:object_tracking/detection.adoc[検出]
+| xref:motion_detection/index.adoc[前景のポイントクラウド]をフィルタリングし、まとまりのあるクラスタ、つまり検出オブジェクトに分割します。検出オブジェクトは単一のフレーム内にのみ存在します。
+| **検出設定** の **前景近傍フィルター**
+
+| xref:object_tracking/tracking.adoc[追跡]
+| 検出されたオブジェクトをフレームをまたいで追跡します。各オブジェクトは一意のIDを保持し、存続時間、速度、移動距離などの属性を得ます。オブジェクトベースおよび方向性のセキュリティゾーンは、これらの属性を使用します。
+| WebGUIでの設定はありません
+
+| xref:object_tracking/classification.adoc[分類]
+| 各オブジェクトを分類します。デフォルトでは、サイズに基づいて小、中、大に分類します。事前学習済みモデルを使用する場合は、代わりにモデルがクラスを割り当てます。
+| **検出設定** の **オブジェクトの最小表面積**
+|===
+
+開発者は、たとえば可視化のために、xref:protocol:blickfeld/percept_processing/services/objects.adoc#Stream[objects API]を通じて追跡されたオブジェクトをストリーミングできます。

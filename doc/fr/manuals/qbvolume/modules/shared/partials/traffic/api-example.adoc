@@ -1,0 +1,20 @@
+Diffusez chaque véhicule qui quitte une zone de voie de circulation avec le client Python. Installez la xref:developer:client_libraries/python.adoc[bibliothèque `blickfeld_qb2`], enregistrez le script ci-dessous sous `stream_vehicles.py` et exécutez-le avec le nom d'hôte du capteur et le secret d'une xref:working_principles:authentication.adoc#_application_key[clé d'application] créée dans la WebGUI :
+
+[source,console]
+----
+pip install -U blickfeld_qb2
+python3 stream_vehicles.py qb2-<serial number> <application key>
+----
+
+[source,python]
+.stream_vehicles.py
+----
+include::shared:attachment$stream_vehicles.py[]
+----
+
+Sortie (exemple) :
+
+[source,console]
+----
+include::shared:example$stream_vehicles.out[]
+----

@@ -1,0 +1,97 @@
+= Patrón de escaneo
+:page-lang: es
+:page-translation: ai
+:imagesdir: ../assets/images
+:stem: latexmath
+
+El patrón de escaneo es la trayectoria que sigue el haz láser a través del campo de visión durante un fotograma.
+Dos espejos del sensor crean esa trayectoria. Cuantas más líneas de escaneo tiene un fotograma, menor es la frecuencia de fotogramas.
+Para elegir o crear un patrón de escaneo en la WebGUI, consulte xref:setup:scan-pattern.adoc[].
+
+El dispositivo Qb es un LiDAR de escaneo. A diferencia de un LiDAR flash, no cubre todo el campo de visión a la vez: mide una dirección tras otra, cada medición produce uno o unos pocos puntos, y cubre el campo de visión durante la duración de un fotograma.
+Dos espejos MEMS desvían el haz láser, consulte xref:operating_principle.adoc[]. Los ángulos de ambos espejos definen la dirección de la medición, y una medición del tiempo de vuelo determina la distancia al objeto en esa dirección.
+Ambos espejos oscilan a su frecuencia natural, y su fase relativa define la trayectoria del haz. La trayectoria con la amplitud máxima de ambos espejos delimita el campo de visión.
+
+[[_simplified_mathematical_description_of_the_blickfeld_scanner]]
+== Descripción matemática simplificada del escáner Blickfeld
+
+Los dos espejos oscilan con la misma frecuencia. Son idénticos y solo difieren en su orientación (uno vertical, otro horizontal), su fase relativa y su amplitud.
+Juntos trazan una curva de Lissajous con una relación de frecuencias de stem:[1:1], un desfase de un cuarto de período y una relación de amplitudes variable.
+
+[[_horizontal_mirror]]
+=== Espejo horizontal
+
+Ambos espejos oscilan a la frecuencia natural stem:[f] y crean un patrón de escaneo con la duración de fotograma stem:[T]. La duración de fotograma es siempre un múltiplo entero de stem:[1/f].
+El espejo horizontal oscila con un movimiento sinusoidal continuo. El ángulo horizontal resultante stem:[\theta_H] es:
+
+[stem]
+++++
+\theta_H(t) = \theta_{H,max} / 2 \times \cos(2\pi f t)
+++++
+
+stem:[\theta_{H,max}] es el campo de visión horizontal, que puede elegirse libremente dentro de los límites físicos del espejo horizontal.
+
+La gráfica del espejo horizontal de la figura <<MIRROR_MOVEMENT>> muestra el ángulo horizontal stem:[\theta_H] para un fotograma de ejemplo con un campo de visión horizontal stem:[\theta_{H,max}=80^{\circ}] y 40 líneas de escaneo, es decir, 20 períodos del espejo y una duración de fotograma de stem:[T=20/f].
+
+[[_vertical_mirror]]
+=== Espejo vertical
+
+El espejo vertical va un cuarto de período por detrás del espejo horizontal, lo que convierte el coseno en un seno, y su amplitud sigue la función de rampa stem:[r(t)].
+El ángulo vertical es:
+
+[stem]
+++++
+\theta_V(t) = r(t) \times \theta_{V,max} / 2 \times \sin(2 \pi f t)
+++++
+
+El campo de visión vertical stem:[\theta_{V,max}] también puede elegirse libremente dentro de los límites físicos del espejo vertical.
+
+[[_ramp_function]]
+=== Función de rampa
+
+La función de rampa consta de dos segmentos. Durante la primera parte del fotograma crece estrictamente de 0 a 1, y durante el resto del fotograma decrece estrictamente de 1 a 0.
+Las dos fases se denominan fase de rampa ascendente y fase de rampa descendente.
+Una función de ejemplo formada por dos segmentos lineales es:
+
+[stem]
+++++
+r(t) = 4/3 t / T      \ \text{for} \ t \in [ 0; 3/4 T ]
+++++
+[stem]
+++++
+r(t) = 4 - 4t / T     \ \text{for} \ t \in ] 3/4 T; T ]
+++++
+
+Estas funciones lineales son solo un ejemplo. Las funciones de rampa con otras pendientes, o las funciones de rampa no lineales, dan a las líneas de escaneo una densidad distinta a lo largo del campo de visión. La pendiente máxima está limitada por las características del espejo.
+Por tanto, la separación de las líneas de escaneo se controla mediante la función de rampa stem:[r(t)].
+
+La gráfica del espejo vertical de la figura <<MIRROR_MOVEMENT>> muestra el ángulo vertical stem:[\theta_V] para el mismo fotograma de ejemplo con un campo de visión vertical stem:[\theta_{V,max}=30^{\circ}] y la función de rampa anterior.
+
+.Movimiento del espejo horizontal y del espejo vertical
+[[MIRROR_MOVEMENT]]
+image::working_principles:scan-pattern-mirror-movement.svg["Gráfica del ángulo de azimut del espejo horizontal y del ángulo de elevación del espejo vertical a lo largo de un fotograma, con el inicio del fotograma, el final de la fase de rampa ascendente y el final del fotograma marcados"]
+
+[[_scanlines]]
+=== Líneas de escaneo
+
+Una línea de escaneo es medio período del espejo horizontal: un barrido del haz láser de izquierda a derecha o de derecha a izquierda.
+
+El número de líneas de escaneo por fotograma stem:[N] es:
+
+[stem]
+++++
+N = 2 T f
+++++
+
+Al cambiar el número de líneas de escaneo por fotograma, la duración de fotograma stem:[T] cambia en la misma proporción. La frecuencia de fotogramas es stem:[1/T], por lo que es inversamente proporcional al número de líneas de escaneo por fotograma.
+Por eso, en la WebGUI, un valor menor de *Frecuencia de fotogramas objetivo* proporciona más líneas de escaneo y una nube de puntos más densa, consulte xref:setup:scan-pattern.adoc#_fine_tune[Ajustar].
+
+El espejo horizontal empieza a la izquierda y se mueve hacia la derecha. El espejo vertical empieza en cero y se mueve hacia abajo.
+Como muestra la figura <<LASER_MOVEMENT>>, la línea de escaneo 0 es casi una línea recta por el centro, de izquierda a derecha. La línea 1 se encuentra por encima y va de derecha a izquierda. La línea 2 se encuentra por debajo de la línea 0 y va de izquierda a derecha. La línea 3 se encuentra por encima de la línea 1 y va de derecha a izquierda, y así sucesivamente.
+
+Como el espejo vertical pasa por cero cada vez que el espejo horizontal invierte su movimiento, el campo de visión vertical se estrecha hacia los bordes izquierdo y derecho. Esto da al patrón de escaneo su forma de ojo.
+
+.Movimiento del haz láser
+[[LASER_MOVEMENT]]
+image::working_principles:scan-pattern-buildup.svg["Diez líneas de escaneo numeradas del 0 al 9 desde el inicio del fotograma hacia fuera: la 0 por el centro, las impares arriba de derecha a izquierda, las pares abajo de izquierda a derecha"]
+

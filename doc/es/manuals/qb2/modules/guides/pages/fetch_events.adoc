@@ -1,0 +1,63 @@
+= Transmitir eventos y alarmas
+:page-lang: es
+:page-translation: ai
+:imagesdir: ../assets/images
+
+El servicio `Event` de `blickfeld_qb2.percept_processing.services` consulta y transmite los eventos de las zonas.
+Un evento de intrusión de una zona de seguridad contiene el identificador de la zona, las marcas de tiempo del inicio y del final de la intrusión y las propiedades de los objetos intrusos.
+
+[.only-traffic]
+Una zona de carril notifica cada vehículo como un evento, consulte xref:manual-qb2:guides:stream_vehicles.adoc[].
+
+Los ejemplos utilizan la xref:developer:client_libraries/python.adoc[biblioteca de Python] e inician sesión con una xref:working_principles:authentication.adoc#_application_key[clave de aplicación]. Sustituya `qb2-xxxxxxxxx` por el nombre de host o la dirección IP de su sensor y `application-key-for-qb2-xxxxxxxxx` por el secreto de su clave.
+
+[[_stream_alarms]]
+== Transmitir las alarmas de todas las zonas de seguridad
+
+include::shared:partial$security/api-events-example.adoc[]
+
+Los ejemplos siguientes muestran el servicio `Event` paso a paso.
+
+[[_stream_events]]
+== Transmitir eventos
+
+Este ejemplo imprime cada evento.
+
+[source,python]
+----
+include::example$events_stream.py[]
+----
+
+Salida cuando una persona entra en una zona, los dos primeros eventos, un campo por línea y las listas largas recortadas con `...`:
+
+[,console]
+----
+include::example$events_stream.out[]
+----
+
+[[_handle_zone_intrusion_details]]
+== Procesar los detalles de la intrusión en una zona
+
+Este ejemplo imprime el UUID de la zona y la posición de cada objeto cuando comienza una intrusión:
+
+[source,python]
+----
+include::example$events_intrusion_details.py[]
+----
+
+Salida:
+
+[,console]
+----
+include::example$events_intrusion_details.out[]
+----
+
+[[_save_events_to_a_file]]
+== Guardar eventos en un archivo
+
+Este ejemplo escribe cada evento como una línea de JSON en el archivo `events.log` en cuanto llega, hasta que pulse kbd:[Ctrl+C].
+
+[source,python]
+----
+include::example$events_to_file.py[]
+----

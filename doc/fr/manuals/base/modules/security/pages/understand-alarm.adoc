@@ -1,0 +1,181 @@
+= Comprendre une alarme
+:page-lang: fr
+:page-translation: ai
+
+Une zone de sécurité signale trois états :
+
+* *Intrusion*, la pré-alarme : activée dès la première image dans laquelle un objet est entré dans la zone.
+* *Alarme* : l'intrusion après les filtres de la zone. La *Durée de maintien* la maintient active après la fin de l'intrusion.
+* *Sabotage* : la part de la zone visible par le capteur est inférieure à sa *Couverture minimale*.
+
+Chaque alarme et chaque sabotage sont listés dans l'xref:event-history.adoc[historique des événements] du Visualiseur, où ils peuvent être affichés et rejoués.
+
+// TODO verify: whether security events ever carry the Fog or Rain mark. In blickfeld-percept-pythonic the fog check is switched off (modules/common/disqualification.py) and rain is only set by the traffic processing.
+
+[[_when_an_alarm_is_false]]
+== Lorsqu'une alarme est fausse
+
+Modifiez un seul paramètre à la fois, et parcourez de nouveau la zone après chaque modification : un filtre qui supprime une fausse alarme rend aussi la zone moins sensible aux vrais intrus.
+Plus les zones sont sensibles, plus il faut s'attendre à de fausses alarmes.
+Ces paramètres se trouvent dans la xref:setup:zones.adoc#_set_a_security_zone[zone de sécurité] ; l'effet de chacun est décrit dans xref:setup:zones.adoc#_object[Objet].
+
+[[_something_other_than_an_intruder_moved]]
+=== Autre chose qu'un intrus a bougé
+
+Végétation::
+La relecture montre des objets qui apparaissent à l'intérieur de la zone, là où se trouvent des arbres, des haies ou de hautes herbes.
+Placez une xref:setup:zones.adoc#_exclusion[zone d'exclusion] autour de la végétation, ou éloignez-en la zone. En extérieur, utilisez la xref:setup:background.adoc[détection de mouvement] dynamique.
+
+Petits animaux::
+La classe de taille de l'entrée est *Petit*, et la relecture montre un animal.
+Désactivez *Petits objets* dans la zone. Une personne partiellement masquée peut également être *Petit*.
+
+Véhicules::
+La classe de taille de l'entrée est *Grand*, et la relecture montre un véhicule.
+Désactivez *Grands objets*, ou liez une xref:setup:zones.adoc#_occupancy[zone d'occupation] qui désactive la zone pendant le passage des véhicules, par exemple à un portail.
+
+Passage dans un sens autorisé::
+La relecture montre des personnes ou des véhicules qui traversent la zone dans un sens autorisé, par exemple lorsqu'ils quittent le site.
+Activez *Direction du mouvement*, afin que seul le sens vers l'intérieur du site déclenche une alarme, ou utilisez une xref:setup:zones.adoc#_direction[zone directionnelle].
+
+[[_the_background_is_out_of_date]]
+=== L'arrière-plan n'est plus à jour
+
+La relecture montre un objet immobile, là où quelque chose se trouvait pendant l'apprentissage de l'arrière-plan ou là où la scène a changé depuis.
+Avec la xref:setup:background.adoc[détection de mouvement] dynamique, l'arrière-plan intègre ces changements au fil du temps ; avec la détection de mouvement statique, réapprenez l'arrière-plan avec la scène vide. Voir <<_when_the_scene_has_changed>>.
+
+[[_the_zones_are_too_sensitive]]
+=== Les zones sont trop sensibles
+
+Alarmes très brèves::
+Les entrées durent environ une image, souvent sans objet clair dans la relecture.
+Réglez une *Durée minimale d'intrusion* d'une ou deux secondes.
+
+Bruit::
+La distance parcourue est proche de 0 m, ou la durée de vie proche de 0 s.
+Réglez une *Longueur minimale de piste* ou une *Durée de vie minimale*.
+
+Objets à côté de la zone::
+La relecture montre des objets qui ne font que toucher le bord de la zone.
+Réglez *Point d'intrusion* sur *Centre*, ou réduisez la zone.
+
+Alarmes qui durent trop longtemps::
+La durée de l'entrée est plus longue que l'intrusion dans la relecture.
+Abaissez la *Durée de maintien*. Avec une *Couverture minimale*, elle est d'au moins 3 s.
+
+[[_when_an_alarm_is_missed]]
+== Lorsqu'une alarme est manquée
+
+Dans un système configuré et parcouru, une alarme manquée est très rare.
+Utilisez cette section pour ajuster finement une zone pendant sa mise en place, ou lorsqu'une intrusion de test n'a déclenché aucune alarme : observez la zone dans le Visualiseur en direct pendant que quelqu'un la traverse comme le ferait un intrus.
+
+[[_the_zone_was_not_evaluated]]
+=== La zone n'a pas été évaluée
+
+* Une zone d'exclusion couvre une partie de la zone, de sorte que ses points ne l'atteignent jamais : réduisez ou déplacez la zone d'exclusion.
+* La zone apparaît grisée dans la *Liste des zones* : activez-la et cliquez sur *Appliquer*.
+* Une zone d'occupation liée a désactivé la zone : supprimez le lien, ou faites en sorte que la zone d'occupation ne couvre que l'espace prévu.
+* *Système* > *Diagnostic* affiche un avertissement ou une défaillance de *Percept*. Le message en indique la raison, voir xref:maintenance:diagnostics.adoc[Diagnostic].
+
+[[_the_sensor_did_not_see_the_person_in_the_zone]]
+=== Le capteur n'a pas vu la personne dans la zone
+
+Trop peu de points::
+La personne se fragmente en plusieurs parties, ou n'est pas suivie en continu à grande distance.
+Augmentez l'*Énergie laser*, réduisez la *Fréquence d'images cible* ou utilisez un xref:setup:scan-pattern.adoc#_fine_tune[motif de balayage] fovéal. Rapprochez la zone, ou ajoutez un capteur à l'autre extrémité.
+
+Zone masquée::
+Certaines parties de la zone n'ont pas de points, car un objet se trouve entre le capteur et la zone.
+Déplacez l'obstacle, modifiez la forme de la zone, ou ajoutez un capteur qui voit la partie masquée. Avec une *Couverture minimale*, la zone signale un sabotage lorsque sa vue est bloquée.
+
+Forme ou emplacement incorrect::
+La zone ne couvre pas l'espace par lequel passe une personne : elle est trop basse, trop haute, trop étroite ou mal placée.
+Modifiez la forme de la zone. Réglez *Point d'intrusion* sur *Tout point* là où seule une partie de la personne y pénètre.
+
+Capteur déplacé::
+*Déplacé* en rouge sur le Tableau de bord de configuration, ou le nuage de points ne repose plus sur la grille du sol.
+Alignez de nouveau le capteur dans la Configuration du capteur et vérifiez chaque zone.
+
+[[_a_filter_of_the_zone_rejected_the_person]]
+=== Un filtre de la zone a rejeté la personne
+
+Classe de taille::
+La personne est suivie, mais avec une classe de taille que la zone n'accepte pas. Une personne est typiquement *Moyen*.
+Vérifiez que *Objets moyens* est activé dans la zone.
+
+Durée et piste::
+La zone oscille mais ne déclenche aucune alarme : la personne a traversé plus vite que la *Durée minimale d'intrusion*, ou a été suivie moins longtemps que la *Durée de vie minimale* ou sur moins que la *Longueur minimale de piste*.
+Réduisez ces valeurs, ou abaissez la *Confiance d'intrusion* pour tolérer de brèves interruptions.
+
+Direction::
+*Direction du mouvement* est activé et la flèche de la zone pointe dans l'autre sens.
+Faites pivoter la zone jusqu'à ce que la flèche pointe vers l'espace protégé.
+
+Intensité::
+La personne est suivie à l'intérieur de la zone, mais ne déclenche aucune intrusion.
+Une *Intensité minimale* typique est d'environ 300, et une personne renvoie typiquement environ 2000. Abaissez la valeur, ou réglez-la sur 0.
+
+[[_when_an_alarm_does_not_arrive]]
+== Lorsqu'une alarme n'arrive pas
+
+L'historique des événements liste l'alarme, mais le système de gestion vidéo (VMS), le broker MQTT ou votre programme ne l'a pas reçue.
+
+[[_onvif]]
+=== ONVIF
+
+* *Abonnement aux événements* sur la carte *ONVIF* du Tableau de bord de configuration indique *Inactif* : ajoutez le capteur avec le pilote ONVIF du VMS et abonnez-vous aux événements, comme le décrit le xref:operation:onvif/vms/index.adoc[guide de votre VMS].
+* La zone a été créée ou renommée après l'ajout du capteur au VMS : ajoutez de nouveau le capteur, ou laissez le VMS relire les topics.
+* Le VMS ne liste aucun topic commençant par `tns1:Blickfeld/` : utilisez `tns1:RuleEngine/FieldDetector/ObjectsInside`, voir xref:operation:onvif/events.adoc[Événements ONVIF].
+* Pour les causes du côté du VMS, par exemple un pare-feu, voir xref:operation:onvif/index.adoc#_troubleshooting[Dépannage ONVIF].
+
+[[_mqtt]]
+=== MQTT
+
+Dans *Configuration* > *Push*, l'état de la configuration n'est pas `PUSHING` ou `CONNECTED`, ou sa *Source* n'est pas *EVENT* : corrigez la configuration xref:operation:push.adoc[Push].
+
+[[_when_a_tampering_alarm_is_raised]]
+== Lorsqu'une alarme de sabotage est déclenchée
+
+Pour un sabotage, l'historique des événements indique quelle part de la zone le capteur voyait encore, à côté de la *Couverture minimale* exigée par la zone.
+
+* Quelque chose se trouve entre le capteur et la zone, par exemple un véhicule stationné ou des marchandises empilées : retirez-le, ou maintenez cet espace libre.
+* *Masqué* ou *Déplacé* en rouge sur le Tableau de bord de configuration : vérifiez le capteur sur site, et alignez-le de nouveau dans la Configuration du capteur s'il a été tourné.
+* Le nuage de points comporte moins de points que d'habitude, ou présente des lacunes qu'aucun objet n'explique : xref:service_and_maintenance:cleaning.adoc[nettoyez la fenêtre].
+* La zone s'étend derrière un mur, au-delà de la portée du motif de balayage ou dans une ombre : modifiez la forme de la zone, ou réduisez sa *Couverture minimale*.
+* Le sabotage commence juste avant une intrusion dans la même zone : rien à faire, l'intrus a bloqué la vue en entrant. Une fois l'intrusion détectée, une baisse de la couverture ne déclenche aucun xref:setup:zones.adoc#_how_tampering_is_detected[sabotage].
+
+Dans un essaim, une zone ne signale un sabotage que lorsque tous les capteurs qui la voient sont bloqués.
+Le sabotage de l'ensemble du capteur, couvert ou déplacé, parvient à un VMS sous forme d'événements ONVIF propres.
+
+[[_when_the_scene_has_changed]]
+== Lorsque la scène a changé
+
+Un changement de la scène elle-même fait partie du premier plan jusqu'à ce que l'arrière-plan l'intègre. Il peut déclencher des alarmes ou masquer des intrus.
+
+* Un nouvel élément se trouve dans la scène, ou un élément qui s'y trouvait a été retiré : avec la détection de mouvement dynamique, attendez qu'il soit intégré. Avec la détection de mouvement statique, réinitialisez l'arrière-plan avec la scène vide.
+* Le motif de balayage a changé : la détection de mouvement dynamique réapprend l'arrière-plan d'elle-même ; maintenez la scène vide pendant ce temps. Avec la détection de mouvement statique, réinitialisez l'arrière-plan.
+* De la végétation a poussé dans une zone : coupez-la, ou placez une zone d'exclusion autour.
+* Le capteur a été déplacé ou remonté : alignez-le de nouveau dans la Configuration du capteur, réinitialisez l'arrière-plan et vérifiez chaque zone.
+
+[[_at_night_and_in_bad_weather]]
+== La nuit et par mauvais temps
+
+Le capteur mesure de la même manière de jour comme de nuit.
+La pluie, la neige, le brouillard et la poussière réduisent la portée à laquelle une personne renvoie encore suffisamment de points, et des gouttes ou des flocons peuvent apparaître comme points de premier plan.
+
+* Des intrus sont manqués à l'extrémité éloignée d'une zone sous la pluie, la neige ou le brouillard : parcourez la zone par ce temps, vérifiez jusqu'à quelle distance une personne est encore suivie comme un seul objet, et planifiez les zones dans cette portée.
+* La pluie ou la neige génère des points ou des objets de courte durée : le *Filtre de voisinage de premier plan* et le *Filtre de bruit adaptatif 🚧* des paramètres de détection les suppriment, et une *Durée de vie minimale* ou une *Longueur minimale de piste* dans la zone les empêche de déclencher une alarme.
+* Le nuage de points est faible après la pluie, la neige ou la poussière : nettoyez la fenêtre.
+
+// TODO verify: whether the security processing reports fog or rain, and what the sensor does then. The disqualification flags exist in the API, but the fog check is switched off in blickfeld-percept-pythonic.
+
+[[_collect_evidence]]
+== Recueillir des éléments
+
+Pour une alarme que vous ne pouvez pas expliquer, recueillez les éléments tant qu'ils sont récents :
+
+. Notez la zone, la date et l'heure de l'alarme, ainsi que ce qui a été observé sur site.
+. xref:event-history.adoc#_export_events[Exportez les événements] autour de ce moment. L'archive peut être rouverte dans le Visualiseur sur n'importe quel ordinateur.
+. Générez un xref:maintenance:diagnostics.adoc#_download_a_diagnostics_report[rapport de diagnostic] pendant que le problème est présent, ou dès que possible après.
+. xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Exportez la configuration].
+. Envoyez le tout avec une description du problème au xref:service_and_maintenance:customer_service.adoc#_what_to_include_in_a_request[support Blickfeld].

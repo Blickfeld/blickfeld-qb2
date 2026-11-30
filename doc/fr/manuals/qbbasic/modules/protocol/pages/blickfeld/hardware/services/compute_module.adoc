@@ -1,0 +1,17 @@
+= Service: Compute Module
+
+NOTE: This API is officially released and maintained.
+
+This service is used to control & observe the state of the compute module.
+
+.Available methods
+|===
+| Method | Request | Response
+
+| *xref:#Reboot[]* | https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]| https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]
+|===
+[#Reboot]
+== Reboot
+
+Reboots the CM4
+

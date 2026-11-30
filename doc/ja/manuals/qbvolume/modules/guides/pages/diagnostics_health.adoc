@@ -1,0 +1,77 @@
+= 健康状態の読み取り
+:page-lang: ja
+:page-translation: ai
+:imagesdir: ../assets/images
+
+``blickfeld_qb2.diagnostics.services`` の xref:protocol:blickfeld/diagnostics/services/health.adoc[``Health`` サービス]は、すべてのソフトウェアモジュールを集約したセンサーの健康状態を返します。スウォームのリーダーでは、スウォームのすべてのデバイスを集約します。WebGUIでは、xref:maintenance:diagnostics.adoc[*システム* > *診断*]で確認できます。
+これらの例は xref:developer:client_libraries/python.adoc[Pythonライブラリ]を使用し、xref:working_principles:authentication.adoc#_application_key[アプリケーションキー]でサインインします。``qb2-xxxxxxxxx`` をお使いのセンサーのホスト名またはIPアドレスに、``application-key-for-qb2-xxxxxxxxx`` をキーのシークレットに置き換えてください。
+
+[[_getting_the_health_of_qb2]]
+== 健康状態の取得
+
+メソッド xref:protocol:blickfeld/diagnostics/services/health.adoc#Get[``get``] は、現在の健康状態を返します。
+
+[source,python]
+----
+include::example$health_get.py[]
+----
+
+出力（1行に1フィールド。``state`` の数値は xref:protocol:blickfeld/base/data/health.adoc[]で定義されています）：
+
+[,console]
+----
+include::example$health_get.out[]
+----
+
+[[_watching_the_health_of_qb2]]
+== 健康状態の監視
+
+メソッド xref:protocol:blickfeld/diagnostics/services/health.adoc#Watch[``watch``] は、健康状態メッセージを一定間隔でストリーミングします。この例は各メッセージの状態を出力し、3件のメッセージを受信した後に停止します。
+
+[source,python]
+----
+include::example$health_watch.py[]
+----
+
+出力：
+
+[,console]
+----
+include::example$health_watch.out[]
+----
+
+[[_read_the_fields_of_the_health]]
+== 健康状態のフィールドの読み取り
+
+xref:protocol:blickfeld/diagnostics/data/health.adoc[健康状態メッセージ]の ``module`` の各モジュールには、``state`` と ``state_reason`` のほかに次のフィールドがあります。
+
+* ``state_since``：モジュールがOKになった時刻、またはOKでなくなった時刻です。
+* ``error_flags``：モジュールに設定されているxref:protocol:blickfeld/diagnostics/data/error_flags.adoc[エラーフラグ]です。OKでない間だけ含まれます。フラグごとにブール値のフィールドを持ち、モジュールごとにまとめられたメッセージです（例：``percept_pipeline.data_loss``）。各モジュールの健康状態メッセージに、そのフラグが記載されています。
+* ``ignored``：設定に従って状態が無視されており、集約された状態を変えることもインシデントを引き起こすこともありません。
+
+デバイスの健康状態には次のフィールドがあります。
+
+* ``incidents``：失敗または警告の状態にあり、その原因が他のモジュールにないモジュールです。最も悪いものから順に並びます。それぞれの ``affected_modules`` には、それが原因でOKでないモジュールが、近いものから順に記載されます。原因は ``device``（応答しないフォロワー）、``hardware``（レーザー、検出器、両方のミラーのサービス）、``self_test`` の場合もあります。
+* ``device``：スウォームのリーダーでのみ、リーダーを含むスウォームのすべてのデバイスの健康状態をシリアル番号ごとに示します。応答しないフォロワーは、エラーフラグ ``device_unreachable`` 付きの ``STATE_FAILED`` です。
+* ``error_flags``：デバイス全体のxref:protocol:blickfeld/diagnostics/data/error_flags.adoc[エラーフラグ]です。例：``self_test_running``、``device_shutting_down``。
+
+起動中または停止中のモジュールは、エラーフラグ ``module_starting`` または ``module_stopping`` 付きの ``STATE_BUSY`` です。ソフトウェアが実行されていないモジュールは、``module_not_running`` 付きの ``STATE_FAILED`` です。
+
+[[_ignore_a_known_condition]]
+== 既知の条件の無視
+
+``Health`` サービスのメソッド xref:protocol:blickfeld/diagnostics/services/health.adoc#SetConfig[``set_config``] と xref:protocol:blickfeld/diagnostics/services/health.adoc#GetConfig[``get_config``] は、xref:protocol:blickfeld/diagnostics/config/health.adoc[``ignores``] にルールを保持します。ルールには、``module``、対象とする xref:protocol:blickfeld/diagnostics/data/error_flags.adoc[``error_flags``]（trueに設定します。指定なしの場合はモジュールのすべての条件）、対象とする最も悪い ``state``（デフォルトは ``STATE_WARNING``）、``note`` を指定します。
+モジュールが無視されるのは、設定されているすべてのエラーフラグがルールに含まれている間です。ルールはモジュールのあるデバイスに適用されます。スウォームのリーダーは、フォロワーが無視している内容に従います。
+
+[[_read_the_incidents_and_the_health_history]]
+== インシデントと健康状態の履歴の読み取り
+
+xref:protocol:blickfeld/diagnostics/services/incidents.adoc[``Incidents`` サービス]は、アクセスレベル ``AUTHORIZED`` で、すべてのインシデントを再起動をまたいで90日間、最大1000件保持します。スウォームのリーダーでは、スウォームのインシデントを保持します。
+
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#List[``list``] は、直近 ``time_span`` 秒間（デフォルトは7日間）のインシデントを新しい順に返します。``ongoing`` または ``unacknowledged`` のものだけに絞り込むこともできます。
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#Watch[``watch``] は、各インシデントの開始、変化、終了、確認をストリーミングします。``delay`` を指定すると、インシデントはその秒数だけ継続した時点で初めて開始として報告されます。たとえば300を指定すると、短い障害のたびではなく、5分後に通知を受けられます。遅延より短いインシデントも、終了時には報告されますが、その前に開始は報告されません。開始と終了を対にして扱うクライアントは、終了だけが届く場合を想定する必要があります。
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#Acknowledge[``acknowledge``] は、指定した ``ids`` のインシデントを確認済みにします。任意で ``comment`` を付けられます。
+
+インシデントは、そのモジュールが原因でなくなるとすぐに、``end`` の時刻付きで終了として報告されます。1分以内にそのモジュールが再び原因になると、同じ ``id`` の同じインシデントが、``end`` なしで ``recurrences`` を増やして、再び開始として報告されます。その ``error_flags`` は、インシデントの間に原因が設定したエラーフラグです。
+
+xref:protocol:blickfeld/diagnostics/services/time_series.adoc[``TimeSeries`` サービス]のメソッド xref:protocol:blickfeld/diagnostics/services/time_series.adoc#GetHealthEvents[``get_health_events``] は、デバイスのモジュールの健康状態の変化を、そのエラーフラグとともに、直近 ``time_span`` 秒間（デフォルトは24時間）分返します。各デバイスは自身のモジュールを記録するため、スウォームでは各デバイスに問い合わせてください。

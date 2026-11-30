@@ -1,0 +1,316 @@
+= Découvrir la WebGUI
+:page-lang: fr
+:page-translation: ai
+
+La WebGUI est l'interface web du capteur. Tout ce que vous configurez et vérifiez dans ce manuel, vous le faites dans la WebGUI.
+Ci-dessous, chaque vue de la WebGUI apparaît une fois, avec un lien vers la page qui l'explique.
+
+[[_the_window]]
+== La fenêtre
+
+[.only-qb2]
+.La WebGUI après la connexion
+image::ROOT:webgui/webgui-tour-dashboard.png["Fenêtre de la WebGUI avec la barre latérale à gauche (Tableau de bord, Visualiseur, Configuration, Système et Documentation, l'état de la connexion, le compte, le bouton de langue et le commutateur de mode), le Tableau de bord avec l'image du Qb2 et Blickfeld Qb2 à droite, et la barre d'état en bas",800]
+
+[.only-security]
+.La WebGUI après la connexion
+image::ROOT:webgui/webgui-tour-dashboard-security.png["Fenêtre de la WebGUI avec la barre latérale à gauche (Tableau de bord, Visualiseur, Configuration, Système et Documentation, l'état de la connexion, le compte, le bouton de langue et le commutateur de mode), le Tableau de bord avec l'image du QbProtect et Blickfeld QbProtect à droite, et la barre d'état en bas",800]
+
+[.only-volume]
+.La WebGUI après la connexion
+image::ROOT:webgui/webgui-tour-dashboard-volume.png["Fenêtre de la WebGUI avec la barre latérale à gauche (Tableau de bord, Visualiseur, Configuration, Système et Documentation, l'état de la connexion, le compte, le bouton de langue et le commutateur de mode), le Tableau de bord avec l'image du QbVolume et Blickfeld QbVolume à droite, et la barre d'état en bas",800]
+
+[.only-basic]
+.La WebGUI après la connexion
+image::ROOT:webgui/webgui-tour-dashboard-basic.png["Fenêtre de la WebGUI avec la barre latérale à gauche (Tableau de bord, Visualiseur, Configuration, Système et Documentation, l'état de la connexion, le compte, le bouton de langue et le commutateur de mode), le Tableau de bord avec l'image du QbBasic et Blickfeld QbBasic à droite, et la barre d'état en bas",800]
+
+La *barre latérale* à gauche mène à chaque vue. Un clic sur un groupe, tel que *Configuration* ou *Système*, affiche ou masque ses entrées.
+La *zone principale* à droite affiche la vue que vous avez ouverte.
+
+Dans les fenêtres de moins de 1024 pixels de large, la WebGUI affiche une barre en haut au lieu de la barre latérale. Le bouton à trois traits ouvre le menu.
+
+Un compte disposant d'un accès en lecture seule ne voit pas *Configuration*, *Micrologiciel* et *Maintenance*. Demandez un accès en écriture à un administrateur.
+
+[.not-volume.not-basic]
+Sur un suiveur dans un essaim, *Configuration du capteur*, *Gestion des zones* et *Motif de balayage* sont grisés, et l'infobulle de l'entrée indique par exemple *Gestion des zones : géré par le leader du Swarm*. Modifiez ces paramètres sur le leader.
+
+[[_the_views]]
+== Les vues
+
+Les vues suivent l'ordre de la barre latérale. *Documentation*, la dernière entrée, ouvre ce manuel dans un nouvel onglet du navigateur.
+
+[[_dashboard]]
+=== Tableau de bord
+
+La page d'accueil avec le nom et l'image du produit, montrée dans la figure ci-dessus. Elle s'ouvre après la connexion.
+
+[[_viewer]]
+=== Visualiseur
+
+Le nuage de points en direct, en 3D, avec les zones et les objets détectés. La barre latérale se réduit à ses icônes pour laisser de la place à la scène.
+Voir xref:introduction:viewer.adoc[].
+
+[.only-security]
+.Le *Visualiseur*
+image::ROOT:webgui/webgui-tour-viewer-security.png["Visualiseur avec la barre latérale réduite, la barre d'état en haut, le nuage de points d'une clôture en 3D avec les zones Pre-Alarm, Main Alarm et Overclimb Alarm et une personne détectée dans la zone de pré-alarme, la minicarte, et l'historique des événements avec les intrusions à droite",800]
+
+[.only-volume]
+.Le *Visualiseur*
+image::ROOT:webgui/webgui-tour-viewer-volume.png["Visualiseur avec la barre latérale réduite, la barre d'état en haut et le nuage de points de deux bunkers vus de dessus, leurs zones de volume colorées selon la hauteur du matériau",800]
+
+[.only-qb2]
+.Le *Visualiseur*
+image::ROOT:webgui/webgui-tour-viewer.png["Visualiseur avec la barre latérale réduite, la barre d'état en haut, la voie de circulation d'une rue vue en biais depuis le haut avec une voiture détectée, sa boîte et son étiquette, et l'historique des événements avec les véhicules, leur vitesse, leur longueur et leur hauteur à droite",800]
+
+[.only-basic]
+.Le *Visualiseur*
+image::ROOT:webgui/webgui-tour-viewer-basic.png["Visualiseur avec la barre latérale réduite, la barre d'état en haut avec QbBasic, le nuage de points que voit le capteur, vu de dessus sur la grille au sol, sans zones ni objets, et la barre en bas avec Dysfonctionnement : OK",800]
+
+[[_configuration]]
+=== Configuration
+
+*Configuration* ouvre le *Tableau de bord de configuration*. Ses cartes résument la configuration et mènent aux vues où vous la modifiez. Les entrées sous *Configuration* dans la barre latérale ouvrent directement ces vues.
+Voir xref:setup:configuration-dashboard.adoc[].
+
+[.not-volume.not-basic]
+.Le *Tableau de bord de configuration*
+image::ROOT:webgui/webgui-tour-configuration.png["Tableau de bord de configuration avec les colonnes Installation, Détection et Sortie et les cartes Motif de balayage, Configuration du capteur, Zones, Détection de mouvement, Suivi d'objets, ONVIF et Flow",800]
+
+[.only-volume]
+.Le *Tableau de bord de configuration*
+image::ROOT:webgui/webgui-tour-configuration-volume.png["Tableau de bord de configuration avec les colonnes Installation, Détection et Sortie et les cartes Motif de balayage avec sa fréquence d'images et son énergie laser, Configuration du capteur avec la hauteur du capteur, Zones avec une zone de volume, et Flow, chacune avec un anneau vert indiquant qu'elle est configurée",800]
+
+[.only-basic]
+.Le *Tableau de bord de configuration*
+image::ROOT:webgui/webgui-tour-configuration-basic.png["Tableau de bord de configuration avec la colonne Installation et la carte Motif de balayage",800]
+
+[.not-basic]
+[[_sensor_setup]]
+=== Configuration du capteur
+
+Aligne le nuage de points sur la grille du sol, ajoute d'autres capteurs et les recale, place la scène sur une carte. Elle affiche un instantané du nuage de points, et non le nuage de points en direct.
+Voir xref:setup:sensor-setup.adoc[].
+
+[.not-basic.only-security]
+.*Configuration du capteur*
+image::ROOT:webgui/webgui-tour-sensor-setup-security.png["Configuration du capteur d'un essaim avec les deux capteurs qb2-ABC123XYZ et qb2-DEF456UVW dans la liste à gauche, un instantané d'une rue vue de dessus au milieu, son sol en blanc sur la grille et les arbres aux couleurs des capteurs, et la position, l'alignement et la connexion du capteur qb2-ABC123XYZ à droite",800]
+
+[.not-basic.only-volume]
+.*Configuration du capteur*
+image::ROOT:webgui/webgui-tour-sensor-setup-volume.png["Configuration du capteur avec la liste des sources de données à gauche, un instantané du nuage de points de deux bunkers vus de dessus avec les flèches pour déplacer le capteur au milieu, et la position, l'alignement et la connexion du capteur à droite",800]
+
+[.not-basic.not-security.not-volume]
+.*Configuration du capteur*
+image::ROOT:webgui/webgui-tour-sensor-setup.png["Configuration du capteur avec la liste des sources de données à gauche, un instantané de tout le nuage de points d'une rue vue de dessus, la rue suivant la grille, avec les flèches pour déplacer le capteur en dessous, au milieu, et la position, l'alignement et la connexion du capteur qb2-ABC123XYZ à droite",800]
+
+[.not-basic]
+[[_zone_management]]
+=== Gestion des zones
+
+Crée et modifie les zones par-dessus le nuage de points en direct.
+Voir xref:setup:zones.adoc[].
+
+[.not-basic.only-security]
+.*Gestion des zones*
+image::ROOT:webgui/webgui-tour-zone-management-security.png["Gestion des zones avec les boutons pour créer une zone, la Liste des zones avec Pre-Alarm, Main Alarm, Overclimb Alarm et Exclusion Zone 1 et Détection à gauche, et le nuage de points en direct d'une clôture avec les zones à droite",800]
+
+[.not-basic.only-volume]
+.*Gestion des zones*
+image::ROOT:webgui/webgui-tour-zone-management-volume.png["Gestion des zones avec les boutons pour créer une zone et la Liste des zones avec Bunker 1 et Bunker 2 à gauche, et le nuage de points en direct des deux bunkers avec leurs zones de volume et leurs volumes à droite",800]
+
+[.not-basic.not-security.not-volume]
+.*Gestion des zones*
+image::ROOT:webgui/webgui-tour-zone-management.png["Gestion des zones avec les boutons pour créer une zone, la Liste des zones avec Traffic Lane 1 et les zones désactivées haltebereich et anmeldebereich, et Détection à gauche, et à droite le nuage de points en direct d'une rue vue en biais depuis l'arrière du capteur, avec la zone Traffic Lane 1 et une voiture à l'intérieur",800]
+
+[[_scan_pattern]]
+=== Motif de balayage
+
+Le motif de balayage actif et ceux qui sont enregistrés. Crée de nouveaux motifs de balayage.
+Voir xref:setup:scan-pattern.adoc[].
+
+[.not-basic]
+.*Motif de balayage*
+image::ROOT:webgui/webgui-tour-scan-pattern.png["Motif de balayage avec le motif de balayage actif Dashboard et la liste des motifs de balayage disponibles, Dashboard et Indoor sélectionné, à gauche, et les paramètres de Indoor à droite : nom, type, fréquence d'images cible, énergie laser et paramètres avancés",800]
+
+[.only-basic]
+.*Motif de balayage*
+image::ROOT:webgui/webgui-tour-scan-pattern-basic.png["Motif de balayage avec le motif de balayage actif Dashboard et la liste des motifs de balayage disponibles, Dashboard et Indoor sélectionné, à gauche, et les paramètres de Indoor à droite : nom, type, fréquence d'images cible, énergie laser et paramètres avancés ; sous Configuration, la barre latérale liste Motif de balayage et Configuration réseau",800]
+
+[[_network_setup]]
+=== Configuration réseau
+
+Le panneau *Réseau* à gauche contient le nom de l'appareil et les paramètres IP, voir xref:firmware_networking.adoc[].
+Le panneau *Synchronisation de l'heure* à droite contient le fuseau horaire et les serveurs de temps, voir xref:time_synchronization.adoc[].
+
+[.not-security.not-basic]
+.*Configuration réseau*
+image::ROOT:webgui/webgui-tour-network-setup.png["Configuration réseau avec le panneau Réseau à gauche (nom de l'appareil, DHCP, adresse de lien local, paramètres IPv4, IPv6 et sans fil) et le panneau Synchronisation de l'heure à droite (fuseau horaire, méthode, serveurs de temps et tuiles d'état)",800]
+
+[.only-security]
+.*Configuration réseau*
+image::ROOT:webgui/webgui-tour-network-setup-security.png["Configuration réseau avec le panneau Réseau à gauche (nom de l'appareil, DHCP, adresse de lien local, paramètres IPv4 et IPv6) et le panneau Synchronisation de l'heure à droite (fuseau horaire, méthode, serveurs de temps et tuiles d'état)",800]
+
+[.only-basic]
+.*Configuration réseau*
+image::ROOT:webgui/webgui-tour-network-setup-basic.png["Configuration réseau avec le panneau Réseau à gauche (nom de l'appareil, DHCP, adresse de lien local, paramètres IPv4, IPv6 et sans fil) et le panneau Synchronisation de l'heure à droite (fuseau horaire, méthode, serveurs de temps et tuiles d'état) ; sous Configuration, la barre latérale liste Motif de balayage et Configuration réseau",800]
+
+[.not-basic]
+[[_push]]
+=== Push
+
+Envoie l'état de santé, les états des zones, les objets ou les événements à un broker MQTT, sans programmation.
+Voir xref:push.adoc[].
+
+[.not-basic]
+.*Push*
+image::ROOT:webgui/webgui-tour-push.png["Push avec la configuration Zone states dans la liste à gauche, à l'état PUSHING avec ses messages et son débit de données, et ses paramètres à droite : source STATES, encodage JSON, cible Mqtt, le broker mqtt.example.com sur le port 1883 sans authentification, et le topic blickfeld/zone-states",800]
+
+[.not-basic]
+[[_flow]]
+=== Flow
+
+Blickfeld Flow, un éditeur low-code basé sur Node-RED qui exécute vos propres règles sur le capteur. La barre latérale se réduit à ses icônes pour laisser de la place à l'éditeur.
+Voir xref:blickfeld_flow.adoc[].
+
+[.only-qb2]
+.*Flow*
+image::ROOT:webgui/webgui-tour-flow.png["Blickfeld Flow avec la liste des flows et la palette de nœuds à gauche, le flow déployé Zone alarms au milieu, qui diffuse les états des zones vers un nœud function, un nœud filter et un nœud mqtt out connecté ainsi que vers un nœud debug, et les informations sur le flow et les messages de débogage avec les états des zones à droite",800]
+
+[.not-qb2.not-basic.not-volume]
+.*Flow*
+image::ROOT:webgui/webgui-tour-flow-security.png["Blickfeld Flow avec la liste des flows et la palette de nœuds à gauche, le flow déployé Zone alarms au milieu, qui diffuse les états des zones vers un nœud function, un nœud filter et un nœud mqtt out connecté ainsi que vers un nœud debug, et les informations sur le flow et les messages de débogage avec les états des zones à droite",800]
+
+[.only-volume]
+.*Flow*
+image::ROOT:webgui/webgui-tour-flow-volume.png["Blickfeld Flow avec la liste des flows et la palette de nœuds à gauche, le flow déployé Zone alarms au milieu, qui diffuse les états des zones vers un nœud function, un nœud filter et un nœud mqtt out connecté ainsi que vers un nœud debug, et les informations sur le flow et les états des zones des deux bunkers dans les messages de débogage à droite",800]
+
+[[_firmware]]
+=== Micrologiciel
+
+*Système* > *Micrologiciel* affiche le micrologiciel installé, installe les mises à jour et liste les notes de version.
+Voir xref:maintenance:firmware.adoc[].
+
+[.only-qb2]
+.*Micrologiciel*
+image::ROOT:webgui/webgui-tour-firmware.png["Micrologiciel avec l'image du Qb2, le nom Qb2 et le micrologiciel installé HENNING v3.2.4, l'interrupteur Installer la mise à jour automatiquement, Récupérer et installer avec Réinstaller le dernier micrologiciel, Mise à jour manuelle avec Téléverser et la liste des versions",800]
+
+[.only-security]
+.*Micrologiciel*
+image::ROOT:webgui/webgui-tour-firmware-security.png["Micrologiciel avec l'image du QbProtect, le nom QbProtect et le micrologiciel installé HENNING v3.2.4, l'interrupteur Installer la mise à jour automatiquement, Récupérer et installer avec Réinstaller le dernier micrologiciel, Mise à jour manuelle avec Téléverser et la liste des versions",800]
+
+[.only-volume]
+.*Micrologiciel*
+image::ROOT:webgui/webgui-tour-firmware-volume.png["Micrologiciel avec l'image du QbVolume, le nom QbVolume et le micrologiciel installé HENNING v3.2.4, l'interrupteur Installer la mise à jour automatiquement, Récupérer et installer avec Réinstaller le dernier micrologiciel, Mise à jour manuelle avec Téléverser et la liste des versions",800]
+
+[.only-basic]
+.*Micrologiciel*
+image::ROOT:webgui/webgui-tour-firmware-basic.png["Micrologiciel avec l'image du QbBasic, le nom QbBasic et le micrologiciel installé HENNING v3.2.4, l'interrupteur Installer la mise à jour automatiquement, Récupérer et installer avec Réinstaller le dernier micrologiciel, Mise à jour manuelle avec Téléverser et la liste des versions",800]
+
+[[_diagnostics]]
+=== Diagnostic
+
+*Système* > *Diagnostic* affiche l'état de santé de chaque partie du capteur et ses incidents, et télécharge le rapport de diagnostic destiné au Support Blickfeld.
+Voir xref:maintenance:diagnostics.adoc[].
+
+[.not-basic]
+.*Diagnostic*
+image::ROOT:webgui/webgui-tour-diagnostics.png["Diagnostic avec les boutons Rapport de diagnostic et Exécuter l'autotest, Incidents actifs avec Tous les composants sont en bon état, le bouton Journal des incidents et les cases Cet appareil, Capteur et Traitement",800]
+
+[.only-basic]
+.*Diagnostic*
+image::ROOT:webgui/webgui-tour-diagnostics-basic.png["Diagnostic avec les boutons Rapport de diagnostic et Exécuter l'autotest, Incidents actifs avec Tous les composants sont en bon état, le bouton Journal des incidents et les cases Cet appareil et Capteur",800]
+
+[[_maintenance]]
+=== Maintenance
+
+*Système* > *Maintenance* regroupe le redémarrage, la réinitialisation d'usine, la licence, l'accès à distance pour le Support Blickfeld, et l'export et l'import de la configuration.
+Voir xref:maintenance:maintenance.adoc[].
+
+[.only-qb2]
+.*Maintenance*
+image::ROOT:webgui/webgui-tour-maintenance.png["Maintenance avec les lignes Redémarrer, Réinitialisation d'usine, Licence avec la licence active Qb2, Blickfeld Services et Export et import",800]
+
+[.only-security]
+.*Maintenance*
+image::ROOT:webgui/webgui-tour-maintenance-security.png["Maintenance avec les lignes Redémarrer, Réinitialisation d'usine, Licence avec la licence active QbProtect, Blickfeld Services et Export et import",800]
+
+[.only-volume]
+.*Maintenance*
+image::ROOT:webgui/webgui-tour-maintenance-volume.png["Maintenance avec les lignes Redémarrer, Réinitialisation d'usine, Licence avec la licence active QbVolume, Blickfeld Services activés avec la remarque sur l'accès HTTPS sortant dont ils ont besoin, et Export et import",800]
+
+[.only-basic]
+.*Maintenance*
+image::ROOT:webgui/webgui-tour-maintenance-basic.png["Maintenance avec les lignes Redémarrer, Réinitialisation d'usine, Licence avec la licence active QbBasic, Blickfeld Services et Export et import",800]
+
+[[_user_account]]
+=== Compte utilisateur
+
+Votre mot de passe, votre nom d'utilisateur et vos clés d'application. Cliquez sur votre nom d'utilisateur en bas de la barre latérale pour l'ouvrir.
+Voir xref:working_principles:authentication.adoc[].
+
+[.not-basic.not-volume]
+.*Compte utilisateur*
+image::ROOT:webgui/webgui-tour-user-account.png["Compte utilisateur avec le panneau Profil (nom d'utilisateur, niveau d'accès, état du compte, modification du mot de passe) à gauche et le panneau Clés d'application à droite",800]
+
+[.not-qb2.not-security]
+.*Compte utilisateur*
+image::ROOT:webgui/webgui-tour-user-account-volume.png["Compte utilisateur avec le panneau Profil (nom d'utilisateur, niveau d'accès, état du compte, modification du mot de passe) à gauche et le panneau Clés d'application à droite",800]
+
+[[_user_management]]
+=== Gestion des utilisateurs
+
+Un administrateur y crée et gère les comptes d'autres personnes. La clé plate à côté de votre nom d'utilisateur l'ouvre.
+Voir xref:working_principles:user-management.adoc[].
+
+.*Gestion des utilisateurs*
+image::ROOT:webgui/webgui-tour-user-management.png["Gestion des utilisateurs avec la liste des comptes à gauche et l'invite à sélectionner un utilisateur ou à en créer un nouveau à droite",800]
+
+[[_your_account]]
+== Votre compte
+
+Le bas de la barre latérale affiche le compte avec lequel vous êtes connecté :
+
+* Cliquez sur votre nom d'utilisateur pour ouvrir xref:working_principles:authentication.adoc[*Compte utilisateur*] : votre mot de passe, votre nom d'utilisateur et vos clés d'application.
+* Le bouton image:ROOT:icons/wrench.svg[Clé,16] à côté ouvre la xref:working_principles:user-management.adoc[*Gestion des utilisateurs*], où un administrateur crée et gère les comptes d'autres personnes.
+* Le bouton image:ROOT:icons/logout.svg[Porte avec une flèche,16] vous déconnecte.
+
+.Le compte dans la barre latérale d'un administrateur
+image::ROOT:webgui/user-account-indicator.png["Compte dans la barre latérale avec le nom d'utilisateur admin, un bouton en forme de clé plate et un bouton de déconnexion",290]
+
+[[_keyboard_shortcuts]]
+== Raccourcis clavier
+
+Le Visualiseur et la Gestion des zones peuvent être utilisés au clavier, par exemple kbd:[M] pour la minicarte et kbd:[G] pour la grille au sol. Toutes les touches sont listées sous xref:introduction:viewer.adoc#_keyboard_shortcuts[Raccourcis clavier].
+
+[[_help_and_documentation]]
+== Aide et documentation
+
+* image:ROOT:icons/question-mark-circle.svg[Point d'interrogation,16] *Aide* dans l'en-tête d'une vue ouvre dans un nouvel onglet la page de ce manuel qui explique la vue.
+* image:ROOT:icons/question-mark-circle.svg[Point d'interrogation,16] à côté d'un paramètre indique ce que fait le paramètre. Un clic dessus ouvre sa description dans un nouvel onglet.
+* *Documentation* dans la barre latérale ouvre ce manuel dans un nouvel onglet du navigateur. Il est enregistré sur le capteur et fonctionne donc aussi sans accès à Internet.
+
+[[_the_bottom_of_the_window]]
+== Le bas de la fenêtre
+
+.Indicateur de connexion, compte, bouton de langue, commutateur entre mode clair et mode sombre, bouton de réduction et barre d'état
+image::ROOT:webgui/webgui-sidebar-footer.png["Bas de la barre latérale avec Connecté, le compte admin avec le bouton clé plate et le bouton de déconnexion, Blickfeld GmbH, le bouton de langue, le commutateur de mode, le bouton de réduction et la barre d'état avec le micrologiciel HENNING v3.2.5 et le numéro de série",800]
+
+[cols="1,3",options="header"]
+|===
+| Élément | Ce qu'il affiche ou fait
+
+| Indicateur de connexion
+| *Connecté* tant que la WebGUI reçoit des données en direct. *Connexion* ou *Reconnexion* pendant qu'elle établit la connexion, par exemple après un redémarrage ; elle réessaie d'elle-même. *Échec de la connexion* lorsque la connexion n'a pas pu être établie : vérifiez le réseau et rechargez la page. Si le capteur ne répond plus, voir xref:maintenance:troubleshooting.adoc[].
+
+| Langue
+| image:ROOT:icons/material-translate.svg[Traduction,16] à côté de *Blickfeld GmbH* sélectionne la langue de la WebGUI : anglais, allemand, français, espagnol ou japonais. Le français, l'espagnol et le japonais sont marqués *Traduit par IA*.
+
+| Mode clair et mode sombre
+| Le commutateur avec image:ROOT:icons/sun.svg[Soleil,16]. Le navigateur mémorise le choix ; cela ne modifie rien sur le capteur.
+
+| Bouton de réduction
+| Le bouton jaune image:ROOT:icons/chevron-double-left.svg[Double flèche,16] réduit la barre latérale à ses icônes et l'élargit de nouveau. Le *Visualiseur* la réduit de lui-même[.not-basic]##, tout comme *Flow*##.
+
+| Barre d'état
+| La barre grise en bas au centre affiche le micrologiciel installé (*Micrologiciel :*) et le numéro de série (*N/S :*). Ayez les deux à portée de main lorsque vous contactez le xref:service_and_maintenance:customer_service.adoc[].
+|===

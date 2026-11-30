@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+import "blickfeld/base/data/health.proto";
+import "blickfeld/base/options.proto";
+import "blickfeld/diagnostics/data/error_flags.proto";
+package blickfeld.diagnostics.config;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_AUTHORIZED
+};
+
+// Configuration of the aggregated health
+message Health {
+  // A known condition of a module which is accepted, e.g. a link of 100 MBit/s which is intended.
+  //  
+  // An ignored module keeps its own state, but it neither changes the aggregated state nor causes an incident.
+  // A module is ignored while every error flag it has set is one of the rule.
+  message Ignore {
+    // Module, as named in `data.Health.Module`
+    string module = 1 [(.blickfeld.base.validate) = {
+      string {
+        minimum: 1
+        maximum: 64
+      }
+    }];
+    // Worst state which is ignored, a worse one is not
+    //  
+    // Default: STATE_WARNING
+    .blickfeld.base.data.Health.State state = 2 [(.blickfeld.base.validate) = {
+      optional: true
+    }];
+    // Why it is ignored, for the user
+    string note = 3 [(.blickfeld.base.validate) = {
+      string {
+        maximum: 1024
+      }
+      optional: true
+    }];
+    // Error flags which are ignored: those of the diagnostics, and those of the module itself, which have to be
+    // the ones of `module`. Every state of the module up to `state` is ignored if none is set.
+    .blickfeld.diagnostics.data.ErrorFlags error_flags = 4 [(.blickfeld.base.validate) = {
+      optional: true
+    }];
+  }
+  // Conditions which are ignored
+  repeated .blickfeld.diagnostics.config.Health.Ignore ignores = 1 [(.blickfeld.base.validate) = {
+    repeated {
+      maximum: 100
+    }
+    optional: true
+  }];
+}
+

@@ -1,0 +1,55 @@
+= Sistema de coordenadas
+:page-lang: es
+:page-translation: ai
+
+Cada punto que mide el sensor tiene coordenadas cartesianas x, y y z en metros.
+
+[.not-basic]
+Intervienen dos sistemas de coordenadas: el sistema de coordenadas del sensor, fijo a la carcasa, y el sistema de coordenadas mundial de la escena, en el que la WebGUI muestra la nube de puntos y sitúa las zonas una vez alineado el sensor.
+
+[.only-basic]
+El sensor entrega su nube de puntos en el sistema de coordenadas del sensor, que está fijo a la carcasa.
+
+[[_sensor_coordinate_system]]
+== Sistema de coordenadas del sensor
+
+El sistema de coordenadas del sensor está fijado a la carcasa del sensor. Sus ejes son:
+
+y:: Apunta hacia fuera de la ventana frontal, en la dirección de visión del sensor.
+z:: Apunta hacia arriba, a través de la parte superior de la carcasa, cuando el sensor está en posición vertical como en el dibujo.
+x:: Apunta hacia la derecha cuando se mira en la dirección de visión. Los ejes forman un sistema dextrógiro.
+
+El origen se encuentra dentro de la carcasa, detrás de la ventana frontal. Su distancia a la parte trasera y a la base de la carcasa difiere entre la carcasa estándar y la carcasa ETR y se indica en el dibujo.
+[.not-volume.not-qb2]#El sensor tiene la carcasa ETR, a la derecha del dibujo.#
+El centro del campo de visión se encuentra 5° por debajo del eje y.
+
+.Sistema de coordenadas del sensor estándar (izquierda) y de la variante ETR (derecha), visto de lado (arriba) y desde arriba (abajo)
+image::working_principles:coordinate-system.svg["Vistas lateral y superior de la carcasa estándar y de la carcasa ETR con el origen de los ejes x, y y z, su distancia a la parte trasera y a la base de la carcasa, el desplazamiento de 5° del centro del campo de visión y el campo de visión vertical y horizontal"]
+
+La nube de puntos sin procesar de un sensor se expresa en este sistema de coordenadas. La API lo denomina sistema de coordenadas local, consulte xref:protocol:blickfeld/percept_pipeline/data/coordinate_system.adoc[].
+
+[[_world_coordinate_system_after_alignment]]
+[.not-basic]
+== Sistema de coordenadas mundial tras la alineación
+
+Un sensor rara vez se monta nivelado, por lo que sus propios ejes no coinciden con la escena.
+La xref:setup:sensor-setup.adoc[configuración del sensor] guarda, para cada sensor, una transformación del sistema de coordenadas del sensor al sistema de coordenadas mundial de la escena: su posición y su rotación.
+
+Una vez alineado el sensor con el suelo:
+
+* El suelo se encuentra en el plano x-y, sobre la cuadrícula de la WebGUI.
+* El eje z apunta hacia arriba, alejándose del suelo. La posición z de un sensor es su altura sobre el suelo.
+* Los ejes x e y son horizontales. Su dirección en la escena resulta de la rotación del sensor alrededor del eje vertical y de la posición que establezca en la configuración del sensor.
+
+Todos los sensores de una configuración comparten este sistema de coordenadas mundial, y por eso sus nubes de puntos encajan entre sí.
+La API lo denomina sistema de coordenadas del mapa, y a la transformación de cada sensor `map_from_lidar`, consulte xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+Las zonas se definen en el sistema de coordenadas mundial: los valores *x*, *y* y *z* de su posición, rotación y tamaño en xref:setup:zones.adoc#_place_the_zone[Gestión de zonas] se refieren a estos ejes, en metros y grados.
+Una zona también tiene sus propios ejes, que giran con ella.
+
+[.only-security]
+La dirección de una xref:setup:zones.adoc#_direction[zona de seguridad direccional] se define a lo largo del eje y de la zona.
+
+[.only-traffic]
+El sentido de circulación en una xref:manual-qb2:traffic:set-up-lanes.adoc[zona de carril] se define a lo largo del eje y de la zona.
+

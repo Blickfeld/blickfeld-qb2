@@ -1,0 +1,42 @@
+= QbProtect
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:page-pagination: next
+
+image::qbprotect.png[QbProtect,210,float=right]
+
+QbProtect protects perimeters, facades, gates, objects and rooms. It processes its 3D point cloud on the device to generate alarms: it detects every moving object, measures its size and trajectory, and raises an alarm when a person enters a security zone. Alarms are sent to the video management system (VMS) via ONVIF, together with an RTSP video stream of the point cloud. This manual also applies to QbProtect S and a Qb2 used for security.
+
+This manual takes a QbProtect from the box to the first alarm and then through its daily operation.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:security:plan-site.adoc[Install it]*
+
+Plan the site, choose the mounting and the scan pattern, mount and connect the sensors.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Set it up]*
+
+Choose the scan pattern, align the sensors, check the point cloud in the Viewer, learn the background and draw the security zones.
+
+a|
+*xref:operation:onvif/index.adoc[Connect it]*
+
+Send the alarms and the video to your VMS over ONVIF, or to other systems with MQTT, Blickfeld Flow or the API.
+
+a|
+*xref:security:event-history.adoc[Operate it]*
+
+Review events, understand an alarm and tell a real intrusion from a false alarm.
+|===
+
+New to the sensor? xref:security:how-it-works.adoc[] explains the processing behind every alarm, and xref:operation:motion_detection/index.adoc[] and xref:operation:object_tracking/index.adoc[] go into the details. Read them before you set up the scene.
+What changed recently is in xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+These pages supplement the xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Quick Start Manual] shipped with each unit. Its safety information applies at all times and takes precedence over this documentation.
+====

@@ -1,0 +1,71 @@
+= システムでポイントクラウドを活用する
+:page-lang: ja
+:page-translation: ai
+
+// tag::body[]
+// tag::lead[]
+QbBasicは、センサーの3Dポイントクラウドをお客様のソフトウェアに提供し、ソフトウェアがそのポイントを処理します。
+OEMシステムやインテグレーターのシステム、ロボット、研究用の構成に組み込まれます。
+センサーはWebGUIで設定し、ポイントクラウドはAPI経由で取得します。
+// end::lead[]
+
+// tag::details[]
+[[_applications]]
+== アプリケーション
+
+ポイントクラウドは、お客様のソフトウェアがシーンを解析するあらゆるアプリケーションに利用できます。次に例を示します。
+
+[cols="2,3,3",options="header"]
+|===
+| アプリケーション | ソフトウェアが受け取るデータ | 設定のヒント
+
+| ロボットおよびモバイルプラットフォーム
+| 障害物を検出し、周囲の地図を作成するための、周囲の3Dポイントクラウド。
+| ROS 2ドライバーまたはクライアントライブラリでポイントクラウドを取得します。プラットフォームの速度に合ったフレームレートを選択してください。
+
+| マッピングおよび空間監視
+| シーンの3Dモデルを構築するための、すべてのリターンの直交座標と強度、およびタイムスタンプ。
+| フレームレートを低くすると、フレームあたりのポイントクラウドが最も高密度になります。
+
+| 人流解析やスマートインフラなどのOEMシステムおよびインテグレーターのシステム
+| お客様自身のハードウェアで独自の解析を行うための生データ。
+| ソフトウェア用のアプリケーションキーを作成し、システムでスキャンパターンを切り替える必要がある場合は、ソフトウェアからスキャンパターンを設定します。
+
+| 研究開発
+| レーザーパルスあたり最大3つのリターンと、内蔵の慣性計測ユニットのデータ。
+| ポイントクラウドを取得するガイドから始めてください。
+|===
+
+[[_what_qbbasic_delivers]]
+== QbBasicが提供するもの
+
+* すべてのリターンの直交座標と強度。レーザーパルスあたり最大3つのリターンをタイムスタンプ付きで提供します。
+* 内蔵の慣性計測ユニットの加速度データ。
+* ポイントクラウドをライブで確認できるWebGUIのビューア。
+* お客様自身で設定するスキャンパターン：毎秒1～50フレーム、フレームあたり2～400本のスキャンライン、水平間隔0.25°、0.5°または0.75°。
+* TLSで保護されたgRPC API。PythonおよびC++用のクライアントライブラリとROS 2ドライバーを備えています。
+* ユーザー管理とアプリケーションキー。
+
+すべての製品は、xref:manuals::index.adoc#_product_comparison[製品比較]で比較しています。
+
+[[_set_it_up]]
+== セットアップ
+
+. センサーを取り付けて接続します。xref:installation_and_integration:mounting.adoc[]およびxref:installation_and_integration:power_and_network_ethernet_interface.adoc[]を参照してください。
+. 初回ログインを行い、センサーを保護します。xref:operation:authentication.adoc[]を参照してください。
+. ソフトウェアに必要なスキャンパターンを作成します。xref:setup:scan-pattern.adoc#_create_a_custom_pattern[カスタムパターンを作成する]を参照してください。
+. ビューアでポイントクラウドを確認します。xref:introduction:viewer.adoc[]を参照してください。
+. ソフトウェア用のアプリケーションキーを作成します。xref:working_principles:authentication.adoc[]を参照してください。
+
+[[_fetch_the_point_cloud]]
+== ポイントクラウドを取得する
+
+クライアントライブラリをインストールし、最初のフレームを取得します。
+
+* Python、C++およびROS 2用のxref:developer:client_libraries/index.adoc[クライアントライブラリ]。
+* xref:guides:core_processing_point_cloud.adoc[]およびxref:guides:core_processing_point_cloud_o3d.adoc[]。
+* ソフトウェアからのxref:guides:system_scan_pattern.adoc[]。
+
+座標はセンサーの座標系で表されます。xref:working_principles:coordinate_system.adoc[]を参照してください。
+// end::details[]
+// end::body[]

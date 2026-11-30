@@ -1,0 +1,147 @@
+= Planificar una instalación de volumen
+:page-lang: es
+:page-translation: ai
+
+QbVolume mide el volumen de material a granel en montones, búnkeres y silos, como arena, grava, pienso o residuos, a partir de la superficie que ve en 3D.
+
+[IMPORTANT]
+====
+Los sensores solo miden la superficie que ven.
+Un lado de un montón que ningún sensor ve se estima a partir del ángulo de reposo del material, no se mide.
+La simulación del emplazamiento coloca los sensores de modo que la superficie de cada montón se vea de la forma más completa posible.
+====
+
+[[_step_1_specify_what_you_need]]
+== Paso 1: Especificar lo que necesita
+
+Estos puntos determinan el número de zonas, el intervalo de medición y la integración.
+
+[cols="2,5",options="header"]
+|===
+| Necesidad | Qué determina
+
+| Áreas que medir
+| *Todas las existencias*: una zona de volumen que las abarque por completo. +
+*Búnkeres o montones individuales*: una zona de volumen por cada búnker o montón. +
+*Entregas*: una zona de volumen sobre el área de entrega.
+
+| Con qué frecuencia se necesita un valor
+| *A intervalos cortos*: una medición de hasta cada 10 segundos. +
+*Cada hora o cada día*: un intervalo más largo, de hasta cada pocos días. Para un informe diario de existencias basta con una medición por hora o por día. +
+*Bajo demanda*: el valor se lee cuando su sistema lo solicita.
+
+| Adónde van los valores
+| *Blickfeld Dashboard*: la opción estándar, utilizada por la mayoría de los clientes de volumen. Funciona sobre ThingsBoard. Consulte a su contacto de Blickfeld para la configuración. +
+*Un sistema de gestión de materiales o ERP*: una integración por MQTT o mediante la API, y una ruta de red desde los sensores hasta ese sistema.
+
+| Indicadores clave
+| *Un aviso cuando se alcanzan las existencias mínimas*, u otro umbral similar: la lógica en el sistema receptor, o un flujo en el sensor que compare el volumen con el umbral.
+|===
+
+[[_step_2_simulate_the_site_and_plan_the_setup]]
+== Paso 2: Simular el emplazamiento y planificar la configuración
+
+Recopile las condiciones del emplazamiento:
+
+* Las dimensiones del almacén o del área exterior.
+* Las estructuras existentes que pueden soportar sensores: techos, vigas, paredes, postes.
+* Las formas que adoptan los montones y la altura máxima del material.
+* Dónde se vierte el material y dónde se retira.
+
+A partir de ello, Blickfeld simula el emplazamiento en 3D antes de montar nada. Consulte a su contacto de Blickfeld.
+La simulación determina cuántos sensores necesita el emplazamiento, qué tipo de sensor se cuelga dónde, y la posición, la altura y la orientación de cada uno, de modo que los sensores se solapen y queden las menos sombras posibles.
+
+A continuación, determine cómo construir los soportes en las posiciones de la simulación:
+
+[cols="1,1,3",options="header"]
+|===
+| Montaje | Dónde | Qué planificar
+
+| Techo o pared
+| Interior
+| El techo o una viga suelen llegar a la posición prevista sin estructuras adicionales.
+
+| Mástil o poste
+| Exterior
+| A menudo no hay nada lo bastante alto. Prevea mástiles o postes que lleven los sensores a la altura prevista.
+|===
+
+[IMPORTANT]
+====
+Monte cada sensor en la posición, la altura y la orientación de la simulación.
+Solo así se cubren los montones como está previsto.
+====
+
+[[_why_one_sensor_or_several]]
+=== Por qué uno o varios sensores
+
+Un solo sensor es suficiente cuando el área cabe en su campo de visión y nada dentro del área oculta una parte de ella.
+La simulación coloca varios sensores cuando se da uno de estos casos:
+
+* El área es demasiado grande o tiene esquinas que un solo sensor no puede ver.
+* El área está lejos del sensor. El alcance del sensor es limitado, y más corto sobre material oscuro que refleja poca luz. Dentro del alcance, la separación entre puntos crece con la distancia, por lo que un sensor más cercano al material lo mide con mayor densidad.
+* Las paredes, los pilares o los propios montones proyectan sombras. Un sensor desde otro ángulo ve dentro de ellas.
+
+.Dos sensores enfrentados cubren sus sombras
+image::operation:multi-sensor-shadows.svg["Vista en planta de dos sensores en paredes opuestas con un pilar entre ellos: la sombra de cada sensor detrás del pilar queda en el campo de visión del otro",480]
+
+[[_cover_piles_from_two_sides]]
+Un solo sensor ve el lado de un montón que está orientado hacia él; el mapa de volumen rellena el lado opuesto con el ángulo de reposo.
+Esa estimación es buena para un cono regular recién vertido y mala para un montón del que se ha extraído material por el lado más alejado.
+Por ello, los montones grandes, y los montones de los que se retira material por el lado opuesto al sensor, se cubren con un segundo sensor en el lado opuesto.
+
+Con varios sensores, el sensor cuya WebGUI contiene la configuración obtiene las nubes de puntos de los demás sensores y mide sobre todas ellas a la vez.
+De forma predeterminada, la configuración falla cuando uno de sus sensores no está disponible; *Permitir fallos* en xref:setup:sensor-setup.adoc#_add_another_sensor[Configuración del sensor] la mantiene en funcionamiento con los sensores restantes.
+Cuando la configuración funcione, exporte la configuración de cada sensor, para que un sensor sustituido pueda volver a configurarse, consulte xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Exportar e importar la configuración].
+
+[[_overlap_for_registration]]
+=== Solapamiento para el registro
+
+Con varios sensores, las nubes de puntos se combinan en una sola escena antes de calcular el volumen.
+Los sensores vecinos deben ver una parte común de la escena, por ejemplo el suelo, una pared o el borde de un búnker, para registrarse entre sí.
+Los sensores cuyas nubes de puntos no se solapan no se pueden registrar; sus nubes de puntos permanecen donde usted las coloque a mano, por lo que debe medir sus posiciones in situ con precisión.
+Si la parte que se solapa contiene pocas estructuras distintivas, coloque allí un objeto para el registro, por ejemplo una caja rectangular, en un momento en que la escena esté vacía.
+
+[[_qbvolume_hemispherical]]
+=== QbVolume Hemispherical
+
+El QbVolume Hemispherical es la variante de QbVolume para la gestión de montones desde una mesa giratoria.
+Su licencia incluye todas las funciones de QbVolume.
+Consulte a su contacto de Blickfeld si esta variante es adecuada para su emplazamiento.
+
+La mesa gira el sensor por sus posiciones y combina sus fotogramas en una nube de puntos del hemisferio superior, una captura. El volumen se mide en cada captura.
+Con un intervalo de medición de 2 minutos o menos, la plataforma captura de forma continua. Con un intervalo más largo, toma una captura por intervalo y reposa entre medias, consulte xref:setup:sensor-setup.adoc#_process_at_an_interval[Procesar a intervalos].
+
+Hasta que se completa la primera captura, el estado de salud del procesamiento muestra su progreso, por ejemplo *Capturing hemispherical point cloud: position 3/35*.
+
+IMPORTANT: El QbVolume Hemispherical se vende actualmente solo en Alemania, como prototipo. No tiene certificación CE.
+
+[[_protection_against_dust_and_water]]
+=== Protección contra el polvo y el agua
+
+* El sensor tiene protección IP67 cuando el cable Ethernet o la tapa protectora están completamente enroscados.
+* En exteriores, un techo de protección contra la intemperie protege el sensor de la lluvia, la nieve, la suciedad y el polvo.
+* El polvo que se deposita en la ventana degrada la medición. Prevea el acceso a los sensores para su xref:service_and_maintenance:cleaning.adoc[limpieza].
+* Lleve los cables primero hacia abajo desde el sensor, para que el agua no llegue al conector. Consulte xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Buenas prácticas de cableado].
+
+[[_network_and_it]]
+=== Red e informática
+
+Planifique el cableado hasta cada punto de montaje. Cada sensor se alimenta por Ethernet (IEEE 802.3af o 802.3at) y necesita un cable hasta un switch o un inyector PoE.
+Compruebe las condiciones de red in situ y planifique cómo llegan los valores al sistema de destino: xref:operation:push.adoc[Push por MQTT], la xref:guides:read_volumes.adoc[API] o un xref:operation:blickfeld_flow.adoc[Blickfeld Flow] en el sensor.
+
+[[_step_3_install_and_configure]]
+== Paso 3: Instalar y configurar
+
+. xref:installation_and_integration:mounting.adoc[Monte] los sensores en las posiciones de la simulación y xref:installation_and_integration:power_and_network_ethernet_interface.adoc[conéctelos].
+. Alinee los sensores y, con varios sensores, regístrelos en una sola nube de puntos en xref:setup:sensor-setup.adoc[Configuración del sensor].
+. Ajuste el intervalo de medición con xref:setup:sensor-setup.adoc#_process_at_an_interval[*Modo de disparo*].
+. xref:setup:zones.adoc#_set_a_volume_zone[Cree una zona de volumen] por cada área medida. Deje las paredes, los pilares y otras estructuras fuera de las zonas; solo debe medirse el material.
+
+[[_step_4_keep_the_system_healthy]]
+== Paso 4: Mantener el sistema en buen estado
+
+* Compruebe con regularidad el xref:maintenance:diagnostics.adoc[estado de salud de los sensores].
+* Instale las xref:maintenance:firmware.adoc[actualizaciones de firmware].
+* Limpie las ventanas cuando se haya depositado polvo en ellas.
+* Vigile la cobertura de cada zona. Una cobertura que disminuye con el tiempo indica un sensor bloqueado o sucio, o un sensor que se ha desplazado.

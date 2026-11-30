@@ -1,0 +1,170 @@
+= Montar el sensor
+:page-lang: es
+:page-translation: ai
+
+[.only-volume]
+Las posiciones de los sensores proceden de la simulación del emplazamiento en xref:manual-qbvolume:volume:plan-site.adoc[Planificar una instalación de volumen].
+Monte cada sensor en la posición, la altura y la orientación de la simulación; solo así los montones quedan cubiertos según lo previsto.
+
+[.not-basic.not-volume]
+Planifique primero las posiciones y el número de sensores en [.only-security]##xref:manual-qbprotect:security:plan-site.adoc[Planificar una instalación de seguridad]##[.only-traffic]##xref:manual-qb2:traffic:plan-site.adoc[Planificar una instalación de tráfico]##[.only-qb2]## y, para el conteo de personas, en xref:manual-qb2:people:plan-site.adoc[Planificar el conteo de personas]##.
+
+[IMPORTANT]
+====
+Ponga en funcionamiento el dispositivo Qb solo después de haberlo instalado sobre una base de montaje estable.
+Lea la información de seguridad del xref:ROOT:attachment$qb2_quick_start_manual_and_safety_information.pdf[Manual de inicio rápido] antes de empezar.
+====
+
+[TIP]
+====
+Los datos CAD del sensor se pueden descargar en https://www.blickfeld.com/resources[www.blickfeld.com].
+====
+
+[[_choose_the_position]]
+== Comprobar la posición de montaje
+
+Compruebe cada posición de montaje:
+
+* El campo de visión del sensor no está obstruido.
+* La estructura no se mueve ni vibra.
+* Espacio suficiente hasta las estructuras circundantes en todas las direcciones, se recomiendan 20 cm.
+* Ninguna fuente de campos magnéticos en las inmediaciones. Pueden degradar la medición y, en casos extremos, provocar un fallo de funcionamiento temporal.
+* Ningún otro transmisor de radio ni antena junto al sensor.
+* Solo personal formado y autorizado puede acceder al sensor.
+* El entorno se encuentra dentro de los límites indicados a continuación. El sensor no está permitido en entornos potencialmente explosivos o corrosivos.
+* Existe una forma de acceder al sensor más adelante, para limpiar la ventana y para el servicio técnico.
+* Si es posible, la ventana no está orientada directamente hacia el sol ni hacia sus reflejos.
+
+[.only-volume]
+Si una posición planificada no cumple alguno de estos puntos, consulte a su contacto de Blickfeld antes de montar el sensor en otro lugar: otra posición cambia la cobertura de la simulación.
+
+El sensor no es un dispositivo de mano ni para llevar en el cuerpo. Tal como indica la información de seguridad del Manual de inicio rápido, mantenga una distancia de al menos 5 cm respecto a él para evitar una exposición prolongada perjudicial a sus campos electromagnéticos.
+
+[[_environmental_limits]]
+== Límites ambientales
+
+[.not-volume.not-qb2]
+El sensor se suministra en la carcasa ETR, número de modelo QB2-AWP-ETRxxx en la etiqueta.
+
+.Límites ambientales, según los datos técnicos del Manual de inicio rápido
+[cols="2,2,2",options="header"]
+|===
+| Condición | QB2-AWP-ST1xxx | QB2-AWP-ETRxxx
+
+| Temperatura ambiente de funcionamiento
+| -30 °C a +40 °C
+| -30 °C a +60 °C
+
+| Humedad
+2+| Como máximo 90 % a 30 °C, sin condensación
+
+| Altitud máxima
+2+| 2000 m sobre el nivel del mar
+
+| Grado de protección
+2+| IP67 (IEC 60529), mientras haya un cable con grado IP67 o la tapa protectora enroscados en el puerto Ethernet
+|===
+
+[[_mounting_interfaces]]
+== Interfaces de montaje
+
+Fije el sensor únicamente en sus interfaces de montaje: los orificios roscados M4 de la parte trasera y, solo en la variante ETR, los orificios roscados de 1/4" de las partes superior e inferior.
+
+.Interfaces de montaje de la variante estándar (izquierda), de la variante ETR (derecha) y de la parte superior de la variante ETR (abajo)
+image::installation_and_integration:mounting-interfaces.svg["Vistas traseras de la variante estándar y de la variante ETR con la posición de los cuatro orificios de montaje M4, y vista superior de la variante ETR con la posición de la rosca 1/4-20 UNC"]
+
+[cols="2,2,2",options="header"]
+|===
+| Propiedad | QB2-AWP-ST1xxx | QB2-AWP-ETRxxx
+
+| Dimensiones (Al × An × Pr)
+| aprox. 75 mm × 111 mm × 53 mm
+| aprox. 75 mm × 111 mm × 83 mm
+
+| Peso
+| aprox. 400 g
+| aprox. 535 g
+|===
+
+Blickfeld ofrece un soporte de montaje orientable (pan-tilt) para paredes y postes, y un techo de protección contra la intemperie como xref:scope_of_delivery.adoc#_what_you_order_separately[accesorios].
+La escala angular del soporte permite anotar una orientación y volver a ajustarla, por ejemplo en un sensor sustituido.
+Los elementos de fijación para la pared o el poste no se incluyen.
+[.only-security]#Para dos sensores en un mismo poste, existe además un <<_dual_sensor_mount,soporte doble para sensores>>.#
+Para otras soluciones de montaje, póngase en contacto con sales@blickfeld.com.
+
+[[_mount_and_align]]
+== Montar y orientar
+
+. Mantenga las tapas protectoras en los puertos hasta que conecte el cable.
+. Ensamble el soporte de montaje orientable, con el techo de protección contra la intemperie si lo utiliza, y fije el sensor a él.
+. Fije el conjunto al poste o a la pared.
+. Gire e incline el sensor aproximadamente hacia la zona que debe cubrir.
++
+En un montaje horizontal, el lado de 90° del campo de visión queda en horizontal. En un montaje vertical, el sensor se gira 90° alrededor de su dirección de visión.
+[.only-security]#Para una valla, con montaje vertical, la mejor orientación es de unos 45° respecto al suelo.#
+. Conecte el cable, consulte xref:power_and_network_ethernet_interface.adoc[].
+. Abra el *Visor* en la WebGUI y ajuste la orientación hasta que el sensor vea toda la zona. Compruebe que nada cercano al sensor oculte parte de la zona.
+. Apriete todos los tornillos y palancas del soporte.
+
+[.not-basic]
+A continuación, nivele la nube de puntos respecto al suelo en xref:setup:sensor-setup.adoc[Configuración del sensor].
+
+[.only-basic]
+El sensor entrega la nube de puntos en el xref:working_principles:coordinate_system.adoc[sistema de coordenadas del sensor]. Compruebe la orientación en el xref:introduction:viewer.adoc[Visor].
+
+[CAUTION]
+====
+Superficie caliente.
+Tras más de 5 minutos de funcionamiento, la carcasa y la superficie de montaje del sensor pueden calentarse lo suficiente como para quemar la piel.
+Evite tocarlo durante el funcionamiento y deje que el sensor se enfríe antes de trabajar en él.
+====
+
+[[_dual_sensor_mount]]
+[.only-security]
+=== Soporte doble para sensores
+
+El soporte doble para sensores sujeta dos sensores en un mismo poste, consulte las disposiciones para vallas en xref:manual-qbprotect:security:plan-site.adoc#_shadows_and_more_sensors[Planificar una instalación de seguridad].
+
+[.only-security]
+.El soporte doble para sensores: dos soportes de montaje orientables bajo la cubierta de protección contra la intemperie, en el brazo del soporte para postes
+image::dual-sensor-mount.png["Dibujo del soporte doble para sensores en un poste: una abrazadera de poste con un brazo que lleva la cubierta de protección contra la intemperie, con dos sensores en soportes de montaje orientables debajo de ella",400]
+
+[.only-security]
+Se compone de:
+
+[.only-security]
+* Un soporte para postes de 80 mm a 100 mm de diámetro.
+* Una cubierta superior de protección contra la intemperie y una cubierta inferior.
+* Dos soportes de montaje orientables ajustables, uno para cada sensor.
+
+[.only-security]
+Para montarlo:
+
+[.only-security]
+. Ensamble los dos soportes de montaje orientables en el brazo del soporte para postes.
+. Ensamble la cubierta de protección contra la intemperie en el brazo.
+. Fije los sensores a los soportes de montaje orientables.
+. Monte la unidad preparada en el poste.
+. Oriente cada sensor a lo largo de su tramo de la valla y compruebe ambos en el Visor antes de apretar los soportes.
+
+[[_align_for_traffic]]
+[.only-traffic]
+=== Orientar para tráfico
+
+[.only-traffic]
+Oriente el sensor como se describe en xref:manual-qb2:traffic:plan-site.adoc#_choose_the_mounting[Elegir el montaje], que muestra las tres formas de montarlo para tráfico.
+
+[[_align_for_people_counting]]
+[.only-qb2]
+=== Orientar para el conteo de personas
+
+Monte el sensor a gran altura sobre el paso e inclínelo hacia abajo hasta que mire hacia el paso.
+Mantenga las cabezas de las personas más altas a al menos 1 m del sensor.
+En el Visor, compruebe que el suelo delante y detrás de la línea de conteo quede a la vista y que cada persona se siga como un único objeto.
+
+[[_align_for_volume]]
+[.only-volume]
+=== Orientar para volumen
+
+Gire e incline el sensor hasta la orientación de la simulación.
+En el Visor, compruebe que el sensor vea la parte de los montones y búnkeres que le asigna la simulación, incluida la cima del montón más alto.

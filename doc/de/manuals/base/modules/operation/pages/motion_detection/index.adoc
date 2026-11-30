@@ -1,0 +1,44 @@
+= Bewegungserkennung
+:page-lang: de
+:page-translation: ai
+:stem: latexmath
+
+Die Bewegungserkennung trennt jeden Frame in den statischen Hintergrund der Szene und den Vordergrund, der sich bewegt.
+Nur der Vordergrund wird weitergegeben.
+
+[.not-volume.not-basic]
+Der Vordergrund geht an die xref:object_tracking/index.adoc[Objektverfolgung] und die Sicherheitszonen weiter[.only-traffic]##, und an die xref:manual-qb2:traffic:how-it-works.adoc[Fahrspurzonen], die darin die Fahrzeuge finden und verfolgen##.
+
+.Vereinfachte Umwandlung von der Rohpunktwolke zur Vordergrundpunktwolke
+image::background-subtraction.svg["Rohpunktwolke, Hintergrundmodell und Vordergrundpunktwolke als Punktraster: Die Punkte, die zum Hintergrundmodell passen, werden entfernt, und nur die Vordergrundpunkte bleiben übrig"]
+
+Der Fachbegriff lautet https://en.wikipedia.org/wiki/Foreground_detection[Background Subtraction] (Hintergrundsubtraktion).
+Die WebGUI und die xref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc[API] verwenden diesen Namen.
+[.not-volume]##Sie wählen die Art unter *Hintergrundsubtraktion* in den *Erkennungseinstellungen* und xref:setup:background.adoc[lernen dort den Hintergrund ein].##
+
+[[_choose_the_kind_of_motion_detection]]
+== Art der Bewegungserkennung wählen
+
+[cols="1,2,2",options="header"]
+|===
+| | xref:motion_detection/dynamic.adoc[Dynamisch] | xref:motion_detection/static.adoc[Statisch]
+
+| Verwenden Sie sie für
+| Außenbereiche und sich verändernde Szenen, mit Vegetation, Wetter oder Objekten, die ab und zu bewegt werden
+| Feste, klar abgegrenzte Innenszenen
+
+| Dauerhafte Veränderungen in der Szene
+| Werden mit der Zeit zum Hintergrund
+| Bleiben Vordergrund, bis Sie den Hintergrund zurücksetzen
+
+| Nach einer Änderung des Scanmusters
+| Automatisch neu eingelernt
+| Beibehalten, muss aber mit einem mindestens ebenso dichten Muster eingelernt worden sein
+
+| Hintergrundmodell
+| Eine Mischung von Gauß-Verteilungen der Entfernung entlang jedes Laserstrahls
+| Eine Punktwolke der Szene in kartesischen Koordinaten
+|===
+
+[.only-security]
+Bei statischer Bewegungserkennung bleibt ein in einer Sicherheitszone zurückgelassenes Objekt Vordergrund, zum Beispiel ein Gepäckstück.

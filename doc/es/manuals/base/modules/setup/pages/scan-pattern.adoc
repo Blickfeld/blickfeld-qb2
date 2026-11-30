@@ -1,0 +1,245 @@
+= Elegir un patrón de escaneo
+:page-lang: es
+:page-translation: ai
+
+El patrón de escaneo establece el campo de visión, la frecuencia de fotogramas, la energía de cada pulso láser y dónde se concentran más las líneas de escaneo.
+Cuantos más fotogramas por segundo, menos líneas de escaneo caben en cada fotograma: una frecuencia de fotogramas baja da una nube de puntos densa y una alta, una nube poco densa.
+
+El sensor guarda cualquier número de patrones de escaneo con nombre en *Configuración* > *Patrón de escaneo* y ejecuta uno de ellos, el patrón de escaneo activo.
+
+[IMPORTANT.not-basic.not-volume]
+====
+Cambiar el patrón de escaneo activo cambia cada rayo láser que emite el sensor, por lo que el fondo deja de coincidir.
+Mantenga la escena vacía después de un cambio y consulte xref:background.adoc[].
+====
+
+[[_which_pattern_to_choose]]
+== Elegir según la aplicación
+
+[.not-basic.not-security]
+Los patrones siguientes son recomendaciones, no ajustes predefinidos de la WebGUI. Cree el de su aplicación como se describe en <<_create_a_custom_pattern>>.
+
+[[_security_choose_by_use_case]]
+[.only-security]
+=== Seguridad: elegir según el caso de uso
+
+Qué patrón necesita cada caso de uso, desde una valla hasta un área interior, y cómo montar el sensor para ello se explica en xref:manual-qbprotect:security:plan-site.adoc#_choose_the_scan_pattern[Planificar una instalación de seguridad].
+
+[[_volume_the_standard_high_density_pattern]]
+[.only-volume]
+=== Volumen: el patrón estándar de alta densidad
+
+Un volumen se mide a intervalos de segundos a horas, por lo que una frecuencia de fotogramas baja es aceptable.
+
+* *Uniforme*, campo de visión completo, *Foveación* desactivada.
+* Una *Frecuencia de fotogramas objetivo* baja.
+* La *Energía del láser* que necesita la aplicación: la deciden la distancia al material y lo oscuro que es, consulte <<_fine_tune>>.
+
+[[_traffic_high_frame_rate_with_a_dense_band_along_the_road]]
+[.only-traffic]
+=== Tráfico: alta frecuencia de fotogramas con una banda densa a lo largo de la carretera
+
+La velocidad se mide a partir del movimiento entre fotogramas, por lo que el tráfico necesita muchos fotogramas por segundo. Una banda densa a lo largo de la carretera mantiene suficientes puntos sobre los vehículos lejanos.
+
+* *Uniforme* con una *Frecuencia de fotogramas objetivo* alta.
+* *Foveación* activada. La banda densa es la línea central de baja elevación del patrón. Si el sensor se monta en vertical encima o al lado del carril, alinéela con el centro del carril; si se monta en horizontal sobre dos carriles, incline el sensor hacia abajo para que quede transversal a la carretera. Consulte xref:manual-qb2:traffic:plan-site.adoc#_choose_the_mounting[Elegir el montaje].
+* *Modo de fotograma* *Subida*, que deforma los vehículos rápidos de manera más uniforme.
+
+[.only-traffic]
+.Tres formas de montar el sensor para tráfico
+image::shared:explainers/traffic-mounting.svg["Dibujo animado de los tres montajes: vertical encima del carril, vertical desde el lateral, horizontal sobre dos carriles con inclinación hacia abajo",720]
+
+[[_people_counting_the_full_field_of_view]]
+[.only-qb2]
+=== Conteo de personas: el campo de visión completo
+
+El conteo de personas necesita cubrir todo el paso de manera uniforme.
+
+* *Uniforme*, campo de visión completo, *Foveación* desactivada.
+* En interiores y a corta distancia, *Energía del láser* *Baja*.
+
+Monte el sensor encima del paso, consulte xref:manual-qb2:people:plan-site.adoc[Planificar el conteo de personas].
+
+[[_your_own_software_the_pattern_it_needs]]
+[.only-basic]
+=== Su propio software: el patrón que necesita
+
+El QbBasic no ejecuta ninguna detección propia, por lo que el patrón depende de lo que su software haga con la nube de puntos. Parta del caso más parecido al suyo, cree el patrón como se indica en <<_create_a_custom_pattern>> y ajústelo como se describe a continuación.
+
+[.only-basic]
+[cols="1,2",options="header"]
+|===
+| Su software necesita | Patrón
+
+| Toda la escena, de manera uniforme, por ejemplo para cartografiar o medir una sala o un patio
+| *Uniforme*, campo de visión completo, *Foveación* desactivada. Una *Frecuencia de fotogramas objetivo* baja para una nube de puntos densa.
+
+| Una región más pequeña en detalle, por ejemplo una cinta transportadora o una puerta
+| *Uniforme* con un campo de visión *Vertical* más pequeño: así, las mismas líneas de escaneo quedan más juntas.
+
+| Gran alcance en una dirección, por ejemplo a lo largo de una carretera o una vía
+| *Uniforme* con *Foveación* activada: una banda densa en el centro del campo de visión llega más lejos.
+
+| Objetos en movimiento, por ejemplo para seguir vehículos o personas
+| Una *Frecuencia de fotogramas objetivo* más alta y *Modo de fotograma* *Subida*, que deforma los objetos rápidos de manera más uniforme. El precio es un menor número de líneas de escaneo por fotograma.
+|===
+
+[.only-basic]
+Su software obtiene la nube de puntos a través de las xref:developer:client_libraries/index.adoc[bibliotecas cliente]; xref:guides:core_processing_point_cloud.adoc[] muestra cómo, y xref:guides:system_scan_pattern.adoc[] establece el patrón de escaneo desde su software.
+
+[[_fine_tune]]
+== Ajustar
+
+Adapte el patrón al tamaño del área de su emplazamiento con la energía del láser y la frecuencia de fotogramas objetivo.
+
+[cols="1,4",options="header"]
+|===
+| Parámetro | Qué hace
+
+| Energía del láser
+a| La energía de cada pulso láser, el modo de pulso en la API (consulte xref:protocol:blickfeld/eye_safety/data/pulse_mode.adoc[]).
+
+* *Baja*: la nube de puntos más densa, suficiente para distancias cortas.
+* *Media*: un equilibrio entre alcance y densidad de puntos.
+* *Alta*: el mayor alcance y la mejor detección de objetivos oscuros. La separación horizontal entre puntos aumenta con la energía del láser.
+
+| Frecuencia de fotogramas objetivo
+| Fotogramas por segundo. Menos fotogramas dan una nube de puntos más densa; más fotogramas siguen mejor los objetos rápidos. La densidad depende también de la energía del láser: con *Baja*, una frecuencia de fotogramas más alta sigue dando una nube de puntos densa; con *Alta*, la frecuencia de fotogramas debe ser menor para alcanzar la misma densidad.
+|===
+
+Para un área pequeña a corta distancia, bastan *Baja* y la frecuencia de fotogramas tal como está. Para un área grande con objetos lejanos, aumente la energía del láser y reduzca la frecuencia de fotogramas.
+
+Compruebe el resultado en el xref:introduction:viewer.adoc[Visor]: un objeto en el extremo lejano del área aún debe devolver suficientes puntos [.not-volume.not-basic]##para seguirse como un solo objeto##[.only-volume]##para que el mapa de volumen necesite poco relleno##[.only-basic]##para su software##.
+
+[[_find_the_active_pattern]]
+== Encontrar el patrón activo
+
+. En la barra lateral, haga clic en *Configuración* > *Patrón de escaneo*.
+. La tarjeta bajo *Patrón de escaneo activo* muestra el nombre del patrón que ejecuta el sensor, su *Campo de visión* y su *Frecuencia*.
++
+*Ningún patrón activo* significa que el sensor ejecuta un patrón que no es ninguno de los guardados. Su campo de visión y su frecuencia de fotogramas se siguen mostrando.
+. Bajo *Patrones de escaneo disponibles* encontrará todos los patrones guardados con su *Campo de visión*, *Frecuencia* y *Líneas de escaneo*. El activo aparece enmarcado.
+. Haga clic en un patrón para cargar sus parámetros en el formulario de la derecha.
+
+.El patrón activo y los patrones guardados
+image::ROOT:webgui/scan-pattern-list.png["Tarjeta Patrón de escaneo activo Dashboard con Campo de visión 90° x 50° y Frecuencia 4,05 Hz, sobre la lista Patrones de escaneo disponibles con el campo de búsqueda, el botón más, Dashboard enmarcado como el activo e Indoor, cada uno con su botón de copia",540]
+
+[[_create_a_custom_pattern]]
+== Crear un patrón personalizado
+
+. Realice una de las siguientes acciones:
+* Para empezar desde cero, haga clic en image:ROOT:icons/plus.svg[Más,16] junto a *Patrones de escaneo disponibles*. El formulario muestra valores predeterminados y un nombre vacío.
+* Para partir de un patrón existente, haga clic en image:ROOT:icons/copy.svg[Copiar,16] de su entrada en la lista. El formulario muestra una copia llamada `Copia de <nombre>`.
+. Haga clic en el campo de nombre en la parte superior del formulario e introduzca un nombre.
++
+Si el nombre ya está en uso, aparece *Ya existe un patrón de escaneo con el mismo nombre* bajo el campo. Elija otro; un patrón no puede guardarse con un nombre que ya esté en uso.
+. Elija los parámetros, consulte más abajo.
+. Haga clic en *Guardar como nuevo* para guardar el patrón, o en *Guardar y aplicar* para guardarlo y convertirlo inmediatamente en el patrón activo.
+
+[[_choose_the_settings]]
+== Elegir los parámetros
+
+El formulario ofrece dos formas de describir un patrón, que se seleccionan con *Tipo de patrón de escaneo*:
+
+[cols="1,4",options="header"]
+|===
+| Tipo | Qué hace
+
+| [[help-scan-pattern-uniform]]*Uniforme*
+| El sensor calcula la nube de puntos más homogénea que puede generar a partir del campo de visión vertical, la frecuencia de fotogramas objetivo y la energía del láser. Utilícelo salvo que necesite establecer usted mismo el número de líneas de escaneo.
+
+| [[help-scan-pattern-classic]]*Clásico*
+a| Usted establece directamente el número de líneas de escaneo y la separación horizontal. La frecuencia de fotogramas se deriva de ellos.
+
+WARNING: *Clásico* está obsoleto. Está pensado para usuarios avanzados que necesitan establecer ellos mismos las líneas de escaneo; en los demás casos, utilice *Uniforme*.
+|===
+
+.Parámetros de un patrón Uniforme con Ajustes avanzados activados
+image::ROOT:webgui/scan-pattern-settings.png["Formulario del patrón de escaneo con el nombre Test pattern, el botón de eliminar en gris, Tipo de patrón de escaneo Uniforme, Frecuencia de fotogramas objetivo 2 Hz en un control deslizante de 0,8 a 7,8 Hz, Energía del láser Media, Ajustes avanzados con Campo de visión de 90° por 50°, Modo de fotograma Subida y Foveación, y los botones Guardar como nuevo y Guardar y aplicar",420]
+
+[[_uniform]]
+=== Uniforme
+
+[cols="1,4",options="header"]
+|===
+| Parámetro | Qué hace
+
+| [[help-scan-pattern-target-frame-rate]]*Frecuencia de fotogramas objetivo*
+| Fotogramas por segundo, en Hz. El sensor indica qué rango es posible con los demás parámetros, y el control deslizante se adapta a él cada vez que usted cambia la energía del láser, el campo de visión vertical, el modo de fotograma o la foveación. La frecuencia de fotogramas objetivo también se utiliza para sincronizar las nubes de puntos de varios sensores en un enjambre.
+
+| [[help-scan-pattern-laser-energy]]*Energía del láser*
+| Energía de cada pulso láser: *Baja*, *Media* o *Alta*, consulte <<_fine_tune>>.
+|===
+
+[[_classic]]
+=== Clásico
+
+En *Resolución*:
+
+[cols="1,4",options="header"]
+|===
+| Parámetro | Qué hace
+
+| [[help-scan-pattern-scanlines-up]]*Líneas de escaneo en subida*
+| Líneas de escaneo medidas mientras el espejo vertical sube. Más líneas de escaneo dan una nube de puntos más densa en vertical.
+
+| [[help-scan-pattern-scanlines-down]]*Líneas de escaneo en bajada*
+| Líneas de escaneo medidas mientras el espejo baja. Solo se muestra con el modo de fotograma *Subida y bajada*.
+
+| [[help-scan-pattern-horizontal-spacing]]*Separación horizontal*
+| Ángulo entre dos puntos de una línea de escaneo: *0.25 °*, *0.5 °* o *0.75 °*. Un valor menor da una nube de puntos más densa.
+|===
+
+[[_advanced_settings]]
+=== Ajustes avanzados
+
+Active *Ajustes avanzados* para acceder a los campos siguientes. Si vuelve a desactivarlos, los campos solo se ocultan; los valores que contienen se siguen guardando con el patrón.
+
+[cols="1,4",options="header"]
+|===
+| Parámetro | Qué hace
+
+| [[help-scan-pattern-field-of-view]]*Campo de visión*
+| *Horizontal* (de 60° a 90°) y *Vertical* (hasta 50°). El campo de visión vertical es el del centro del fotograma. Se reduce ligeramente hacia los bordes izquierdo y derecho, porque el patrón de escaneo tiene forma de ojo.
+
+| [[help-scan-pattern-frame-mode]]*Modo de fotograma*
+| Cómo se compone un fotograma. *Subida*: el láser solo dispara mientras el espejo sube, de modo que los objetos rápidos se deforman de manera más uniforme; cambiar el tipo a *Uniforme* selecciona este modo. *Subida y bajada*: el láser dispara en ambas fases y un fotograma las combina; recomendado solo para frecuencias de fotogramas altas o escenas sin objetos rápidos.
+
+| [[help-scan-pattern-foveation]]*Foveación*
+| Solo para patrones Uniforme. Si está activada, la nube de puntos tiene una banda horizontal más densa. *Fracción de foveación* es la proporción del campo de visión vertical que es más densa, por ejemplo `0.2` para el 20 %. *Factor de densidad de foveación* indica cuánto más densa es la banda que el resto; `2` duplica la densidad.
+|===
+
+[[_save_and_apply]]
+== Guardar y aplicar
+
+Los botones de la parte inferior del formulario actúan sobre el patrón del formulario:
+
+[cols="1,4",options="header"]
+|===
+| Botón | Qué hace
+
+| *Guardar*
+| Guarda los cambios en el sensor sin activarlos. Muestra *Guardar como nuevo* para un patrón que aún no está guardado. Aparece en gris hasta que usted cambia algo.
+
+| *Aplicar*
+| Convierte el patrón seleccionado en el patrón de escaneo activo. Cuando el formulario contiene cambios sin guardar, el botón indica *Guardar y aplicar* y los guarda primero.
+|===
+
+Si cambia el nombre de un patrón guardado y lo guarda, el patrón se guarda con el nuevo nombre y la entrada antigua se elimina.
+
+Para eliminar un patrón guardado, selecciónelo y haga clic en la image:ROOT:icons/delete.svg[Papelera,16] roja junto al campo de nombre.
+
+WARNING: El patrón se elimina inmediatamente, sin confirmación.
+
+Si sale de la vista mientras el formulario contiene cambios sin guardar, se le pregunta primero: haga clic en *Aceptar* para descartarlos, o en *Cancelar* para quedarse.
+
+Para saber cómo construyen los espejos un fotograma, consulte xref:working_principles:scan_pattern.adoc[].
+
+[[_troubleshooting]]
+== Solución de problemas
+
+El formulario aparece en gris y no reacciona::
+El patrón está protegido. Al pasar el cursor sobre el formulario se muestra *Este formulario no se puede editar; puede crear una copia editable*. Haga clic en image:ROOT:icons/copy.svg[Copiar,16] de su entrada y edite la copia.
+
+*Guardar* sigue en gris::
+No ha cambiado nada, el nombre ya está en uso o un valor está fuera de rango. En el último caso, al pasar el cursor sobre el botón se muestra *Revise el formulario en busca de entradas no válidas*; compruebe los campos marcados en rojo.

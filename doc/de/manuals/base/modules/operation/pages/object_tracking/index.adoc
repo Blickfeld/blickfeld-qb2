@@ -1,0 +1,39 @@
+= Objektverfolgung
+:page-lang: de
+:page-translation: ai
+include::partial$blickfeld_urls.adoc[]
+:stem: latexmath
+
+Die Objektverfolgung macht aus den Vordergrundpunkten Objekte und verfolgt jedes Objekt von Frame zu Frame.
+Ihre Einstellungen nehmen Sie in den xref:setup:background.adoc#_further_settings_in_the_same_panel[Erkennungseinstellungen] vor.
+
+[.only-security]
+Die objektbasierten Sicherheitszonen und die Richtungszonen lösen ihre Alarme anhand dieser Objekte aus, was ihre Falschalarmrate niedrig hält.
+
+[.only-traffic]
+Fahrspuren nutzen die Erkennung mit: Innerhalb jeder Fahrspur finden der Vordergrund-Nachbarfilter und das DBSCAN-Clustering die Fahrzeuge. Jede Fahrspur verfolgt und klassifiziert ihre Fahrzeuge selbst, siehe die xref:manual-qb2:traffic:how-it-works.adoc#_processing_chain[Verarbeitungskette einer Fahrspur].
+
+[.only-qb2]
+Für die xref:manual-qb2:people:how-it-works.adoc[Personenzählung] zählen die Richtungszonen und die objektbasierten Sicherheitszonen die Personen anhand der verfolgten Objekte.
+
+.Überblick über den Ablauf der Objektverfolgung
+image::object-tracking.svg["Die Vordergrundpunktwolke wird im Erkennungsschritt zu drei Objekten gruppiert, und der Verfolgungsschritt listet jedes Objekt mit seiner ID, Position, Ausrichtung, Lebensdauer und zurückgelegten Strecke auf"]
+
+[cols="1,3,2",options="header"]
+|===
+| Schritt | Wirkung | Wo Sie ihn einstellen
+
+| xref:object_tracking/detection.adoc[Erkennung]
+| Die xref:motion_detection/index.adoc[Vordergrundpunktwolke] wird gefiltert und in zusammenhängende Cluster aufgeteilt, die erkannten Objekte. Ein erkanntes Objekt existiert in einem einzelnen Frame.
+| *Vordergrund-Nachbarfilter* in den *Erkennungseinstellungen*
+
+| xref:object_tracking/tracking.adoc[Verfolgung]
+| Die erkannten Objekte werden über mehrere Frames hinweg verfolgt. Jedes Objekt behält eine eindeutige ID und erhält Attribute wie Lebensdauer, Geschwindigkeit und zurückgelegte Strecke, die die objektbasierten Sicherheitszonen und die Richtungszonen verwenden.
+| Keine Einstellungen in der WebGUI
+
+| xref:object_tracking/classification.adoc[Klassifizierung]
+| Jedes Objekt wird klassifiziert, standardmäßig nach seiner Größe in klein, mittel und groß. Mit einem vortrainierten Modell weist stattdessen das Modell die Klasse zu.
+| *Minimale Objektoberfläche* in den *Erkennungseinstellungen*
+|===
+
+Entwickler können die verfolgten Objekte über die xref:protocol:blickfeld/percept_processing/services/objects.adoc#Stream[Objects-API] streamen, zum Beispiel zur Visualisierung.

@@ -1,0 +1,37 @@
+= Nubes de puntos con Open3D
+:page-lang: es
+:page-translation: ai
+:imagesdir: ../assets/images
+
+Muestre una nube de puntos del sensor en https://www.open3d.org/[Open3D].
+Los ejemplos utilizan la xref:developer:client_libraries/python.adoc[biblioteca de Python] e inician sesión con una xref:working_principles:authentication.adoc#_application_key[clave de aplicación]. Sustituya `qb2-xxxxxxxxx` por el nombre de host o la dirección IP de su sensor y `application-key-for-qb2-xxxxxxxxx` por el secreto de su clave.
+
+Instale primero Open3D:
+
+[,console]
+----
+pip install open3d
+----
+
+Obtenga un fotograma de la nube de puntos:
+
+[source,python]
+----
+include::example$point_cloud_get.py[]
+----
+
+Tome las coordenadas cartesianas y la intensidad de cada punto de ese `frame`. La intensidad se convierte en un valor de gris de 0 a 1:
+
+[source,python]
+----
+include::example$open3d_points.py[]
+----
+
+Guarde la nube de puntos `pcd` en un archivo y muéstrela:
+
+[source,python]
+----
+include::example$open3d_show.py[]
+----
+
+Gire la vista en la ventana con el ratón. Los parámetros `front`, `lookat`, `up` y `zoom` de `draw_geometries` fijan la cámara antes de que se abra la ventana.

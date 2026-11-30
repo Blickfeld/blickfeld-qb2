@@ -1,0 +1,273 @@
+= Regeln mit Blickfeld Flow erstellen
+:page-lang: de
+:page-translation: ai
+
+Blickfeld Flow führt Ihre eigenen Regeln auf dem Sensor aus.
+Es ist ein Low-Code-Editor auf Basis von https://nodered.org[Node-RED]: Sie platzieren Nodes auf einer Arbeitsfläche, verbinden sie miteinander und stellen das Ergebnis bereit, ohne einen Computer neben dem Sensor.
+Verwenden Sie es, um Daten in einem Format oder über ein Protokoll zu senden, das xref:push.adoc[Push] nicht anbietet, um Zonenzustände zu eigener Logik zu kombinieren oder um die API des Sensors zeitgesteuert aufzurufen.
+Bereitgestellte Flows laufen auf dem Sensor, auch wenn der Browser geschlossen ist, und starten nach einem Neustart erneut.
+
+[[_the_editor]]
+== Der Editor
+
+. Klicken Sie in der Seitenleiste auf *Konfiguration* > *Flow*.
++
+Der Node-RED-Editor öffnet sich innerhalb der WebGUI, und die Seitenleiste der WebGUI klappt ein.
+
+.Blickfeld Flow in der WebGUI
+image::ROOT:webgui/flow-editor.png["Der Node-RED-Editor mit den Flow-Tabs, der Schaltfläche Deploy und dem Hauptmenü oben, dem Explorer und der Node-Palette links und einem Flow auf der Arbeitsfläche",900]
+
+Eine Änderung an einem Flow wirkt erst, wenn Sie ihn deployen: Klicken Sie oben rechts im Editor auf *Deploy* oder drücken Sie kbd:[Ctrl+D].
+Ein Schloss auf einem Tab kennzeichnet einen integrierten Flow der Firmware; er ist schreibgeschützt und nicht zur Bearbeitung gedacht.
+Den Editor selbst beschreibt das https://nodered.org/docs/user-guide/editor/[Node-RED-Benutzerhandbuch].
+
+[[_the_qb2_nodes]]
+== Die Blickfeld-Nodes
+
+Neben den Standard-Nodes von Node-RED bietet Flow:
+
+[cols="2,1,4",options="header"]
+|===
+| Node | Kategorie | Funktion
+
+| *blickfeld-qb2-method*
+| *common*
+| Ruft eine Methode der API des Sensors auf, zum Beispiel um die Zonenzustände zu streamen, den Zustand zu lesen oder eine Einstellung zu ändern. Den Sensor, auf dem er läuft, erreicht er ohne Schlüssel, andere Sensoren im Netzwerk mit einem Anwendungsschlüssel. Anfragen und Antworten sind JSON. Siehe xref:guides:flow_qb2_method.adoc[Method-Node].
+
+| *blickfeld-device*
+| Konfigurations-Node
+| Speichert die Adresse und den Anwendungsschlüssel eines anderen Sensors einmalig für jeden Method-Node, der mit ihm kommuniziert.
+|===
+
+Der Node *blickfeld-qb2-method* wird mit Beispiel-Flows geliefert.
+Um einen davon zu importieren, klicken Sie oben rechts im Editor auf die Hauptmenü-Schaltfläche image:ROOT:icons/fa-bars.svg[Menü,16], dann auf *Import*, öffnen den Tab *Examples* und wählen das Beispiel unter *flows* > *node-red-contrib-blickfeld-qb2-method*:
+
+* *events_fetching* streamt die Ereignisse des Sensors in die *Debug messages*, mit einem *catch*-Node, der die Fehler des Streams anzeigt.
+
+[.not-volume]
+* *pause_alarm_history* pausiert die Ereignishistorie jeden Tag um 22:00 Uhr und setzt sie um 06:00 Uhr fort. Er liest die Erkennungseinstellungen, setzt `history.pause` und schreibt die Konfiguration zurück.
+
+Die Seite xref:guides:flow_qb2_method.adoc#_examples[Method-Node] zeigt die Schritte und den Flow.
+
+[.not-basic]
+[[_build_a_first_flow]]
+== Einen ersten Flow erstellen
+
+Betrachten Sie als Beispiel einen Flow, der Daten des Sensors an ein anderes System sendet.
+Er besteht aus einem *inject*-Node, der einen *blickfeld-qb2-method*-Node startet, einem *function*-Node, der die Antwort in Nachrichten umwandelt, und einem *mqtt out*-Node, der sie an Ihren MQTT-Broker sendet.
+Der Method-Node gibt die Antwort als JSON zurück, mit den Feldnamen der xref:protocol:index.adoc[API-Referenz] in Lower Camel Case, zum Beispiel `generatorName` für `generator_name`.
+
+[.only-security]
+--
+Dieser Flow veröffentlicht den Alarmzustand jeder Sicherheitszone an Ihren MQTT-Broker: ein Topic pro Zone, nur dann veröffentlicht, wenn sich der Zustand ändert.
+
+. Ziehen Sie einen *inject*-Node auf die Arbeitsfläche. Doppelklicken Sie darauf, aktivieren Sie *Inject once after 0.1 seconds*, belassen Sie die Verzögerung auf ihrem Standardwert und klicken Sie auf *Done*.
+Er startet den Stream einmalig, wenn der Flow bereitgestellt wird.
+. Ziehen Sie einen *blickfeld-qb2-method*-Node auf die Arbeitsfläche und verbinden Sie den Ausgang des Inject-Nodes mit ihm. Doppelklicken Sie darauf:
+* Belassen Sie *Connection* auf *Local device*.
+* Wählen Sie bei *Method* `percept_processing.States/Stream`.
+* Wählen Sie bei *Response* `response.` und geben Sie `states.states` ein. Der Node legt dann die Zustände aller Zonen in `msg.payload` ab, mit der ID der Zone als Schlüssel.
+* Lassen Sie *Auto reconnect server-side streams on error* aktiviert.
+* Klicken Sie auf *Done*.
++
+.Der Method-Node, eingestellt auf das Streamen der Zonenzustände
+image::ROOT:webgui/flow-method-states-stream.png["Bearbeitungsdialog des Nodes blickfeld-qb2-method mit Connection Local device, Method percept_processing.States/Stream, einer leeren Anfrage, Response response.states.states und aktiviertem Auto reconnect server-side streams on error",600]
+. Ziehen Sie einen *function*-Node auf die Arbeitsfläche und verbinden Sie den Method-Node mit ihm. Doppelklicken Sie darauf, geben Sie diesen Code ein und klicken Sie auf *Done*:
++
+[source,javascript]
+----
+const messages = [];
+for (const state of Object.values(msg.payload)) {
+    const zone = state.security || state.objectBasedSecurity || state.traversalSecurity;
+    if (zone) {
+        messages.push({ topic: "blickfeld/zones/" + state.generatorName, payload: zone.alarm });
+    }
+}
+return [messages];
+----
++
+Er sendet eine Nachricht pro Sicherheitszone, mit dem Namen der Zone im Topic und `true` oder `false` als Payload.
+. Ziehen Sie einen *filter*-Node auf die Arbeitsfläche und verbinden Sie den Function-Node mit ihm. Doppelklicken Sie darauf, setzen Sie *Mode* auf *block unless value changes* und klicken Sie auf *Done*. Der Sensor sendet die Zonenzustände mit jedem Frame; der Filter lässt eine Nachricht nur durch, wenn sich der Alarmzustand ihres Topics geändert hat.
+. Ziehen Sie einen *mqtt out*-Node auf die Arbeitsfläche und verbinden Sie den Filter-Node mit ihm. Doppelklicken Sie darauf, fügen Sie einen Server mit dem Hostnamen und dem Port Ihres Brokers hinzu, lassen Sie *Topic* leer, um das Topic jeder Nachricht zu verwenden, und klicken Sie auf *Done*.
+. Verbinden Sie optional einen *debug*-Node mit dem Method-Node, um seine Ausgabe in den *Debug messages* der Seitenleiste zu beobachten.
+. Klicken Sie oben rechts im Editor auf *Deploy*.
+
+.Der bereitgestellte Flow mit dem Zustand des Method-Nodes darunter
+image::ROOT:webgui/flow-first-flow.png["Arbeitsfläche mit einem inject-Node, verbunden mit dem Method-Node percept_processing.States/Stream, der darunter received last message zeigt und mit einem function-, einem filter- und einem mqtt out-Node sowie mit einem debug-Node verbunden ist",800]
+
+Der Method-Node zeigt seinen Zustand unter sich an. Ihr Broker empfängt `blickfeld/zones/<zone name>` mit `true`, wenn ein Eindringen beginnt, und mit `false`, wenn es endet.
+--
+
+[.only-volume]
+--
+Dieser Flow veröffentlicht das Volumen jeder Volumenzone an Ihren MQTT-Broker: ein Topic pro Zone, einmal pro Minute.
+
+. Ziehen Sie einen *inject*-Node auf die Arbeitsfläche. Doppelklicken Sie darauf, setzen Sie *Repeat* auf *interval* alle `1` Minute und klicken Sie auf *Done*.
+. Ziehen Sie einen *blickfeld-qb2-method*-Node auf die Arbeitsfläche und verbinden Sie den Ausgang des Inject-Nodes mit ihm. Doppelklicken Sie darauf:
+* Belassen Sie *Connection* auf *Local device*.
+* Wählen Sie bei *Method* `percept_processing.States/Get`.
+* Wählen Sie bei *Response* `response.` und geben Sie `states.states` ein. Der Node legt dann die Zustände aller Zonen in `msg.payload` ab, mit der ID der Zone als Schlüssel.
+* Klicken Sie auf *Done*.
+. Ziehen Sie einen *function*-Node auf die Arbeitsfläche und verbinden Sie den Method-Node mit ihm. Doppelklicken Sie darauf, geben Sie diesen Code ein und klicken Sie auf *Done*:
++
+[source,javascript]
+----
+const messages = [];
+for (const state of Object.values(msg.payload)) {
+    if (state.volume) {
+        messages.push({ topic: "blickfeld/volumes/" + state.generatorName, payload: state.volume.volume });
+    }
+}
+return [messages];
+----
++
+Er sendet eine Nachricht pro Volumenzone, mit dem Namen der Zone im Topic und dem Volumen in m³ als Payload.
+. Ziehen Sie einen *mqtt out*-Node auf die Arbeitsfläche und verbinden Sie den Function-Node mit ihm. Doppelklicken Sie darauf, fügen Sie einen Server mit dem Hostnamen und dem Port Ihres Brokers hinzu, lassen Sie *Topic* leer, um das Topic jeder Nachricht zu verwenden, und klicken Sie auf *Done*.
+. Verbinden Sie optional einen *debug*-Node mit dem Method-Node, um seine Ausgabe in den *Debug messages* der Seitenleiste zu beobachten.
+. Klicken Sie oben rechts im Editor auf *Deploy*.
+
+Ihr Broker empfängt einmal pro Minute `blickfeld/volumes/<zone name>` mit dem Volumen.
+--
+
+[.only-traffic]
+--
+Dieser Flow veröffentlicht eine MQTT-Nachricht für jedes Fahrzeug, das eine Fahrspurzone verlässt, mit seiner Klasse und seiner Geschwindigkeit.
+
+. Ziehen Sie einen *inject*-Node auf die Arbeitsfläche. Doppelklicken Sie darauf, aktivieren Sie *Inject once after 0.1 seconds*, belassen Sie die Verzögerung auf ihrem Standardwert und klicken Sie auf *Done*.
+. Ziehen Sie einen *blickfeld-qb2-method*-Node auf die Arbeitsfläche und verbinden Sie den Ausgang des Inject-Nodes mit ihm. Doppelklicken Sie darauf:
+* Belassen Sie *Connection* auf *Local device*.
+* Wählen Sie bei *Method* `percept_processing.Event/Stream`.
+* Wählen Sie bei *Request* *JSON* und geben Sie `{}` ein. Der Stream beginnt dann mit dem nächsten Ereignis.
+* Wählen Sie bei *Response* `response.` und dann `event` in der Liste, die sich öffnet. Der Node legt dann jedes Ereignis in `msg.payload` ab.
+* Lassen Sie *Auto reconnect server-side streams on error* aktiviert.
+* Klicken Sie auf *Done*.
+. Ziehen Sie einen *function*-Node auf die Arbeitsfläche und verbinden Sie den Method-Node mit ihm. Doppelklicken Sie darauf, geben Sie diesen Code ein und klicken Sie auf *Done*:
++
+[source,javascript]
+----
+const detected = msg.payload.trafficVehicleDetected;
+if (!detected) {
+    return null;
+}
+const vehicle = detected.vehicle;
+msg.topic = "blickfeld/vehicles";
+msg.payload = {
+    zone: detected.zoneUuid,
+    class: vehicle.modelClassification?.predictedClass?.tlsVehicle,
+    speed: Math.abs(vehicle.velocity) * 3.6
+};
+return msg;
+----
++
+Er lässt nur die Fahrzeugereignisse durch und sendet die ID der Fahrspurzone, die Klasse des Fahrzeugs, zum Beispiel `TLS_VEHICLE_CAR`, und die Geschwindigkeit in km/h.
+. Ziehen Sie einen *mqtt out*-Node auf die Arbeitsfläche und verbinden Sie den Function-Node mit ihm. Doppelklicken Sie darauf, fügen Sie einen Server mit dem Hostnamen und dem Port Ihres Brokers hinzu, lassen Sie *Topic* leer, um das Topic jeder Nachricht zu verwenden, und klicken Sie auf *Done*.
+. Verbinden Sie optional einen *debug*-Node mit dem Method-Node, um seine Ausgabe in den *Debug messages* der Seitenleiste zu beobachten.
+. Klicken Sie oben rechts im Editor auf *Deploy*.
+
+Ihr Broker empfängt für jedes Fahrzeug eine Nachricht auf `blickfeld/vehicles`.
+--
+
+Verwenden Sie dasselbe Muster für andere Daten: Streamen Sie `percept_processing.Event/Stream` für die Ereignisse oder rufen Sie `diagnostics.Health/Get` für den Zustand auf, und ersetzen Sie den *mqtt out*-Node durch einen *http request*-, *websocket out*-, *tcp out*- oder *udp out*-Node.
+
+[[_receive_http_requests]]
+== HTTP-Anfragen empfangen
+
+Ein anderes System kann mit einer HTTPS-Anfrage an einen *http in*-Node Daten in einen Flow senden, zum Beispiel um dem Flow mitzuteilen, dass ein Tor offen ist.
+Der Node antwortet unter `/flow` der WebGUI-Adresse: Ein *http in*-Node mit der URL `/gate` empfängt die Anfragen an `https://qb2-ABC123XYZ.local/flow/gate`.
+Der Sensor gibt eine Anfrage nur mit einem gültigen Token im Cookie `Authorization` weiter; ohne Token oder mit einem abgelaufenen antwortet er mit `401 Unauthorized`.
+
+. Ziehen Sie einen *http in*-Node auf die Arbeitsfläche. Doppelklicken Sie darauf, setzen Sie *Method* auf *POST*, geben Sie bei *URL* `/gate` ein und klicken Sie auf *Done*.
+. Ziehen Sie einen *function*-Node auf die Arbeitsfläche und verbinden Sie den http-in-Node mit ihm. Doppelklicken Sie darauf, geben Sie diesen Code ein und klicken Sie auf *Done*:
++
+[source,javascript]
+----
+flow.set("gateOpen", msg.payload.open === true);
+msg.payload = { gateOpen: flow.get("gateOpen") };
+return msg;
+----
++
+Er speichert den Zustand des Tors im Kontext des Flows, wo andere Nodes des Flows ihn mit `flow.get("gateOpen")` lesen, und antwortet mit ihm.
+. Ziehen Sie einen *http response*-Node auf die Arbeitsfläche und verbinden Sie den Function-Node mit ihm.
+. Klicken Sie auf *Deploy*.
+
+.Der Beispiel-Flow
+[%collapsible]
+====
+[source,json]
+----
+include::example$flow-receive-http.json[]
+----
+====
+
+Der Client erhält das Token mit der Methode xref:protocol:blickfeld/secure/services/authentication.adoc#Login[Login] des Dienstes Authentication, bei der er sich mit einem xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssel] anmeldet, und sendet es als `Authorization=Bearer <token>`.
+Ein schreibgeschützter Schlüssel genügt; mit ihm kann der Client sonst nichts am Sensor ändern.
+Ein Token ist 24 Stunden gültig: Melden Sie sich für jede Anfrage an, oder behalten Sie das Token und melden Sie sich erneut an, wenn der Sensor mit `401` antwortet.
+
+Dieses Python-Skript sendet `{"open": true}` an den Flow und meldet sich mit der xref:developer:client_libraries/python.adoc[Bibliothek `blickfeld_qb2`] an.
+Es akzeptiert das Zertifikat des Sensors nur, wenn Blickfeld es signiert hat, wie die Bibliothek bei ihren eigenen Verbindungen.
+Starten Sie es mit dem Hostnamen des Sensors und dem Geheimnis des Anwendungsschlüssels:
+
+[source,console]
+----
+python3 flow_http_request.py qb2-<serial number> <application key>
+----
+
+[source,python]
+.flow_http_request.py
+----
+include::example$flow_http_request.py[]
+----
+
+Ausgabe:
+
+[source,console]
+----
+include::example$flow_http_request.out[]
+----
+
+[[_access_over_the_api]]
+== Zugriff über die API
+
+Flows werden in der Konfiguration des Sensors gespeichert.
+Der xref:protocol:blickfeld/flow/services/flow.adoc[Flow-Dienst] listet, liest, speichert und löscht sie im JSON-Format von Node-RED, das der Editor importiert und exportiert, und lädt Node-RED neu. Speichern und Löschen werden nach einem Neuladen wirksam.
+
+Um denselben Flow auf mehrere Sensoren zu verteilen, exportieren Sie ihn im Editor mit *Export* und importieren Sie ihn auf jedem Sensor, oder speichern Sie ihn mit dem Flow-Dienst.
+In Nodes eingegebene Passwörter und Schlüssel, etwa das Passwort eines MQTT-Brokers, werden getrennt von den Flows gespeichert: Ein Export lässt sie weg. Geben Sie sie nach einem Import erneut ein.
+
+[[_limits]]
+== Grenzen
+
+[cols="1,3,3",options="header"]
+|===
+| Grenze | Bedeutung | Vorgehen
+
+| Rechenleistung
+| Flow läuft mit einer niedrigeren Priorität als die Verarbeitung des Sensors und darf höchstens einen der vier Prozessorkerne und 768 MB Arbeitsspeicher nutzen. Ein ausgelasteter Flow stört die Zonen und die Alarme nicht, wird aber selbst langsam.
+| Verringern Sie die Nachrichtenrate früh im Flow, siehe https://cookbook.nodered.org/basic/rate-limit-messages[Rate limit messages], und halten Sie große Nachrichten aus dem Flow heraus, siehe https://nodered.org/docs/user-guide/messages[Working with messages].
+
+| Punktwolken
+| Flow hat zu wenig Rechenleistung, um Punktwolken in Echtzeit zu verarbeiten.
+| Verarbeiten Sie keine Punktwolken in einem Flow. Wenn Ihre Anwendung dies erfordert, wenden Sie sich an den xref:service_and_maintenance:customer_service.adoc[].
+
+| Speicher
+| Pakete aus der Palette werden auf der Datenpartition des Sensors installiert, die 2 GB groß ist. Pakete mit vielen Abhängigkeiten können sie füllen.
+| Installieren Sie nur die Pakete, die Sie brauchen.
+
+| Dateien
+| Die Nodes *file* und *watch* sind nicht verfügbar. Flows laufen in einer Sandbox, die nur ihr eigenes Datenverzeichnis auf dem Sensor erreicht.
+| Tauschen Sie Daten über das Netzwerk aus.
+
+| Wartbarkeit
+| Große Flows sind schnell erstellt und schwer zu warten.
+| Lesen Sie https://nodered.org/docs/developing-flows/[Developing flows], bevor ein Flow über einige wenige Nodes hinauswächst.
+|===
+
+[[_troubleshooting]]
+== Fehlerbehebung
+
+Der Method-Node zeigt einen Fehler an oder verbindet sich nicht::
+Öffnen Sie den Node und klicken Sie auf *Test method*, um die Antwort oder den Fehler ohne Bereitstellung zu sehen. Prüfen Sie bei einem anderen Sensor dessen Adresse und Anwendungsschlüssel im Node *blickfeld-device*; *Test* prüft den Schlüssel. Ein mit dem Method-Node verbundener *catch*-Node empfängt jeden Fehler.
+
+In den *Debug messages* kommt nichts an::
+Prüfen Sie, ob Sie auf *Deploy* geklickt haben, ob der Inject-Node einmal nach dem Start auslöst und ob der Debug-Node eingeschaltet ist. Die Debug-Seitenleiste zeigt höchstens 1000 Zeichen jeder Nachricht.
+

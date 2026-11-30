@@ -1,0 +1,237 @@
+= Présentation d'ONVIF
+:page-lang: fr
+:page-translation: ai
+
+Le capteur prend en charge https://www.onvif.org/profiles-add-ons-specifications/[ONVIF], le protocole qu'utilisent les caméras de sécurité IP pour communiquer avec un système de gestion vidéo (VMS).
+Le VMS ajoute le capteur comme une caméra : il affiche le nuage de points sous forme de vidéo en direct et reçoit les alarmes des zones de sécurité sous forme d'événements ONVIF, que ses propres règles transforment en alarmes, en enregistrements ou en messages.
+
+Les pages ONVIF s'adressent à l'intégrateur qui connecte le capteur au VMS.
+Les zones de sécurité elles-mêmes se configurent dans la WebGUI, voir xref:setup:zones.adoc#_set_a_security_zone[Configurer une zone de sécurité].
+
+.Le capteur dans Senstar Symphony : une intrusion dans une zone de sécurité déclenche une alarme à côté de la vidéo en direct
+image::operation:onvif/vms/senstar/events/zone_intrusion.png["Senstar Symphony Client affichant la vidéo du nuage de points du capteur et une alarme d'intrusion",800]
+
+[[_what_the_sensor_offers_over_onvif]]
+== Ce que le capteur propose via ONVIF
+
+[cols="1,3,1",options="header"]
+|===
+| Fonction | Rôle | Détails
+
+| Flux vidéo
+| Le nuage de points rendu sous forme de vidéo et diffusé via RTSP. Le VMS obtient l'adresse du flux via ONVIF.
+| xref:onvif/rtsp.adoc[]
+
+| Événements
+| L'intrusion par zone de sécurité et pour l'ensemble de la scène, le sabotage du capteur et de zones de sécurité individuelles, le mouvement et l'état de santé du capteur.
+| xref:onvif/events.adoc[]
+
+| Découverte
+| Le capteur s'annonce avec ONVIF WS-Discovery, de sorte qu'un VMS du réseau local le trouve sans connaître son adresse.
+| <<_troubleshooting_find,Le VMS ne trouve pas le capteur>>
+
+| Authentification
+| Le VMS se connecte avec le nom d'un compte utilisateur du capteur et une clé d'application de ce compte. Le niveau d'accès de la clé détermine si le VMS travaille comme _Administrator_, _Operator_ ou _User_.
+| xref:onvif/authentication.adoc[]
+
+| Utilisateurs
+| Un VMS disposant de droits d'administrateur peut créer ses propres utilisateurs ONVIF sur le capteur.
+| xref:onvif/authentication.adoc#_onvif_users[Utilisateurs ONVIF]
+|===
+
+Le capteur est officiellement conforme à ONVIF https://www.onvif.org/profiles/profile-s/[Profile S], le profil destiné à la diffusion vidéo.
+
+[[_how_a_connection_is_made]]
+== Comment établir une connexion
+
+. Dans la WebGUI, configurez ONVIF sur le *Tableau de bord de configuration*. Cela crée le mot de passe avec lequel le VMS se connecte.
+. Créez les zones de sécurité avant d'ajouter le capteur.
+. Dans le VMS, ajoutez le capteur comme appareil ONVIF avec le nom d'utilisateur et le mot de passe de la première étape.
+. Dans le VMS, abonnez-vous aux événements dont vous avez besoin et associez-les à des alarmes.
+. De retour dans la WebGUI, vérifiez sur la carte *ONVIF* que l'abonnement aux événements et le flux vidéo sont actifs.
+
+[[_video_management_systems_vms]]
+== Systèmes de gestion vidéo
+
+Le capteur fonctionne avec tout VMS ou PSIM prenant en charge ONVIF Profile S.
+Pour les systèmes testés par Blickfeld, un guide décrit l'ajout du capteur et, lorsque le système reçoit les événements du capteur, leur transformation en alarmes : Senstar Symphony, Milestone XProtect, Genetec Security Center, Bosch BVMS, Avigilon Unity, HxGN dC3, G-Core et Mirasys VMS. Dallmeier SeMSy Compact affiche uniquement la vidéo.
+D'autres systèmes qui fonctionnent avec le capteur, ainsi que les points à vérifier dans un système qui ne figure pas dans la liste, sont décrits dans xref:onvif/vms/index.adoc[].
+
+[[_troubleshooting]]
+== Dépannage
+
+La carte *ONVIF* du *Tableau de bord de configuration* indique si un VMS s'est abonné aux événements (*Abonnement aux événements*) et si un client lit la vidéo (*Flux vidéo / RTSP*).
+Sous *Système* > *Diagnostic*, les cases *Événements ONVIF* et *Vidéo RTSP* sous *Intégrations* affichent le nombre de clients, ou la raison d'un avertissement ou d'un échec.
+
+.La carte ONVIF du Tableau de bord de configuration
+image::ROOT:webgui/onvif-card-not-active.png["Carte ONVIF affichant Abonnement aux événements et Flux vidéo / RTSP comme Inactif en rouge, avec le message Abonnement aux événements ONVIF inactif",400]
+
+Les problèmes propres à un VMS figurent dans son guide.
+
+.Événements ONVIF et Vidéo RTSP sous Intégrations dans le diagnostic
+image::ROOT:webgui/diagnostics-integrations.png["Graphe des dépendances du diagnostic, de Cet appareil via Capteur et Traitement jusqu'aux cases Événements ONVIF avec 1 client VMS et Vidéo RTSP avec 1 client sous Intégrations",800]
+
+[[_troubleshooting_find]]
+=== Le VMS ne trouve pas le capteur
+
+[cols="2,2,2",options="header"]
+|===
+| Cause | À vérifier | À modifier
+
+| Le VMS se trouve dans un autre segment de réseau que le capteur. La découverte n'atteint que les appareils du même segment.
+| Les adresses IP et les sous-réseaux du VMS et du capteur.
+| Saisissez manuellement le nom d'hôte ou l'adresse IP du capteur dans le VMS. La manière de trouver l'adresse est décrite dans xref:authentication.adoc[].
+
+| Un VMS a désactivé la découverte sur le capteur via ONVIF. Le capteur ne répond alors plus aux requêtes de découverte.
+| Si un VMS qui gère le capteur propose un paramètre de découverte pour celui-ci.
+| Saisissez l'adresse manuellement, ou réactivez la découverte depuis un VMS disposant de droits d'administrateur.
+|===
+
+[[_troubleshooting_connect]]
+=== Le VMS ne parvient pas à se connecter ou signale qu'il n'est pas autorisé
+
+[cols="2,2,2",options="header"]
+|===
+| Cause | À vérifier | À modifier
+
+| ONVIF n'est pas configuré : aucun compte utilisateur actif ne possède de clé d'application avec *Accès ONVIF / RTSP*.
+| La carte *ONVIF* indique *ONVIF n'est pas configuré*.
+| Cliquez sur *Configurer* sur la carte.
+
+| Le nom d'utilisateur n'est pas le nom du compte.
+| Le *Nom d'utilisateur* qu'affiche la carte *ONVIF*. L'objet de la clé n'est pas le nom d'utilisateur.
+| Saisissez le nom du compte, ou le nom de l'utilisateur ONVIF, comme nom d'utilisateur.
+
+| Le mot de passe appartient à une clé qui n'existe plus, par exemple après un nouveau clic sur *Configurer*.
+| La liste des clés d'application sur la page du compte : la clé utilisée porte l'étiquette *ONVIF*.
+| Saisissez le mot de passe de la clé actuelle, ou cliquez de nouveau sur *Configurer* et saisissez le nouveau mot de passe dans chaque VMS et chaque lecteur vidéo.
+
+| La clé n'a pas *Accès ONVIF / RTSP*.
+| La clé ne porte pas l'étiquette *ONVIF* dans la liste de la page du compte.
+| Créez une clé avec *Accès ONVIF / RTSP*.
+
+| Le compte est bloqué ou en attente d'activation.
+| Le badge du compte dans xref:working_principles:user-management.adoc[Gestion des utilisateurs] : *Bloqué* ou *En attente d'activation*.
+| Réinitialisez le mot de passe du compte et connectez-vous avec celui-ci pour l'activer, ou utilisez la clé d'un autre compte actif.
+
+| Le VMS envoie le mot de passe avec HTTP Basic ou en clair. Le capteur accepte uniquement HTTP Digest et le WS-Security UsernameToken avec un condensé du mot de passe (password digest).
+| Le paramètre d'authentification de l'appareil dans le VMS, s'il en possède un.
+| Sélectionnez HTTP Digest ou WS-UsernameToken.
+
+| Le VMS utilise un port sur lequel le capteur ne fournit pas ONVIF.
+| Le port de l'appareil dans le VMS.
+| Utilisez `80` pour HTTP ou `443` pour HTTPS.
+
+| Les horloges du VMS et du capteur diffèrent trop. L'authentification des utilisateurs ONVIF vérifie l'heure de chaque requête.
+| L'heure du capteur dans le panneau *Synchronisation de l'heure* sous *Configuration* > *Configuration réseau*, comparée à l'heure du VMS.
+| Synchronisez le capteur et le VMS avec le même serveur de temps.
+|===
+
+[[_troubleshooting_rights]]
+=== Le VMS ne peut pas régler l'heure ou le réseau, ni redémarrer le capteur
+
+[cols="2,2,2",options="header"]
+|===
+| Cause | À vérifier | À modifier
+
+| La clé a le niveau d'accès `AUTHORIZED` ou est en lecture seule, le VMS travaille donc comme _Operator_ ou _User_ et reçoit *Not authorized* pour ces opérations.
+| Le niveau d'accès de la clé dans la liste de la page du compte.
+| Créez une clé avec le niveau d'accès `ADMIN`, pas en lecture seule, depuis un compte ayant ce niveau, voir xref:onvif/authentication.adoc#_user_levels[Ce qu'un VMS peut faire]. Saisissez le nouveau secret dans le VMS.
+|===
+
+[[_troubleshooting_video]]
+=== Le VMS n'affiche aucune vidéo
+
+[cols="2,2,2",options="header"]
+|===
+| Cause | À vérifier | À modifier
+
+| Un autre client reçoit le flux avec l'autre type de xref:onvif/rtsp.adoc#_transports[transport] : RTSP simple ou tunnelisé.
+| Le transport réglé dans chaque VMS et chaque lecteur vidéo qui utilise le capteur.
+| Réglez-les tous sur le même type.
+
+| Un pare-feu entre le VMS et le capteur bloque les ports UDP dynamiques de RTP/AVP (UDP).
+| Si la vidéo est lue avec RTP/AVP/TCP (entrelacé).
+| Passez le transport à TCP entrelacé ou à un tunnel, ou ouvrez les ports dans le pare-feu.
+
+| Le pipeline vidéo est en cours de démarrage, par exemple après un redémarrage.
+| *Vidéo RTSP* dans le diagnostic indique *Sensor is warming up or video pipeline is starting*.
+| Attendez que l'état passe à OK.
+
+| Le pipeline vidéo a échoué.
+| *Vidéo RTSP* dans le diagnostic affiche un échec avec sa raison.
+| Notez la raison et contactez xref:service_and_maintenance:customer_service.adoc[].
+
+| Le profil média ou les paramètres vidéo dans le VMS ne correspondent plus à ceux du capteur, par exemple après une mise à jour du micrologiciel. Certains VMS conservent les paramètres lus auparavant.
+| Le profil média et les paramètres vidéo de l'appareil dans le VMS.
+| Relisez les paramètres de l'appareil dans le VMS, ou ajoutez de nouveau le capteur, et sélectionnez à nouveau le profil média.
+
+| Le VMS lit le flux, mais l'image montre la scène sous un angle peu utile.
+| La perspective de la vidéo.
+| xref:onvif/rtsp.adoc#_set_the_perspective[Définir la perspective].
+|===
+
+[[_troubleshooting_events]]
+=== Le VMS ne reçoit aucun événement
+
+[cols="2,2,2",options="header"]
+|===
+| Cause | À vérifier | À modifier
+
+| Le VMS lit uniquement la vidéo et ne s'est pas abonné aux événements, par exemple parce qu'il utilise un pilote RTSP générique.
+| *Abonnement aux événements* sur la carte *ONVIF* indique *Inactif*, ou la carte signale *Abonnement aux événements ONVIF inactif*.
+| Ajoutez le capteur avec le pilote ONVIF du VMS et abonnez-vous aux événements comme le décrit le xref:onvif/vms/index.adoc[guide de votre VMS].
+
+| La zone de sécurité a été créée ou renommée après l'ajout du capteur, et le VMS utilise les topics des zones dans l'espace de noms `Blickfeld`.
+| Si le VMS liste le topic de la zone.
+| Ajoutez de nouveau le capteur au VMS, ou relisez les topics comme le décrit le guide de votre VMS. Si le VMS peut filtrer par nom de règle, `tns1:RuleEngine/FieldDetector/ObjectsInside` couvre aussi les zones créées ultérieurement.
+
+| Le capteur publie les topics d'événements du micrologiciel 2.9 ou antérieur.
+| Les topics commencent par `tnsblickfeld:`.
+| Passez aux xref:onvif/events.adoc#legacy-topics[topics actuels].
+
+| Le VMS n'utilise que les topics ONVIF standard.
+| Le VMS ne liste aucun topic commençant par `tns1:Blickfeld/`.
+| Utilisez `tns1:RuleEngine/FieldDetector/ObjectsInside` avec le nom de la zone comme règle, et `tns1:VideoSource/GlobalSceneChange/AnalyticsService` pour un capteur masqué ou déplacé.
+
+| La règle du VMS lit le mauvais élément de données.
+| Le nom des données qu'utilise la règle.
+| La valeur d'un événement, vraie tant qu'il dure, est l'élément de données `IsInside` pour `tns1:RuleEngine/FieldDetector/ObjectsInside` et `State` pour tous les autres topics. Utilisez ce nom dans la règle.
+
+| Le VMS s'est abonné avec Base Notification, où le capteur envoie chaque événement à une adresse indiquée par le VMS, et le capteur ne peut pas atteindre cette adresse.
+| La case *Événements ONVIF* du diagnostic compte le client VMS, mais le VMS ne reçoit rien.
+| Autorisez le capteur à se connecter au VMS à travers le pare-feu, ou réglez le VMS sur Pull-Point, où le VMS récupère les événements.
+
+| La zone de sécurité n'a déclenché aucune alarme.
+| Si l'alarme figure dans xref:security:event-history.adoc[l'historique des événements] de la WebGUI.
+| xref:security:understand-alarm.adoc[Vérifiez la zone et ses paramètres].
+|===
+
+[[_troubleshooting_timing]]
+=== Les événements arrivent en retard, durent trop longtemps ou affichent une heure erronée
+
+[cols="2,2,2",options="header"]
+|===
+| Cause | À vérifier | À modifier
+
+| Les filtres temporels de la zone de sécurité retardent l'alarme : *Durée minimale d'intrusion* et *Confiance d'intrusion*, et pour les zones basées sur les objets *Durée de vie minimale* et *Longueur minimale de piste*.
+| Les paramètres de la zone.
+| Abaissez-les dans la mesure où le taux de fausses alarmes le permet, voir xref:security:how-it-works.adoc[].
+
+| La *Durée de maintien* de la zone maintient l'alarme active après la fin de l'intrusion.
+| La *Durée de maintien* de la zone.
+| Raccourcissez-la. Une zone dont la *Couverture minimale* de sabotage est supérieure à 0 nécessite au moins 3 s.
+
+| La connexion entre le VMS et le capteur a été interrompue. Un VMS qui se reconnecte avec Pull-Point dans les 5 minutes reçoit en retard les événements qu'il a manqués.
+| Le journal de connexion du VMS.
+| Stabilisez le réseau entre le VMS et le capteur.
+
+| L'horloge du capteur est erronée. Chaque événement porte l'heure du capteur.
+| Le panneau *Synchronisation de l'heure* sous *Configuration* > *Configuration réseau*.
+| Synchronisez le capteur avec un serveur de temps, voir xref:time_synchronization.adoc[].
+|===
+
+[[_troubleshooting_card]]
+=== La carte *ONVIF* est absente du *Tableau de bord de configuration*
+
+La licence du capteur n'inclut pas ONVIF. Contactez xref:service_and_maintenance:customer_service.adoc[] en indiquant le numéro de série du capteur.

@@ -1,0 +1,420 @@
+[#_blickfeld_percept_pipeline_data_Health]
+= Health
+
+A health message that contains information about the pipeline status and the module itself.
+
+.Available fields in blickfeld.percept_pipeline.data.Health
+|===
+| Field | Type | Default | Unit
+
+.2+| *state* | xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| High-level state of module.
+
+.2+| *state_reason* | string| - | - 
+3+| Reason for the given state. It is not set if state is STATE_OK.
+
+.2+| *data_source* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_DataSource[DataSource] | - | - 
+3+| Data source related health information.
+
+.2+| *statistics* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_Statistics[Statistics] | - | - 
+3+| Perception related health information.
+
+.2+| *error_flags* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_ErrorFlags[ErrorFlags] | - | - 
+3+| Faults which make the module not OK. None is set while the state is STATE_OK.
+
+.2+| *status_flags* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_StatusFlags[StatusFlags] | - | - 
+3+| Conditions of normal operation which make the module STATE_BUSY.
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_StatusFlags]
+== Status Flags
+
+Conditions of normal operation, e.g. during start-up, which make the module STATE_BUSY.
+
+.Available fields in blickfeld.percept_pipeline.data.Health.StatusFlags
+|===
+| Field | Type | Default | Unit
+
+.2+| *starting* | bool| - | - 
+3+| The processing pipeline is starting, or is being restarted to apply a configuration change. 
+State: STATE_BUSY.
+
+.2+| *stopping* | bool| - | - 
+3+| The processing pipeline is shutting down, or is being restarted to apply a configuration change. 
+State: STATE_BUSY.
+
+.2+| *restarting* | bool| - | - 
+3+| The processing pipeline has ended without an error and is started again in a few seconds. 
+State: STATE_BUSY.
+
+.2+| *waiting_for_first_frame* | bool| - | - 
+3+| The pipeline waits for the first point cloud, e.g. while the sensor warms up. 
+State: STATE_BUSY.
+
+.2+| *building_background* | bool| - | - 
+3+| The pipeline captures the background reference frame. 
+State: STATE_BUSY.
+
+.2+| *waiting_for_first_result* | bool| - | - 
+3+| The pipeline waits for its first processing result. 
+State: STATE_BUSY.
+
+.2+| *waiting_for_device* | bool| - | - 
+3+| The swarm leader waits for at least one device: it has not been reachable yet to take over the 
+configuration, it has not delivered data since the pipeline started, or its own pipeline is busy, 
+e.g. while it starts or builds its background. 
+State: STATE_BUSY. If it does not end, check the network connection and the health of the devices 
+concerned.
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_ErrorFlags]
+== Error Flags
+
+Faults which make the module not OK. STATE_WARNING and STATE_FAILED set at least one. 
+The per-device and per-camera flags in `data_source` name the devices and cameras concerned.
+
+.Available fields in blickfeld.percept_pipeline.data.Health.ErrorFlags
+|===
+| Field | Type | Default | Unit
+
+.2+| *pipeline_failed* | bool| - | - 
+3+| The processing pipeline stopped with an error, which the state reason describes. 
+State: STATE_FAILED. The pipeline is restarted after a few seconds.
+
+.2+| *swarm_sync_failed* | bool| - | - 
+3+| The swarm leader could not synchronize the configuration, time or firmware check with its followers. 
+State: STATE_FAILED. Check that every follower is reachable and runs a compatible firmware.
+
+.2+| *device_stopped_manually* | bool| - | - 
+3+| The device has been stopped manually, so the pipeline receives no point clouds. 
+State: STATE_WARNING. Start the device again.
+
+.2+| *point_cloud_fetch_failed* | bool| - | - 
+3+| Point clouds could not be fetched from at least one device. 
+State: STATE_WARNING. Check the power supply, network and diagnostics of the devices concerned.
+
+.2+| *data_loss* | bool| - | - 
+3+| Data of at least one swarm device, which has delivered data since the pipeline started, was missing 
+during stream synchronization. 
+State: STATE_WARNING. Check the network bandwidth and stability between the devices.
+
+.2+| *firmware_mismatch* | bool| - | - 
+3+| The firmware of at least one swarm device does not match the firmware of the leader. 
+State: STATE_WARNING. Update all devices of the swarm to the same firmware version.
+
+.2+| *security_zones_with_volume_zones* | bool| - | - 
+3+| Security zones and volume zones are configured together; the security zones are not processed. 
+State: STATE_WARNING. Remove either the security or the volume zones.
+
+.2+| *point_based_security_zones_without_swarm* | bool| - | - 
+3+| Point-based security zones are configured with multiple devices outside of swarm mode; only the 
+first device is processed. 
+State: STATE_WARNING. Enable swarm mode or use a single device.
+
+.2+| *object_based_security_zones_without_swarm* | bool| - | - 
+3+| Object-based or directional security zones are configured with multiple devices outside of swarm 
+mode. 
+State: STATE_WARNING. Enable swarm mode or use a single device.
+
+.2+| *environmental_effects* | bool| - | - 
+3+| Environmental influences such as fog or rain disqualify the detection. 
+State: STATE_WARNING.
+
+.2+| *camera_connect_failed* | bool| - | - 
+3+| The connection to at least one camera has failed. 
+State: STATE_WARNING. Check the power supply, network and credentials of the cameras concerned.
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_DataSource]
+== Data Source
+
+Data source related health.
+
+.Available fields in blickfeld.percept_pipeline.data.Health.DataSource
+|===
+| Field | Type | Default | Unit
+
+.2+| *device* | repeated xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_DataSource_DeviceEntry[DeviceEntry] | - | - 
+3+| Map of devices. The key is the serial number of the device.
+
+.2+| *camera* | repeated xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_DataSource_CameraEntry[CameraEntry] | - | - 
+3+| Map of cameras. The key is `DataSource.Camera.serial_number`.
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_DataSource_Device]
+=== Device
+
+Configured device.
+
+.Available fields in blickfeld.percept_pipeline.data.Health.DataSource.Device
+|===
+| Field | Type | Default | Unit
+
+.2+| *error_flags* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_DataSource_Device_ErrorFlags[ErrorFlags] | - | - 
+3+| Error flags
+
+.2+| *state* | xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| Health state of the percept pipeline of the device. 
+ 
+[NOTE] 
+The state of a swarm follower is only known while the leader is connected to it.
+
+.2+| *state_reason* | string| - | - 
+3+| Reason for given state (user-friendly). Is not set if state is STATE_OK.
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_DataSource_Device_ErrorFlags]
+==== Error Flags
+
+Error flags
+
+.Available fields in blickfeld.percept_pipeline.data.Health.DataSource.Device.ErrorFlags
+|===
+| Field | Type | Default | Unit
+
+.2+| *connect_failed* | bool| - | - 
+3+| The connection to the device has failed. 
+This is most probably caused by power supply or network connectivity issues.
+
+.2+| *start_failed* | bool| - | - 
+3+| The start-up of the device failed. 
+This indicates that the device can not operate properly. 
+Please review the diagnostics information of the device.
+
+.2+| *point_cloud_fetch_failed* | bool| - | - 
+3+| The point cloud fetch failed. 
+This indicates that the device can not operate properly or 
+network bandwidth / stability issues.
+
+.2+| *environmental_effects* | bool| - | - 
+3+| There are some environmental influences, e.g. fog, rain or snow in the scene.
+
+.2+| *firmware_mismatch* | bool| - | - 
+3+| The firmware version does not match the version running on this device. 
+A version differing on patch level is allowed. 
+ 
+[NOTE] 
+This flag is only set when swarm is enabled.
+
+.2+| *data_loss* | bool| - | - 
+3+| Data loss during stream synchronization occurred 
+ 
+[NOTE] 
+This flag is only set when swarm is enabled.
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_DataSource_Camera]
+=== Camera
+
+Configured camera.
+
+.Available fields in blickfeld.percept_pipeline.data.Health.DataSource.Camera
+|===
+| Field | Type | Default | Unit
+
+.2+| *error_flags* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_DataSource_Camera_ErrorFlags[ErrorFlags] | - | - 
+3+| Error flags
+
+.2+| *position* | optional xref:blickfeld/percept_pipeline/config/data_source.adoc#_blickfeld_percept_pipeline_config_DataSource_Camera_Ptz_Position[config.DataSource.Camera.Ptz.Position] | - | - 
+3+| Where the camera is pointing, for one that can pan, tilt and zoom. 
+ 
+Reflects moves made from anywhere - automatic tracking, a client driving it by hand, 
+somebody at the camera's own interface - so watching health is how a client follows a 
+camera it is not itself driving. Left unset for a camera that cannot be aimed, or one 
+that is not answering.
+
+.2+| *moving* | bool| - | - 
+3+| Whether the camera is moving right now, so a client can tell a position it has 
+settled at from one it is passing through.
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_DataSource_Camera_ErrorFlags]
+==== Error Flags
+
+Error flags
+
+.Available fields in blickfeld.percept_pipeline.data.Health.DataSource.Camera.ErrorFlags
+|===
+| Field | Type | Default | Unit
+
+.2+| *connect_failed* | bool| - | - 
+3+| The connection to the camera has failed. 
+This is most probably caused by power supply or network connectivity issues.
+
+.2+| *ptz_fault* | bool| - | - 
+3+| A pan/tilt/zoom move or position request failed.
+
+.2+| *stream_failed* | bool| - | - 
+3+| The camera's video stream is not being received.
+
+.2+| *stream_unsupported* | bool| - | - 
+3+| The camera offers no encoder to stream from besides the one it records with.
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_DataSource_DeviceEntry]
+=== Device Entry
+
+
+
+.Available fields in blickfeld.percept_pipeline.data.Health.DataSource.DeviceEntry
+|===
+| Field | Type | Default | Unit
+
+| *key* | string| - | - 
+| *value* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_DataSource_Device[Device] | - | - 
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_DataSource_CameraEntry]
+=== Camera Entry
+
+
+
+.Available fields in blickfeld.percept_pipeline.data.Health.DataSource.CameraEntry
+|===
+| Field | Type | Default | Unit
+
+| *key* | string| - | - 
+| *value* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_DataSource_Camera[Camera] | - | - 
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_Statistics]
+== Statistics
+
+Perception pipeline related statistics
+
+.Available fields in blickfeld.percept_pipeline.data.Health.Statistics
+|===
+| Field | Type | Default | Unit
+
+.2+| *security* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_Statistics_Security[Security] | - | - 
+3+| Security pipeline health
+
+.2+| *volume* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_Statistics_Volume[Volume] | - | - 
+3+| Volume pipeline health
+
+.2+| *traffic* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_Statistics_Traffic[Traffic] | - | - 
+3+| Traffic pipeline health
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_Statistics_Security]
+=== Security
+
+Security pipeline health
+
+.Available fields in blickfeld.percept_pipeline.data.Health.Statistics.Security
+|===
+| Field | Type | Default | Unit
+
+.2+| *motion_detection* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_Statistics_Security_MotionDetection[MotionDetection] | - | - 
+3+| Motion detection
+
+.2+| *object_tracking* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_Statistics_Security_ObjectTracking[ObjectTracking] | - | - 
+3+| Object tracking
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_Statistics_Security_MotionDetection]
+==== Motion Detection
+
+Motion detection
+
+.Available fields in blickfeld.percept_pipeline.data.Health.Statistics.Security.MotionDetection
+|===
+| Field | Type | Default | Unit
+
+.2+| *number_of_foreground_points* | float| - | - 
+3+| Number of foreground points
+
+.2+| *number_of_outlier_points* | float| - | - 
+3+| Number of outlier points (number of points which got not clustered)
+
+.2+| *median_reflectivity_of_outlier_points* | float| - | - 
+3+| Median reflectivity of outlier points
+
+.2+| *adaptive_noise_filter_threshold* | float| - | - 
+3+| Reflectivity value used for adaptive noise filtering
+
+.2+| *number_of_adaptive_noise_outliers* | float| - | - 
+3+| Number of points that were removed by the adaptive noise filter
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_Statistics_Security_ObjectTracking]
+==== Object Tracking
+
+Objects detection & tracking
+
+.Available fields in blickfeld.percept_pipeline.data.Health.Statistics.Security.ObjectTracking
+|===
+| Field | Type | Default | Unit
+
+.2+| *number_of_objects* | float| - | - 
+3+| indicates that objects are present
+
+.2+| *reference_properties* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_Statistics_Security_ObjectTracking_ReferenceProperties[ReferenceProperties] | - | - 
+3+| reference object properties
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_Statistics_Security_ObjectTracking_ReferenceProperties]
+===== Reference Properties
+
+Reference object properties which contain the 
+90% percentile of relevant object state values. 
+ 
+This data is used to generate long term statistics of object properties 
+which allow the fine tuning of zone algorithm parameters.
+
+.Available fields in blickfeld.percept_pipeline.data.Health.Statistics.Security.ObjectTracking.ReferenceProperties
+|===
+| Field | Type | Default | Unit
+
+.2+| *lifetime* | float| - | ns 
+3+| Lifetime of the object
+
+.2+| *num_points* | float| - | - 
+3+| / Number of measurements that belong to the object point cloud.
+
+.2+| *median_reflectivity* | float| - | - 
+3+| / Median reflectivity of the measurements from the object point cloud.
+
+.2+| *bounding_box_2d_surface* | float| - | - 
+3+| Surface area of the largest xz / yz bounding box plane. 
+This is used for the simple object size classification.
+
+.2+| *track_length* | float| - | m 
+3+| The estimated track length of an object.
+
+.2+| *intruding_duration* | float| - | - 
+3+| Intruding duration of objects. Only objects are taken into account which are actually intruding.
+
+|===
+
+[#_blickfeld_percept_pipeline_data_Health_Statistics_Volume]
+=== Volume
+
+Volume pipeline health
+
+[#_blickfeld_percept_pipeline_data_Health_Statistics_Traffic]
+=== Traffic
+
+Traffic pipeline health
+
+.Available fields in blickfeld.percept_pipeline.data.Health.Statistics.Traffic
+|===
+| Field | Type | Default | Unit
+
+.2+| *rain_filter_confidence* | float| - | - 
+3+| The confidence of the moving average filter that checks the traffic lane for rain
+
+|===
+

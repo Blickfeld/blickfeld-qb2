@@ -1,0 +1,140 @@
+= RTSPビデオストリーム
+:page-lang: ja
+:page-translation: ai
+
+センサーはポイントクラウドをビデオにレンダリングし、 https://en.wikipedia.org/wiki/Real-Time_Streaming_Protocol[RTSP]で配信します。
+VMSはONVIFを介してストリームのアドレスを取得し、カメラの映像と同様に表示します。VLCなどのビデオプレーヤーはストリームを直接開くことができます。
+
+ストリームが伝送するのは映像だけです。アラームはONVIFイベントとしてVMSに届くため、RTSPストリームを再生するだけのVMSはアラームを受信しません。xref:onvif/events.adoc[]を参照してください。
+
+ビデオには、ゾーンとその名前を含むポイントクラウドが表示されます。その上にはセンサーの日付と時刻を示すヘッダー、下にはセンサーのホスト名を示すフッターがあります。
+
+[[rtsp-stream-frame]]
+.センサーのポイントクラウドビデオの1フレーム
+image::ROOT:webgui/rtsp-stream-frame.png["ビデオの1フレーム：Blickfeldのロゴ、日付、時刻を示す黄色のヘッダー、セキュリティゾーンPre-Alarmに人物がいるフェンスのポイントクラウド（アラーム中は赤色で描画）、ホスト名qb2-ABC123XYZを示す黄色のフッター",800]
+
+[[_the_stream]]
+== ストリーム
+
+[cols="1,3",options="header"]
+|===
+| 項目 | 値
+
+| アドレス
+| ``rtsp://<user>:<key>@<sensor>:554/local/pointcloud/core``。``<user>``と``<key>``はONVIFの認証情報（xref:onvif/authentication.adoc[]を参照）、``<sensor>``はセンサーのホスト名またはIPアドレスです。
+
+| フレームレート
+| 毎秒20フレーム。スキャンパターンのフレームレートには依存しません。
+
+| 解像度とエンコード
+| 1920 x 1080（Full HD）または1280 x 720（HD）で、H.264またはMJPEGでエンコードされます。これらはVMSがセンサーのONVIFメディア設定で選択します。WebGUIにはこれらの設定はありません。
+
+| 複数のセンサー
+| スウォームでは、各センサーが自身のポイントクラウドのストリームをそれぞれ配信します。
+|===
+
+IPv6アドレスの場合は、角括弧で囲みます。例：``rtsp://<user>:<key>@[fd00::42]:554/local/pointcloud/core``。
+センサーがポイントを捉えていない間、ビデオはゾーンを含む空のシーンを表示し、ストリームは継続します。
+
+[[_set_the_perspective]]
+== 視点の設定
+
+ストリームは、WebGUIで選択した視点からシーンを表示します。
+
+. サイドバーでimage:ROOT:icons/material-visibility.svg[目,16] **ビューア**をクリックします。
+. VMSに表示させたい視点までビューを動かします。
+. kbd:[Shift+V]を押します。
+
+ストリームがこの視点に切り替わります。それまでに設定した映像の回転はリセットされます。
+
+[[_transports]]
+== トランスポート
+
+ビデオプレーヤーとVMSは、ポート554でRTSPを使ってストリームを開きます。センサーはストリームをHTTP（ポート80）とHTTPS（ポート443）でトンネリングしても配信しますが、通常のクライアントとトンネリングしたクライアントに同時には配信しません。あるクライアントがポート554でストリーミングしている間は、トンネル経由のクライアントは拒否されます。その逆も同様です。
+
+センサーのファイアウォール設定で、RTSPポートを10500～10599のポートに移動したり、閉じたりできます。xref:guides:security_hardening.adoc[]を参照してください。
+
+[[_open_the_stream_in_a_video_player]]
+== ビデオプレーヤーでストリームを開く
+
+例では、ホスト名``qb2-ABC123XYZ.local``と認証情報``user:key``を使用しています。お使いのセンサーのホスト名とONVIFの認証情報に置き換えてください。
+
+[[_vlc]]
+=== https://www.videolan.org/[VLC]
+
+. **Media** > **Open Network Stream**をクリックします。
+. アドレスを入力し、**Play**をクリックします。
++
+[,console]
+----
+rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core
+----
++
+[[vlc-url]]
+.VLCでのストリームのアドレス
+image::operation:onvif/generic/rtsp/vlc_open_network_stream.png["VLCのOpen Mediaダイアログの「Network」タブ。ネットワークURL rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core とPlayボタン",600]
+
+VLCはデフォルト設定でストリームを再生します。UDPで映像が届かない場合は、10秒後に自動的にTCPに切り替わります。
+
+[[_gstreamer]]
+=== https://gstreamer.freedesktop.org/[GStreamer]
+
+[,console]
+----
+$ gst-launch-1.0 rtspsrc location=rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core protocols=tcp ! decodebin ! autovideosink
+----
+
+[[_ffmpeg]]
+=== https://www.ffmpeg.org/[FFmpeg]
+
+[,console]
+----
+$ ffplay -rtsp_transport tcp rtsp://user:key@qb2-ABC123XYZ.local:554/local/pointcloud/core
+----
+
+[[_stream_into_a_vms]]
+== VMSへのストリーミング
+
+センサーはVMSのONVIFドライバーで追加してください。VMSはONVIFを介してセンサーにストリームのアドレスを問い合わせ、アラームも受信します。検証済みVMSのガイドはxref:onvif/vms/index.adoc[]にあります。
+
+VMSは汎用RTSPドライバーでストリームのアドレスを直接開くこともできます。Senstar Symphonyではドライバー**RTSP URL**がこれにあたります。この場合、アラームは受信しません。
+
+[[rtsp-generic-senstar]]
+.Senstar Symphonyの汎用RTSPドライバー
+image::operation:onvif/generic/rtsp/senstar_generic_rtsp_driver.png["Senstar Symphonyの「Devices」、「Cameras」、「Add Cameras」。新しいカメラにドライバーRTSP URLが選択されています",800]
+
+[[_check_the_stream]]
+== ストリームの確認
+
+. サイドバーで**設定**をクリックします。
+. **ONVIF**カードの**ビデオ/RTSPストリーム**を確認します。**アクティブ**は、少なくとも1つのクライアントがストリームを再生していることを示します。
++
+[[rtsp-dashboard]]
+.ビデオストリームがアクティブな**ONVIF**カード
+image::ROOT:webgui/onvif-card-video-active.png["VMSがイベントを購読し、ビデオプレーヤーがストリームを再生している間のONVIFカード：イベントサブスクリプションがアクティブ、ビデオ/RTSPストリームがアクティブ",400]
+. 詳細を確認するには、**システム** > **診断**をクリックし、**連携**の下にある**RTSPビデオ**ボックスをクリックします。
++
+[[rtsp-diagnostics]]
+.ビデオストリームの診断
+image::ROOT:webgui/rtsp-diagnostics.png["連携の下のRTSPビデオボックスが選択され、その詳細にクライアント、取得レート、描画レート、プッシュレートが表示されている診断のグラフ",800]
++
+[cols="1,3",options="header"]
+|===
+| 詳細 | 表示内容
+
+| **クライアント**
+| 接続しているRTSPクライアントの数です。
+
+| **取得レート**
+| ビデオが処理パイプラインから取得するポイントクラウドの毎秒フレーム数です。
+
+| **描画レート**
+| そこからレンダリングされるビデオの毎秒フレーム数です。
+
+| **プッシュレート**
+| ビデオストリームに送られるレンダリング済みの毎秒フレーム数です。
+|===
+
+この3つのレートは、アクティブなスキャンパターンのフレームレートに従います。8 Hzのパターンでは約8 fpsを示します。これらは診断用の値です。ストリーム自体は常に毎秒20フレームで配信されます。
+
+ビデオの健康状態は、開発者向けにAPIからも取得できます。xref:protocol:blickfeld/video/data/health.adoc[]を参照してください。

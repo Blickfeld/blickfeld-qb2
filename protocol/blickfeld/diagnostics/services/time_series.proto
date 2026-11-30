@@ -46,6 +46,30 @@ message TimeSeriesListResponse {
   map<string, .blickfeld.diagnostics.data.TimeSeries.Meta> series = 1;
 }
 
+// Request to get the changes of the health states
+message TimeSeriesGetHealthEventsRequest {
+  // Requested time span up to now
+  //  
+  // Default: 24 hours
+  uint32 time_span = 1 [(.blickfeld.base.unit) = "s", (.blickfeld.base.validate) = {
+    number {
+      greater_or_equal: 60
+      less_or_equal: 7776000
+    }
+    optional: true
+  }];
+  // Modules to return the changes of, all modules if empty
+  repeated string modules = 2;
+}
+
+// Response to get the changes of the health states
+message TimeSeriesGetHealthEventsResponse {
+  // Changes, oldest first
+  repeated .blickfeld.diagnostics.data.HealthEvent events = 1;
+  // Number of changes which were dropped since the diagnostics started, as a module changed too often
+  uint32 dropped = 2;
+}
+
 // This service provides access to the lifetime series data stored on the device.
 service TimeSeries {
   option (.blickfeld.base.access_control_service) = {
@@ -56,6 +80,12 @@ service TimeSeries {
   };
   // Read out lifetime diagnostics time series for given key
   rpc Get(.blickfeld.diagnostics.services.TimeSeriesGetRequest) returns (.blickfeld.diagnostics.services.TimeSeriesGetResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+  // Read out the changes of the health states of the modules of the device, oldest first
+  rpc GetHealthEvents(.blickfeld.diagnostics.services.TimeSeriesGetHealthEventsRequest) returns (.blickfeld.diagnostics.services.TimeSeriesGetHealthEventsResponse) {
     option (.blickfeld.base.access_control_method) = {
       read_only: true
     };

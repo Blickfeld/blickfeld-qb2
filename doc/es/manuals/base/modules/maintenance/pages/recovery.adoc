@@ -1,0 +1,87 @@
+= Modo de recuperación
+:page-lang: es
+:page-translation: ai
+
+[IMPORTANT]
+====
+En el modo de recuperación, el dispositivo Qb no escanea, no entrega ninguna nube de puntos ni ejecuta ninguna de sus aplicaciones hasta que vuelva a arrancar su firmware normal.
+====
+
+El modo de recuperación es un sistema mínimo que mantiene el dispositivo accesible a través de la red, para volver a arrancar el firmware o instalar uno nuevo.
+No elimina la configuración del dispositivo.
+
+[[_why_a_device_enters_recovery_mode]]
+== Por qué un dispositivo entra en el modo de recuperación
+
+Varios arranques interrumpidos::
+El dispositivo cuenta los arranques que no se completan, por ejemplo porque se corta la alimentación mientras el dispositivo arranca.
+Tras cuatro de estos arranques seguidos, arranca en el modo de recuperación en el siguiente inicio.
+Una alimentación inestable o insuficiente es la causa más frecuente.
+
+Actualización del firmware fallida::
+Una actualización de firmware se interrumpió, por ejemplo por un corte de alimentación, o no se completó correctamente.
+
+[[_recognize_recovery_mode]]
+== Reconocer el modo de recuperación
+
+Abra la WebGUI del dispositivo como de costumbre.
+En el modo de recuperación, muestra la página *Modo de recuperación*, y la pestaña del navegador tiene el título `¡Modo de recuperación!`.
+La barra lateral solo contiene *Modo de recuperación* y *Firmware*.
+
+La tarjeta roja *Modo de recuperación* indica `Este dispositivo se ha iniciado en modo de RECUPERACIÓN. El funcionamiento normal no es posible.` y enumera los posibles motivos.
+Al final, *Causa detectada* le indica qué motivo se aplica:
+
+[cols="1,2",options="header"]
+|===
+| Causa detectada | Qué hacer
+
+| `Varios arranques interrumpidos`
+| Corrija la alimentación y, a continuación, arranque el firmware existente.
+
+| `Actualización del firmware fallida`
+| Instale el firmware.
+
+| `Causa desconocida`
+| Instale el firmware. Si esto no ayuda, póngase en contacto con el xref:service_and_maintenance:customer_service.adoc[soporte de Blickfeld].
+|===
+
+.Modo de recuperación tras una actualización del firmware fallida
+image::ROOT:webgui/recovery-mode.png["Página Modo de recuperación: la tarjeta roja Modo de recuperación con Este dispositivo se ha iniciado en modo de RECUPERACIÓN, los posibles motivos y Causa detectada: Actualización del firmware fallida, y debajo la tarjeta Subir firmware",800]
+
+Los clientes de la API reciben el error `Device is in recovery mode` con el motivo en cada llamada que no está disponible en el modo de recuperación.
+
+[[_boot_the_existing_firmware]]
+== Arrancar el firmware existente
+
+La tarjeta *Arrancar el firmware* solo se muestra cuando la causa detectada es `Varios arranques interrumpidos`.
+Tras una actualización del firmware fallida, ni la WebGUI ni la API arrancan el firmware existente; instale el firmware en su lugar.
+
+. Compruebe que la xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_power_over_ethernet[alimentación] del dispositivo sea estable y suficiente, así como el cableado.
+. Abra la WebGUI del dispositivo. Muestra la página *Modo de recuperación*.
+. En la tarjeta *Arrancar el firmware*, compruebe la versión después de `Arrancar el firmware existente:`.
+. Haga clic en *Arrancar el firmware*.
+. Espere mientras la WebGUI muestra *Reiniciando el dispositivo*. Se recarga en cuanto el dispositivo vuelve a ser accesible, como máximo al cabo de dos minutos y medio.
+. Compruebe que la WebGUI muestra el panel normal.
+
+Si el arranque vuelve a interrumpirse cuatro veces seguidas, el dispositivo regresa al modo de recuperación.
+
+WARNING: No apague el dispositivo mientras arranca.
+
+Si el dispositivo regresa al modo de recuperación aunque su alimentación sea estable y suficiente, póngase en contacto con xref:service_and_maintenance:customer_service.adoc[].
+
+[[_install_firmware_from_recovery_mode]]
+== Instalar el firmware desde el modo de recuperación
+
+Una instalación de firmware correcta pone fin al modo de recuperación. Es la única salida tras una actualización del firmware fallida.
+
+. Abra la WebGUI del dispositivo. Muestra la página *Modo de recuperación*.
+. Haga clic en la tarjeta *Subir firmware* o seleccione *Firmware* en la barra lateral.
+. Instale el firmware:
++
+* xref:firmware.adoc#_update_from_the_internet[Desde internet], si el dispositivo puede acceder a internet.
+* xref:firmware.adoc#_update_with_a_bundle_file[Con un archivo de paquete], si no puede.
+* Desde la xref:firmware.adoc#_install_a_specific_release[lista Versiones], para instalar una versión concreta.
+. Espere hasta que la instalación se haya completado y el dispositivo se haya reiniciado.
+. Compruebe que la WebGUI muestra el panel normal y, a continuación, xref:diagnostics.adoc[compruebe el estado de salud].
+
+Los scripts comprueban el estado de recuperación y arrancan el firmware con la xref:guides:hardware_recovery_mode.adoc[API del modo de recuperación].

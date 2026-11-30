@@ -1,0 +1,183 @@
+= Accounts and application keys
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+Every person who works with the sensor signs in with an account: a user name, a password and an access level.
+Programs sign in with an application key instead, a secret that belongs to an account.
+Administrators manage the accounts of other people in xref:user-management.adoc[User management].
+
+== Open your account
+
+. Look at the bottom of the sidebar. When you are signed in, it shows your account: an icon, your user name and one or two buttons.
++
+.The account in the sidebar of an administrator
+image::ROOT:webgui/user-account-indicator.png["Account in the sidebar with the user name admin, a wrench button and a logout button",290]
+. Click your user name. The *User Account* view opens.
+
+The buttons next to the name:
+
+image:ROOT:icons/wrench.svg[Wrench,16]:: *User management*, only for accounts with the access level `ADMIN`.
+image:ROOT:icons/logout.svg[Door with an arrow,16]:: *Logout*.
+
+The user name and the buttons are only shown while the sidebar is expanded. In the collapsed sidebar, click the icon of your account, image:ROOT:icons/user.svg[Account,16], or image:ROOT:icons/admin.svg[Administrator account,16] for an administrator, to open the *User Account* view.
+
+[[_account]]
+== Read your account
+
+The *User Account* view has two panels: *Profile* with your account and *Application keys* with its keys.
+
+[.not-basic.not-volume]
+.The User Account view
+image::ROOT:webgui/user-account.png["User Account view with the Help button, the Profile panel showing Username admin, Access level ADMIN, Account State Active and the Update password fields, and the Application keys panel with the Create application key form and the three keys Video management system, Data logger and Control room display",800]
+
+[.not-qb2.not-security]
+.The User Account view
+image::ROOT:webgui/user-account-volume.png["User Account view with the Help button, the Profile panel showing Username admin, Access level ADMIN, Account State Active and the Update password fields, and the Application keys panel with the Create application key form and the three keys Integration, Data logger and Control room display",800]
+
+*Profile* shows:
+
+Username:: The name you sign in with.
+Access level:: `AUTHORIZED` or `ADMIN`. Only an administrator can change it.
+Account State:: `Active` for an account in use. The other states are explained in xref:user-management.adoc#block_reset[Block or reset an account].
+
+== Change your user name
+
+. In *Profile*, click into the *Username* field and type the new name.
++
+The name must not contain spaces; the field reads *No whitespace allowed* otherwise. Use letters, digits, `.`, `_` and `-`, up to 100 characters.
+. Click *Apply*.
+
+Sign in with the new name from now on.
+*Reset* discards a change you have not applied yet.
+
+== Change your password
+
+. In *Profile* > *Update password*, enter your *Current password*.
+. Enter the new password in *New Password* and again in *Confirm new password*.
++
+The button image:ROOT:icons/password-eye.svg[Eye,16] shows the passwords as you type them.
++
+The frame of *New Password* turns green for a strong password, orange for a password of medium strength and red for one the sensor does not accept:
++
+* *Password is too short (min 8 characters).*
+* *Password is too weak. Avoid using simple dictionary words.*
+* *Password equals current one.*
+. Click *Apply*.
+
+The WebGUI signs you in again with the new password.
+
+[WARNING]
+====
+Keep the password in a safe place.
+If you forget it, an administrator can reset it for you.
+If no administrator can sign in any more, use xref:operation:authentication.adoc#_forgot_password[Forgot password?] on the sign-in page.
+====
+
+[[_access_level]]
+== Access levels
+
+Each account has one of two access levels, set by an administrator.
+
+`AUTHORIZED`:: Use every function the license of the sensor offers, such as the Viewer, the scan pattern and the other configuration views. Change your own account and create application keys.
+`ADMIN`:: Everything `AUTHORIZED` may, plus the *User management* to create and manage other accounts, and the functions reserved for administrators, such as *Factory reset* and *License* in *System* > *Maintenance* and the settings of the xref:protocol:blickfeld/secure/services/firewall.adoc[firewall] in the API.
+
+Without signing in, a client only has the access level `PUBLIC`: it may read basic device information, such as the firmware version and the serial number, sign in, and recover a lost password.
+
+.Functions available with each access level
+image::access-levels.svg["Nested access levels: PUBLIC with Login and Device Info, AUTHORIZED adds the point cloud, zones, scan pattern, network, Flow, algorithms, account and application keys, ADMIN adds User management and Firewall",480]
+
+[[_read_only_mode]]
+=== Read-only access
+
+An administrator can also give an account read-only access, for example for screens that only watch the scene.
+A read-only account sees everything its access level allows but cannot change the configuration.
+The sidebar hides the whole *Configuration* menu, *Firmware* and *Maintenance*.
+
+[[_application_key]]
+== Application keys
+
+An application key lets a program sign in without your password.
+It belongs to your account and carries its own permissions, which can be narrower than those of your account:
+
+[.not-basic.not-volume]
+* Its access level, `AUTHORIZED` or, for administrators, `ADMIN`.
+* Read-only access.
+* ONVIF / RTSP access.
+
+[.not-qb2.not-security]
+* Its access level, `AUTHORIZED` or, for administrators, `ADMIN`.
+* Read-only access.
+
+[.only-security]
+Video management systems and video players need a key with ONVIF / RTSP access for ONVIF and RTSP. Such a key works only for ONVIF and RTSP, not for signing in to the WebGUI or the API, and an account has at most one of its own.
+
+Give each program its own key, to withdraw the access of one program by deleting its key without changing your password.
+
+=== Create an application key
+
+. In the *Application keys* panel, under *Create application key*, enter a *Purpose*, for example the name of the program or the system that will use the key. The purpose is optional.
+. Select the *Access Level*. Only the levels up to your own are offered.
+. Switch on *Read only* for a key that must not change anything.
++
+For a read-only account the switch is greyed out: every key of the account is read-only.
++
+[.not-basic.not-volume]
+Leave *ONVIF / RTSP access* off. A key with it only signs in ONVIF and RTSP clients; the WebGUI and the client libraries refuse it.
++
+[.only-security]
+Switch it on for a key that a video management system or a video player uses for ONVIF or RTSP. The access level decides xref:manual-qbprotect:operation:onvif/authentication.adoc#_user_levels[what the VMS may do].
+. Click *Generate*.
+. Copy the key with the copy button next to it and store it in a safe place.
++
+The key is shown only once, as the notice *The secret key is only displayed once* says. If you lose it, create a new key, enter it in the program and delete the old one.
+
+The new key appears in the list below with its purpose, its access level and the badge *Read Only* for a read-only key[.not-basic.not-volume]##, *ONVIF* for a key with ONVIF / RTSP access##.
+
+[.only-security]
+An ONVIF user that a video management system created over ONVIF appears in the list as a key with the badge *ONVIF* and the line *ONVIF user:* followed by its username.
+
+[.not-basic.not-volume]
+.Creating an application key and the list of keys
+image::ROOT:webgui/user-account-application-keys.png["Create application key form with Purpose, Access Level AUTHORIZED, the switches Read only and ONVIF / RTSP access and the Generate button, and below it three keys with the access level AUTHORIZED: Video management system with the badge ONVIF, Data logger and Control room display with the badge Read Only",500]
+
+[.not-qb2.not-security]
+.Creating an application key and the list of keys
+image::ROOT:webgui/user-account-application-keys-volume.png["Create application key form with Purpose, Access Level AUTHORIZED, the switch Read only and the Generate button, and below it three keys with the access level AUTHORIZED: Integration, Data logger and Control room display with the badge Read Only",500]
+
+=== Use an application key
+
+Your own software:: Pass the key to the client library for xref:developer:client_libraries/python.adoc[Python] or xref:developer:client_libraries/cpp.adoc[C++].
+
+[.not-basic]
+Another sensor in the Sensor Setup:: Enter a key of that sensor in its *Application key* field when you xref:setup:sensor-setup.adoc#_add_another_sensor[add another sensor].
+
+[.only-security]
+Video management system or video player:: Enter your user name as the login and the key with ONVIF / RTSP access as the password.
+
+=== Delete an application key
+
+. In the list of keys, find the key by its purpose.
+. Click the red image:ROOT:icons/delete.svg[Bin,16] next to it.
+
+WARNING: The key is deleted immediately, without a question, and every program that uses it can no longer sign in.
+
+[[_remember_me]]
+== Troubleshooting
+
+*Apply* stays greyed out::
+*Apply* is only active when you changed something and every field is valid. For a new password, check that you entered the *Current password*, that both new passwords match and that the frame of *New Password* is not red.
+
+[.not-basic.not-volume]
+*ONVIF / RTSP access* cannot be switched on::
+It needs a key with the access level `AUTHORIZED` or `ADMIN`, and an account has only one ONVIF key of its own. The tooltip of the switch names the reason. If the account already has its ONVIF key, delete it first.
+
+The list holds keys you did not create::
+Some keys are created for you, for example *Login renewal key (<browser>)*, which keeps a browser signed in.
+Delete a key only when you know that no program uses it any more.
++
+[.only-security]
+The ONVIF preset of the WebGUI creates the key *ONVIF / RTSP-Video Streaming*, the device setup the key *ONVIF*. Both are used with the name of the account as the username.
++
+[.not-basic]
+On another sensor, the key *Sensor Setup on <host name>* is created when you entered its password instead of an application key in the Sensor Setup.

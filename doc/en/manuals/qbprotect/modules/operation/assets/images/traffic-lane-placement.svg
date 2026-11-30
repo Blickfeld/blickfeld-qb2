@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" data-i18n="true"
+     role="img" aria-label="Plan view of a sensor with two traffic lane zones side by side, Lane 1 and Lane 2, that end where the field of view meets the road; the vehicles drive towards the sensor in the traffic direction.">
+  <title>Placement of several traffic lane zones</title>
+  <desc>
+    Plan view. The sensor stands at the bottom and looks up the road; its field of view is a light wedge. A dotted arc marks the end of the field of view, where it first meets the road. Two dashed yellow zones, Lane 1 and Lane 2, lie side by side along the lanes; each ends at the dotted arc and carries its label at that end. A car drives in each lane towards the sensor, and an arrow on the right shows the traffic direction.
+  </desc>
+
+  <defs><marker id="tl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker><clipPath id="tl-c0"><rect x="0" y="0" width="480" height="360"/></clipPath></defs>
+  <g clip-path="url(#tl-c0)"><path fill="currentColor" opacity=".08" d="M160.8 260.8 L-56.98 43.02 A420 420 0 0 1 536.98 43.02 L319.2 260.8 A112 112 0 0 0 160.8 260.8 Z"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity=".55" d="M-56.98 43.02 L240 340 L536.98 43.02"/></g>
+  <path d="M160.8 260.8 A112 112 0 0 1 319.2 260.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".8"/>
+  <rect x="160" y="14" width="80" height="214" rx="3" fill="#FFDF63" fill-opacity=".14" stroke="#FFDF63" stroke-width="2.4" stroke-dasharray="7 4"/>
+  <rect x="240" y="14" width="80" height="214" rx="3" fill="#FFDF63" fill-opacity=".14" stroke="#FFDF63" stroke-width="2.4" stroke-dasharray="7 4"/>
+  <g transform="translate(200 110) rotate(180) scale(0.7)"><g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="-15" y="-30" width="30" height="60" rx="8" fill="#CDD2D5"/><path d="M-12 14 Q0 11 12 14 L10 4 L-10 4 Z" fill="#33383A" stroke-width="1.2"/><path d="M-10 -14 L10 -14 L11 -21 Q0 -23 -11 -21 Z" fill="#33383A" stroke-width="1.2"/></g></g>
+  <rect x="172.0" y="202" width="56" height="20" rx="4" fill="#FFDF63"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#33383A" x="200" y="216.5" text-anchor="middle">Lane 1</text>
+  <g transform="translate(280 70) rotate(180) scale(0.7)"><g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="-15" y="-30" width="30" height="60" rx="8" fill="#CDD2D5"/><path d="M-12 14 Q0 11 12 14 L10 4 L-10 4 Z" fill="#33383A" stroke-width="1.2"/><path d="M-10 -14 L10 -14 L11 -21 Q0 -23 -11 -21 Z" fill="#33383A" stroke-width="1.2"/></g></g>
+  <rect x="252.0" y="202" width="56" height="20" rx="4" fill="#FFDF63"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#33383A" x="280" y="216.5" text-anchor="middle">Lane 2</text>
+  <g data-device="top" data-x="240" data-y="340" data-scale="0.36" data-rotate="-90">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M246.21 351.88 L246.21 354.87 L251.07 354.87 L251.07 351.88 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M249.67 351.88 L249.67 353.43 L251.93 353.43 L251.93 351.88 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M217.14 351.88 L217.14 348.96 L216.24 348.96 L216.24 347.16 C216.24 346.66 216.49 346.23 216.82 346.23 L217.03 334.02 Q217.03 332.94 218.11 332.94 L254.33 332.94 Q255.41 332.94 255.41 334.02 L255.62 346.23 C255.95 346.23 256.2 346.66 256.2 347.16 L256.2 348.96 L255.3 348.96 L255.3 351.88 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M226.32 335.34 L226.32 332.94 L253.68 332.94 L253.68 335.34 Z" fill="#CDD2D5"/>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="270" y="345" text-anchor="start">Qb2</text>
+  <path d="M184 243.01 L130 284" stroke="currentColor" stroke-width="1" opacity=".6"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="126" y="298" text-anchor="end">End of field of view</text>
+  <path d="M440 60 V180" stroke="currentColor" stroke-width="2.2" marker-end="url(#tl-a)"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="440" y="200" text-anchor="middle">Traffic</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="440" y="215" text-anchor="middle">direction</text>
+</svg>

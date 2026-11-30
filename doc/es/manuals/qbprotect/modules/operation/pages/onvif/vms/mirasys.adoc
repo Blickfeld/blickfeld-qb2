@@ -1,0 +1,98 @@
+= Mirasys VMS
+:page-lang: es
+:page-translation: ai
+
+Añada el sensor a Mirasys VMS a través de ONVIF y active una alarma en Mirasys Spotter cuando se produzca una intrusión en una zona de seguridad.
+Necesita el nombre de usuario y la contraseña de la xref:onvif/quick_setup.adoc[configuración ONVIF] del sensor.
+
+[NOTE]
+====
+Los pasos se probaron con:
+
+* Mirasys System Manager Enterprise Plus 9.9.6.1
+* Mirasys Spotter Enterprise Plus 9.9.6.1
+* Onvifipcapture driver 1.9.19.0
+====
+
+[[add-device]]
+== Añadir el sensor
+
+[IMPORTANT]
+====
+Mirasys VMS lee los topics de eventos de las zonas de seguridad cuando se añade el sensor. Cree primero todas las zonas de seguridad en la WebGUI. Si añade una zona más adelante, vuelva a inicializar el sensor en System Manager: en *Hardware*, seleccione el sensor, haga clic en el icono *Edit IP Camera* y haga clic en *OK* sin cambiar nada.
+====
+
+. Inicie System Manager y conéctese al servidor de grabación activo.
+. En la pestaña *VMS Servers*, haga doble clic en *Hardware* bajo *Local Recorder* y haga clic en el icono *Add Device*.
++
+.Los ajustes de hardware del grabador
+image::operation:onvif/vms/mirasys/add/add_hardware.png["Hardware Settings del grabador local en System Manager con una lista de dispositivos vacía",800]
+. Ajuste *Driver* a *OnvifIPCapture*, introduzca el nombre de host o la dirección IP del sensor en *Address* y ajuste *Port* a `443`.
++
+.Configuración de la cámara IP
+image::operation:onvif/vms/mirasys/add/add_device.png["Diálogo Configure IP Camera con el controlador OnvifIPCapture, la dirección del sensor, el puerto 443 y las credenciales",800]
+. Introduzca el nombre de usuario y la contraseña ONVIF y haga clic en *OK*.
+. Acepte el controlador de cámara IP y haga clic en *OK*. El sensor se encuentra como cámara. Asígnele un nombre como `QbProtect` y haga clic en *OK*.
++
+.Se ha encontrado el sensor
+image::operation:onvif/vms/mirasys/add/accept_device.png["Hardware Settings con la cámara QbProtect del modelo Blickfeld GmbH QbProtect",800]
+. En la pestaña *VMS Servers*, haga doble clic en *Cameras* bajo *Local Recorder*. Compruebe que el sensor aparece en la pestaña *General* y que *TransportType* está ajustado a *RTP over HTTP*. La *Reference image* muestra el vídeo de la nube de puntos.
++
+.El transporte del sensor
+image::operation:onvif/vms/mirasys/add/added_device.png["Ajustes de cámara de QbProtect con el tipo de transporte RTP over HTTP y la imagen de referencia",800]
+. Inicie Mirasys Spotter y conéctese al servidor de grabación activo.
+. Arrastre el sensor desde *Cameras* al visor.
++
+.El vídeo del sensor en Mirasys Spotter
+image::operation:onvif/vms/mirasys/add/added_spotter.png["Mirasys Spotter con el vídeo en directo del sensor",800]
+
+[[_use_the_events]]
+== Utilizar los eventos
+
+En este ejemplo hay una zona de seguridad llamada `Security Zone 1` configurada en la WebGUI.
+
+.El Visor de la WebGUI y Mirasys Spotter con una zona de seguridad
+image::operation:onvif/vms/mirasys/events/events_webgui.png["El Visor de la WebGUI con Security Zone 1 junto al vídeo del sensor en Mirasys Spotter",800]
+
+[[configure-events]]
+=== Configurar el tratamiento de eventos
+
+. Si System Manager no está abierto, inícielo y conéctese al servidor de grabación activo.
+. En la pestaña *VMS Servers*, haga doble clic en *Alarm Triggers* bajo *Local Recorder* y haga clic en el icono *Add new alarm trigger*.
+. Ajuste el tipo a *ONVIF*. La lista de topics muestra los xref:onvif/events.adoc[eventos] del sensor. Seleccione el topic `IntrusionZoneSecurityZone1`, asigne un nombre al desencadenante, por ejemplo `Security Zone 1`, y haga clic en el icono del signo más para añadir un filtro.
++
+.Creación del desencadenante de alarma
+image::operation:onvif/vms/mirasys/events/alarm_trigger.png["Diálogo Add new alarm trigger con el tipo ONVIF, el dispositivo QbProtect y la lista de topics del sensor",800]
+. Haga clic en *Add Parameter*. Ajuste el nombre del parámetro a `State`, el valor a `True` y la operación a *Equal*, y haga clic en *OK*.
++
+.El filtro del desencadenante de alarma
+image::operation:onvif/vms/mirasys/events/alarm_trigger_filter.png["Diálogo Filter by source and parameter con el parámetro State, el valor True y la operación Equal",800]
+. Compruebe que `Security Zone 1` figura entre los desencadenantes de alarma y que *Enable alarm triggering API* está activado. Haga clic en *OK*.
++
+.El desencadenante de alarma para `Security Zone 1`
+image::operation:onvif/vms/mirasys/events/alarm_trigger_configured.png["Alarm Triggers con el desencadenante ONVIF Security Zone 1 de la cámara QbProtect y Enable alarm triggering API activado",800]
+
+[[configure-alarms]]
+=== Configurar la cadena de reglas de alarma
+
+. En la pestaña *VMS Servers*, haga doble clic en *Alarms* bajo *Local Recorder* y haga clic en el icono *New Alarm*.
+. En la pestaña *General*, asigne un nombre a la alarma, ajuste la prioridad a *High* y haga la alarma *Visible* en el perfil *Service*. Las capturas de pantalla utilizan el nombre `Security Zone 1 - Intrusion Alarm`.
++
+.Los ajustes generales de la alarma
+image::operation:onvif/vms/mirasys/events/alarm_rule_chain_configuration.png["Alarm Configuration con el nombre Security Zone 1 - Intrusion Alarm, la prioridad High y el perfil Service visible",800]
+. En la pestaña *Trigger*, ajuste el tipo a *Metadata* y compruebe que `Security Zone 1` está en el panel de zonas.
++
+.El desencadenante de la alarma
+image::operation:onvif/vms/mirasys/events/alarm_rule_chain_trigger.png["Pestaña Trigger de la alarma con el tipo Metadata, la cámara QbProtect y la zona Security Zone 1",800]
+. En la pestaña *Actions*, añada las acciones que deben ejecutarse con la alarma: seleccione una acción en el panel *Type*, haga clic en la flecha derecha para moverla al panel *Visible* y ajuste sus opciones. La captura de pantalla muestra cómo aparece una acción en el panel *Visible*.
++
+.La acción de la alarma
+image::operation:onvif/vms/mirasys/events/alarm_rule_chain_action.png["Pestaña Actions de la alarma con la acción Disable alarms - Low en el panel Visible",800]
+. Haga clic en *OK*.
++
+.La alarma completa
+image::operation:onvif/vms/mirasys/events/alarm_rule_chain_configured.png["Alarms del grabador local con Security Zone 1 - Intrusion Alarm, su desencadenante de metadatos y su acción",800]
+. Una intrusión en `Security Zone 1` activa ahora una alarma en Mirasys Spotter.
++
+.Una intrusión en la zona de seguridad activa una alarma en Mirasys Spotter
+image::operation:onvif/vms/mirasys/events/alarm_triggered.png["Mirasys Spotter con el vídeo del sensor y la lista de entradas Security Zone 1 - Intrusion Alarm",800]

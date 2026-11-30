@@ -1,0 +1,64 @@
+= Dallmeier SeMSy Compact
+:page-lang: ja
+:page-translation: ai
+
+VideoNetBox (MK4)レコーダーを経由してONVIFでセンサーをDallmeier Hemisphere SeMSy Compactに追加し、その映像を表示します。
+センサーのxref:onvif/quick_setup.adoc[ONVIFセットアップ]で得たユーザー名とパスワードが必要です。
+
+[NOTE]
+====
+この手順は以下の環境で検証されています。
+
+* Dallmeier VideoNetBox MK4
+* Dallmeier Hemisphere SeMSy Compact 5.6.11.354
+* Dallmeier NetConfig3 11.11.2
+====
+
+[[add-device]]
+== センサーの追加
+
+[IMPORTANT]
+====
+SeMSy CompactはONVIFイベントをRTSPメタデータストリーム経由で受信しますが、センサーはこのストリームを提供していません。そのため、センサーの映像は表示されますが、イベントは表示されません。
+イベントを別のシステムに渡すには、xref:push.adoc#_publish_with_blickfeld_flow[Blickfeld Flow]でMQTT経由で送信してください。
+====
+
+. NetConfig3を起動し、レコーダーの認証情報でVideoNetBox (MK4)レコーダーにサインインします。
++
+.NetConfig3でのレコーダーへのサインイン
+image::operation:onvif/vms/dallmeier/add/netconf3.png["VideoNetBoxへの接続とログインフィールドが表示されたDallmeier NetConfig3",400]
+. **Recording**タブで**Cameras / Tracks**をクリックします。
++
+.レコーダーのカメラとトラック
+image::operation:onvif/vms/dallmeier/add/cameras_tracks.png["RecordingタブとCameras / Tracksボタンが表示されたNetConfig3",800]
+. **Camera Name**列の空きスロットをクリックし、デバイスに``QbProtect``などの名前を付けます。
++
+.カメラの名前
+image::operation:onvif/vms/dallmeier/add/give_name.png["最初のスロットにカメラQbProtectがあるNetConfig3の録画設定",800]
+. **LP-Track**列のスロットをクリックします。カテゴリーとして**3rd Party**を、カメラタイプとして**ONVIF Camera**を選択し、**OK**をクリックします。
++
+.サードパーティ製ONVIFカメラ
+image::operation:onvif/vms/dallmeier/add/third_party.png["カテゴリー3rd PartyとカメラタイプONVIF Cameraが選択されたSelect camera typeダイアログ",200]
+. **Recording active**と**NAT**がオンになっていることを確認します。
+. **Port**が``80``に、**Protocol**が**http**に設定されていることを確認します。
+. **IP Adress**フィールドにセンサーのホスト名またはIPアドレスを入力し、ONVIFのユーザー名とパスワードを入力します。**Check Camera**をクリックします。
++
+.カメラのログイン設定
+image::operation:onvif/vms/dallmeier/add/add_device.png["ホスト名、ポート80、認証情報、プロトコルhttp、NATがオンになったカメラQbProtectのLoginタブ",800]
+. センサーがサードパーティ製ONVIFカメラとして検出され、そのファームウェアバージョンがメッセージに表示されます。**OK**をクリックします。
++
+.カメラチェックの成功
+image::operation:onvif/vms/dallmeier/add/add_general.png["メーカーBlickfeld GmbH、モデルQbProtect、ファームウェアバージョンが表示されたCamera check successfulメッセージ",800]
+. **Profile**の下にメディアプロファイルが表示されていることを確認し、**OK**をクリックします。
++
+.センサーのメディアプロファイル
+image::operation:onvif/vms/dallmeier/add/media_profile.png["プロファイルmedia_profile_tokenと名前media_profileが表示されたカメラのLoginタブ",800]
+. Hemisphere SeMSy Compactを起動し、VideoNetBoxが追加されていることを確認します。この例では``VNB``という名前で追加されています。
++
+.SeMSy CompactのVideoNetBox
+image::operation:onvif/vms/dallmeier/add/add_vnb.png["デバイスVNBとそのログインが表示されたSeMSy CompactのEdit Deviceダイアログ",600]
+. ``VNB``を右クリックし、**Update all devices**をクリックします。VideoNetBox経由で接続されたデバイスの中に``QbProtect``が表示されます。
+. デバイスをビューアにドラッグします。ビューアにポイントクラウドの映像が表示されます。
++
+.SeMSy Compactでのセンサーの映像
+image::operation:onvif/vms/dallmeier/add/add_result.png["VideoNetBox経由のセンサーのライブ映像が表示されたSeMSy Compact",800]

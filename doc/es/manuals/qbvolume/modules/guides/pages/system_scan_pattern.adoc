@@ -1,0 +1,82 @@
+= Establecer el patrón de escaneo
+:page-lang: es
+:page-translation: ai
+
+El servicio `ScanPattern` establece el campo de visión, el número de líneas de escaneo y la separación angular, es decir, la densidad de los puntos en una línea de escaneo. Para elegir un patrón de escaneo y ajustarlo en la WebGUI, consulte xref:setup:scan-pattern.adoc[].
+Los ejemplos utilizan la xref:developer:client_libraries/python.adoc[biblioteca de Python] e inician sesión con una xref:working_principles:authentication.adoc#_application_key[clave de aplicación]. Sustituya `qb2-xxxxxxxxx` por el nombre de host o la dirección IP de su sensor y `application-key-for-qb2-xxxxxxxxx` por el secreto de su clave.
+
+[[_set_the_scan_pattern]]
+== Establecer el patrón de escaneo
+
+El método xref:protocol:blickfeld/system/services/scan_pattern.adoc#Set[Set] aplica un patrón de escaneo. El ejemplo ajusta un campo de visión vertical de 50°, 36 líneas de escaneo tanto hacia arriba como hacia abajo y una separación angular horizontal de 0,5°.
+
+NOTE: El patrón de escaneo determina la frecuencia de fotogramas máxima del flujo de la nube de puntos.
+
+[source,python]
+----
+include::example$scan_pattern_set.py[]
+----
+
+[[_store_a_scan_pattern]]
+== Guardar un patrón de escaneo
+
+El método xref:protocol:blickfeld/system/services/scan_pattern.adoc#Store[Store] guarda el patrón de escaneo en el sensor con un nombre sin aplicarlo, para aplicarlo más adelante a través de la API, consulte <<_apply_a_stored_scan_pattern>>, o en la WebGUI. El ejemplo continúa el anterior y guarda su `scan_pattern`.
+
+[source,python]
+----
+include::example$scan_pattern_store.py[]
+----
+
+[[_get_the_active_scan_pattern]]
+== Obtener el patrón de escaneo activo
+
+El método xref:protocol:blickfeld/system/services/scan_pattern.adoc#Get[Get] devuelve el patrón de escaneo con el que funciona el sensor.
+
+[source,python]
+----
+include::example$scan_pattern_get.py[]
+----
+
+Salida tras los ejemplos anteriores, un campo por línea:
+
+[,console]
+----
+include::example$scan_pattern_get.out[]
+----
+
+[[_list_the_stored_scan_patterns]]
+== Listar los patrones de escaneo guardados
+
+El método xref:protocol:blickfeld/system/services/scan_pattern.adoc#List[List] devuelve los patrones de escaneo guardados.
+
+[source,python]
+----
+include::example$scan_pattern_list.py[]
+----
+
+Salida tras los ejemplos anteriores, un campo por línea:
+
+[,console]
+----
+include::example$scan_pattern_list.out[]
+----
+
+[[_apply_a_stored_scan_pattern]]
+== Aplicar un patrón de escaneo guardado
+
+El método xref:protocol:blickfeld/system/services/scan_pattern.adoc#Set[Set] también aplica un patrón de escaneo guardado mediante su `name`. El ejemplo aplica el patrón de escaneo guardado anteriormente.
+
+[source,python]
+----
+include::example$scan_pattern_set_stored.py[]
+----
+
+[[_delete_a_stored_scan_pattern]]
+== Eliminar un patrón de escaneo guardado
+
+El método xref:protocol:blickfeld/system/services/scan_pattern.adoc#Delete[Delete] elimina un patrón de escaneo guardado. El ejemplo elimina el guardado anteriormente. El patrón de escaneo con el que funciona el sensor no cambia: como el ejemplo anterior aplicó el patrón eliminado, `get` sigue devolviendo su `name`, aunque ya ningún patrón de escaneo guardado tiene ese nombre.
+
+[source,python]
+----
+include::example$scan_pattern_delete.py[]
+----

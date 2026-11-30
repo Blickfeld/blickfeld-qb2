@@ -1,0 +1,49 @@
+= Mode de récupération
+:page-lang: fr
+:page-translation: ai
+
+Vérifiez si le capteur se trouve en mode de récupération et pour quelle raison, et redémarrez sur le micrologiciel installé. Dans la WebGUI, voir xref:maintenance:recovery.adoc[].
+
+Les exemples utilisent la xref:developer:client_libraries/python.adoc[bibliothèque Python] et se connectent avec une xref:working_principles:authentication.adoc#_application_key[clé d'application]. Remplacez `qb2-xxxxxxxxx` par le nom d'hôte ou l'adresse IP de votre capteur et `application-key-for-qb2-xxxxxxxxx` par le secret de votre clé.
+
+[[_check_if_qb2_is_in_recovery_mode]]
+== Vérifier si le capteur est en mode de récupération
+
+La méthode xref:protocol:blickfeld/hardware/services/recovery.adoc#Get[Get] indique si le capteur est en mode de récupération, et pour quelle raison.
+
+[source,python]
+----
+include::example$recovery_get.py[]
+----
+
+Sortie d'un capteur qui n'est pas en mode de récupération et qui n'a donc pas de raison :
+
+[,console]
+----
+include::example$recovery_get.out[]
+----
+
+En mode de récupération, `reason` est l'une des raisons définies dans l'objet xref:protocol:blickfeld/hardware/data/recovery.adoc[Recovery], par exemple `Recovery(reason=2)` :
+
+[cols="1,1,3",options="header"]
+|===
+| Valeur | Raison | Étape suivante
+
+| `1`
+| `REASON_BOOT_ATTEMPTS_EXCEEDED`
+| Tentez de redémarrer sur le micrologiciel installé, voir <<_reboot_into_existing_firmware>>.
+
+| `2`
+| `REASON_FIRMWARE_UPDATE_FAILED`
+| xref:maintenance:recovery.adoc#_install_firmware_from_recovery_mode[Installez un micrologiciel depuis le mode de récupération].
+|===
+
+[[_reboot_into_existing_firmware]]
+== Redémarrer sur le micrologiciel installé
+
+Avec la raison `REASON_BOOT_ATTEMPTS_EXCEEDED`, la méthode xref:protocol:blickfeld/hardware/services/recovery.adoc#AttemptBoot[AttemptBoot] tente de redémarrer sur le micrologiciel installé. Pour toute autre raison, le capteur refuse l'appel avec `FAILED_PRECONDITION` ; installez plutôt un micrologiciel.
+
+[source,python]
+----
+include::example$recovery_attempt_boot.py[]
+----

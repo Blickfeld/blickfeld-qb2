@@ -1,0 +1,154 @@
+= Configurar desde el panel de configuración
+:page-lang: es
+:page-translation: ai
+
+El *Panel de configuración* resume la configuración del sensor en tarjetas, en el orden en que usted la realiza, y muestra de un vistazo si cada paso está completado.
+Algunas tarjetas incluyen también la acción principal de su paso.
+
+[IMPORTANT]
+====
+Los controles de las tarjetas actúan sobre el sensor de inmediato.
+Seleccionar otro patrón de escaneo en *Activo* cambia el patrón de escaneo del sensor.
+====
+
+[[_open_the_configuration_dashboard]]
+== Abrir el panel de configuración
+
+. En la barra lateral, haga clic en *Configuración*.
++
+Se abre el *Panel de configuración*, y el grupo *Configuración* de la barra lateral muestra sus vistas.
+
+[.not-volume.not-basic]
+.El *Panel de configuración*
+image::ROOT:webgui/webgui-configuration-dashboard.png["Panel de configuración de un sensor configurado en parte, con Ayuda y las columnas Instalación, con las tarjetas Patrón de escaneo, con su anillo verde, el control deslizante Frecuencia de fotogramas objetivo en 4 y la Energía del láser Media, y Configuración del sensor, sin configurar; Detección, con Zonas, ninguna configurada, Detección de movimiento y Seguimiento de objetos; y Salida, con ONVIF y Flow, ninguna de las dos configurada",800]
+
+[.only-volume]
+.El *Panel de configuración* de un sensor configurado
+image::ROOT:webgui/webgui-tour-configuration-volume.png["Panel de configuración con las columnas Instalación, con las tarjetas Patrón de escaneo, con su frecuencia de fotogramas y su energía del láser, y Configuración del sensor, con la altura del sensor; Detección, con Zonas y una zona de volumen; y Salida, con Flow; cada tarjeta con un anillo verde",800]
+
+[.only-basic]
+.El *Panel de configuración* con su única tarjeta
+image::ROOT:webgui/webgui-tour-configuration-basic.png["Panel de configuración con la columna Instalación y la tarjeta Patrón de escaneo, que no tiene ningún patrón de escaneo configurado y ofrece el control deslizante Frecuencia de fotogramas objetivo y la Energía del láser Baja, Media y Alta",800]
+
+[[_use_a_card]]
+== Usar una tarjeta
+
+Todas las tarjetas funcionan de la misma manera:
+
+* Haga clic en el título de la tarjeta con image:ROOT:icons/material-arrow-outward.svg[Flecha,16], por ejemplo *Patrón de escaneo*, para abrir la vista de configuración correspondiente.
+* Haga clic en image:ROOT:icons/material-book-5.svg[Libro,16] de la esquina superior derecha para abrir la página correspondiente de esta documentación.
+* El anillo bajo el icono de la tarjeta muestra su estado: verde cuando el paso está completado, amarillo intermitente mientras la tarjeta está trabajando, rojo en caso de error.
+* Si algo no funciona, la tarjeta muestra el error en una fila roja en la parte inferior. El botón image:ROOT:icons/wrench.svg[Llave inglesa,16] de esa fila, *Reconfigurar*, vuelve a ejecutar la acción de la tarjeta.
+
+[.not-basic]
+Las tarjetas están organizadas en las columnas *INSTALACIÓN*, *DETECCIÓN* y *SALIDA*.
+
+[[_check_and_switch_the_scan_pattern]]
+== Comprobar y cambiar el patrón de escaneo
+
+Cuando el sensor tiene patrones de escaneo guardados, la tarjeta muestra:
+
+[cols="1,4",options="header"]
+|===
+| Campo | Qué muestra
+
+| *Activo*
+| El patrón de escaneo que ejecuta el sensor. Elija otro patrón guardado en la lista para cambiar a él de inmediato. La lista permanece vacía mientras el sensor ejecuta un patrón que no está guardado con un nombre.
+
+| *Frecuencia actual*
+| La frecuencia de fotogramas que alcanza el sensor con el patrón activo, en Hz.
+|===
+
+.La tarjeta Patrón de escaneo
+image::ROOT:webgui/configuration-card-scan-pattern.png["Tarjeta Patrón de escaneo con su anillo verde, Activo Dashboard y Frecuencia actual 4,00 Hz",330]
+
+Cuando el sensor no tiene ningún patrón de escaneo guardado, la tarjeta indica *No hay ningún patrón de escaneo configurado. Ajuste la frecuencia de fotogramas y la energía del láser deseada con los campos de abajo.* y ofrece dos controles:
+
+[cols="1,4",options="header"]
+|===
+| Control | Qué hace
+
+| *Frecuencia de fotogramas objetivo*
+| Fotogramas por segundo. Una frecuencia de fotogramas baja da una nube de puntos densa, una alta, una nube poco densa. El rango del control deslizante depende de la energía del láser.
+
+| *Energía del láser*
+| *Baja*, *Media* o *Alta*, consulte xref:scan-pattern.adoc#_fine_tune[Ajustar].
+|===
+
+Cada cambio guarda un patrón Uniform con el campo de visión completo bajo el nombre `Dashboard` y lo convierte en el patrón activo.
+La tarjeta sigue ofreciendo los dos controles hasta que usted guarde un patrón propio en *Configuración* > *Patrón de escaneo*.
+
+[NOTE.only-security]
+====
+La tarjeta no guarda el patrón Fence. Créelo una vez en *Configuración* > *Patrón de escaneo* con los parámetros de xref:manual-qbprotect:security:plan-site.adoc#_choose_the_scan_pattern[Planificar una instalación de seguridad].
+====
+
+[[_check_the_sensor_setup]]
+[.not-basic]
+== Comprobar la configuración del sensor
+
+[cols="1,4",options="header"]
+|===
+| Línea | Qué muestra
+
+| *Altura*
+| La altura de montaje del sensor sobre el suelo, en m.
+
+| *Cubierto*
+| *Cubierto* en rojo cuando el sensor mide muy pocos puntos, por ejemplo porque algo cubre su ventana. En caso contrario, *No cubierto*.
+
+| *Desplazado*
+| *Desplazado* en rojo cuando la orientación del sensor difiere de la referencia registrada con la configuración del sensor. En caso contrario, *No desplazado*. [.only-volume]#Un QbVolume Hemispherical nunca notifica *Desplazado*.#
+|===
+
+.La tarjeta Configuración del sensor
+image::ROOT:webgui/configuration-card-sensor-setup.png["Tarjeta Configuración del sensor con el texto La configuración del sensor está pendiente y el botón Configurar, Cubierto: No cubierto y Desplazado: No desplazado",330]
+
+Mientras el sensor no esté alineado, la tarjeta indica *La configuración del sensor está pendiente*.
+*Configurar* alinea el sensor con el suelo con la estrategia *Automático*, guarda el resultado y registra la orientación actual como referencia para *Desplazado*.
+Para comprobar el resultado y establecer la posición, utilice xref:sensor-setup.adoc#_align_a_sensor_to_the_ground[Configuración del sensor].
+
+[[_count_the_zones]]
+[.not-basic]
+== Contar las zonas
+
+La tarjeta *Zonas* cuenta las zonas configuradas por tipo: [.not-volume]##*Seguridad*,## [.not-security]##*Volumen*,## *Ocupación* y *Exclusión*.
+
+Sin zonas, la tarjeta indica *No hay zonas configuradas.* Su botón *Crear* abre *Gestión de zonas*.
+
+[[_reset_the_background_and_watch_the_tracking]]
+[.not-volume.not-basic]
+== Restablecer el fondo y observar el seguimiento
+
+La columna *DETECCIÓN* contiene además estas tarjetas:
+
+[cols="1,4",options="header"]
+|===
+| Tarjeta | Qué hace
+
+| *Detección de movimiento*
+| image:ROOT:icons/refresh.svg[Flechas circulares,16] junto a *Restablecer el fondo* reconstruye desde cero el xref:background.adoc[modelo de fondo]. Haga clic en él solo mientras la escena esté vacía.
+
+| *Seguimiento de objetos*
+| *Objetos* cuenta los objetos que se siguen en ese momento. Consulte xref:operation:object_tracking/index.adoc[].
+|===
+
+[[_set_up_the_output]]
+[.not-basic]
+== Configurar la salida
+
+La columna *SALIDA* conduce a las interfaces que envían los resultados a sus sistemas.
+
+[.not-volume.not-basic]
+*ONVIF*:: Muestra si la interfaz ONVIF para sistemas de gestión de vídeo está configurada. *Configurar* crea las credenciales para el VMS. Consulte xref:manual-qbprotect:operation:onvif/quick_setup.adoc[].
+
+//-
+[.not-basic]
+*Flow*:: Abre el editor de Blickfeld Flow. Mientras el sensor no tenga un flujo propio, la tarjeta indica *No hay flujos personalizados configurados*. *Configurar* guarda entonces un flujo de ejemplo que transmite los estados de las zonas a los *Debug messages* del editor y abre el editor. Consulte xref:operation:blickfeld_flow.adoc[].
+
+[[_troubleshooting]]
+[.not-basic]
+== Solución de problemas
+
+Falta una tarjeta::
+La licencia del sensor no la incluye. *Sistema* > *Mantenimiento* muestra la licencia activa.

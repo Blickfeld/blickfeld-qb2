@@ -1,0 +1,32 @@
+= Service: Tap
+
+CAUTION: This API is not yet officially released nor maintained.
+
+The tap service tells when the device has been tapped three times in an even rhythm, e.g. as proof of physical 
+access to it, or to trigger an action on a device without a screen.
+
+.Available methods
+|===
+| Method | Request | Response
+
+| *xref:#Watch[]* | https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]| xref:blickfeld/core_processing/services/tap.adoc#_blickfeld_core_processing_services_TapWatchResponse[TapWatchResponse]Stream 
+|===
+[#Watch]
+== Watch
+
+Sends a message for every series of three alike taps recognized from now on
+
+[#_blickfeld_core_processing_services_TapWatchResponse]
+=== Response Stream
+
+A recognized series of three taps
+
+.Available fields in blickfeld.core_processing.services.TapWatchResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *timestamp* | uint64| - | - 
+3+| Timestamp of the acceleration samples completing the series, in nanoseconds
+
+|===
+

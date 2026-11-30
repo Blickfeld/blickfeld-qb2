@@ -1,0 +1,77 @@
+= Python
+:page-lang: ja
+:page-translation: ai
+
+Pythonパッケージ `blickfeld_qb2` は、ビルド済みのものが https://pypi.org/project/blickfeld-qb2/[PyPI]で入手できます。
+ポイントクラウドをデータをコピーせずにNumPy配列として返すため、ライブストリーミングと処理にも十分な速度が得られます。
+
+[[_install_the_library]]
+== ライブラリをインストールする
+
+[,console]
+----
+pip install -U blickfeld_qb2
+----
+
+.ライブラリをインポートする
+[source,python]
+----
+import blickfeld_qb2
+----
+
+[[_connecting_to_qb2]]
+== センサーに接続する
+
+`Channel` は、センサーのホスト名またはIPアドレスへの暗号化されたgRPC接続を開きます。``TokenFactory`` はアプリケーションキーでサインインします。
+
+.センサーへの暗号化および認証されたチャネル
+[source,python]
+----
+include::example$connect.py[]
+----
+
+[NOTE]
+====
+まず xref:working_principles:authentication.adoc#_application_key[アプリケーションキー]を作成してください。
+例の `application-key-for-qb2-xxxxxxxxx` をそのシークレットに、``qb2-xxxxxxxxx`` をセンサーのホスト名またはIPアドレスに置き換えてください。
+
+アプリケーションキーが無効な場合、チャネル上の最初のAPI呼び出しは https://grpc.github.io/grpc/core/md_doc_statuscodes.html[gRPCステータスコード5、``NOT_FOUND``]で失敗します。
+====
+
+NOTE: センサーの `serial_number` も渡すと、チャネルがその特定のセンサーに接続していることを確認できます。渡さない場合、チャネルはBlickfeldデバイスに接続していることのみを確認します。
+
+[[_send_a_request]]
+== リクエストを送信する
+
+この例では、``blickfeld_qb2.system.services`` の `Firmware` サービスの `get_status()` でファームウェアバージョンを読み取ります。
+
+[source,python]
+----
+include::example$firmware_version.py[]
+----
+
+各レスポンスは、xref:protocol:index.adoc[APIリファレンス]で定義されているとおり、ネストされたオブジェクトを持つオブジェクトです。1つのチャネルで任意の数のリクエストを処理できます。出力（1行に1フィールド）：
+
+[,console]
+----
+include::example$firmware_version.out[]
+----
+
+リリース済みファームウェアのバージョンには、``is_release=True``も表示されます。
+
+[[_send_requests_asynchronously]]
+== リクエストを非同期で送信する
+
+各メソッドの非同期版には、接頭辞 `async_` が付いています。
+
+[source,python]
+----
+include::example$firmware_version_async.py[]
+----
+
+出力（1行に1フィールド）：
+
+[,console]
+----
+include::example$firmware_version_async.out[]
+----

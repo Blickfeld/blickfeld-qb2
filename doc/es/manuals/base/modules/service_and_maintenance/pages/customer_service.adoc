@@ -1,0 +1,76 @@
+= Soporte y reparación
+:page-lang: es
+:page-translation: ai
+
+[WARNING]
+====
+No abra nunca la carcasa del sensor.
+Contiene un láser integrado de clase 3B y, mientras está alimentado, tensiones peligrosas.
+El sensor no contiene piezas que usted pueda mantener. Las reparaciones solo pueden realizarlas técnicos autorizados por Blickfeld.
+
+No utilice un sensor que presente daños evidentes o un comportamiento anómalo.
+====
+
+El soporte de Blickfeld ayuda con preguntas técnicas, problemas y solicitudes de reparación de los dispositivos Qb.
+El cable puede sustituirse in situ; se conecta desde el exterior y no forma parte del sensor.
+[.not-security]#También la antena; utilice únicamente la antena suministrada por Blickfeld.#
+
+[[_contact_blickfeld_support]]
+== Contactar con el soporte de Blickfeld
+
+[%autowidth,cols="1h,3"]
+|===
+| Correo electrónico
+| support@blickfeld.com
+
+| Formulario en línea
+| https://www.blickfeld.com/contact
+|===
+
+La página de recuperación de la WebGUI enlaza con el mismo formulario en línea mediante la tarjeta *Contactar con el soporte de Blickfeld*.
+
+Para accesorios, soluciones de montaje y licencias, escriba a sales@blickfeld.com.
+
+[[_what_to_include_in_a_request]]
+== Qué incluir en una solicitud
+
+* El número de serie y el firmware instalado. La barra de estado en la parte inferior de la WebGUI muestra ambos, después de `N.º de serie:` y `Firmware:`. El número de serie figura también en la etiqueta del dispositivo y en la etiqueta de la caja de envío.
+* Una descripción del problema: qué ocurre, desde cuándo y qué cambió antes.
+* Un xref:maintenance:diagnostics.adoc#_download_a_diagnostics_report[informe de diagnóstico], generado mientras el problema está presente.
+* El archivo de resultados de la xref:maintenance:diagnostics.adoc#_run_the_self_test[autoprueba].
+
+Consulte primero xref:maintenance:troubleshooting.adoc[].
+
+[[_remote_access_for_blickfeld_support]]
+== Acceso remoto para el soporte de Blickfeld
+
+Si el dispositivo puede abrir conexiones HTTPS salientes, el soporte de Blickfeld puede analizar un problema en el propio dispositivo.
+Usted lo permite con *Blickfeld Services* en *Sistema* > *Mantenimiento*. Sin ello, el soporte trabaja con el informe de diagnóstico que usted envíe.
+
+[[_send_a_device_in_for_repair]]
+== Enviar un dispositivo a Blickfeld
+
+IMPORTANT: No envíe ningún dispositivo a Blickfeld sin autorización previa.
+
+El soporte de Blickfeld le ayuda a encontrar la causa y decide con usted si es necesaria una reparación.
+Para enviar un dispositivo, póngase en contacto con el soporte de Blickfeld. El soporte autoriza la devolución y le envía las instrucciones de embalaje y envío.
+
+[[_take_a_device_out_of_service]]
+== Retirar un dispositivo del servicio
+
+[[_store_the_device]]
+=== Almacenar el dispositivo
+
+* Apague el dispositivo y guárdelo en un lugar seco, en su embalaje original.
+* Mantenga el almacenamiento dentro de las condiciones ambientales para almacenamiento prolongado indicadas en la hoja de datos.
+* Guarde el Quick Start Manual junto con el dispositivo.
+
+[[_dispose_of_the_device]]
+=== Desechar el dispositivo
+
+. Borre los datos personales almacenados en el dispositivo, como direcciones IP y nombres de dispositivo, con un xref:maintenance:maintenance.adoc#_reset_to_the_factory_state[restablecimiento de fábrica] con *Borrar todo*.
+. Deseche el dispositivo de forma respetuosa con el medio ambiente, conforme a las ordenanzas, normativas y leyes locales.
+
+En la UE, el dispositivo está marcado con el símbolo del contenedor de basura tachado (Directiva RAEE 2012/19/UE). No debe desecharse junto con los residuos municipales no clasificados. Llévelo, junto con las piezas electrónicas suministradas con él, a un punto de recogida selectiva de residuos electrónicos.
+
+Los clientes en Alemania pueden devolver a Blickfeld los dispositivos fuera de servicio. Para más detalles, escriba a support@blickfeld.com.

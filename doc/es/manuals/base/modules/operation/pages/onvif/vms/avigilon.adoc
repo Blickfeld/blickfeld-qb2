@@ -1,0 +1,119 @@
+= Avigilon Unity
+:page-lang: es
+:page-translation: ai
+
+Añada el sensor a Avigilon Unity a través de ONVIF y active una alarma en Avigilon Unity Client cuando se desplace el sensor.
+Necesita el nombre de usuario y la contraseña de la xref:onvif/quick_setup.adoc[configuración ONVIF] del sensor.
+
+[NOTE]
+====
+Los pasos se probaron con:
+
+* Avigilon Unity Client 8.6.0.8 (build 1746566476)
+* Avigilon Unity Admin Tool 8.6.0.8
+* Avigilon Unity Server 8.6.0.8
+====
+
+[[add-device]]
+== Añadir el sensor
+
+[IMPORTANT]
+====
+Avigilon Unity lee los topics de eventos de Blickfeld de las zonas de seguridad, como `tns1:Blickfeld/IntrusionZone\{Name}`, cuando se añade el sensor. Para usarlos, cree primero las zonas de seguridad en la WebGUI y vuelva a añadir el sensor a Avigilon Unity Client después de añadir una zona. El topic estándar `tns1:RuleEngine/FieldDetector/ObjectsInside`, que nombra la zona en sus datos, no necesita ninguna de las dos cosas.
+====
+
+. Inicie Avigilon Unity Client y conéctese al Avigilon Unity Server activo en la pestaña *Site Login*.
+. En la pestaña *Site Setup*, seleccione el servidor activo y haga clic en *Connect/Disconnect Devices*.
++
+.Connect/Disconnect Devices en la configuración del sitio
+image::operation:onvif/vms/avigilon/add/connect_disconnect.png["Configuración del sitio de Avigilon Unity Client con el botón Connect/Disconnect Devices",800]
+. Haga clic en *Find Device* y ajuste *Device Type* a *ONVIF*. Introduzca el nombre de host o la dirección IP del sensor en *IP Address/Hostname* y el nombre de usuario y la contraseña ONVIF. Haga clic en *OK*.
++
+.Búsqueda del sensor
+image::operation:onvif/vms/avigilon/add/add.png["Diálogo Find Device con el tipo de dispositivo ONVIF, el nombre de host del sensor, el puerto de control 80 y las credenciales",800]
+. Seleccione `QbProtect` en la lista de dispositivos encontrados, compruebe la información del dispositivo y haga clic en *Connect*.
++
+.Conexión del sensor encontrado
+image::operation:onvif/vms/avigilon/add/add_discovered.png["Lista de dispositivos encontrados con QbProtect y su información de dispositivo",800]
+. Ajuste *Connection Type* a *Primary* y *Network Type* a *LAN*, y haga clic en *OK*.
++
+.Las propiedades de la conexión
+image::operation:onvif/vms/avigilon/add/add_properties.png["Diálogo Properties con el tipo de conexión Primary y el tipo de red LAN",400]
+. Compruebe que `QbProtect` aparece en *Connected Devices*.
++
+.El sensor conectado
+image::operation:onvif/vms/avigilon/add/add_connected.png["Connected Devices con QbProtect en el estado Connected",800]
+. La pestaña *View* muestra el vídeo de la nube de puntos.
++
+.El vídeo del sensor en Avigilon Unity Client
+image::operation:onvif/vms/avigilon/add/add_result.png["Pestaña View de Avigilon Unity Client con el vídeo en directo del sensor",800]
+
+[[_use_the_events]]
+== Utilizar los eventos
+
+En este ejemplo, el xref:onvif/events.adoc[evento] `TamperingMoved` del sensor activa la alarma.
+Avigilon Unity solo funciona con los topics de eventos actuales, no con los topics de un sensor configurado para ONVIF con el firmware 2.9 o anterior.
+
+[[configure-events]]
+=== Configurar el tratamiento de eventos
+
+. Si Avigilon Unity Client no está abierto, inícielo y conéctese al Avigilon Unity Server activo.
+. En la pestaña *Setup*, haga clic en el sensor y en *ONVIF Event Subscription*.
++
+.ONVIF Event Subscription del sensor
+image::operation:onvif/vms/avigilon/events/event_subscription.png["Configuración del sensor en Avigilon Unity Client con el botón ONVIF Event Subscription",800]
+. Haga clic en *Add*. La lista muestra los eventos del sensor.
++
+.Los eventos del sensor
+image::operation:onvif/vms/avigilon/events/exposed.png["Diálogo ONVIF Event Subscription con la lista de eventos del sensor",800]
+. Seleccione el evento `TamperingMoved` y haga clic en *OK*.
++
+.La suscripción a `TamperingMoved`
+image::operation:onvif/vms/avigilon/events/add_moved.png["Diálogo ONVIF Event Subscription con TamperingMoved como desencadenante de regla",800]
+
+[[configure-alarms]]
+=== Configurar la cadena de reglas de alarma
+
+. En la pestaña *Site Setup*, seleccione el servidor activo, haga clic en *Alarms* y en *Add*.
+. Ajuste *Alarm Trigger Source* a *External Software Event* y haga clic en *Next*.
++
+.El origen del desencadenante de la alarma
+image::operation:onvif/vms/avigilon/events/alarm_trigger_source.png["Diálogo Add Alarm con el origen del desencadenante External Software Event",800]
+. Seleccione `QbProtect` como dispositivo vinculado y haga clic en *Next*.
++
+.El dispositivo vinculado de la alarma
+image::operation:onvif/vms/avigilon/events/alarm_linked_device.png["Diálogo Add Alarm con QbProtect seleccionado como dispositivo vinculado",800]
+. Seleccione los usuarios en *Alarm Recipients* y haga clic en *Next*. Omita *Alarm Acknowledgment Action* y haga clic en *Next*.
++
+.Los destinatarios de la alarma
+image::operation:onvif/vms/avigilon/events/alarm_recipients.png["Diálogo Add Alarm con la lista de destinatarios de la alarma",800]
+. Asigne un nombre a la alarma, por ejemplo `Alarm Moved`, y haga clic en *Finish*.
++
+.El nombre de la alarma
+image::operation:onvif/vms/avigilon/events/alarm_final.png["Diálogo Add Alarm con el nombre Alarm Moved",800]
+. En la pestaña *Site Setup*, seleccione el servidor activo, haga clic en *Rules* y en *Add*.
+. En *Device Events*, active *ONVIF event started*.
++
+.El evento de la regla
+image::operation:onvif/vms/avigilon/events/rule_started.png["Diálogo Rule Setup con ONVIF event started activado",800]
+. Haga clic en *any ONVIF event* y seleccione el evento suscrito `TamperingMoved`.
++
+.El evento ONVIF de la regla
+image::operation:onvif/vms/avigilon/events/rule_source_event.png["Diálogo Select ONVIF Events con TamperingMoved seleccionado",800]
+. Haga clic en *any camera*, seleccione `QbProtect` y haga clic en *Next*.
++
+.La cámara de la regla
+image::operation:onvif/vms/avigilon/events/rule_source_camera.png["Diálogo Select Cameras con QbProtect seleccionado",800]
+. En *User Notification Actions*, active *Display on-screen message*.
+. En *Alarm Actions*, active *Trigger an alarm*. Haga clic en *an alarm*, seleccione `Alarm Moved` y haga clic en *Next*.
++
+.Las acciones de la regla
+image::operation:onvif/vms/avigilon/events/rule_actions.png["Diálogo Rule Setup con las acciones de la regla y la alarma Alarm Moved seleccionada",800]
+. Vuelva a hacer clic en *Next* para omitir las entradas digitales. Asigne un nombre a la regla, por ejemplo `Rule Moved`, ajuste la programación a *Always*, active *Rule is enabled* y haga clic en *Finish*.
++
+.Las propiedades de la regla
+image::operation:onvif/vms/avigilon/events/rule_final.png["Diálogo Rule Setup con el nombre Rule Moved, la programación Always y Rule is enabled",800]
+. Vaya a la pestaña *View*. Cuando se desplaza el sensor, el evento `TamperingMoved` activa la alarma.
++
+.Al desplazar el sensor se activa la alarma en Avigilon Unity Client
+image::operation:onvif/vms/avigilon/events/alarm_result.png["Pestaña View de Avigilon Unity Client con el vídeo del sensor, el mensaje en pantalla y la alarma Alarm Moved",800]

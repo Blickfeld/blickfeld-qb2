@@ -17,6 +17,14 @@ message Health {
     bool needs_activation = 1;
     // set to true if only default account with the default name exist.
     bool state_factory = 2;
+    // Set to `true` while the device has no admin account and waits to be set up with the Setup service.
+    bool needs_setup = 3;
+  }
+  // Error flags, each naming one condition that makes the module not OK
+  message ErrorFlags {
+    // User management is not activated: requests without a login are granted more than public access, so the
+    // device is unprotected. Causes STATE_WARNING. Log in once, or lock the access with AccessControl.Lock.
+    bool user_management_not_activated = 1;
   }
   // High-level state of module
   .blickfeld.base.data.Health.State state = 1;
@@ -24,5 +32,7 @@ message Health {
   string state_reason = 2;
   // State of User-Management feature
   .blickfeld.secure.data.Health.UserManagement user_management = 3;
+  // Error flags which name the conditions behind the state
+  .blickfeld.secure.data.Health.ErrorFlags error_flags = 4;
 }
 

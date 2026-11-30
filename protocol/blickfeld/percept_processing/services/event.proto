@@ -78,7 +78,7 @@ service Event {
     level: LEVEL_AUTHORIZED
   };
   option (.blickfeld.base.protocol_maturity_service) = {
-    level: LEVEL_EXPERIMENTAL
+    level: LEVEL_MAINTAINED
   };
   // A method to get a stream of events.
   rpc Stream(.blickfeld.percept_processing.services.EventStreamRequest) returns (stream .blickfeld.percept_processing.services.EventStreamResponse) {

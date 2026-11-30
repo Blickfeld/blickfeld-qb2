@@ -1,0 +1,170 @@
+= Plan a security installation
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+How well the sensor detects intruders on a site is decided before the first sensor is mounted: where the sensors sit, how they are turned, which scan pattern they run and which zones they carry.
+
+[IMPORTANT]
+====
+Plan the zones together with the mounting positions.
+A zone only works where the sensor sees the ground and the objects in it with enough points, and nothing between the sensor and the zone blocks the view.
+====
+
+A camera is not needed for the detection. If one is connected, the xref:event-history.adoc[event history] shows its video of an alarm. Alarm verification in the video management system can use the xref:operation:onvif/rtsp.adoc[RTSP stream] of the sensor.
+
+== Choose the scan pattern
+
+The sensor scans about 500 scanlines per second.
+A scan pattern spreads them over the field of view: evenly, or with a denser band in the middle, the foveated region.
+A denser band gives more points per object at long range in that band, and fewer points elsewhere.
+
+The xref:how-it-works.adoc#_applications[applications] fall into four use cases, each with its own scan pattern and mounting. All of them use the pattern type *Uniform*:
+
+[cols="1,2,2",options="header"]
+|===
+| Use case | Scan pattern | Mounting
+
+| Fence
+| A narrow field of view, typically 90° × 25°, with a dense band along the fence: 3 Hz, laser energy *High*, *Frame mode* *Up*, foveation on with fraction 0.5 and density factor 4. Create it once as a custom pattern.
+| Vertical, about 4 m above ground or 2 m above the fence line, looking along the fence. The 90° side then runs from near to far and the dense band lies along the fence line.
+
+| Perimeter without a fence, facades
+| Foveation recommended. The longer the boundary, the lower the frame rate: a higher frame rate leaves fewer scanlines for each frame, so a person returns fewer points and is tracked over a shorter distance.
+| Vertical, on poles along the boundary or the facade, so that the dense band follows it. Or horizontal, close to the ground, looking along the boundary, where a low mounting point is all there is.
+
+| Gates, entrances, objects, areas seen from high up
+| The full field of view of 90° × 50°, foveation off, so the whole area is covered evenly. Where the region of interest is smaller, reduce the vertical field of view: the scanlines then lie closer together.
+| Horizontal, high above the area or looking at the gate.
+
+| Indoor
+| The full field of view, foveation off, laser energy *Low* for a dense point cloud at short range.
+| Horizontal, on the ceiling or high on a wall.
+|===
+
+Create and apply the pattern as in xref:setup:scan-pattern.adoc#_create_a_custom_pattern[Create a custom pattern], and fine-tune laser energy and frame rate for the size of the area as in xref:setup:scan-pattern.adoc#_fine_tune[Fine-tune].
+
+The data sheet gives the range for a person, 150 cm × 50 cm, at 25 % reflectivity under typical conditions:
+
+[cols="1,1,1",options="header"]
+|===
+| | Foveated | Non-foveated
+
+| Range for a person
+| up to 80 m
+| up to 60 m
+
+| Scanlines
+| 304, three times denser in an 8° region
+| 240
+
+| Mounting height
+| 3 to 8 m
+| 0.5 to 25 m
+|===
+
+On site, plan for less: the range also depends on the reflectivity, orientation and surface texture of the object, the ambient light and the temperature, and the object-based zones need enough points on a person to track it and measure its size.
+The laser spot grows with distance, from about 5 cm at 10 m to about 23 cm at 50 m, and neighbouring points move apart in the same way.
+The size of a far object is still measured correctly, but small objects at the far end of the range may return too few points to be tracked.
+
+== Horizontal or vertical mounting
+
+The field of view is up to 90° wide and up to 50° high. It is not rectangular: it is highest in the middle and narrows towards its left and right edges, see xref:working_principles:scan_pattern.adoc[]. A foveated pattern places its dense band in the middle of the vertical field of view.
+
+[cols="1,3,2",options="header"]
+|===
+| Mounting | How the sensor sits | Use it for
+
+| Horizontal
+| Upright, with the 90° side horizontal.
+| Gates, objects, areas and rooms, where the scene is wide
+
+| Vertical
+| Turned by 90° around its viewing direction, so that the 90° side is vertical and the dense band of a foveated pattern runs from near to far, along a fence up to its far end.
+| Fences, perimeters and facades, where the scene is long
+|===
+
+.The field of view mounted horizontally and vertically
+image::shared:explainers/mounting-orientation.svg["Eye-shaped field of view, 90 degrees wide and 50 degrees high when mounted horizontally, 50 degrees wide and 90 degrees high when mounted vertically, with the dense band of a foveated pattern across or along it",480]
+
+The pan-tilt mounting bracket allows both orientations on a wall or a pole.
+After mounting, the point cloud is levelled to the ground in xref:setup:sensor-setup.adoc[Sensor Setup], whichever way the sensor is turned.
+
+Mounted above a fence line and looking along it, one sensor sees both the approach outside and the area inside. Draw separate zones for each side.
+
+== Pre-alarm and main alarm
+
+Use more than one zone to grade the response.
+
+[cols="1,4",options="header"]
+|===
+| Zone | What it covers
+
+| Pre-alarm zone
+| A security zone on the approach, for example a strip in front of the fence. It reports a person who comes close but has not reached the protected line yet. The receiving system treats it as an early warning.
+
+| Main alarm zone
+| A security zone on the protected line itself, for example a box on top of the fence that only a person climbing over can enter, or a box at the bottom of the fence for crawling under.
+|===
+
+.A pre-alarm zone in front of the fence, up to the main alarm zone around it
+image::shared:explainers/pre-alarm.svg[Animated side view of a fence with pre-alarm and main alarm zone,480]
+
+== Shadows and more sensors
+
+The sensor sees nothing behind an object. Large objects in the field of view cast shadows, and a person in a shadow raises no alarm.
+Check every zone for shadows from the planned position.
+Cover each shadow from a second sensor position, or move the zone out of it.
+
+A second sensor is also needed where the area is longer than the range at which a person still returns enough points to be tracked.
+
+Along a long fence, two layouts are common:
+
+[cols="1,4",options="header"]
+|===
+| Layout | How it works
+
+| Chain mounting
+| One sensor per pole, each looking along the next section of the fence. The sections overlap so that there is no gap at the pole.
+
+| Dual sensor mount
+| Two sensors on one pole, one looking forward and one backward along the fence. Each pole covers the fence in both directions, so the poles can stand twice as far apart. See xref:installation_and_integration:mounting.adoc#_dual_sensor_mount[Dual sensor mount].
+|===
+
+.Chain mounting: each sensor on a pole looks along the next section of the fence
+image::fence-chain-mounting.png["Front view of a fence with a sensor on top of every second pole, each covering 60 m of a 4 m high fence, and a 3D view of two overlapping fields of view along the fence",480]
+
+.Dual sensor mount: two sensors on one pole look along the fence in both directions
+image::fence-dual-mount.png["Front view of a fence with two sensors on one pole covering 120 m in both directions, and a 3D view of the two fields of view along the fence",480]
+
+Where the point clouds of several sensors overlap, they can be xref:setup:sensor-setup.adoc#_register_several_sensors[registered] into one scene and the zones are drawn once for all of them.
+The trade-offs of single and multi-sensor setups are in xref:operation:sensor_setup.adoc[].
+
+== Keep vegetation out of the zones
+
+Moving and growing vegetation is the most frequent cause of false alarms outdoors.
+
+* Place the zones so that hedges, trees and tall grass are outside them.
+* Where that is not possible, put an xref:setup:zones.adoc#_exclusion[exclusion zone] around the vegetation. Points inside it are ignored by every other zone.
+* Outdoors, use xref:operation:motion_detection/dynamic.adoc[dynamic motion detection], which takes in slow changes of the scene, such as growing vegetation. With static motion detection outdoors, plan to xref:setup:background.adoc[relearn the background] regularly.
+
+== Cabling and mounting
+
+Cabling::
+* Keep each PoE cable under 80 m.
+* Use switches with Gbit bandwidth and PoE according to IEEE 802.3af or 802.3at. The sensor draws about 10 W typically, 13 W at most.
+* Turn the ring of the M12 connector until it is tight. Turn only the ring, not the connector itself. The sensor is only IP67 when the cable is properly connected. Keep the protective cap on the connector while no cable is attached.
+* Outdoors, route the cable downwards from the sensor first, so that water cannot run along the cable to the connector, where it can also freeze. See xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Cabling best practices] for the drip loop and surge protection.
+
+Handling::
+* Keep the sensors in their shipping boxes as long as possible.
+* Do not drop a sensor.
+* Remove the protective film from the window before you put the sensor into operation.
+
+Mounting::
+. Assemble the pan-tilt mounting bracket with the weather protection roof and the sensor.
+. Attach the assembly to the pole or the wall.
+. Align the sensor and tighten the alignment screws.
+
+Keep a gap of at least 20 cm around the sensor for the airflow at the heat sink, and avoid direct sunlight on the window, vibrating structures and strong magnetic fields.
+The full list and the permitted operating temperature of each model are under *Environmental limits* in the mounting instructions.

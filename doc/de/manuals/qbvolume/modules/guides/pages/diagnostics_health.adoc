@@ -1,0 +1,77 @@
+= Zustand auslesen
+:page-lang: de
+:page-translation: ai
+:imagesdir: ../assets/images
+
+Der xref:protocol:blickfeld/diagnostics/services/health.adoc[Dienst `Health`] in `blickfeld_qb2.diagnostics.services` liefert den Zustand des Sensors, zusammengefasst über alle Softwaremodule, auf dem Leader eines Schwarms über alle Geräte des Schwarms. Die WebGUI zeigt ihn unter xref:maintenance:diagnostics.adoc[*System* > *Diagnose*].
+Die Beispiele verwenden die xref:developer:client_libraries/python.adoc[Python-Bibliothek] und melden sich mit einem xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssel] an. Ersetzen Sie `qb2-xxxxxxxxx` durch den Hostnamen oder die IP-Adresse Ihres Sensors und `application-key-for-qb2-xxxxxxxxx` durch das Geheimnis Ihres Schlüssels.
+
+[[_getting_the_health_of_qb2]]
+== Zustand abrufen
+
+Die Methode xref:protocol:blickfeld/diagnostics/services/health.adoc#Get[`get`] liefert den aktuellen Zustand.
+
+[source,python]
+----
+include::example$health_get.py[]
+----
+
+Ausgabe, ein Feld pro Zeile, wobei die Zahlen von `state` in xref:protocol:blickfeld/base/data/health.adoc[] definiert sind:
+
+[,console]
+----
+include::example$health_get.out[]
+----
+
+[[_watching_the_health_of_qb2]]
+== Zustand überwachen
+
+Die Methode xref:protocol:blickfeld/diagnostics/services/health.adoc#Watch[`watch`] streamt in regelmäßigen Abständen eine Health-Nachricht. Das Beispiel gibt jeweils den Zustand aus und endet nach drei Nachrichten.
+
+[source,python]
+----
+include::example$health_watch.py[]
+----
+
+Ausgabe:
+
+[,console]
+----
+include::example$health_watch.out[]
+----
+
+[[_read_the_fields_of_the_health]]
+== Felder des Zustands auslesen
+
+Jedes Modul in `module` der xref:protocol:blickfeld/diagnostics/data/health.adoc[Health-Nachricht] enthält neben `state` und `state_reason`:
+
+* `state_since`: seit wann das Modul in Ordnung ist oder seit wann es nicht in Ordnung ist.
+* `error_flags`: die gesetzten xref:protocol:blickfeld/diagnostics/data/error_flags.adoc[Fehlerflags] des Moduls, nur solange es nicht in Ordnung ist. Sie sind eine Nachricht mit einem booleschen Feld je Flag, nach Modul gruppiert, zum Beispiel `percept_pipeline.data_loss`; die Zustandsnachricht jedes Moduls dokumentiert seine Flags.
+* `ignored`: Der Zustand wird gemäß Konfiguration ignoriert und ändert weder den zusammengefassten Zustand, noch verursacht er einen Vorfall.
+
+Der Zustand des Geräts enthält:
+
+* `incidents`: die Module, die ausfallen oder eine Warnung haben, und zwar nicht wegen eines anderen Moduls, das schlimmste zuerst. Jeder Vorfall listet in `affected_modules` die Module, die seinetwegen nicht in Ordnung sind, das nächstgelegene zuerst. Die Ursache kann auch `device` (ein Follower, der nicht antwortet), `hardware` (der Dienst für Laser, Detektor und beide Spiegel) oder `self_test` sein.
+* `device`: nur auf dem Leader eines Schwarms der Zustand jedes Geräts des Schwarms nach Seriennummer, den Leader eingeschlossen. Ein Follower, der nicht antwortet, hat `STATE_FAILED` mit dem Fehlerflag `device_unreachable`.
+* `error_flags`: die xref:protocol:blickfeld/diagnostics/data/error_flags.adoc[Fehlerflags] des Geräts als Ganzes, zum Beispiel `self_test_running` oder `device_shutting_down`.
+
+Ein Modul, das startet oder stoppt, hat `STATE_BUSY` mit dem Fehlerflag `module_starting` oder `module_stopping`; eines, dessen Software nicht läuft, hat `STATE_FAILED` mit `module_not_running`.
+
+[[_ignore_a_known_condition]]
+== Bekannte Bedingung ignorieren
+
+Die Methoden xref:protocol:blickfeld/diagnostics/services/health.adoc#SetConfig[`set_config`] und xref:protocol:blickfeld/diagnostics/services/health.adoc#GetConfig[`get_config`] des Dienstes `Health` verwalten die Regeln in xref:protocol:blickfeld/diagnostics/config/health.adoc[`ignores`]. Eine Regel nennt das `module`, die xref:protocol:blickfeld/diagnostics/data/error_flags.adoc[`error_flags`], die sie abdeckt, auf true gesetzt (keine: jede Bedingung des Moduls), den schlechtesten `state`, den sie abdeckt (Standard `STATE_WARNING`), und eine `note`.
+Ein Modul wird ignoriert, solange jedes seiner gesetzten Fehlerflags zur Regel gehört. Eine Regel gilt auf dem Gerät des Moduls; der Leader eines Schwarms übernimmt, was seine Follower ignorieren.
+
+[[_read_the_incidents_and_the_health_history]]
+== Vorfälle und Zustandsverlauf auslesen
+
+Der xref:protocol:blickfeld/diagnostics/services/incidents.adoc[Dienst `Incidents`] speichert mit der Zugriffsstufe `AUTHORIZED` jeden Vorfall 90 Tage lang, höchstens 1000, auch über Neustarts hinweg; auf dem Leader eines Schwarms die des Schwarms.
+
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#List[`list`] liefert die Vorfälle der letzten `time_span` Sekunden (Standard 7 Tage), die neuesten zuerst, wahlweise nur die laufenden (`ongoing`) oder die nicht bestätigten (`unacknowledged`).
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#Watch[`watch`] streamt jeden Vorfall, sobald er beginnt, sich ändert, endet und bestätigt wird. Mit `delay` wird ein Vorfall erst als begonnen gemeldet, wenn er so viele Sekunden andauert, zum Beispiel 300, um nach 5 Minuten alarmiert zu werden und nicht bei jedem kurzen Ausfall. Ein Vorfall, der kürzer als die Verzögerung ist, wird trotzdem gemeldet, wenn er endet, ohne einen Beginn davor: Ein Client, der Beginn und Ende einander zuordnet, muss mit einem Ende allein rechnen.
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#Acknowledge[`acknowledge`] markiert die Vorfälle der angegebenen `ids` als bestätigt, mit einem optionalen `comment`.
+
+Ein Vorfall wird mit seiner Zeit `end` als beendet gemeldet, sobald sein Modul keine Ursache mehr ist. Ist das Modul innerhalb einer Minute wieder die Ursache, wird derselbe Vorfall mit derselben `id` erneut als begonnen gemeldet, ohne `end` und mit hochgezählten `recurrences`. Seine `error_flags` sind die Fehlerflags, die seine Ursache während des Vorfalls gesetzt hat.
+
+Die Methode xref:protocol:blickfeld/diagnostics/services/time_series.adoc#GetHealthEvents[`get_health_events`] des xref:protocol:blickfeld/diagnostics/services/time_series.adoc[Dienstes `TimeSeries`] liefert die Änderungen der Zustände der Module des Geräts mit ihren Fehlerflags für die letzten `time_span` Sekunden (Standard 24 Stunden). Jedes Gerät zeichnet seine eigenen Module auf; fragen Sie jedes Gerät eines Schwarms ab.

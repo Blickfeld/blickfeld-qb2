@@ -1,0 +1,40 @@
+= Object tracking
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+include::partial$blickfeld_urls.adoc[]
+:stem: latexmath
+
+Object tracking turns the foreground points into objects and follows each object from frame to frame.
+You make its settings in the xref:setup:background.adoc#_further_settings_in_the_same_panel[Detection settings].
+
+[.only-security]
+The object-based and the directional security zones raise their alarms from these objects, which keeps their false alarm rate low.
+
+[.only-traffic]
+Traffic lanes share the detection: within each lane, the foreground neighbor filter and the DBSCAN clustering find the vehicles. Each lane tracks and classifies its vehicles itself, see the xref:manual-qb2:traffic:how-it-works.adoc#_processing_chain[processing chain of a traffic lane].
+
+[.only-qb2]
+For xref:manual-qb2:people:how-it-works.adoc[people counting], the directional and the object-based security zones count the persons from the tracked objects.
+
+.Object tracking process overview
+image::object-tracking.svg["The foreground point cloud is grouped into three objects in the detection step, and the tracking step lists each object with its ID, position, orientation, lifetime and travelled distance"]
+
+[cols="1,3,2",options="header"]
+|===
+| Step | What it does | Where you set it
+
+| xref:object_tracking/detection.adoc[Detection]
+| The xref:motion_detection/index.adoc[foreground point cloud] is filtered and divided into cohesive clusters, the detected objects. A detected object exists in a single frame.
+| *Foreground neighbor filter* in the *Detection settings*
+
+| xref:object_tracking/tracking.adoc[Tracking]
+| The detected objects are followed across frames. Each object keeps a unique ID and gets attributes such as lifetime, velocity and travelled distance, which the object-based and the directional security zones use.
+| No settings in the WebGUI
+
+| xref:object_tracking/classification.adoc[Classification]
+| Each object is classified, by default by its size into small, medium and large. With a pre-trained model, the model assigns the class instead.
+| *Minimum object surface area* in the *Detection settings*
+|===
+
+Developers can stream the tracked objects through the xref:protocol:blickfeld/percept_processing/services/objects.adoc#Stream[objects API], for example for visualization.

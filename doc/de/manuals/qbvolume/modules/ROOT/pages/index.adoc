@@ -1,0 +1,40 @@
+= QbVolume
+:page-lang: de
+:page-translation: ai
+:page-pagination: next
+
+image::qbvolume.png[QbVolume,210,float=right]
+
+QbVolume misst das Volumen von Schüttgut in freistehenden Halden, Bunkern, Silos und anderen Lagerflächen. Der Sensor berechnet das Volumen und eine Oberflächenkarte direkt auf dem Gerät in einem einstellbaren Intervall und überträgt die Ergebnisse über MQTT, Blickfeld Flow oder die API an Ihre Systeme. Dieses Handbuch gilt auch für einen Qb2, der für die Volumenmessung eingesetzt wird.
+
+QbVolume lässt sich in vielen Anwendungen einsetzen, siehe xref:volume:how-it-works.adoc#_applications[Anwendungen]. Dieses Handbuch begleitet einen QbVolume von der Standortplanung bis zur ersten Volumenmessung in Ihrem System.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:volume:plan-site.adoc[Installieren]*
+
+Legen Sie Ihre Anforderungen fest, simulieren Sie den Standort, planen und montieren Sie die Sensoren.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Einrichten]*
+
+Richten Sie die Sensoren aus, prüfen Sie die Punktwolke in der Ansicht, zeichnen Sie die Volumenzonen, tarieren Sie sie und stellen Sie das Messintervall ein.
+
+a|
+*xref:operation:push.adoc[Verbinden]*
+
+Senden Sie die Volumendaten über MQTT, mit Blickfeld Flow oder über die API an Ihr System, oder nutzen Sie das Blickfeld Dashboard.
+
+a|
+*xref:volume:read-measurements.adoc[Betreiben]*
+
+Lesen Sie das Volumen, die Volumenkarte und die Abdeckung jeder Zone ab.
+|===
+
+Neu beim Sensor? xref:volume:how-it-works.adoc[] erläutert jeden Schritt von der Punktwolke bis zum Ergebnis. Was sich zuletzt geändert hat, steht in xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+Diese Seiten ergänzen die jedem Gerät beiliegende xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Kurzanleitung]. Ihre Sicherheitshinweise gelten jederzeit und haben Vorrang vor dieser Dokumentation.
+====

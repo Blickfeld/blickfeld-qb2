@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" data-i18n="true"
+     role="img" aria-label="Drei Arten, einen Qb2 für den Verkehr zu montieren: vertikal über der Fahrspur, mit dem dichten Band entlang der Fahrspurmitte; vertikal von der Seite, so gekippt, dass das dichte Band ebenfalls entlang der Fahrspurmitte liegt; und horizontal mit Neigung nach unten, mit dem dichten Band quer über zwei Fahrspuren.">
+  <title>Drei Arten, einen Qb2 für den Verkehr zu montieren</title>
+  <desc>
+    Drei Bilder. Links, Draufsicht: Ein Qb2 hängt an einer Schilderbrücke über einer Fahrspur, in vertikaler Ausrichtung; sein schmales Sichtfeld blickt entlang der Fahrspur, und das dichte Band des Scanmusters verläuft als gelbe Linie entlang der Fahrspurmitte, während ein Pkw hindurchfährt. Mitte, Draufsicht: Ein Qb2 an einem Mast am Straßenrand, ebenfalls vertikal und zur Fahrspur hin gekippt, sodass sein dichtes Band vor dem Sensor ebenfalls entlang der Fahrspurmitte liegt. Rechts, Seitenansicht: Ein Qb2 an einem Mast, horizontal montiert und nach unten geneigt, sodass sein dichtes Band die Straße trifft; ein kleiner Einschub in Draufsicht zeigt das Band quer über zwei Fahrspuren, während Pkw es passieren.
+  </desc>
+
+  <defs>
+    <clipPath id="tm-p1"><rect x="0" y="0" width="240" height="262"/></clipPath>
+    <clipPath id="tm-p2"><rect x="240" y="0" width="240" height="262"/></clipPath>
+    <clipPath id="tm-inset"><rect x="588" y="14" width="124" height="88" rx="6"/></clipPath>
+  </defs>
+
+  <!-- 1: vertical, above the lane, plan view -->
+  <path d="M92 0 L92 262 M192 0 L192 262" stroke="currentColor" stroke-width="2"/>
+  <path d="M142 0 L142 262" stroke="currentColor" stroke-width="2" stroke-dasharray="12 10" opacity=".5"/>
+  <g clip-path="url(#tm-p1)">
+    
+    <!-- car in the lane under the gantry -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="167 -10;167 -10;167 330;167 330" keyTimes="0;0.05;0.45;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.3 .1 .7 .9;0 0 1 1"/>
+      <g transform="rotate(0) scale(0.8)">
+        <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="-18" y="-15" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="14" y="-15" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="-18" y="-55" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="14" y="-55" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="-15" y="-60" width="30" height="60" rx="8" fill="#CDD2D5"/>
+          <path d="M-12 -16 Q0 -19 12 -16 L10 -26 L-10 -26 Z" fill="#33383A" stroke-width="1.2"/>
+          <path d="M-10 -44 L10 -44 L11 -51 Q0 -53 -11 -51 Z" fill="#33383A" stroke-width="1.2"/>
+          <path d="M-15 -24 L-19 -22 M15 -24 L19 -22" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <!-- narrow field of view along the lane, the dense band on its centre line -->
+  <path fill="currentColor" opacity=".08" d="M167 222 L141.89 17.54 A206 206 0 0 1 192.11 17.54 Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity=".55" d="M167 222 L141.89 17.54 A206 206 0 0 1 192.11 17.54 Z"/>
+  <path d="M167 210 L167 20" stroke="#FFDF63" stroke-width="9" opacity=".35" stroke-linecap="round"/>
+    <path d="M167 210 L167 20" stroke="#FFDF63" stroke-width="3" stroke-linecap="round"/>
+  <path d="M88 92 L161 92" stroke="currentColor" stroke-width="1" opacity=".5"/>
+  <circle cx="167" cy="92" r="2.5" fill="currentColor"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="84" y="96" text-anchor="end">dichtes Band</text>
+  <!-- gantry across the road, the lidar hanging from it over the lane -->
+  <rect x="161" y="233" width="51" height="6" rx="1.5" fill="#CDD2D5" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="212" cy="236" r="5" fill="#CDD2D5" stroke="currentColor" stroke-width="2"/>
+  <g data-device="side" data-x="167" data-y="222" data-scale="0.36" data-rotate="-90">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M159.75 233.88 L159.75 235.43 L162.01 235.43 L162.01 233.88 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M171.77 233.88 L171.77 236.87 L176.63 236.87 L176.63 233.88 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M153.91 233.88 L153.91 230.96 L153.5 230.96 L153.5 229.16 C153.5 228.66 153.75 228.23 154.08 228.23 L154.29 216.02 Q154.29 214.94 155.37 214.94 L178.63 214.94 Q179.71 214.94 179.71 216.02 L179.92 228.23 C180.25 228.23 180.5 228.66 180.5 229.16 L180.5 230.96 L180.09 230.96 L180.09 233.88 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M158 217.34 L158 214.94 L177.98 214.94 L177.98 217.34 Z" fill="#CDD2D5"/>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="117" y="227" text-anchor="middle">Qb2</text>
+
+  <!-- 2: vertical, from the roadside, plan view -->
+  <path d="M280 0 L280 262 M380 0 L380 262" stroke="currentColor" stroke-width="2"/>
+  <path d="M330 0 L330 262" stroke="currentColor" stroke-width="2" stroke-dasharray="12 10" opacity=".5"/>
+  <g clip-path="url(#tm-p2)">
+    
+    <!-- car in the lane next to the pole -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="355 -10;355 -10;355 330;355 330" keyTimes="0;0.3;0.7;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.3 .1 .7 .9;0 0 1 1"/>
+      <g transform="rotate(0) scale(0.8)">
+        <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="-18" y="-15" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="14" y="-15" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="-18" y="-55" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="14" y="-55" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="-15" y="-60" width="30" height="60" rx="8" fill="#CDD2D5"/>
+          <path d="M-12 -16 Q0 -19 12 -16 L10 -26 L-10 -26 Z" fill="#33383A" stroke-width="1.2"/>
+          <path d="M-10 -44 L10 -44 L11 -51 Q0 -53 -11 -51 Z" fill="#33383A" stroke-width="1.2"/>
+          <path d="M-15 -24 L-19 -22 M15 -24 L19 -22" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <!-- field of view from the roadside across the lane; the sensor is rolled so that the dense band lies
+       along the lane centre, from where the field of view reaches it -->
+  <path fill="currentColor" opacity=".08" d="M408 222 L305.1 39 A210 210 0 0 1 378.9 14 Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity=".55" d="M408 222 L305.1 39 A210 210 0 0 1 378.9 14 Z"/>
+  <path d="M355 128 L355 24" stroke="#FFDF63" stroke-width="9" opacity=".35" stroke-linecap="round"/>
+    <path d="M355 128 L355 24" stroke="#FFDF63" stroke-width="3" stroke-linecap="round"/>
+  <!-- pole at the roadside, the lidar on a short arm -->
+  <path d="M411.79 233.26 L434 233.26" stroke="currentColor" stroke-width="3"/>
+  <circle cx="434" cy="233.26" r="5" fill="#CDD2D5" stroke="currentColor" stroke-width="2"/>
+  <g data-device="side" data-x="408" data-y="222" data-scale="0.36" data-rotate="-108.6">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M404.91 235.57 L405.41 237.04 L407.56 236.32 L407.06 234.85 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M416.31 231.74 L417.26 234.57 L421.87 233.02 L420.92 230.19 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M399.39 237.43 L398.46 234.67 L398.06 234.8 L397.49 233.1 C397.33 232.62 397.43 232.13 397.74 232.02 L394.05 220.39 Q393.71 219.37 394.73 219.02 L416.77 211.6 Q417.79 211.26 418.14 212.28 L422.24 223.78 C422.54 223.68 422.92 224.01 423.08 224.48 L423.65 226.19 L423.26 226.32 L424.19 229.09 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M397.99 220.46 L397.22 218.18 L416.16 211.81 L416.92 214.09 Z" fill="#CDD2D5"/>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="408" y="252" text-anchor="middle">Qb2</text>
+
+  <!-- 3: horizontal and tilted down, side view along the road -->
+  <path d="M484 236 L712 236" stroke="currentColor" stroke-width="2"/>
+  <rect x="487.5" y="116" width="5" height="120" fill="currentColor"/>
+  <path d="M490 121.7 L507.93 121.7" stroke="currentColor" stroke-width="3"/>
+  <!-- field of view hitting the road, the dense band in its middle -->
+  <path fill="currentColor" opacity=".08" d="M518 128 L712 160.46 L712 236 L595.04 236 Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity=".55" d="M712 160.46 L518 128 L595.04 236"/>
+  <path d="M529.02 134.89 L690.84 236" stroke="#FFDF63" stroke-width="9" opacity=".35" stroke-linecap="round"/>
+    <path d="M529.02 134.89 L690.84 236" stroke="#FFDF63" stroke-width="3" stroke-linecap="round"/>
+  <!-- down tilt: from the horizontal to the dense band -->
+  <path d="M518 128 L588 128" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
+  <path d="M574 128 A56 56 0 0 1 565.49 157.68" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="548" y="118" text-anchor="start">Neigung nach unten</text>
+  <g data-device="side" data-x="518" data-y="128" data-scale="0.36" data-rotate="32">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M511.77 115.55 L510.46 114.73 L509.25 116.66 L510.57 117.48 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M505.4 125.75 L502.86 124.17 L500.29 128.29 L502.82 129.87 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M514.86 110.61 L517.33 112.15 L517.55 111.8 L519.08 112.76 C519.51 113.02 519.74 113.46 519.57 113.74 L529.8 120.39 Q530.72 120.96 530.15 121.88 L517.82 141.6 Q517.25 142.52 516.33 141.94 L505.87 135.66 C505.7 135.93 505.2 135.92 504.77 135.65 L503.24 134.7 L503.46 134.35 L500.99 132.8 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M526.72 122.83 L528.75 124.11 L518.17 141.05 L516.13 139.78 Z" fill="#CDD2D5"/>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="490" y="110" text-anchor="middle">Qb2</text>
+
+  <!-- inset, plan view: the dense band lies across both lanes -->
+  <rect x="588" y="14" width="124" height="88" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+  <g clip-path="url(#tm-inset)">
+    <g transform="translate(600 94)">
+      <path fill="currentColor" opacity=".08" d="M0 0 L46.35 -142.66 A150 150 0 0 1 148.54 20.88 Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity=".55" d="M0 0 L46.35 -142.66 A150 150 0 0 1 148.54 20.88 Z"/>
+    </g>
+    <path d="M588 36 L712 36 M588 84 L712 84" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M588 60 L712 60" stroke="currentColor" stroke-width="1.6" stroke-dasharray="7 6" opacity=".5"/>
+    <path d="M690.84 33 L690.84 87" stroke="#FFDF63" stroke-width="8.5" opacity=".35" stroke-linecap="round"/>
+    <path d="M690.84 33 L690.84 87" stroke="#FFDF63" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <!-- car in the near lane -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="730 72;730 72;560 72;560 72" keyTimes="0;0.53;0.82;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.3 .1 .7 .9;0 0 1 1"/>
+      <g transform="rotate(90) scale(0.36)">
+        <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="-18" y="-15" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="14" y="-15" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="-18" y="-55" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="14" y="-55" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="-15" y="-60" width="30" height="60" rx="8" fill="#CDD2D5"/>
+          <path d="M-12 -16 Q0 -19 12 -16 L10 -26 L-10 -26 Z" fill="#33383A" stroke-width="1.2"/>
+          <path d="M-10 -44 L10 -44 L11 -51 Q0 -53 -11 -51 Z" fill="#33383A" stroke-width="1.2"/>
+          <path d="M-15 -24 L-19 -22 M15 -24 L19 -22" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+    
+    <!-- car in the far lane -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="730 48;730 48;560 48;560 48" keyTimes="0;0.63;0.92;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.3 .1 .7 .9;0 0 1 1"/>
+      <g transform="rotate(90) scale(0.36)">
+        <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="-18" y="-15" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="14" y="-15" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="-18" y="-55" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="14" y="-55" width="4" height="10" rx="1.5" fill="#33383A" stroke="none"/>
+          <rect x="-15" y="-60" width="30" height="60" rx="8" fill="#CDD2D5"/>
+          <path d="M-12 -16 Q0 -19 12 -16 L10 -26 L-10 -26 Z" fill="#33383A" stroke-width="1.2"/>
+          <path d="M-10 -44 L10 -44 L11 -51 Q0 -53 -11 -51 Z" fill="#33383A" stroke-width="1.2"/>
+          <path d="M-15 -24 L-19 -22 M15 -24 L19 -22" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g data-device="top" data-x="600" data-y="94" data-scale="0.18" data-rotate="-32">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M596.61 99.78 L595.34 100.57 L596.63 102.63 L597.9 101.84 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M597.52 101.25 L596.87 101.66 L597.47 102.62 L598.12 102.21 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M588.91 87.45 L590.14 86.68 L589.9 86.3 L590.67 85.82 C590.88 85.69 591.13 85.68 591.22 85.82 L596.45 82.68 Q596.91 82.39 597.19 82.85 L606.79 98.21 Q607.07 98.66 606.62 98.95 L601.5 102.28 C601.58 102.41 601.47 102.63 601.25 102.77 L600.49 103.24 L600.25 102.86 L599.02 103.64 Z" fill="#33383A" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M597.33 87.6 L599.37 86.33 L606.62 97.93 L604.58 99.2 Z" fill="#CDD2D5"/>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="120" y="288" text-anchor="middle">Vertikal, über der Fahrspur</text>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="360" y="288" text-anchor="middle">Vertikal, von der Seite</text>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="600" y="288" text-anchor="middle">Horizontal, zwei Fahrspuren</text>
+</svg>

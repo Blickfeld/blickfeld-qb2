@@ -1,0 +1,94 @@
+version: '2.1'
+codename: MIRA
+date: '2024-06-28'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.1
+intro: This release brings ONVIF events, a new object tracking, user management for administrators and a preview of processing across several sensors.
+highlights:
+- title: ONVIF events and stream authentication
+  text: "ONVIF: Support for motion and zone events via pull-point mechanism.\nONVIF: Support for tampering & on-device processing health system events.\nONVIF: Video resolution set to 800x600 with frame-rate of 7Hz.\nONVIF: support for events in Milestone VMS.\nSupport basic-authentication for ONVIF & RTSP video streaming."
+  image:
+  application: security
+  summary: A VMS can subscribe to motion and zone events and to tampering and processing health events over the ONVIF pull-point mechanism, including Milestone. The video stream runs at 800x600 pixels and 7 Hz, and ONVIF and RTSP streaming support basic authentication.
+  see:
+  - operation:onvif/events.adoc
+  - operation:onvif/authentication.adoc
+  - operation:onvif/vms/milestone.adoc
+- title: New object tracking
+  text: "Enhancement: Add object tracking based on joint integrated probabilistic data association (JIPDA).\nEnhancement: Publish additional properties (lifetime, intrusion status, tracking confidence) for tracked objects.\nEnhancement: Filter objects which consist of mostly background points (e.g. vegetation).\nEnhancement: Bounding box calculation for detected objects by using the 5th to 95th percentile."
+  image:
+  application: platform
+  qbbasic: false
+  summary: Objects are tracked with joint integrated probabilistic data association (JIPDA), and each tracked object reports its lifetime, intrusion status and tracking confidence. Objects that consist mostly of background points, such as vegetation, are filtered out, and bounding boxes are computed from the 5th to the 95th percentile of the points.
+  see:
+  - operation:object_tracking/tracking.adoc
+  - operation:object_tracking/detection.adoc
+- title: Object sizes for object-based zones
+  text: Option to configure the sizes for Object based security zones.
+  image:
+  application: security
+  summary: You can configure the object sizes an object-based security zone uses.
+  see:
+  - setup:zones.adoc#_object
+- title: User management for administrators
+  text: 'User Management: Add admin view for user-management to add, delete, block or reset accounts on the Qb2.'
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/153072220/6f9b53e5-baa9-448f-897b-496d484c1c38
+  application: platform
+  summary: An admin view lets you add, delete, block and reset the accounts on the sensor.
+  see:
+  - working_principles:user-management.adoc
+  - operation:authentication.adoc
+- title: Factory reset
+  text: 'Factory reset: Method to delete all user configuration and set the device to the factory state.'
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/153072220/9b302fe5-5a67-432c-a187-a9fa62114074
+  application: platform
+  summary: A factory reset deletes all user configuration and returns the device to its factory state.
+  see:
+  - protocol:blickfeld/config/services/storage.adoc
+- title: Tracking across several sensors (preview)
+  text: "Feature Preview: Distributed processing for object tracking across multiple sensors (swarm).\nWebGUI: Display all point clouds for multi sensor setups"
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/153072220/f2c403a0-bc68-4e60-9fe7-dd4bdd93aa1e
+  application: platform
+  qbbasic: false
+  summary: As a feature preview, object tracking can be distributed across several sensors in a swarm. The WebGUI shows the point clouds of all sensors in a multi-sensor setup.
+  see:
+  - manual-qbprotect:operation:sensor_setup.adoc
+- title: Occupancy zone for volume measurement
+  text: Add Occupancy zone to conditionally enable volume measurement.
+  image:
+  application: volume
+  summary: Use an occupancy zone to enable the volume measurement conditionally.
+  see:
+  - setup:zones.adoc#_suppress_disturbed_measurements
+- title: NTP time synchronization
+  text: 'WebGUI: Extend network view to configure NTP time synchronization.'
+  image:
+  application: platform
+  summary: You configure NTP time synchronization in the network view of the WebGUI.
+  see:
+  - operation:firmware_networking.adoc
+  - protocol:blickfeld/system/config/time_synchronization.adoc
+breaking: []
+fixes:
+- text: Flows run continuously, as the Node-RED safe mode is disabled gracefully.
+  qbbasic: false
+- text: Recording handles data better and performs faster.
+  qbbasic: false
+- text: Moving a rotated zone follows its rotated directions.
+  qbbasic: false
+- text: Tracked objects that no sensor sees any more no longer trigger an alarm, and the point cloud viewer shows only objects that at least one sensor currently sees (2.1.3).
+  application: security
+- text: The initial background point cloud contains its creation timestamp (2.1.3).
+  qbbasic: false
+- Protobuf messages from the `blickfeld_qb2` pip package support `deepcopy` and `pickle` (2.1.3).
+- text: A sensor setup with swarm enabled creates its application key also when user management is disabled (2.1.3).
+  qbbasic: false
+gallery:
+- caption: User Management Admin View
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/153072220/6f9b53e5-baa9-448f-897b-496d484c1c38
+- caption: Factory Reset
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/153072220/9b302fe5-5a67-432c-a187-a9fa62114074
+- caption: Distributed processing for object tracking across multiple sensors (swarm)
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/153072220/f2c403a0-bc68-4e60-9fe7-dd4bdd93aa1e
+sections:
+- title: Patch Release v2.1.3
+  text: "* Bugfix: Tracked objects which were no longer visible to any sensor caused zones to trigger an alarm.\n* Bugfix: Point cloud viewer only shows tracked objects which are currently visible to at least one sensor.\n* Bugfix: Initial background point cloud now contains the creation timestamp.\n* Bugfix: Allow `deepcopy` & `pickle` of protobuf messages obtained through the `blickfeld_qb2` pip package.\n* Bugfix: Swarm enabled sensor setup no longer fails to create an application key when user management is disabled."

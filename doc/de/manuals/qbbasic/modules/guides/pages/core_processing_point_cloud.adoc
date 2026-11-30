@@ -1,0 +1,93 @@
+= Punktwolke abrufen
+:page-lang: de
+:page-translation: ai
+:imagesdir: ../assets/images
+
+Die Beispiele verwenden die xref:developer:client_libraries/python.adoc[Python-Bibliothek] und melden sich mit einem xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssel] an. Ersetzen Sie `qb2-xxxxxxxxx` durch den Hostnamen oder die IP-Adresse Ihres Sensors und `application-key-for-qb2-xxxxxxxxx` durch das Geheimnis Ihres Schlüssels.
+
+[[_fetching_point_cloud_frames_from_qb2]]
+== Punktwolken-Frames abrufen
+
+Der gRPC-Dienst `PointCloud` in `blickfeld_qb2.core_processing.services` liefert Frames.
+
+[[_fetch_a_single_frame]]
+=== Einzelnen Frame abrufen
+
+Die Methode `get` liefert einen Frame.
+
+[source,python]
+----
+include::example$point_cloud_get.py[]
+----
+
+Ausgabe:
+
+[,console]
+----
+include::example$point_cloud_get.out[]
+----
+
+[[_stream_frames_continuously]]
+=== Frames fortlaufend streamen
+
+Die Methode `stream` liefert einen Frame nach dem anderen. Das Beispiel endet nach drei Frames.
+
+[source,python]
+----
+include::example$point_cloud_stream.py[]
+----
+
+Ausgabe:
+
+[,console]
+----
+include::example$point_cloud_stream.out[]
+----
+
+[.only-volume]
+[[_on_a_qbvolume_hemispherical]]
+=== Auf einem QbVolume Hemispherical
+
+Auf einem xref:manual-qbvolume:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical] liefert der Dienst `PointCloud` die hemisphärische Punktwolke des Drehtischs im Koordinatensystem des Drehtischs, ein Frame pro Erfassung.
+Eine Erfassung läuft nur, solange ein Client auf die Punktwolke wartet oder sie streamt.
+
+* `get` liefert sofort die letzte Erfassung. Ohne gespeicherte Erfassung wartet es auf die nächste.
+* `stream` liefert jede Erfassung, sobald sie abgeschlossen ist.
+* Die Metadaten `cache-control` ändern, welche Erfassung akzeptiert wird: `no-cache` fordert eine neue Erfassung an, `max-age=<seconds>` akzeptiert eine gespeicherte, die höchstens so alt ist. Mit `max-age` beginnt `stream` mit der gespeicherten Erfassung.
+* Die Metadaten `blickfeld-proxy-skip-routes: hemispherical` liefern die Frames des Qb2 selbst.
+
+Eine neue Erfassung fährt den Drehtisch in die Ausgangsposition, wartet, bis sich der Laser aufgewärmt hat, und dreht durch jede Position, was eine Minute oder länger dauert. Geben Sie dem Aufruf ein ausreichend langes Timeout:
+
+[source,python]
+----
+frame = service.get(metadata={"cache-control": "no-cache"}, timeout=300).frame
+----
+
+[[_read_the_points_of_a_frame]]
+== Punkte eines Frames auslesen
+
+Dieses Beispiel setzt das unter <<_fetch_a_single_frame,Einzelnen Frame abrufen>> fort und verwendet dessen `frame`. Es berechnet für jeden Punkt den Azimut und die Elevation aus seinen kartesischen Koordinaten `xyz`.
+
+[source,python]
+----
+include::example$point_cloud_angles.py[]
+----
+
+[[_plot_the_frame]]
+== Frame darstellen
+
+Dieses Beispiel setzt die beiden obigen fort und verwendet deren `frame`, `np`, `azimuth` und `elevation`. Es stellt die Elevation über dem Azimut der Punkte zwischen 20° und 30° Azimut und oberhalb von 5° Elevation dar, eingefärbt nach ihrer Photonenzahl.
+Es benötigt https://matplotlib.org/[Matplotlib]:
+
+[,console]
+----
+pip install matplotlib
+----
+
+[source,python]
+----
+include::example$point_cloud_plot.py[]
+----
+
+.Der dargestellte Teil des Punktwolken-Frames
+image::guides:point-cloud-plot.png["Streudiagramm der Elevation von 0,09 bis 0,34 rad über dem Azimut von 0,35 bis 0,52 rad: Die Punkte liegen auf den Scanlinien des Sensors, mit Lücken dort, wo er nichts erfasst hat",840,680]

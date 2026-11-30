@@ -1,0 +1,320 @@
+= Troubleshooting
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+== The sensor is not reachable
+
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| The sensor does not answer two minutes after power-up.
+| The sensor gets no power, or the network link is down.
+| Check that the switch port delivers PoE according to IEEE 802.3af or 802.3at and shows a link, and that the ring of the M12 connector is tight.
+
+| The sensor does not start on a PoE injector that works with other devices.
+| The injector is a passive PoE injector.
+| Use an injector or a switch according to xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_power_over_ethernet[IEEE 802.3af or 802.3at].
+
+| Several sensors on one switch stop or restart at random.
+| The PoE budget of the switch is too small.
+| Check the total PoE budget of the switch. Every sensor draws up to 13 W.
+
+| The hostname `qb2-<serial number>.local` does not resolve.
+| DNS or mDNS in the network, or the operating system of the computer, does not resolve the name.
+| Open the WebGUI with the IP address the DHCP server gave to the sensor, for example `https://192.168.1.42/`.
+
+| The network has no DHCP server, or the address of the sensor is unknown.
+| Without an address from DHCP, the sensor only has a link-local address from the range `169.254.0.0/16`.
+| Connect over the xref:operation:firmware_networking.adoc#_fall_back_ip_address[fallback IP address] `192.168.26.26`.
+
+| The sensor is not reachable after new network settings were applied.
+| The new settings do not fit the network.
+| Connect over the fallback IP address and correct the settings.
+
+| The fallback IP address does not answer.
+| The computer is not in the subnet `192.168.26.0/24`, or not connected over Ethernet.
+| Give the computer the address `192.168.26.25` with the subnet mask `255.255.255.0` and connect it over Ethernet directly to the sensor or to the same switch. [.not-security]#The fallback IP address is not available over WiFi.#
+
+| The browser warns that the connection is not private.
+| The certificate of the sensor is signed by Blickfeld, which the browser does not know.
+| xref:operation:authentication.adoc#_accept_the_certificate[Accept the certificate]. The connection is encrypted all the same.
+
+| The WebGUI shows *Failed to connect* at the bottom of the sidebar.
+| The browser lost the connection to the sensor.
+| Check the network, then reload the page.
+
+| [.not-security]#*Validate* fails with WiFi.#
+| The access point does not accept the credentials, or the DHCP server does not answer.
+| Check the *SSID*, the password, the access point and the DHCP server.
+
+| [.not-security]#The sensor is not reachable after WiFi settings were applied.#
+| The WiFi connection does not work.
+| The fallback IP address stays reachable over Ethernet. Use it to correct the settings.
+
+| [.not-security]#The WiFi network is not found.#
+| The sensor uses the 2.4 GHz band only.
+| Connect the sensor to a 2.4 GHz network.
+|===
+
+== Signing in fails
+
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| The label with the initial password is missing or cannot be read.
+| The label is on the bottom of the housing, which is hard to reach once the sensor is mounted.
+| Read the QR code on the label of the shipping box, which holds the serial number and the initial password. To set up a device without an administrator, tap it instead.
+
+| The page says `Exceeded maximum number of login attempts`.
+| A wrong password was entered five times.
+| Wait for the time shown, at most five minutes, then sign in with the right password.
+
+| A person has forgotten the password.
+|
+| An administrator xref:working_principles:user-management.adoc#_reset[resets it].
+
+| The password of `admin` is lost.
+|
+| Another account with the access level `ADMIN` resets it. If there is none, click *Forgot password?* on the *Sign in* page.
+
+| Every page leads to *Set up the device*.
+| The device has no administrator account, for example after a factory reset.
+| Create the administrator account in the setup.
+
+| The account shows *Blocked*.
+| An administrator has blocked it.
+| An administrator unblocks it by resetting its password.
+
+| Sign-in fails with *Authentication over insecure channel not allowed.*
+| The WebGUI was opened with `http://`.
+| Open it with `https://`.
+
+| *Sign in* or *Activate* stays greyed out.
+| A field is empty, the new passwords do not match, or the new password is too weak.
+| Fill in every field and choose a password that meets the xref:operation:authentication.adoc#_initial_login[password rules].
+|===
+
+== The time is wrong
+
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| The times in the WebGUI differ from the clock of the computer.
+| The WebGUI shows times in the time zone of the sensor.
+| xref:operation:time_synchronization.adoc#_select_the_time_zone[Select the time zone] of the site.
+
+| *Synchronized* stays `False`.
+| The sensor does not reach a time server.
+| Check the address of the server, the gateway and the DNS server of the sensor and the firewall.
+
+| The time is wrong after a power cycle.
+| The time was set by hand, and the sensor has no battery to keep its clock running.
+| Use a time server (NTP).
+
+| The configured time servers are gone.
+| Clicking *NTP* resets the list of time servers.
+| Add the time servers again.
+
+| [.not-basic]#The time settings are greyed out with *Managed by the Swarm leader*.#
+| The sensor is a follower in a swarm.
+| Change them on the leader.
+|===
+
+== A firmware update fails
+
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| The row *Fetch & install* shows no version, and there is no *Releases* list.
+| The computer running the browser has no internet access.
+| xref:firmware.adoc#_update_with_a_bundle_file[Update with a bundle file].
+
+| *Update to latest firmware* fails.
+| The sensor itself cannot reach the internet.
+| Check the default gateway, the DNS server and the firewall, or update with a bundle file.
+
+| The upload of a bundle fails.
+| The bundle does not match the installed firmware, or the file is incomplete.
+| Download the `qb-family-bundle` again.
+
+| The sensor rejects a release.
+| The release is below the downgrade limit of the installed firmware.
+| Install a release at or above the downgrade limit.
+
+| The sensor does not come back after the update.
+| The sensor is still rebooting, or the update was interrupted.
+| Wait a few minutes and reload the page. If the WebGUI shows the recovery mode page, see below.
+|===
+
+== The diagnostics show a warning or an error
+
+Open *System* > *Diagnostics*, click the box with the warning and read its xref:diagnostics.adoc[condition] in the details.
+
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| *Secure* warns `Device is unprotected`.
+| The account `admin` has not been activated.
+| Activate it with the initial login.
+
+| A box shows *Failed* with the reason `Unavailable`.
+| The WebGUI cannot reach the service of the box. This is normal for a few seconds after a reboot.
+| Wait. If the state stays, generate a diagnostics report and contact Blickfeld Support.
+
+| *System* shows `Network connectivity might be limited.` or a warning about the time synchronization.
+| The network or the time settings do not fit the network.
+| Correct the network or the time settings.
+
+| *Laser*, *Detector* or a mirror shows an error.
+| A hardware problem.
+| Run the self test, generate a diagnostics report and contact Blickfeld Support.
+
+| [.not-volume.not-basic]#*Processing* warns that a sensor of the setup failed.#
+| One of the sensors of the setup is not available.
+| xref:operation:sensor_setup.adoc#_when_a_sensor_drops_out[Check that sensor].
+
+| [.only-volume]#*Processing* warns that a sensor of the setup failed.#
+| One of the sensors of the setup is not available.
+| Check that sensor, or keep the setup working without it with xref:setup:sensor-setup.adoc#_add_another_sensor[*Allow failures*].
+|===
+
+== There is no point cloud
+
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| The Viewer shows *Loading point cloud* for a long time.
+| The sensor is still starting, or the connection to it is interrupted.
+| Wait up to 120 seconds after power-up; below -30 °C the start-up can take up to 30 minutes. Check the connection indicator and the health of *Point cloud* in *System* > *Diagnostics*.
+
+| The Viewer shows no points, and nothing is loading.
+| The point cloud is switched off in the Viewer.
+| Switch it on in *Viewer configuration* > *Point cloud*.
+
+| The WebGUI shows the *Recovery Mode* page.
+| The firmware could not start or was not installed completely.
+| Follow the steps for xref:recovery.adoc[recovery mode].
+
+| [.not-volume.not-basic]#The Viewer shows only moving points, or nothing in a still scene.#
+| The *Mode* of the Viewer is *Foreground*.
+| Press kbd:[R] or choose *Standard* in *Viewer configuration* > *Point cloud*.
+|===
+
+== The point cloud is poor
+
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| The point cloud has fewer points than usual, or gaps that no object explains.
+| The window is dirty, or something close to the sensor blocks the view.
+| xref:service_and_maintenance:cleaning.adoc[Clean the window]. Remove what blocks the view, for example a cable, a branch or the bracket.
+
+| The point cloud is still weak after cleaning.
+| The window is scratched or damaged.
+| Do not operate the sensor; contact Blickfeld Support.
+
+| Distant objects return too few points.
+| The scan pattern is too coarse or the laser energy too low for the size of the area.
+| xref:setup:scan-pattern.adoc#_fine_tune[Fine-tune the scan pattern].
+
+| The point cloud shifts or shakes.
+| The bracket is loose or the structure vibrates.
+| Tighten all screws and levers of the bracket. Mount the sensor on a structure that does not vibrate.
+
+| Part of the scene is missing or degraded at certain times of the day.
+| Direct sunlight or its reflections fall on the window.
+| Turn the sensor so that the window faces away from the path of the sun.
+
+| The sensor does not see objects close to its pole.
+| The sensor is mounted high and does not reach the area below it.
+| Lower it, tilt it further down, or cover the area from a second sensor.
+
+| [.not-basic]#The point cloud does not lie flat on the ground grid.#
+| The sensor is not aligned, or it has been moved.
+| Align it again in xref:setup:sensor-setup.adoc[].
+|===
+
+== Reset and recovery
+
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| The sensor enters recovery mode again and again, or restarts again and again.
+| An unstable power supply interrupts the start-up.
+| Check the PoE source and the cable, and do not switch the sensor off while it starts. Then boot the existing firmware.
+
+| The WebGUI keeps showing *Rebooting device*.
+| The sensor is not reachable after the reboot, for example because a factory reset with *Erase everything* restored the default network settings.
+| Try the hostname from the device label or the fallback IP address.
+
+| The sensor lost its network connection after an import.
+| The import applied the network settings of another device.
+| Use the fallback IP address to correct them. Leave *Network Setup* off when you copy a configuration to a second device.
+
+| The configuration is beyond repair.
+|
+| xref:maintenance.adoc#_reset_to_the_factory_state[Reset the sensor to the factory state]. Export the configuration first if you may need it again.
+|===
+
+[.only-security]
+== Alarms and the video management system
+
+[.only-security]
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| False, missed or late alarms, tampering, alarms in bad weather.
+|
+| Go through xref:manual-qbprotect:security:understand-alarm.adoc[] step by step.
+
+| The video management system does not find the sensor, receives no events or shows no video.
+|
+| See xref:manual-qbprotect:operation:onvif/index.adoc#_troubleshooting[ONVIF troubleshooting].
+|===
+
+[.only-volume]
+== Volume measurements
+
+[.only-volume]
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| A volume looks wrong, jumps or does not update.
+|
+| See xref:manual-qbvolume:volume:read-measurements.adoc#_troubleshooting[Troubleshooting of the volume measurements].
+|===
+
+[.only-qb2]
+== Vehicles and people counting
+
+[.only-qb2]
+[cols="2,2,3",options="header"]
+|===
+| Problem | Cause | What to do
+
+| Vehicles are missing, split or wrongly classified.
+|
+| See xref:manual-qb2:traffic:read-vehicles.adoc#_troubleshooting[Troubleshooting of the vehicle data].
+
+| The counts of an entrance are off.
+|
+| See xref:manual-qb2:people:how-it-works.adoc#_limits[the limits of people counting] and xref:manual-qb2:people:plan-site.adoc#_check_the_installation[Check the installation].
+|===
+
+[[_if_nothing_helps]]
+== If nothing helps
+
+. Reboot the sensor in *System* > *Maintenance*.
+. Generate a diagnostics report while the problem is present.
+. Contact Blickfeld Support with the xref:service_and_maintenance:customer_service.adoc#_what_to_include_in_a_request[information it needs].

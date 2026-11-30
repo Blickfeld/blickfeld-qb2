@@ -1,0 +1,7 @@
+* Connect and secure
+** xref:operation:authentication.adoc[]
+** xref:operation:webgui-tour.adoc[]
+** xref:operation:firmware_networking.adoc[]
+** xref:operation:time_synchronization.adoc[]
+** xref:working_principles:user-management.adoc[]
+** xref:working_principles:authentication.adoc[]

@@ -1,0 +1,245 @@
+= Scanmuster wählen
+:page-lang: de
+:page-translation: ai
+
+Das Scanmuster legt das Sichtfeld, die Bildrate, die Energie jedes Laserpulses und die Stellen fest, an denen die Scanlinien am dichtesten liegen.
+Je mehr Frames pro Sekunde, desto weniger Scanlinien passen in jeden Frame: Eine niedrige Bildrate ergibt eine dichte Punktwolke, eine hohe Bildrate eine grobe.
+
+Der Sensor speichert beliebig viele benannte Scanmuster unter *Konfiguration* > *Scanmuster* und verwendet eines davon, das aktive Scanmuster.
+
+[IMPORTANT.not-basic.not-volume]
+====
+Eine Änderung des aktiven Scanmusters ändert jeden Laserstrahl, den der Sensor aussendet, sodass der Hintergrund nicht mehr passt.
+Halten Sie die Szene nach einer Änderung leer und lesen Sie xref:background.adoc[].
+====
+
+[[_which_pattern_to_choose]]
+== Nach Anwendung wählen
+
+[.not-basic.not-security]
+Die folgenden Muster sind Empfehlungen, keine Vorgaben der WebGUI. Erstellen Sie das Muster für Ihre Anwendung wie unter <<_create_a_custom_pattern>> beschrieben.
+
+[.only-security]
+[[_security_choose_by_use_case]]
+=== Sicherheit: nach Anwendungsfall wählen
+
+Welches Muster jeder Anwendungsfall vom Zaun bis zum Innenbereich benötigt und wie Sie den Sensor dafür montieren, steht in xref:manual-qbprotect:security:plan-site.adoc#_choose_the_scan_pattern[Sicherheitsinstallation planen].
+
+[.only-volume]
+[[_volume_the_standard_high_density_pattern]]
+=== Volumen: das hochauflösende Standardmuster
+
+Ein Volumen wird in Intervallen von Sekunden bis Stunden gemessen, daher ist eine niedrige Bildrate vertretbar.
+
+* *Gleichmäßig*, gesamtes Sichtfeld, *Foveation* aus.
+* Eine niedrige *Zielbildrate*.
+* Die *Laserenergie*, die die Anwendung benötigt: Sie hängt von der Entfernung zum Material und davon ab, wie dunkel es ist, siehe <<_fine_tune>>.
+
+[.only-traffic]
+[[_traffic_high_frame_rate_with_a_dense_band_along_the_road]]
+=== Verkehr: hohe Bildrate mit einem dichten Band entlang der Straße
+
+Die Geschwindigkeit wird aus der Bewegung zwischen Frames gemessen, daher benötigt Verkehr viele Frames pro Sekunde. Ein dichtes Band entlang der Straße hält genügend Punkte auf entfernten Fahrzeugen.
+
+* *Gleichmäßig* mit einer hohen *Zielbildrate*.
+* *Foveation* ein. Das dichte Band ist die Mittellinie des Musters bei geringer Elevation. Vertikal über oder neben der Fahrspur montiert, richten Sie es an der Mitte der Fahrspur aus; horizontal über zwei Fahrspuren montiert, neigen Sie den Sensor nach unten, sodass es quer über der Straße liegt. Siehe xref:manual-qb2:traffic:plan-site.adoc#_choose_the_mounting[Montage wählen].
+* *Frame-Modus* *Aufwärts*, das schnelle Fahrzeuge gleichmäßiger verformt.
+
+[.only-traffic]
+.Drei Arten, den Sensor für den Verkehr zu montieren
+image::shared:explainers/traffic-mounting.svg["Animierte Zeichnung der drei Montagearten: vertikal über der Fahrspur, vertikal von der Seite, horizontal über zwei Fahrspuren mit Neigung nach unten",720]
+
+[.only-qb2]
+[[_people_counting_the_full_field_of_view]]
+=== Personenzählung: das gesamte Sichtfeld
+
+Die Personenzählung benötigt den gesamten Durchgang gleichmäßig abgedeckt.
+
+* *Gleichmäßig*, gesamtes Sichtfeld, *Foveation* aus.
+* In Innenräumen und auf kurze Entfernung *Laserenergie* *Niedrig*.
+
+Montieren Sie den Sensor über dem Durchgang, siehe xref:manual-qb2:people:plan-site.adoc[Personenzählung planen].
+
+[.only-basic]
+[[_your_own_software_the_pattern_it_needs]]
+=== Ihre eigene Software: das Muster, das sie benötigt
+
+Der QbBasic führt keine eigene Wahrnehmung aus, daher richtet sich das Muster danach, was Ihre Software mit der Punktwolke macht. Gehen Sie von dem Fall aus, der Ihrem am nächsten kommt, erstellen Sie das Muster wie unter <<_create_a_custom_pattern>> und stimmen Sie es wie unten beschrieben fein ab.
+
+[.only-basic]
+[cols="1,2",options="header"]
+|===
+| Ihre Software benötigt | Muster
+
+| Die gesamte Szene gleichmäßig, zum Beispiel um einen Raum oder einen Hof zu kartieren oder zu vermessen
+| *Gleichmäßig*, gesamtes Sichtfeld, *Foveation* aus. Eine niedrige *Zielbildrate* für eine dichte Punktwolke.
+
+| Einen kleineren Bereich im Detail, zum Beispiel ein Förderband oder eine Tür
+| *Gleichmäßig* mit einem kleineren *Vertikal*-Sichtfeld: Dieselben Scanlinien liegen dann dichter beieinander.
+
+| Große Reichweite in eine Richtung, zum Beispiel entlang einer Straße oder eines Gleises
+| *Gleichmäßig* mit eingeschalteter *Foveation*: Ein dichtes Band in der Mitte des Sichtfelds reicht weiter.
+
+| Bewegte Objekte, zum Beispiel um Fahrzeuge oder Personen zu verfolgen
+| Eine höhere *Zielbildrate* und *Frame-Modus* *Aufwärts*, der schnelle Objekte gleichmäßiger verformt. Der Preis sind weniger Scanlinien pro Frame.
+|===
+
+[.only-basic]
+Ihre Software ruft die Punktwolke über die xref:developer:client_libraries/index.adoc[Client-Bibliotheken] ab; xref:guides:core_processing_point_cloud.adoc[] zeigt, wie, und xref:guides:system_scan_pattern.adoc[] stellt das Scanmuster aus Ihrer Software heraus ein.
+
+[[_fine_tune]]
+== Feinabstimmung
+
+Passen Sie das Muster mit der Laserenergie und der Zielbildrate an die Größe des Bereichs an Ihrem Standort an.
+
+[cols="1,4",options="header"]
+|===
+| Einstellung | Funktion
+
+| Laserenergie
+a| Die Energie jedes Laserpulses, in der API der Pulsmodus (siehe xref:protocol:blickfeld/eye_safety/data/pulse_mode.adoc[]).
+
+* *Niedrig*: die dichteste Punktwolke, ausreichend für kurze Entfernungen.
+* *Mittel*: ein Kompromiss zwischen Reichweite und Punktdichte.
+* *Hoch*: die größte Reichweite und die beste Erkennung dunkler Ziele. Der horizontale Abstand zwischen den Punkten wächst mit der Laserenergie.
+
+| Zielbildrate
+| Frames pro Sekunde. Weniger Frames ergeben eine dichtere Punktwolke; mehr Frames verfolgen schnelle Objekte besser. Die Dichte hängt auch von der Laserenergie ab: Mit *Niedrig* ergibt auch eine höhere Bildrate noch eine dichte Punktwolke; mit *Hoch* muss die Bildrate niedriger sein, um dieselbe Dichte zu erreichen.
+|===
+
+Für einen kleinen Bereich mit kurzen Entfernungen genügen *Niedrig* und die Bildrate, wie sie ist. Für einen großen Bereich mit weit entfernten Objekten erhöhen Sie die Laserenergie und senken die Bildrate.
+
+Prüfen Sie das Ergebnis in der xref:introduction:viewer.adoc[Ansicht]: Ein Objekt am fernen Ende des Bereichs sollte weiterhin genügend Punkte liefern[.not-volume.not-basic]##, um als ein Objekt verfolgt zu werden##[.only-volume]##, damit die Volumenkarte wenig auffüllen muss##[.only-basic]## für Ihre Software##.
+
+[[_find_the_active_pattern]]
+== Aktives Muster finden
+
+. Klicken Sie in der Seitenleiste auf *Konfiguration* > *Scanmuster*.
+. Die Karte unter *Aktives Scanmuster* zeigt den Namen des Musters, das der Sensor verwendet, sein *Sichtfeld* und seine *Bildrate*.
++
+*Kein aktives Scanmuster* bedeutet, dass der Sensor ein Muster verwendet, das keines der gespeicherten ist. Sein Sichtfeld und seine Bildrate werden trotzdem angezeigt.
+. Unter *Verfügbare Scanmuster* finden Sie jedes gespeicherte Muster mit seinem *Sichtfeld*, seiner *Bildrate* und seinen *Scanlinien*. Das aktive ist umrahmt.
+. Klicken Sie auf ein Muster, um seine Einstellungen in das Formular rechts zu laden.
+
+.Das aktive Muster und die gespeicherten Muster
+image::ROOT:webgui/scan-pattern-list.png["Karte Aktives Scanmuster Dashboard mit Sichtfeld 90° x 50° und Bildrate 4.05 Hz über der Liste Verfügbare Scanmuster mit Suchfeld, Plus-Schaltfläche, Dashboard als aktives Muster umrahmt und Indoor, jeweils mit Kopierschaltfläche",540]
+
+[[_create_a_custom_pattern]]
+== Eigenes Muster erstellen
+
+. Führen Sie einen der folgenden Schritte aus:
+* Um von vorn zu beginnen, klicken Sie auf image:ROOT:icons/plus.svg[Plus,16] neben *Verfügbare Scanmuster*. Das Formular zeigt Standardwerte und einen leeren Namen.
+* Um mit einem vorhandenen Muster zu beginnen, klicken Sie auf image:ROOT:icons/copy.svg[Kopieren,16] an seinem Eintrag in der Liste. Das Formular zeigt eine Kopie namens `Kopie von <name>`.
+. Klicken Sie auf das Namensfeld oben im Formular und geben Sie einen Namen ein.
++
+*Ein Scanmuster mit diesem Namen existiert bereits* erscheint unter dem Feld, wenn der Name vergeben ist. Wählen Sie einen anderen; ein Muster kann nicht unter einem bereits verwendeten Namen gespeichert werden.
+. Wählen Sie die Einstellungen, siehe unten.
+. Klicken Sie auf *Als Kopie speichern*, um das Muster zu speichern, oder auf *Speichern & übernehmen*, um es zu speichern und sofort zum aktiven Muster zu machen.
+
+[[_choose_the_settings]]
+== Einstellungen wählen
+
+Das Formular bietet zwei Arten, ein Muster zu beschreiben, ausgewählt mit *Scanmustertyp*:
+
+[cols="1,4",options="header"]
+|===
+| Typ | Funktion
+
+| [[help-scan-pattern-uniform]]*Gleichmäßig*
+| Der Sensor berechnet aus dem vertikalen Sichtfeld, der Zielbildrate und der Laserenergie die homogenste Punktwolke, die er erzeugen kann. Verwenden Sie diese Art, sofern Sie die Anzahl der Scanlinien nicht selbst festlegen müssen.
+
+| [[help-scan-pattern-classic]]*Klassisch*
+a| Sie legen die Anzahl der Scanlinien und den horizontalen Abstand direkt fest. Die Bildrate ergibt sich daraus.
+
+WARNING: *Klassisch* ist veraltet. Der Typ ist für erfahrene Benutzer gedacht, die die Scanlinien selbst festlegen müssen; verwenden Sie sonst *Gleichmäßig*.
+|===
+
+.Einstellungen eines Musters Gleichmäßig mit eingeschalteten Erweiterten Einstellungen
+image::ROOT:webgui/scan-pattern-settings.png["Scanmuster-Formular mit dem Namen Test pattern, der ausgegrauten Löschschaltfläche, Scanmustertyp Gleichmäßig, Zielbildrate 2 Hz auf einem Schieberegler von 0.8 bis 7.8 Hz, Laserenergie Mittel, Erweiterte Einstellungen mit Sichtfeld 90° mal 50°, Frame-Modus Aufwärts und Foveation sowie den Schaltflächen Als Kopie speichern und Speichern & übernehmen",420]
+
+[[_uniform]]
+=== Gleichmäßig
+
+[cols="1,4",options="header"]
+|===
+| Einstellung | Funktion
+
+| [[help-scan-pattern-target-frame-rate]]*Zielbildrate*
+| Frames pro Sekunde, in Hz. Der Sensor meldet, welcher Bereich mit den übrigen Einstellungen möglich ist, und der Schieberegler passt sich daran an, sobald Sie Laserenergie, vertikales Sichtfeld, Frame-Modus oder Foveation ändern. Die Zielbildrate wird außerdem verwendet, um die Punktwolken mehrerer Sensoren in einem Schwarm zu synchronisieren.
+
+| [[help-scan-pattern-laser-energy]]*Laserenergie*
+| Energie jedes Laserpulses: *Niedrig*, *Mittel* oder *Hoch*, siehe <<_fine_tune>>.
+|===
+
+[[_classic]]
+=== Klassisch
+
+Unter *Auflösung*:
+
+[cols="1,4",options="header"]
+|===
+| Einstellung | Funktion
+
+| [[help-scan-pattern-scanlines-up]]*Scanlinien aufwärts*
+| Scanlinien, die gemessen werden, während der vertikale Spiegel aufwärts fährt. Mehr Scanlinien ergeben vertikal eine dichtere Punktwolke.
+
+| [[help-scan-pattern-scanlines-down]]*Scanlinien abwärts*
+| Scanlinien, die gemessen werden, während der Spiegel abwärts fährt. Nur beim Frame-Modus *Auf & Ab* angezeigt.
+
+| [[help-scan-pattern-horizontal-spacing]]*Horizontaler Abstand*
+| Winkel zwischen zwei Punkten auf einer Scanlinie: *0.25 °*, *0.5 °* oder *0.75 °*. Ein kleinerer Wert ergibt eine dichtere Punktwolke.
+|===
+
+[[_advanced_settings]]
+=== Erweiterte Einstellungen
+
+Schalten Sie *Erweiterte Einstellungen* ein, um die folgenden Felder zu erreichen. Ausschalten blendet sie nur aus; ihre Werte werden weiterhin mit dem Muster gespeichert.
+
+[cols="1,4",options="header"]
+|===
+| Einstellung | Funktion
+
+| [[help-scan-pattern-field-of-view]]*Sichtfeld*
+| *Horizontal* (60° bis 90°) und *Vertikal* (bis 50°). Das vertikale Sichtfeld ist das in der Mitte des Frames. Es wird zum linken und rechten Rand hin etwas kleiner, weil das Scanmuster augenförmig ist.
+
+| [[help-scan-pattern-frame-mode]]*Frame-Modus*
+| Wie ein Frame zusammengesetzt wird. *Aufwärts*: Der Laser feuert nur, während der Spiegel aufwärts fährt, sodass schnelle Objekte gleichmäßiger verformt werden; das Umschalten des Typs auf *Gleichmäßig* wählt diesen Modus. *Auf & Ab*: Der Laser feuert in beiden Phasen, und ein Frame kombiniert sie; nur für hohe Bildraten oder Szenen ohne schnelle Objekte empfohlen.
+
+| [[help-scan-pattern-foveation]]*Foveation*
+| Nur für Muster vom Typ Gleichmäßig. Wenn eingeschaltet, hat die Punktwolke ein dichteres horizontales Band. *Foveation-Anteil* ist der Anteil des vertikalen Sichtfelds, der dichter ist, zum Beispiel `0.2` für 20 %. *Foveation-Dichtefaktor* gibt an, wie viel dichter das Band ist als der Rest; `2` verdoppelt die Dichte.
+|===
+
+[[_save_and_apply]]
+== Speichern und übernehmen
+
+Die Schaltflächen am unteren Rand des Formulars wirken auf das Muster im Formular:
+
+[cols="1,4",options="header"]
+|===
+| Schaltfläche | Funktion
+
+| *Speichern*
+| Speichert die Änderungen auf dem Sensor, ohne sie zu aktivieren. Zeigt *Als Kopie speichern* für ein noch nicht gespeichertes Muster. Ausgegraut, bis Sie etwas ändern.
+
+| *Übernehmen*
+| Macht das ausgewählte Muster zum aktiven Scanmuster. Enthält das Formular nicht gespeicherte Änderungen, lautet die Schaltfläche *Speichern & übernehmen* und speichert diese zuerst.
+|===
+
+Wenn Sie ein gespeichertes Muster umbenennen und speichern, wird es unter dem neuen Namen gespeichert und der alte Eintrag entfernt.
+
+Um ein gespeichertes Muster zu löschen, wählen Sie es aus und klicken Sie auf den roten image:ROOT:icons/delete.svg[Papierkorb,16] neben dem Namensfeld.
+
+WARNING: Das Muster wird sofort und ohne Bestätigung gelöscht.
+
+Enthält das Formular nicht gespeicherte Änderungen, wird beim Verlassen der Ansicht zuerst nachgefragt: Klicken Sie auf *OK*, um sie zu verwerfen, oder auf *Abbrechen*, um zu bleiben.
+
+Wie die Spiegel einen Frame aufbauen, lesen Sie in xref:working_principles:scan_pattern.adoc[].
+
+[[_troubleshooting]]
+== Fehlerbehebung
+
+Das Formular ist ausgegraut und reagiert nicht::
+Das Muster ist geschützt. Beim Bewegen des Mauszeigers über das Formular erscheint *Dieses Formular kann nicht bearbeitet werden. Sie können eine bearbeitbare Kopie erstellen.* Klicken Sie auf image:ROOT:icons/copy.svg[Kopieren,16] an seinem Eintrag und bearbeiten Sie die Kopie.
+
+*Speichern* bleibt ausgegraut::
+Es hat sich nichts geändert, der Name ist bereits vergeben, oder ein Wert liegt außerhalb des Bereichs. Im letzten Fall erscheint beim Bewegen des Mauszeigers über die Schaltfläche *Bitte prüfen Sie das Formular auf ungültige Eingaben*; prüfen Sie die rot markierten Felder.

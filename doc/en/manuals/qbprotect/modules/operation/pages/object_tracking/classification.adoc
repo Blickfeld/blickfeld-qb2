@@ -1,0 +1,75 @@
+= Classification
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:stem: latexmath
+
+Classification is the third step of xref:object_tracking/index.adoc[object tracking]. It adds a class to every detected and tracked object, in one of two modes:
+
+. *Size-based classification*, the default: objects are sorted by the size of their bounding box.
+. *Model-based classification*: a machine learning model assigns the class.
+
+For the API, see xref:protocol:blickfeld/percept_pipeline/config/classification.adoc[Classification].
+
+[.only-security]
+Security zones raise alarms only for the classes switched on in them, for example only for medium and large objects in an xref:setup:zones.adoc#_how_the_object_zone_decides[object-based security zone].
+
+[.only-security]
+.Only objects of the selected sizes raise an alarm
+image::shared:explainers/intrusion-detection.svg[Animated plan view of a security zone in which a small animal is ignored and a person raises an alarm,480]
+
+[.only-traffic]
+Traffic lanes classify vehicles with a model, not by surface area: the default traffic model of the sensor, or a model configured through the API that replaces it. The *Minimum object surface area* in the detection settings does not affect them. See <<_vehicles_in_traffic_lanes>>.
+
+== Size-based classification
+
+Without a classification model, each object is assigned a size category from the surface area of its bounding box.
+The area used is the larger of the two vertical sides of the bounding box.
+
+The limits are set under *Minimum object surface area* in the xref:setup:background.adoc#_further_settings_in_the_same_panel[Detection settings]: the bounding box surface area, in m², from which an object counts as *Small*, *Medium* or *Large*. Each limit must be larger than the one before; the WebGUI raises a limit that is not.
+
+[cols="1,1,2,3",options="header"]
+|===
+| Setting | Default | Range | What it does
+
+| *Small*
+| 0.01 m²
+| 0 to 0.05 m²
+| Lower limit for small objects. Smaller objects are discarded. In the API: `small_min_size`.
+
+| *Medium*
+| 0.16 m²
+| 0 to 0.5 m²
+| Lower limit for medium objects. In the API: `medium_min_size`.
+
+| *Large*
+| 1.6 m²
+| 0.02 to 5 m²
+| Lower limit for large objects. In the API: `large_min_size`.
+|===
+
+.Limitations
+* Only the larger vertical side of the bounding box counts. The shape and the orientation of the object are ignored.
+* Fixed limits may not suit every sensor setup or environment.
+
+== Model-based classification
+
+When a classification model is configured, it replaces the size-based classification.
+
+* The model is a pre-trained https://scikit-learn.org/stable/modules/svm.html[support vector machine (SVM)].
+* For each tracked object, a xref:protocol:blickfeld/percept_pipeline/config/classification.adoc#_blickfeld_percept_pipeline_config_Classification_Model_FeatureGenerator[feature vector] is computed from properties such as the dimensions of the object and the distribution of its points.
+* The feature vector is passed to the model.
+* The result is stored in the xref:protocol:blickfeld/percept_processing/data/detected_object.adoc#_blickfeld_percept_processing_data_DetectedObject_Properties[detected object].
+
+.Limitations
+* Requires a pre-trained model. Models cannot be trained on the device.
+* The quality of the classification depends strongly on the features and the training data.
+* Only the predefined xref:protocol:blickfeld/percept_pipeline/config/object_class.adoc[object classes] are supported.
+
+[.only-traffic]
+=== Vehicles in traffic lanes
+
+Traffic lanes do not use this classification. Each lane classifies its vehicles with a model of its own: the default traffic model installed with the firmware assigns one of the vehicle classes, and a model configured through the API replaces it, see xref:manual-qb2:traffic:how-it-works.adoc#_classification[traffic lane classification].
+
+.Each vehicle leaves the lane with its class
+image::shared:explainers/traffic-lane.svg["Animated plan view of a traffic lane zone in which a car and a truck are reported with class, speed and length",480]

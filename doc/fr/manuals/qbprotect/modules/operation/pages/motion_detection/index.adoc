@@ -1,0 +1,44 @@
+= Détection de mouvement
+:page-lang: fr
+:page-translation: ai
+:stem: latexmath
+
+La détection de mouvement sépare chaque image en arrière-plan statique de la scène et en premier plan qui se déplace.
+Seul le premier plan est transmis.
+
+[.not-volume.not-basic]
+Le premier plan est transmis au xref:object_tracking/index.adoc[suivi d'objets] et aux zones de sécurité[.only-traffic]##, ainsi qu'aux xref:manual-qb2:traffic:how-it-works.adoc[zones de voie de circulation], qui y repèrent et suivent les véhicules##.
+
+.Transformation simplifiée du nuage de points brut en nuage de points de premier plan
+image::background-subtraction.svg["Nuage de points brut, modèle d'arrière-plan et nuage de points de premier plan sous forme de grilles de points : les points qui correspondent au modèle d'arrière-plan sont supprimés et seuls les points de premier plan subsistent"]
+
+Le terme technique est https://en.wikipedia.org/wiki/Foreground_detection[soustraction d'arrière-plan] (background subtraction).
+La WebGUI et l'xref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc[API] utilisent ce nom.
+[.not-volume]##Vous choisissez le type sous *Soustraction d'arrière-plan* dans les *Paramètres de détection* et y xref:setup:background.adoc[faites apprendre l'arrière-plan].##
+
+[[_choose_the_kind_of_motion_detection]]
+== Choisir le type de détection de mouvement
+
+[cols="1,2,2",options="header"]
+|===
+| | xref:motion_detection/dynamic.adoc[Dynamique] | xref:motion_detection/static.adoc[Statique]
+
+| À utiliser pour
+| Les scènes extérieures et changeantes, avec de la végétation, des intempéries ou des objets déplacés de temps à autre
+| Les scènes intérieures fixes et clairement définies
+
+| Changements permanents dans la scène
+| Deviennent peu à peu de l'arrière-plan
+| Restent au premier plan jusqu'à ce que vous réinitialisiez l'arrière-plan
+
+| Après un changement du motif de balayage
+| Appris de nouveau automatiquement
+| Conservé, mais il doit avoir été appris avec un motif au moins aussi dense
+
+| Modèle d'arrière-plan
+| Un mélange de distributions gaussiennes de la distance le long de chaque rayon laser
+| Un nuage de points de la scène en coordonnées cartésiennes
+|===
+
+[.only-security]
+Avec la détection de mouvement statique, un objet abandonné dans une zone de sécurité, par exemple un bagage, reste au premier plan.

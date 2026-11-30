@@ -36,6 +36,9 @@ extend .google.protobuf.FieldOptions {
   optional string numpy_dtype = 52012 [json_name = "numpyDtype"];
   // Mark properties as lifetime diagnostics
   optional .blickfeld.base.LifeTimeDiagnostics lifetime_diagnostics = 52013 [json_name = "lifetimeDiagnostics"];
+  // The field holds a secret, such as a password or a private key, which never leaves the device in data exports
+  // such as the diagnostics report
+  optional bool secret = 52014 [default = false, json_name = "secret"];
 }
 
 extend .google.protobuf.EnumOptions {

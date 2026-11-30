@@ -1,0 +1,75 @@
+= Sicherheitshärtung
+:page-lang: de
+:page-translation: ai
+
+Ein Gerät an einem Standort mit hohen Sicherheitsanforderungen lässt sich über seine Standardeinstellungen hinaus absichern. Diese Einstellungen nimmt ein Konto mit der Zugriffsstufe `ADMIN` über die API vor.
+
+[[_network_ports]]
+== Netzwerkports
+
+Die Firewall des Geräts entscheidet, welche Ports antworten. Lesen und schreiben Sie ihre Konfiguration mit dem xref:protocol:blickfeld/secure/services/firewall.adoc[Dienst Firewall]: `Get` steht `AUTHORIZED` offen, `Set` erfordert `ADMIN`. `Set` ersetzt die gesamte Konfiguration und wirkt sofort. Lesen Sie sie daher mit `Get`, ändern Sie sie und schreiben Sie sie zurück.
+
+[cols="2,3,3",options="header"]
+|===
+| Port | Verwendet für | Schließen
+
+| TCP 443
+| HTTPS: die WebGUI, die API über den WebSocket der WebGUI[.only-security]##, ONVIF und der über HTTPS getunnelte Videostream##.
+| Immer offen.
+
+| TCP 55551
+| Die API über gRPC mit TLS, die die Client-Bibliotheken verwenden.
+| Immer offen.
+
+| UDP 5353[.only-security]##, UDP 3702##
+| Geräteerkennung im lokalen Netzwerk: mDNS für den Hostnamen `qb2-ABC123XYZ.local`[.only-security]##, WS-Discovery für ONVIF##.
+| Immer offen.
+
+| TCP 80, TCP 50051
+| HTTP und die API über gRPC ohne Verschlüsselung. Keiner der beiden nimmt eine Anmeldung an.
+| `disable_insecure_network_ports`. Ein Client, der `http://` öffnet oder sich ohne TLS verbindet, erhält dann keine Antwort. Übergeben Sie der xref:developer:client_libraries/cpp.adoc#_connect_to_qb2[pass:[C++]-Client-Bibliothek] die Seriennummer, da sie diese sonst über Port 50051 liest.
+
+| [.only-security]#TCP und UDP 554#
+| Der RTSP-Videostream. Der über HTTPS getunnelte Stream bleibt verfügbar, siehe xref:operation:onvif/rtsp.adoc[].
+| `disable_rtsp_port` oder `disable_insecure_network_ports`. `rtsp_port` verlegt ihn auf einen Port von 10500 bis 10599.
+
+| [.not-basic]#TCP 10000 bis 10099#
+| Nodes von Blickfeld Flow, die auf einem TCP-Port lauschen, ohne Anmeldung und ohne Verschlüsselung.
+| Geschlossen, sofern nicht in `flow_port_forwardings` des xref:protocol:blickfeld/secure/services/firewall.adoc[Dienstes Firewall] aufgeführt, jeweils nur für ein IPv4-Netzwerk. Halten Sie dieses Netzwerk so eng, wie es die Clients zulassen.
+|===
+
+Alle anderen Ports sind geschlossen.
+
+[[_recovery_of_a_lost_administrator_password]]
+== Wiederherstellung eines verlorenen Administratorpassworts
+
+Wenn sich kein Administrator mehr anmelden kann, bietet *Passwort vergessen?* auf der Seite *Anmelden* zwei Wege zurück in das Gerät, siehe xref:operation:authentication.adoc#_forgot_password[Passwort vergessen]. Jeder lässt sich abschalten.
+
+[cols="2,3,3",options="header"]
+|===
+| Weg | Was ihn abschaltet | Was bleibt
+
+| *Gerät zurücksetzen*: Jemand am Gerät tippt darauf und löscht es.
+| xref:protocol:blickfeld/secure/services/access_control.adoc#SetFactoryResetRecovery[AccessControl `SetFactoryResetRecovery`] mit `enabled` auf `false`. Die Einstellung bleibt bei einem Zurücksetzen auf Werkseinstellungen erhalten und lässt sich wieder einschalten.
+| *Mit dem Blickfeld-Support wiederherstellen*, sofern es nicht ebenfalls untersagt ist.
+
+| *Mit dem Blickfeld-Support wiederherstellen*: Der Blickfeld-Support stellt ein Token für ein neues Passwort aus.
+| xref:protocol:blickfeld/secure/services/access_control.adoc#ProhibitSupportAccess[AccessControl `ProhibitSupportAccess`]. Es untersagt dauerhaft jeden tokenbasierten Zugriff des Blickfeld-Supports: Ein Zurücksetzen auf Werkseinstellungen macht dies nicht rückgängig.
+| *Gerät zurücksetzen*, sofern es nicht ebenfalls abgeschaltet ist.
+|===
+
+xref:protocol:blickfeld/secure/services/access_control.adoc#Get[AccessControl `Get`] liefert beide Einstellungen, als `disable_factory_reset_recovery` und `disable_support_access`.
+
+[WARNING]
+====
+Ist der Support-Zugriff untersagt, kann der Blickfeld-Support ein verlorenes Administratorpasswort nicht mehr aus der Ferne wiederherstellen: Es bleibt nur *Gerät zurücksetzen*, das das Gerät löscht.
+Sind beide Wege abgeschaltet, zeigt die Seite *Die Wiederherstellung ist auf diesem Gerät deaktiviert.* Ein Gerät, dessen Administratorpasswort dann verloren geht, kann nur noch bei Blickfeld vollständig gelöscht werden.
+Legen Sie mindestens zwei Administratorkonten an, siehe xref:working_principles:user-management.adoc[].
+====
+
+[[_further_settings]]
+== Weitere Einstellungen
+
+* Der Fernzugriff des Blickfeld-Supports über Blickfeld Services wird unter *System* > *Wartung* abgeschaltet, siehe xref:maintenance:maintenance.adoc#_disable_blickfeld_services[Blickfeld Services deaktivieren].
+* Geben Sie jeder Person und jedem Programm ein eigenes Konto oder einen eigenen Anwendungsschlüssel mit der niedrigsten ausreichenden Zugriffsstufe, siehe xref:working_principles:user-management.adoc[] und xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssel].
+* Die Sensoren einer Installation können Zertifikate Ihrer eigenen Zertifizierungsstelle verwenden, siehe xref:protocol:blickfeld/secure/services/device_credentials.adoc#Set[DeviceCredentials.Set].

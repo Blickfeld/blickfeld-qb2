@@ -1,0 +1,66 @@
+= Service: Record
+
+NOTE: This API is officially released and maintained.
+
+The record service allows streaming of recording data to a client. 
+It requests and combines all the required recording data 
+(metadata, raw, states, objects, vtu, pcd) into one stream. 
+A message in the stream consists of a file-path and the corresponding data. 
+That means that one message represents one file in a recording archive. 
+ 
+If the device is the leader of a swarm, the whole swarm is recorded. The point cloud and the 
+configuration of every sensor, including the leader itself, is then stored below 
+`sensors/<serial-number>/` instead of in the root of the archive. The root only holds the results 
+of the processing, which the leader does for the whole swarm.
+
+.Available methods
+|===
+| Method | Request | Response
+
+| *xref:#Stream[]* | xref:blickfeld/toolkit/services/record.adoc#_blickfeld_toolkit_services_RecordStreamRequest[RecordStreamRequest]| xref:blickfeld/toolkit/services/record.adoc#_blickfeld_toolkit_services_RecordStreamResponse[RecordStreamResponse]Stream 
+|===
+[#Stream]
+== Stream
+
+Get a stream of recording data.
+
+[#_blickfeld_toolkit_services_RecordStreamRequest]
+=== Request
+
+Request for getting a stream of record messages
+
+.Available fields in blickfeld.toolkit.services.RecordStreamRequest
+|===
+| Field | Type | Default | Unit
+
+.2+| *point_cloud_type* | optional xref:blickfeld/percept_pipeline/data/point_cloud_type.adoc[percept_pipeline.data.PointCloudType] | - | - 
+3+| The type of point cloud to stream
+
+.2+| *disable_states* | bool| - | - 
+3+| Reduce the amount of data by not recording states
+
+.2+| *disable_vtu_and_pcd* | bool| - | - 
+3+| Reduce the amount of data by not recording vtu and pcd files
+
+.2+| *disable_objects* | bool| - | - 
+3+| Reduce the amount of data by not recording the tracked objects
+
+|===
+
+[#_blickfeld_toolkit_services_RecordStreamResponse]
+=== Response Stream
+
+Response for getting a stream of record messages
+
+.Available fields in blickfeld.toolkit.services.RecordStreamResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *file* | xref:blickfeld/toolkit/data/file.adoc[data.File] | - | - 
+3+| File of a recording
+
+.2+| *data_loss* | bool| - | - 
+3+| Indicates that the internal send buffer is full and drops data.
+
+|===
+

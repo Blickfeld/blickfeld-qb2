@@ -1,0 +1,91 @@
+[#_blickfeld_diagnostics_data_ErrorFlags]
+= Error Flags
+
+Error flags of a module, an incident or a device: the conditions the diagnostics find themselves and the ones the 
+module reports in the `error_flags` of its own health. Only set while the state is not OK. 
+ 
+The names of the flags are part of the API: the history stores them.
+
+.Available fields in blickfeld.diagnostics.data.ErrorFlags
+|===
+| Field | Type | Default | Unit
+
+.2+| *diagnostics* | xref:blickfeld/diagnostics/data/error_flags.adoc#_blickfeld_diagnostics_data_ErrorFlags_Diagnostics[Diagnostics] | - | - 
+3+| Conditions the diagnostics find themselves
+
+.2+| *system* | xref:blickfeld/system/data/health.adoc#_blickfeld_system_data_Health_ErrorFlags[system.data.Health.ErrorFlags] | - | - 
+3+| Error flags of the system module
+
+.2+| *core_processing* | xref:blickfeld/core_processing/data/health.adoc#_blickfeld_core_processing_data_Health_ErrorFlags[core_processing.data.Health.ErrorFlags] | - | - 
+3+| Error flags of the core processing module
+
+.2+| *percept_pipeline* | xref:blickfeld/percept_pipeline/data/health.adoc#_blickfeld_percept_pipeline_data_Health_ErrorFlags[percept_pipeline.data.Health.ErrorFlags] | - | - 
+3+| Error flags of the percept pipeline
+
+.2+| *push* | xref:blickfeld/push/data/status.adoc#_blickfeld_push_data_ErrorFlags[push.data.ErrorFlags] | - | - 
+3+| Error flags of the push module
+
+.2+| *secure* | xref:blickfeld/secure/data/health.adoc#_blickfeld_secure_data_Health_ErrorFlags[secure.data.Health.ErrorFlags] | - | - 
+3+| Error flags of the secure module
+
+.2+| *video* | xref:blickfeld/video/data/health.adoc#_blickfeld_video_data_Health_ErrorFlags[video.data.Health.ErrorFlags] | - | - 
+3+| Error flags of the video module
+
+.2+| *compute_module* | xref:blickfeld/compute_module/data/health.adoc#_blickfeld_compute_module_data_Health_ErrorFlags[compute_module.data.Health.ErrorFlags] | - | - 
+3+| Error flags of the compute module
+
+.2+| *hemispherical* | xref:blickfeld/hemispherical/data/health.adoc#_blickfeld_hemispherical_data_Health_ErrorFlags[hemispherical.data.Health.ErrorFlags] | - | - 
+3+| Error flags of the hemispherical capture
+
+|===
+
+[#_blickfeld_diagnostics_data_ErrorFlags_Diagnostics]
+== Diagnostics
+
+Conditions the diagnostics find themselves
+
+.Available fields in blickfeld.diagnostics.data.ErrorFlags.Diagnostics
+|===
+| Field | Type | Default | Unit
+
+.2+| *module_unreachable* | bool| - | - 
+3+| The software module does not answer although it is running. The state is FAILED. Restart the device if it 
+persists.
+
+.2+| *module_not_running* | bool| - | - 
+3+| The software module is not running: it stopped unexpectedly or could not be started, and is restarted if 
+possible. The state is FAILED. Restart the device if it persists.
+
+.2+| *module_starting* | bool| - | - 
+3+| The software module is starting, e.g. after the device started. The state is BUSY.
+
+.2+| *module_stopping* | bool| - | - 
+3+| The software module is stopping, e.g. as it is restarted. The state is BUSY. Of the device as a whole, the 
+diagnostics themselves are stopping.
+
+.2+| *module_waiting* | bool| - | - 
+3+| The diagnostics wait for the first health of the software module after they started. The state is BUSY.
+
+.2+| *device_shutting_down* | bool| - | - 
+3+| The device is shutting down, e.g. for a restart or a firmware update. Every module is BUSY. On a swarm 
+leader, a device of the swarm which shuts down is FAILED, as it is missing in the swarm, and keeps the flag 
+next to `device_unreachable` while it does not answer afterwards.
+
+.2+| *device_unreachable* | bool| - | - 
+3+| A device of the swarm does not answer, or its health can not be read, as it may run another firmware 
+version. The state is FAILED. Check that it is powered and connected.
+
+.2+| *device_waiting* | bool| - | - 
+3+| The diagnostics wait for the first health of a device of the swarm. The state is BUSY.
+
+.2+| *self_test_running* | bool| - | - 
+3+| The device runs a self test, or its modules did not settle yet after one: until none of them was WARNING or 
+FAILED for 10 s, at most for a minute. The device keeps its modules and state. Its modules which are not OK 
+are affected by the `self_test` incident.
+
+.2+| *device_starting* | bool| - | - 
+3+| A device of the swarm answers again after it shut down or was not reachable, and at least one of its 
+modules which is not ignored is still BUSY. The state is FAILED on the swarm leader, for at most 5 minutes.
+
+|===
+

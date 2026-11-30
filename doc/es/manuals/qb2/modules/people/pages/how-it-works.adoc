@@ -1,0 +1,108 @@
+= Cómo cuenta personas el Qb2
+:page-lang: es
+:page-translation: ai
+
+El Qb2 cuenta personas con sus funciones de seguridad: el seguimiento de objetos sigue a cada persona, las zonas de seguridad convierten en eventos a las personas que las atraviesan y las zonas de ocupación notifican si un área está ocupada.
+
+[IMPORTANT]
+====
+El conteo de personas con estas funciones es actualmente experimental y no se ha validado en un dispositivo. Compruebe los resultados con un conteo independiente antes de confiar en ellos.
+====
+
+[[_applications]]
+== Aplicaciones
+
+Contar las personas que pasan por una entrada:: Un evento cuando una persona cruza la zona en el sentido de su flecha.
+Contar entradas y salidas:: Lo mismo, una vez para cada sentido.
+Ver quién está en un área:: Un evento cuando entra la primera persona, y las personas seguidas dentro.
+Saber si un área está ocupada:: Ocupada o libre, y un evento en cada cambio, también para personas que están quietas y multitudes densas.
+Transmitir los conteos:: Los eventos y los estados de las zonas, en su propio sistema. El historial de eventos del Visor no suma los eventos.
+
+[[_the_processing_behind_the_counts]]
+== El procesamiento detrás de los conteos
+
+El conteo de personas utiliza el procesamiento de seguridad: la detección de movimiento separa el primer plano en movimiento del fondo estático, el seguimiento de objetos sigue los objetos del primer plano y las zonas los evalúan en cada fotograma.
+
+[[_one_processing_per_sensor]]
+=== Un procesamiento por sensor
+
+Un sensor ejecuta un único procesamiento a la vez. En un Qb2, sus zonas activadas deciden cuál:
+
+. Mientras haya una zona de volumen activada, el sensor mide el volumen. Las zonas de seguridad no se evalúan. El estado de salud solo lo advierte para una zona de seguridad basada en puntos, no para las zonas con la estrategia *Objeto* o *Dirección*.
+. Mientras haya una zona de carril activada, el sensor ejecuta el procesamiento de tráfico. Solo evalúa zonas de carril y zonas de exclusión. Las zonas de seguridad y de ocupación no se evalúan, y no se muestra ninguna advertencia.
+. En caso contrario, el sensor ejecuta el procesamiento de seguridad, que evalúa las zonas de seguridad, de ocupación y de exclusión, y cuenta personas.
+
+Prevea un sensor para contar personas y otro para los vehículos en carriles.
+
+[[_object_tracking_detects_and_follows_people]]
+== El seguimiento de objetos detecta y sigue a las personas
+
+La xref:operation:object_tracking/detection.adoc[detección] agrupa en un solo objeto los puntos separados menos de 0,2 m, más 0,025 m por metro de distancia al sensor.
+El xref:operation:object_tracking/tracking.adoc[seguimiento] sigue cada objeto con un identificador único y añade un punto a su recorrido aproximadamente cada metro.
+La xref:operation:object_tracking/classification.adoc[clasificación] le asigna una clase de tamaño a partir del mayor lado vertical de su caja delimitadora: una persona sola de pie al descubierto es *Mediano*; un grupo de personas suele ser un solo objeto *Grande*.
+
+.Solo cuentan los objetos de los tamaños seleccionados
+image::shared:explainers/intrusion-detection.svg[Vista en planta animada de una zona en la que se ignora un animal pequeño y se detecta a una persona,480]
+
+* La caja delimitadora solo encierra los puntos medidos. Vista desde arriba con mucha inclinación, se miden sobre todo la cabeza y los hombros, por lo que la persona puede caer en una clase más pequeña. Una persona parcialmente oculta, un niño o una persona con equipaje o un cochecito también pueden caer en otra clase. Compruebe las clases in situ.
+* Con la detección de movimiento dinámica, una persona que permanece quieta el tiempo suficiente pasa a formar parte del fondo y deja de seguirse. *Percepción de objetos* en los ajustes de detección lo retrasa, consulte xref:setup:background.adoc#_dynamic[Dinámica]. Con la xref:operation:motion_detection/static.adoc[detección de movimiento estática], para escenas interiores fijas, la persona permanece en el primer plano.
+
+[[_count_crossings_with_a_directional_zone]]
+== Contar cruces con una zona direccional
+
+Una zona de seguridad con la estrategia xref:setup:zones.adoc#_direction[*Dirección*] reacciona a cada objeto seguido de un tamaño seleccionado cuyo recorrido cruza el plano central de la caja en la dirección de su flecha, dentro de la anchura y la altura de la caja.
+
+* La zona evalúa cada trayectoria en segmentos de aproximadamente 1 m. Una persona debe seguirse durante aproximadamente 1 m antes de la línea y se cuenta cuando ha avanzado hasta aproximadamente 1 m más allá. Volver a cruzar en contra de la dirección de la flecha elimina a la persona del conteo de la zona.
+* El estado *alarma* se activa cuando cruza la primera persona y permanece activo mientras alguna persona que haya cruzado siga siendo seguida y visible, y después durante la *Duración de retención*.
+* Cada vez que se activa la alarma, el historial de eventos registra un evento *Intrusión en «Zona»*, junto con su hora de fin cuando la alarma se desactiva.
+* El estado de la zona enumera el identificador de trayectoria de cada persona que ha cruzado y sigue siendo seguida.
+
+[cols="1,2,2",options="header"]
+|===
+| Cómo pasan las personas | Eventos | Estado de la zona
+
+| De una en una
+| Un evento por cada persona que cruza después de que la anterior haya salido de la vista y haya transcurrido la duración de retención.
+| Un identificador por persona.
+
+| Dos personas en rápida sucesión
+| La alarma sigue activa por la primera, por lo que no hay un segundo evento.
+| Dos identificadores, siempre que el seguimiento las mantenga separadas.
+
+| Dos personas una al lado de la otra
+| Si están más juntas que la distancia de agrupación, forman un solo objeto y cruzan una sola vez. Si ese objeto es *Grande* y la zona solo cuenta *Objetos medianos*, no se cuenta nada.
+| Un identificador, o ninguno si el objeto no tiene un tamaño seleccionado.
+|===
+
+Contar los identificadores nuevos en el estado de la zona es más preciso que contar eventos.
+
+[[_see_who_is_in_an_area_with_an_object_zone]]
+== Ver quién está en un área con una zona de objetos
+
+Una zona de seguridad con la estrategia xref:setup:zones.adoc#_object[*Objeto*] reacciona a cada objeto seguido de un tamaño seleccionado cuyo centro está dentro de su caja. Condiciones como un tiempo de vida mínimo o un recorrido mínimo retrasan la alarma.
+
+* La alarma está activa mientras haya al menos una persona dentro. Sus eventos cuentan cuántas veces se entró en el área estando vacía, no cuántas personas entraron.
+* El estado enumera en cada fotograma los objetos seguidos de los tamaños seleccionados que hay dentro de la caja.
+
+El xref:protocol:blickfeld/percept_processing/services/objects.adoc[servicio Objects] de la API entrega cada objeto seguido con su clase de tamaño, su posición y sus zonas basadas en objetos, para contar en cualquier área.
+
+[[_know_whether_an_area_is_occupied_with_an_occupancy_zone]]
+== Saber si un área está ocupada con una zona de ocupación
+
+Una xref:setup:zones.adoc#_occupancy[zona de ocupación] cuenta los puntos que hay dentro de su caja, en movimiento o no, reducidos a un punto por cubo de 5 cm, y está ocupada a partir de su *Mínimo de puntos*.
+No necesita detección de movimiento ni seguimiento, por lo que cubre a las personas que permanecen quietas y las multitudes densas.
+
+* Notifica ocupada o libre, no un número de personas. Los objetos fijos dentro de la caja también cuentan.
+* *Invertir estado* notifica ocupada mientras contenga menos puntos, por ejemplo para un andén vacío.
+* *Generar eventos* enumera cada cambio en el historial de eventos como *«Zona» ocupada*, con su duración.
+* Una zona de seguridad vinculada en *Vincular zonas de ocupación* se desactiva mientras la zona de ocupación está ocupada.
+
+[[_limits]]
+== Límites
+
+* Un conteo de eventos solo es exacto mientras las personas pasan de una en una, con la persona anterior fuera de la vista.
+* Las personas más juntas que la distancia de agrupación, de unos 0,2 m a 0,3 m, forman un solo objeto. En una multitud densa, ni una zona direccional ni una zona de objetos pueden contarlas, y un segundo sensor no las separa. Una zona de ocupación sigue notificando la ocupación.
+* La hoja de datos indica un rango de aplicación a partir de 1 m. Mantenga la cabeza de las personas más altas a al menos 1 m del sensor.
+* Sin previsiones, colas ni tiempos de espera. El sensor notifica los cruces, las personas en un área y la ocupación a medida que se producen.
+* Las zonas basadas en objetos y las direccionales sobre varios sensores necesitan un xref:setup:sensor-setup.adoc[enjambre]. En caso contrario, el estado de salud notifica que estas zonas con varios dispositivos solo se admiten en modo enjambre.
+* El LiDAR muestra la silueta de una persona, no la cara ni otros detalles identificativos. Con una cámara en la configuración del sensor, el historial de eventos también almacena el vídeo de la cámara alrededor de cada evento, y ese vídeo puede mostrar personas.

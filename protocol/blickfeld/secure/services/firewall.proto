@@ -27,7 +27,7 @@ service Firewall {
     level: LEVEL_AUTHORIZED
   };
   option (.blickfeld.base.protocol_maturity_service) = {
-    level: LEVEL_EXPERIMENTAL
+    level: LEVEL_MAINTAINED
   };
   // Set configuration
   rpc Set(.blickfeld.secure.services.FirewallSetRequest) returns (.google.protobuf.Empty) {

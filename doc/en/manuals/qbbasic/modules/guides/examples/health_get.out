@@ -1,0 +1,69 @@
+HealthGetResponse(
+    health=Health(
+        state=2,
+        state_reason='Core Processing: The device could be covered as the point rate is too low',
+        module=HealthModule(
+            laser=HealthModuleHealth(
+                state=1,
+                state_since=datetime.datetime(2026, 11, 13, 7, 59, 11, 391000, tzinfo=datetime.timezone.utc)
+            ),
+            detector=HealthModuleHealth(
+                state=1,
+                state_since=datetime.datetime(2026, 11, 12, 13, 14, 44, 928000, tzinfo=datetime.timezone.utc)
+            ),
+            beam_deflection_control_vertical=HealthModuleHealth(
+                state=1,
+                state_since=datetime.datetime(2026, 11, 12, 13, 14, 44, 612000, tzinfo=datetime.timezone.utc)
+            ),
+            beam_deflection_control_horizontal=HealthModuleHealth(
+                state=1,
+                state_since=datetime.datetime(2026, 11, 12, 13, 14, 44, 801000, tzinfo=datetime.timezone.utc)
+            ),
+            system=HealthModuleHealth(
+                state=1,
+                state_since=datetime.datetime(2026, 11, 12, 13, 14, 44, 454000, tzinfo=datetime.timezone.utc)
+            ),
+            core_processing=HealthModuleHealth(
+                state=2,
+                state_reason='The device could be covered as the point rate is too low',
+                state_since=datetime.datetime(2026, 11, 13, 8, 16, 11, 939000, tzinfo=datetime.timezone.utc),
+                error_flags=['point_rate_too_low']
+            ),
+            percept_pipeline=HealthModuleHealth(
+                state=1,
+                state_reason='Not active. Request data stream or configure push to enable pipeline.',
+                state_since=datetime.datetime(2026, 11, 12, 13, 14, 44, 831000, tzinfo=datetime.timezone.utc)
+            ),
+            push=HealthModuleHealth(
+                state=1,
+                state_since=datetime.datetime(2026, 11, 12, 13, 14, 44, 553000, tzinfo=datetime.timezone.utc)
+            ),
+            secure=HealthModuleHealth(
+                state=1,
+                state_since=datetime.datetime(2026, 11, 12, 13, 14, 44, 553000, tzinfo=datetime.timezone.utc)
+            ),
+            video=HealthModuleHealth(
+                state=1,
+                state_since=datetime.datetime(2026, 11, 12, 13, 14, 44, 554000, tzinfo=datetime.timezone.utc)
+            ),
+            compute_module=HealthModuleHealth(
+                state=1,
+                state_since=datetime.datetime(2026, 11, 12, 13, 14, 44, 666000, tzinfo=datetime.timezone.utc)
+            ),
+            onvif=HealthModuleHealth(
+                state=1,
+                state_since=datetime.datetime(2026, 11, 12, 13, 14, 52, 556000, tzinfo=datetime.timezone.utc)
+            )
+        ),
+        incidents=[
+            HealthIncident(
+                device='ABC123XYZ',
+                module='core_processing',
+                state=2,
+                state_reason='The device could be covered as the point rate is too low',
+                start=datetime.datetime(2026, 11, 13, 8, 16, 11, 939000, tzinfo=datetime.timezone.utc),
+                error_flags=['point_rate_too_low']
+            )
+        ]
+    )
+)

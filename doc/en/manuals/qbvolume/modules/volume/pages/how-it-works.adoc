@@ -1,0 +1,51 @@
+= How QbVolume measures volume
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+QbVolume measures the volume of bulk material, such as sand, gravel, feed or waste, from the surface the sensors see.
+
+The sensor does not measure every frame. At a fixed interval, it takes one point cloud and computes the volume of every volume zone from it:
+
+. *Point cloud.* The sensor captures one point cloud. Several sensors merge theirs into one.
+. *Cropping.* Each zone keeps only the points inside its box or cone.
+. *Volume map.* Each tile on the floor of the zone takes the height of the points above it.
+. *Calculating volume gaps.* Tiles the material hides from the sensor are interpolated from their neighbours or extrapolated with the angle of repose of the material.
+. *Result.* The zone volume in m³ and the coverage: how much of the zone was measured rather than estimated.
+
+.The volume map: measured tiles, and the hidden side filled with the angle of repose
+image::shared:explainers/volume-map.svg[Animated cross-section of a material pile and its volume map,480]
+
+== Applications
+
+QbVolume measures material that is stored in a fixed place and is visible to the sensor from above.
+
+Stockpiles in a hall or an open yard:: The volume of each pile of bulk material.
+Bunkers and boxes:: The volume of the material in each bunker or box.
+Silos and round piles:: The volume of the material in a round silo, or of a round pile on a vertical base.
+Large storage areas:: The volume of every zone in an area too large for one sensor, from the combined point clouds of several sensors.
+Stock areas with wheel loaders and trucks:: The volume of the stock, without the vehicles that load or unload it.
+Truck loading:: The volume of the load on a truck that stands still in a loading bay.
+Inventory and minimum stock:: The volume of each zone, passed on to a material management or ERP system.
+// TODO verify: truck load measurement with volume zones (zone placement on varying trucks, interval vs. dwell time, whether Blickfeld uses another solution for trucks driving through).
+
+== Measurement interval
+
+By default, the sensor measures every 10 seconds, from a single point cloud.
+*Trigger mode* sets a longer interval, up to several days, see xref:setup:sensor-setup.adoc#_process_at_an_interval[Process at an interval].
+
+== The volume map
+
+The floor of the zone is divided into square tiles. The edge length of a tile is the *Resolution* of the volume map, 0.2 m by default.
+The height of each tile is the average height of the points above it.
+A smaller resolution follows the surface more closely; a larger one gives a coarser surface.
+
+.Volume maps of two bunkers in box-shaped zones, seen from above, coloured by height
+image::ROOT:webgui/volume-how-top.png["Top view of two box-shaped volume zones side by side, Bunker 1 and Bunker 2, with volume maps coloured from blue at the front through green and yellow to orange and red towards the back wall",420]
+
+== Volume and coverage
+
+A low coverage means a large part of the result is estimated.
+A *Minimum coverage* on the zone keeps such measurements from being reported, for example while a wheel loader stands in front of the pile.
+A linked occupancy zone does the same while a vehicle is in a given area.
+Both are described in xref:setup:zones.adoc#_suppress_disturbed_measurements[Suppress disturbed measurements].

@@ -1,0 +1,206 @@
+= Vérifier l'état de santé
+:page-lang: fr
+:page-translation: ai
+
+La page *Système > Diagnostic* indique si chaque partie de l'appareil Qb fonctionne et, si ce n'est pas le cas, pourquoi.
+[.not-basic]#Sur le leader d'un essaim, elle affiche chaque appareil de l'essaim.#
+Elle fournit également le rapport de diagnostic et le résultat de l'autotest pour le support Blickfeld.
+Les scripts et les systèmes de supervision lisent l'état de santé avec l'xref:guides:diagnostics_health.adoc[API d'état de santé].
+
+[[_read_the_health_overview]]
+== Lire la vue d'ensemble de l'état de santé
+
+Dans la barre latérale, cliquez sur *Système* > *Diagnostic*. La page affiche trois panneaux : *Incidents actifs*, le graphe des dépendances et les détails.
+
+[.not-basic]
+.Un incident : le débit de points du capteur est trop faible, comme lorsque l'appareil est masqué
+image::ROOT:webgui/diagnostics-incident-overview.png["Diagnostic avec les boutons Rapport de diagnostic et Exécuter l'autotest, le bouton Journal des incidents avec le nombre 1, sous Incidents actifs la ligne Nuage de points depuis 8:03:24 AM (1 min 12 s) avec la raison The device could be covered as the point rate is too low et Détails, et le graphe avec les cases Cet appareil, Capteur marquée cause avec une icône d'avertissement, et Traitement",800]
+
+[.only-basic]
+.Un incident : le débit de points du capteur est trop faible, comme lorsque l'appareil est masqué
+image::ROOT:webgui/diagnostics-incident-overview-basic.png["Diagnostic avec les boutons Rapport de diagnostic et Exécuter l'autotest, le bouton Journal des incidents avec le nombre 1, sous Incidents actifs la ligne Nuage de points depuis 8:03:24 AM (1 min 12 s) avec la raison The device could be covered as the point rate is too low et Détails, et le graphe avec les cases Cet appareil et Capteur marquée cause avec une icône d'avertissement",800]
+
+[[_active_incidents]]
+=== Incidents actifs
+
+Un incident est un composant en défaillance ou en avertissement, qui ne l'est pas à cause d'un autre composant : il en est la cause.
+Les composants qui ne sont pas OK à cause de lui ne sont pas listés comme incidents distincts ; la ligne indique par exemple *Affecte 2 autres composants*.
+
+Chaque ligne indique le composant, [.not-basic]##l'appareil sur lequel il se trouve, ##depuis quand il n'est pas OK, et sa raison ou sa condition avec une explication.
+Un incident acquitté est marqué *acquitté*, avec son commentaire, et listé après les autres.
+Le panneau liste cinq incidents ; cliquez par exemple sur *Afficher 3 de plus* pour voir les autres.
+Sans incident, il indique *Tous les composants sont en bon état*[.not-basic]##, dans un essaim par exemple *Tous les composants des 3 appareils sont en bon état*##.
+
+Un autotest est un incident pendant son exécution : il arrête et redémarre les modules de l'appareil.
+[.not-basic]#Sur le leader d'un essaim, un suiveur qui ne répond pas est un incident.#
+
+[[_dependency_graph]]
+=== Graphe des dépendances
+
+[.not-basic]
+Le graphe comporte une ligne par appareil, avec les colonnes *Appareil*, *Capteur*, *Traitement* et *Intégrations*.
+
+[.only-basic]
+Le graphe affiche deux cases : *Cet appareil* et *Capteur*.
+
+Un trait relie une case aux cases dont elle dépend ; il est rouge lorsque la défaillance se propage par lui.
+Chaque case affiche son icône d'état et, tant qu'elle est OK, sa valeur principale, par exemple le débit de points du capteur. Sinon, elle nomme les parties défaillantes.
+
+[cols="1,3",options="header"]
+|===
+| Case | Modules
+
+| [.only-basic]#*Cet appareil*#
+| *Système*, *Secure*, *Module de calcul*
+
+| [.not-basic]#*Cet appareil*, ou le nom d'hôte d'un suiveur#
+| *Système*, *Secure*, *Module de calcul*
+
+| [.not-volume]#*Capteur*#
+| *Laser*, *Détecteur*, *Miroir horizontal*, *Miroir vertical*, *Nuage de points*
+
+| [.only-volume]#*Capteur*#
+| *Laser*, *Détecteur*, *Miroir horizontal*, *Miroir vertical*, *Nuage de points*, et sur un QbVolume Hemispherical *Platine rotative*
+
+| [.not-basic]#*Traitement*#
+| Le traitement de perception. Dans un essaim, chaque suiveur a sa propre case, et la case du leader, *Fusion et zones*, les fusionne.
+
+| [.only-volume]#*Push*#
+| L'intégration de l'appareil, ou du leader dans un essaim. La case s'affiche dès que Push a un client ou signale un problème.
+
+| [.not-volume.not-basic]#*Push*, *Événements ONVIF*, *Vidéo RTSP*#
+| Les intégrations de l'appareil, ou du leader dans un essaim. Une case s'affiche dès que l'intégration a un client ou signale un problème ; *Événements ONVIF* et *Vidéo RTSP* également lorsqu'une clé d'application avec accès HTTP existe.
+|===
+
+Une étiquette sur une case indique *cause* pour la cause d'un incident, *affecté* pour une case affectée par celui-ci[.not-basic]##, *leader* pour le leader d'un essaim ou *injoignable* pour un suiveur qui ne répond pas##.
+
+[[_states]]
+=== États
+
+[cols="1,1,3",options="header"]
+|===
+| Icône | État | Signification
+
+| image:state-ok.svg[OK,24]
+| *OK*
+| L'élément fonctionne.
+
+| image:state-warning.svg[Avertissement,24]
+| *Avertissement*
+| L'élément fonctionne avec une restriction. Lisez la raison.
+
+| image:state-failed.svg[Échec,24]
+| *Échec*
+| L'élément ne fonctionne pas. Lisez la raison.
+
+| image:state-busy.svg[Occupé,24]
+| *Occupé*
+| L'élément démarre, s'arrête ou change d'état. Le démarrage et l'arrêt ne constituent pas un incident.
+
+| image:state-unknown.svg[Récupération de l'état,24]
+| Aucun pour l'instant
+| La WebGUI est encore en train de récupérer l'état. L'infobulle indique *Récupération de l'état*.
+|===
+
+[[_look_at_the_details_of_a_box]]
+== Consulter les détails d'une case
+
+Cliquez sur une case. Le panneau de détails sous le graphe liste ses modules, chacun avec son icône d'état, depuis quand il n'est pas OK, sa raison et ses valeurs.
+Un module ignoré est marqué *ignoré* et compte comme OK dans sa case.
+
+.Détails de la case Capteur pendant l'incident ci-dessus
+image::ROOT:webgui/diagnostics-box-details.png["Panneau de détails Capteur avec les modules Laser, Détecteur, Miroir horizontal et Miroir vertical, marqués d'une coche verte et accompagnés de leurs valeurs, et Nuage de points avec une icône d'avertissement, la raison The device could be covered as the point rate is too low, ainsi que son débit de points, ses clients et son débit de données",800]
+
+[[_look_into_an_incident]]
+== Examiner un incident
+
+. Dans *Incidents actifs*, cliquez sur l'incident, ou cliquez dessus dans le journal des incidents.
++
+.Un incident ouvert, avec sa cause et les états des composants impliqués
+image::ROOT:webgui/diagnostics-incident.png["Incident Nuage de points avec un avertissement depuis 08:03:24 AM, la raison The device could be covered as the point rate is too low et la condition Débit de points trop faible, le champ Commentaire et les boutons Acquitter, Ignorer cette condition et Exporter ; en dessous, Ce qui s'est passé avec Nuage de points marqué cause première, et État des composants impliqués avec la barre du nuage de points au fil du temps, le trait en tirets du début de l'incident et les changements enregistrés",800]
+. Lisez les panneaux :
++
+* L'en-tête : le composant, depuis quand il n'est pas OK et combien de temps cela dure, combien de fois l'incident s'est reproduit, sa raison et ses conditions. Survolez une condition pour lire son explication.
+* *Ce qui s'est passé* : la cause, marquée *cause première*, et en dessous chaque composant qu'elle affecte.
+* *État des composants impliqués* : l'état de chaque composant au fil du temps. Un trait en tirets marque le début de l'incident, un trait en pointillés sa fin. *Changements enregistrés* liste chaque changement d'état avec son heure et ses conditions.
+* *Métriques des composants impliqués* : par exemple le débit de points, les températures et la charge CPU, au moins sur les dernières 24 heures, une valeur toutes les 30 minutes.
+. Pour conserver une trace pour le support Blickfeld, cliquez sur *Exporter*. Le navigateur enregistre `incident-<serial number>-<component>-<date and time>.zip`.
+. Cliquez sur *Tous les incidents* pour revenir.
+
+Un incident se termine lorsque son composant n'en est plus la cause pendant une minute. S'il redevient la cause dans cette minute, l'incident se poursuit.
+
+[[_acknowledge_an_incident]]
+=== Acquitter un incident
+
+. Ouvrez l'incident.
+. Facultatif : saisissez un *Commentaire*.
+. Cliquez sur *Acquitter*.
+
+L'incident reste listé, marqué *acquitté*.
+
+[[_ignore_a_known_condition]]
+=== Ignorer une condition connue
+
+Une condition voulue, par exemple une liaison réseau à 100 Mbit/s, peut être ignorée.
+Un module ignoré conserve son état, mais ne modifie pas l'état de l'appareil et ne provoque pas d'incident.
+Un état plus grave ou une autre condition n'est pas ignoré.
+
+. Ouvrez l'incident.
+. Cliquez sur *Ignorer cette condition*.
++
+.Ignorer la condition d'un incident
+image::ROOT:webgui/diagnostics-ignore-condition.png["En-tête de l'incident Nuage de points avec le texte Ignorer désormais Nuage de points jusqu'à avertissement, tant qu'il ne signale que ces conditions, la case cochée Débit de points trop faible avec son explication, la note Protective cover during construction work, et les boutons Ignorer et Annuler",800]
+. Sélectionnez les conditions à ignorer. Le module est ignoré jusqu'à l'état de l'incident.
+. Facultatif : indiquez pourquoi il est ignoré.
+. Cliquez sur *Ignorer*.
+
+La règle s'applique sur l'appareil du module ; le leader d'un essaim suit ce que ses suiveurs ignorent.
+Une cause qui n'est pas un module, comme *Service matériel*, *Connexion* ou *Autotest*, ne peut pas être ignorée.
+Les conditions ignorées de chaque appareil sont listées sous *Conditions ignorées* dans le journal des incidents ; cliquez sur *Ne plus ignorer* pour en supprimer une.
+
+.Une condition ignorée dans le journal des incidents
+image::ROOT:webgui/diagnostics-ignored-conditions.png["Panneau Conditions ignorées avec Nuage de points jusqu'à avertissement, la condition Débit de points trop faible avec son explication, la note Protective cover during construction work et le bouton Ne plus ignorer",800]
+
+[[_read_the_incident_log]]
+== Lire le journal des incidents
+
+L'appareil conserve chaque incident pendant 90 jours, au plus 1000 ; le leader d'un essaim conserve ceux de l'essaim.
+
+. Dans *Incidents actifs*, cliquez sur *Journal des incidents*. Un nombre sur le bouton indique les incidents non acquittés.
+. Lisez les incidents des 7 derniers jours, du plus récent au plus ancien. Un incident qui n'est pas terminé est marqué *en cours*.
++
+.L'incident le plus récent dans le journal des incidents
+image::ROOT:webgui/diagnostics-incident-log.png["Journal des incidents des 7 derniers jours avec les boutons Tout acquitter (1) et Exporter, et l'incident Nuage de points du 12 nov., 08:03:24 AM, en cours depuis 1 min 12 s et marqué en cours, avec sa condition Débit de points trop faible, Détails et le bouton Acquitter",800]
+. Cliquez sur *Acquitter* à côté d'un incident, ou sur *Tout acquitter*.
+. Pour envoyer le journal au support Blickfeld, cliquez sur *Exporter*. Le navigateur enregistre `incidents-<serial number>-<date and time>.json`.
+. Cliquez sur *Incidents actifs* pour revenir.
+
+[[_download_a_diagnostics_report]]
+== Télécharger un rapport de diagnostic
+
+Le rapport de diagnostic contient l'état de santé de tous les modules, les incidents, l'historique de l'état de santé, la configuration de l'appareil, ainsi que les journaux du système et des applications du démarrage actuel et du précédent.
+Il est chiffré sur l'appareil, et seul Blickfeld peut l'ouvrir. Pour votre propre copie de la configuration, utilisez *Exporter* dans *Système* > *Maintenance*.
+
+. Ouvrez *Système > Diagnostic*.
+. Cliquez sur *Rapport de diagnostic* à côté du titre de la page.
+. Attendez quelques secondes que le navigateur enregistre le fichier, nommé `report-<serial number>-<date and time>.tar.gz`.
++
+[.not-basic]
+Sur le leader d'un essaim, le fichier est `report-swarm-<serial number>-<date and time>.tar`, avec le rapport de chaque appareil. Un appareil qui n'a pas fourni son rapport est indiqué dans `errors.txt` dans le fichier.
+. Envoyez le fichier au xref:service_and_maintenance:customer_service.adoc[support Blickfeld] avec une description du problème.
+
+Générez le rapport pendant que le problème est présent, ou le plus tôt possible après qu'il s'est produit.
+
+[[_run_the_self_test]]
+== Exécuter l'autotest
+
+L'autotest vérifie par exemple la connexion au laser, au détecteur et aux miroirs, et que le capteur fournit un nuage de points valide.
+Le nuage de points peut être interrompu pendant le test.
+
+. Ouvrez *Système > Diagnostic*.
+. Cliquez sur *Exécuter l'autotest* à côté du titre de la page.
+. Attendez que le navigateur enregistre le résultat. Le fichier est nommé `self_test-<serial number>-<date and time>.json`[.not-basic]##, sur le leader d'un essaim `self_test-swarm-<serial number>-<date and time>.json` avec le résultat de chaque appareil##.
+. Lisez le résultat affiché par le bouton :
++
+* image:ROOT:icons/check.svg[Coche,16] : tous les tests ont réussi.
+* Une erreur avec le message `L'autotest a échoué. Veuillez transmettre le rapport JSON au support Blickfeld.` : envoyez le fichier JSON au support Blickfeld, accompagné d'un rapport de diagnostic.

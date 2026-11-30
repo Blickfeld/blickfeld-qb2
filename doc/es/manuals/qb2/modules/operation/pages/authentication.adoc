@@ -1,0 +1,221 @@
+= Primer inicio de sesión
+:page-lang: es
+:page-translation: ai
+
+Un dispositivo nuevo no tiene ninguna cuenta de usuario y solo ofrece su configuración inicial. La primera persona que abre la WebGUI crea allí la cuenta de administrador. La WebGUI y todas las demás interfaces, como la API, solo pueden utilizarse después de iniciar sesión con una cuenta.
+
+[[_initial_login]]
+== Inicio de sesión inicial
+
+Conecte primero el dispositivo a la alimentación y a la red, consulte xref:installation_and_integration:power_and_network_ethernet_interface.adoc[].
+El dispositivo es accesible con el nombre de host `qb2-` seguido de su número de serie de la <<_factory_credentials,etiqueta>>.
+
+. En su navegador, abra `https://qb2-ABC123XYZ.local/` con el número de serie de su dispositivo.
+. El navegador advierte de que la conexión no es privada, por ejemplo con `NET::ERR_CERT_AUTHORITY_INVALID`. Continúe a la página.
++
+[#_accept_the_certificate%collapsible]
+.Por qué advierte el navegador y cómo continuar en Chrome
+====
+El dispositivo solo acepta HTTPS en el puerto 443, con un certificado vinculado a su número de serie y firmado por la autoridad de certificación de Blickfeld GmbH.
+Los navegadores no conocen esta autoridad y muestran una advertencia; aun así, la conexión está cifrada.
+
+. El navegador muestra `NET::ERR_CERT_AUTHORITY_INVALID`.
++
+image::ROOT:webgui/browser-certificate-warning.png["Página de Chrome Your connection is not private para qb2-ABC123XYZ.local con NET::ERR_CERT_AUTHORITY_INVALID y los botones Advanced y Back to safety",600]
+. Haga clic en *Advanced*.
++
+image::ROOT:webgui/browser-certificate-proceed.png["La misma página de Chrome después de hacer clic en Advanced, con el enlace Proceed to qb2-ABC123XYZ.local (unsafe) en la parte inferior",600]
+. Haga clic en *Proceed to qb2-ABC123XYZ.local (unsafe)*.
+
+Otros navegadores muestran una advertencia similar con su propia forma de continuar a la página.
+====
+. La WebGUI abre *Configurar el dispositivo*, como en todo dispositivo sin cuenta de administrador, por ejemplo tras un restablecimiento de fábrica.
+
+Una contraseña nueva necesita al menos 8 caracteres y no debe ser demasiado fácil de adivinar. Un marco rojo y un mensaje como *La contraseña es demasiado débil.* le indican que elija otra.
+
+Configure el dispositivo antes de conectarlo a una red que utilicen otras personas.
+
+[[_set_up_the_device]]
+=== Configurar el dispositivo
+
+En la página *Configurar el dispositivo* se crea la cuenta de administrador.
+Antes, demuestra que tiene el dispositivo a mano: lo toca o introduce la contraseña inicial de su etiqueta.
+
+. Haga clic en *Iniciar*.
++
+.La página inicial de la configuración
+image::ROOT:webgui/setup-start.png["Página Configurar el dispositivo con el primero de tres puntos de progreso, el botón de idioma, el texto Este dispositivo todavía no tiene administrador. Cree la cuenta que gestiona el dispositivo y sus usuarios. y el botón Iniciar",400]
+. La página indica *Demuestre que tiene el dispositivo a mano*. Elija una de las dos pruebas.
++
+.La elección de la prueba
+image::ROOT:webgui/setup-proof.png["Página Configurar el dispositivo con el título Demuestre que tiene el dispositivo a mano y las dos opciones Tocar el dispositivo, Toque la parte superior del dispositivo tres veces, y Contraseña de la etiqueta, Introduzca la contraseña inicial impresa en la etiqueta del dispositivo",400]
++
+.Tocar el dispositivo
+[%collapsible]
+====
+Haga clic en *Iniciar* y, a continuación, toque suavemente la parte superior del dispositivo con la yema del dedo, tres veces a un ritmo regular, dentro de los 3 minutos que cuenta la página. En cuanto el dispositivo ha reconocido los toques, la página muestra *Toques reconocidos* y deja 10 minutos para los pasos siguientes.
+
+.El dispositivo espera los toques
+image::ROOT:webgui/setup-taps-waiting.png["Página Configurar el dispositivo, Tocar el dispositivo, con un dibujo del dispositivo y tres toques al mismo ritmo, el texto Toque suavemente la parte superior del dispositivo con la yema del dedo, tres veces a un ritmo regular, y Quedan 2:55",400]
+====
++
+.Contraseña de la etiqueta
+[%collapsible]
+====
+Introduzca la contraseña inicial de la <<_factory_credentials,etiqueta>> en *Contraseña inicial* y haga clic en *Siguiente*.
+
+.La contraseña inicial de la etiqueta
+image::ROOT:webgui/setup-label.png["Página Configurar el dispositivo, Contraseña de la etiqueta, con el campo Contraseña inicial rellenado y el botón Siguiente",400]
+====
+. En *Nombre de usuario*, conserve `admin` o introduzca otro nombre de 1 a 100 letras, dígitos, `.`, `_` y `-`.
++
+.El formulario de la cuenta
+image::ROOT:webgui/setup-account-empty.png["Página Configurar el dispositivo con el Nombre de usuario admin, los campos vacíos Nueva contraseña y Confirmar nueva contraseña, el botón Configurar en gris y el enlace Atrás",400]
+. Introduzca la contraseña en *Nueva contraseña* y repítala en *Confirmar nueva contraseña*.
++
+.El formulario de la cuenta rellenado
+image::ROOT:webgui/setup-account-filled.png["Página Configurar el dispositivo con el Nombre de usuario admin, ambos campos de contraseña rellenados, el marco verde de una contraseña suficientemente segura alrededor de Nueva contraseña y el botón Configurar activado",400]
++
+[.only-security]
+Deje marcada la casilla *Crear credenciales ONVIF para un sistema de gestión de vídeo* para crear las credenciales ONVIF para su VMS.
++
+[.only-security]
+.El formulario de la cuenta con la casilla ONVIF
+image::ROOT:webgui/setup-account-onvif.png["Página Configurar el dispositivo con el Nombre de usuario admin, ambos campos de contraseña rellenados, la casilla marcada Crear credenciales ONVIF para un sistema de gestión de vídeo. Se muestran una vez configurado el dispositivo. y el botón Configurar",400]
+. Haga clic en *Configurar*.
+
+La página indica *El dispositivo está configurado. Ha iniciado sesión como* seguido del nombre.
+
+.El dispositivo está configurado
+image::ROOT:webgui/setup-done.png["Página Configurar el dispositivo con los tres puntos de progreso, la barra verde El dispositivo está configurado. Ha iniciado sesión como admin. y el botón Continuar",400]
+
+[.only-security]
+Con la casilla ONVIF marcada, también muestra el *Nombre de usuario* y la *Contraseña* ONVIF con botones para copiarlos. El nombre de usuario es el nombre de la cuenta de administrador, y la contraseña es una xref:onvif/authentication.adoc[clave de aplicación] de esa cuenta. La contraseña solo se muestra una vez; introduzca ambos en su VMS.
+
+[.only-security]
+.El dispositivo está configurado, con las credenciales ONVIF
+image::ROOT:webgui/setup-done-onvif.png["Página Configurar el dispositivo con la barra verde El dispositivo está configurado. Ha iniciado sesión como admin., las credenciales ONVIF Nombre de usuario admin y Contraseña con botones de copiar, la nota de que no se vuelven a mostrar y el botón Continuar",400]
+
+Haga clic en *Continuar* para abrir el panel.
+
+[.only-security]
+.El panel tras la configuración
+image::ROOT:webgui/webgui-tour-dashboard-security.png["WebGUI con la barra lateral, la cuenta admin y el Panel con la imagen de producto Blickfeld QbProtect",800]
+
+[.only-volume]
+.El panel tras la configuración
+image::ROOT:webgui/webgui-tour-dashboard-volume.png["WebGUI con la barra lateral, la cuenta admin y el Panel con la imagen de producto Blickfeld QbVolume",800]
+
+[.only-basic]
+.El panel tras la configuración
+image::ROOT:webgui/webgui-tour-dashboard-basic.png["WebGUI con la barra lateral, la cuenta admin y el Panel con la imagen de producto Blickfeld QbBasic",800]
+
+[.only-qb2]
+.El panel tras la configuración
+image::ROOT:webgui/webgui-tour-dashboard.png["WebGUI con la barra lateral, la cuenta admin y el Panel con la imagen de producto Blickfeld Qb2",800]
+
+La próxima vez que abra la WebGUI, mostrará la página *Iniciar sesión*.
+Mientras la única cuenta se llame `admin`, solo pide la *Contraseña*. En caso contrario, también pide el *Nombre de usuario*.
+El selector de idioma situado debajo de image:ROOT:icons/question-mark-circle.svg[Signo de interrogación,16] establece el idioma de la WebGUI.
+
+.La página Iniciar sesión de un dispositivo con varias cuentas
+image::ROOT:webgui/login-sign-in.png["Página de inicio de sesión con el logotipo de Blickfeld, el signo de interrogación que lleva a esta guía, el selector de idioma Español, los campos Nombre de usuario y Contraseña, el interruptor ¿Recordarme? y el botón Iniciar sesión",320]
+
+[[_factory_credentials]]
+== Credenciales de fábrica
+
+Cada dispositivo Qb tiene sus propias credenciales. Están impresas en la etiqueta de la parte inferior de la carcasa.
+
+.Etiqueta del dispositivo con el número de serie (S/N) y la contraseña inicial (PW)
+image::operation:device-label.png["Etiqueta del dispositivo con los logotipos de Blickfeld y Qb2, un código QR, el tipo, el número de serie S/N ABC123XYZ, las dos direcciones MAC, la contraseña inicial PW password1234, las marcas de certificación y las advertencias láser",600]
+
+S/N:: El número de serie, en este ejemplo `ABC123XYZ`. Forma parte del nombre de host del dispositivo.
+PW:: La contraseña inicial, en este ejemplo `password1234`. La configuración la acepta como prueba de que tiene el dispositivo a mano, y *Tocar el dispositivo* también funciona.
+
+Anote ambos antes de montar el dispositivo, ya que después es difícil acceder a la etiqueta.
+
+[[_forgot_password]]
+== Contraseña olvidada
+
+Si se pierde la contraseña de un administrador y ningún otro administrador puede restablecerla, haga clic en *¿Ha olvidado su contraseña?* en la página *Iniciar sesión*.
+La página *Contraseña olvidada* ofrece las vías que permite este dispositivo. Ambas pueden desactivarse, consulte xref:guides:security_hardening.adoc[].
+
+.La página Contraseña olvidada con ambas vías
+image::ROOT:webgui/forgot-password.png["Página Contraseña olvidada con las opciones Restablecer el dispositivo, Confirme el acceso físico tocando el dispositivo, y Recuperar con el soporte de Blickfeld, y el enlace Volver al inicio de sesión",400]
+
+[[_reset_device]]
+=== Restablecer el dispositivo
+
+[WARNING]
+====
+Esto borra todas las cuentas, ajustes y configuraciones del dispositivo, incluidos sus ajustes de red.
+====
+
+. Haga clic en *Restablecer el dispositivo* y, a continuación, en *Iniciar*.
++
+.Restablecer el dispositivo antes de iniciar
+image::ROOT:webgui/forgot-password-reset-device.png["Página Restablecer el dispositivo con la advertencia amarilla de que se borran todas las cuentas, ajustes y configuraciones, los pasos Toque el dispositivo tres veces, Descargue el informe de diagnóstico y Borrar y reiniciar, y el botón Iniciar",400]
+. Dentro de los 3 minutos que cuenta la página, toque suavemente la parte superior del dispositivo con la yema del dedo, tres veces a un ritmo regular.
++
+.La página espera los toques
+image::ROOT:webgui/forgot-password-reset-taps.png["Página Restablecer el dispositivo con un dibujo de tres toques al mismo ritmo sobre el dispositivo, la indicación de tocar la parte superior del dispositivo, Quedan 2:55, el botón Cancelar y los pasos pendientes Descargue el informe de diagnóstico y Borrar y reiniciar",400]
++
+La página muestra *Toques reconocidos*. Los pasos siguientes deben realizarse en 10 minutos.
+. Haga clic en *Descargar informe de diagnóstico*. Conserva una copia de lo que hay en el dispositivo para el soporte de Blickfeld.
++
+Si la descarga falla, inténtelo de nuevo o haga clic en *continúe sin él*.
+. Mantenga pulsado *Borrar y reiniciar*.
+
+El dispositivo se reinicia en unos tres minutos con los ajustes de red con los que se entregó: obtiene una dirección por DHCP y además tiene la dirección `192.168.26.26`.
+Si la página se abrió en esa dirección, lleva a *Configurar el dispositivo*. En caso contrario, abra el dispositivo en su nueva dirección.
+
+Hasta *Borrar y reiniciar*, *Cancelar*, cerrar la página o agotar el tiempo detiene el restablecimiento sin cambiar nada.
+
+[[_recover_with_blickfeld_support]]
+=== Recuperar con el soporte de Blickfeld
+
+La configuración del dispositivo se conserva.
+
+. Haga clic en *Recuperar con el soporte de Blickfeld*.
+. Copie el código de recuperación con el botón de copiar y envíelo al xref:service_and_maintenance:customer_service.adoc[soporte de Blickfeld].
++
+.El código de recuperación y el campo Token
+image::ROOT:webgui/forgot-password-recovery-code.png["Página Recuperar con el soporte de Blickfeld con el código de recuperación abc123xyz.q7Hn2kWx9Lp3Rt5V.4f1e, su botón de copiar, la nota Válido durante un máximo de 24 horas, salvo que el dispositivo se reinicie antes, y el campo Token vacío",400]
++
+El código es válido durante un máximo de 24 horas, salvo que el dispositivo se reinicie antes.
+. Pegue en *Token* el token que le devuelve el soporte de Blickfeld.
++
+La página indica *Token aceptado*.
+. En *Cuenta de administrador*, seleccione la cuenta que desea recuperar.
+. Introduzca la nueva contraseña en *Nueva contraseña* y *Confirmar nueva contraseña* y, a continuación, haga clic en *Establecer nueva contraseña*.
++
+.Token aceptado y la nueva contraseña introducida
+image::ROOT:webgui/forgot-password-recovery-token.png["Página Recuperar con el soporte de Blickfeld con un token de ejemplo en Token, Token aceptado, Cuenta de administrador admin, ambos campos de contraseña rellenados y el botón Establecer nueva contraseña",400]
+. Cuando la página indique *Se ha establecido la contraseña de* seguido de la cuenta, haga clic en *Iniciar sesión*.
++
+.Se ha establecido la contraseña
+image::ROOT:webgui/forgot-password-recovered.png["Barra verde Se ha establecido la contraseña de admin. con el botón Iniciar sesión",400]
+
+[[_advanced]]
+== Solución de problemas
+
+Falta la etiqueta o no se puede leer::
+El número de serie también figura en la etiqueta de la caja de envío. El código QR de esa etiqueta contiene el número de serie y la contraseña inicial como texto plano, separados por dos puntos.
++
+.Contenido del código QR: número de serie y contraseña inicial
+image::operation:qr-code-content.svg["Código QR descodificado con el texto ABC123XYZ:password1234",400]
++
+Muchas aplicaciones de cámara solo reaccionan a enlaces o contactos de un código QR. Utilice una aplicación que muestre texto plano.
+Si no dispone de ninguna de las dos etiquetas, configure el dispositivo tocándolo.
+
+No se puede resolver el nombre de host `qb2-ABC123XYZ.local`::
+Abra el dispositivo por la dirección IP que le ha asignado el servidor DHCP, por ejemplo `https://192.168.1.42/`, y continúe con la advertencia de certificado. Sin servidor DHCP, utilice la xref:firmware_networking.adoc#_fall_back_ip_address[dirección IP de respaldo].
+
+La página indica `Exceeded maximum number of login attempts - Please retry in` seguido de un número de segundos::
+Tras cinco contraseñas incorrectas, el dispositivo rechaza más intentos durante un máximo de cinco minutos. Espere el tiempo indicado y, a continuación, inicie sesión con la contraseña correcta.
+
+La página indica *No se han podido detectar los toques.*::
+El dispositivo no ha reconocido tres toques a tiempo. Inténtelo de nuevo. Es posible que los toques no funcionen en todos los entornos; si siguen fallando, utilice *Recuperar con el soporte de Blickfeld*.
+
+El token se rechaza::
+*Este token es para otro dispositivo.* o *Este token es para un código de recuperación anterior. Envíe el código actual al soporte de Blickfeld.*: el código de recuperación ha cambiado, tras un reinicio o, como muy tarde, tras 24 horas. Envíe el actual.

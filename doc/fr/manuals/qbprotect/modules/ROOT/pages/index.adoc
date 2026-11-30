@@ -1,0 +1,41 @@
+= QbProtect
+:page-lang: fr
+:page-translation: ai
+:page-pagination: next
+
+image::qbprotect.png[QbProtect,210,float=right]
+
+QbProtect protège les périmètres, les façades, les portails, les objets et les locaux. Il traite son nuage de points 3D directement sur l'appareil pour générer des alarmes : il détecte chaque objet en mouvement, mesure sa taille et sa trajectoire, et déclenche une alarme lorsqu'une personne pénètre dans une zone de sécurité. Les alarmes sont envoyées au système de gestion vidéo (VMS) via ONVIF, accompagnées d'un flux vidéo RTSP du nuage de points. Ce manuel s'applique également au QbProtect S et à un Qb2 utilisé pour la sécurité.
+
+Ce manuel accompagne un QbProtect du déballage jusqu'à la première alarme, puis tout au long de son exploitation quotidienne.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:security:plan-site.adoc[L'installer]*
+
+Planifiez le site, choisissez le montage et le motif de balayage, montez et raccordez les capteurs.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Le configurer]*
+
+Choisissez le motif de balayage, orientez les capteurs, vérifiez le nuage de points dans le Visualiseur, faites apprendre l'arrière-plan et dessinez les zones de sécurité.
+
+a|
+*xref:operation:onvif/index.adoc[Le connecter]*
+
+Envoyez les alarmes et la vidéo à votre VMS via ONVIF, ou à d'autres systèmes avec MQTT, Blickfeld Flow ou l'API.
+
+a|
+*xref:security:event-history.adoc[L'exploiter]*
+
+Consultez les événements, comprenez une alarme et distinguez une véritable intrusion d'une fausse alarme.
+|===
+
+Vous découvrez le capteur ? xref:security:how-it-works.adoc[] explique le traitement à l'origine de chaque alarme, et xref:operation:motion_detection/index.adoc[] et xref:operation:object_tracking/index.adoc[] entrent dans les détails. Lisez-les avant de configurer la scène.
+Les changements récents figurent dans xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+Ces pages complètent le xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[guide de démarrage rapide] livré avec chaque appareil. Ses consignes de sécurité s'appliquent en permanence et prévalent sur la présente documentation.
+====

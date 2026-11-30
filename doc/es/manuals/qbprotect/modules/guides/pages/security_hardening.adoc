@@ -1,0 +1,75 @@
+= Refuerzo de la seguridad
+:page-lang: es
+:page-translation: ai
+
+Un dispositivo en un emplazamiento con requisitos de seguridad elevados puede protegerse más allá de sus valores predeterminados. Estos ajustes se realizan con la API mediante una cuenta con el nivel de acceso `ADMIN`.
+
+[[_network_ports]]
+== Puertos de red
+
+El cortafuegos del dispositivo decide qué puertos responden. Lea y escriba su configuración con el xref:protocol:blickfeld/secure/services/firewall.adoc[servicio Firewall]: `Get` está abierto para `AUTHORIZED`, `Set` requiere `ADMIN`. `Set` sustituye toda la configuración y surte efecto de inmediato, por lo que debe leerla con `Get`, modificarla y volver a escribirla.
+
+[cols="2,3,3",options="header"]
+|===
+| Puerto | Se utiliza para | Cómo cerrarlo
+
+| TCP 443
+| HTTPS: la WebGUI, la API a través del WebSocket de la WebGUI[.only-security]##, ONVIF y el flujo de vídeo tunelizado por HTTPS##.
+| Siempre abierto.
+
+| TCP 55551
+| La API a través de gRPC con TLS, que utilizan las bibliotecas cliente.
+| Siempre abierto.
+
+| UDP 5353[.only-security]##, UDP 3702##
+| Descubrimiento en la red local: mDNS para el nombre de host `qb2-ABC123XYZ.local`[.only-security]##, WS-Discovery para ONVIF##.
+| Siempre abierto.
+
+| TCP 80, TCP 50051
+| HTTP y la API a través de gRPC sin cifrado. Ninguno de los dos acepta un inicio de sesión.
+| `disable_insecure_network_ports`. Un cliente que abre `http://` o se conecta sin TLS no recibe entonces ninguna respuesta. Indique el número de serie a la xref:developer:client_libraries/cpp.adoc#_connect_to_qb2[biblioteca cliente pass:[C++]], que de lo contrario lo lee a través del puerto 50051.
+
+| [.only-security]#TCP y UDP 554#
+| El flujo de vídeo RTSP. El flujo tunelizado por HTTPS sigue disponible, consulte xref:operation:onvif/rtsp.adoc[].
+| `disable_rtsp_port`, o `disable_insecure_network_ports`. `rtsp_port` lo traslada a un puerto entre 10500 y 10599.
+
+| [.not-basic]#TCP 10000 a 10099#
+| Nodos de Blickfeld Flow que escuchan en un puerto TCP, sin inicio de sesión y sin cifrado.
+| Cerrados salvo que figuren en `flow_port_forwardings` del xref:protocol:blickfeld/secure/services/firewall.adoc[servicio Firewall], cada uno solo para una red IPv4. Mantenga esa red tan reducida como lo permitan los clientes.
+|===
+
+Todos los demás puertos están cerrados.
+
+[[_recovery_of_a_lost_administrator_password]]
+== Recuperación de una contraseña de administrador perdida
+
+Cuando ningún administrador puede iniciar sesión, *¿Ha olvidado su contraseña?* en la página *Iniciar sesión* ofrece dos formas de volver a acceder al dispositivo, consulte xref:operation:authentication.adoc#_forgot_password[Contraseña olvidada]. Cada una se puede desactivar.
+
+[cols="2,3,3",options="header"]
+|===
+| Forma | Qué la desactiva | Qué se mantiene
+
+| *Restablecer el dispositivo*: alguien junto al dispositivo lo toca y lo borra.
+| xref:protocol:blickfeld/secure/services/access_control.adoc#SetFactoryResetRecovery[AccessControl `SetFactoryResetRecovery`] con `enabled` ajustado a `false`. El ajuste se conserva tras un restablecimiento de fábrica y se puede volver a activar.
+| *Recuperar con el soporte de Blickfeld*, salvo que también esté prohibido.
+
+| *Recuperar con el soporte de Blickfeld*: el soporte de Blickfeld emite un token para una nueva contraseña.
+| xref:protocol:blickfeld/secure/services/access_control.adoc#ProhibitSupportAccess[AccessControl `ProhibitSupportAccess`]. Prohíbe de forma permanente todo acceso del soporte de Blickfeld basado en token: un restablecimiento de fábrica no lo revierte.
+| *Restablecer el dispositivo*, salvo que también esté desactivado.
+|===
+
+xref:protocol:blickfeld/secure/services/access_control.adoc#Get[AccessControl `Get`] devuelve ambos ajustes, como `disable_factory_reset_recovery` y `disable_support_access`.
+
+[WARNING]
+====
+Con el acceso del soporte prohibido, el soporte de Blickfeld ya no puede recuperar a distancia una contraseña de administrador perdida: solo queda *Restablecer el dispositivo*, que borra el dispositivo.
+Con ambas formas desactivadas, la página muestra *La recuperación está desactivada en este dispositivo.* Un dispositivo cuya contraseña de administrador se pierda entonces solo puede borrarse por completo en Blickfeld.
+Mantenga al menos dos cuentas de administrador, consulte xref:working_principles:user-management.adoc[].
+====
+
+[[_further_settings]]
+== Otros ajustes
+
+* El acceso remoto del soporte de Blickfeld a través de Blickfeld Services se desactiva en *Sistema* > *Mantenimiento*, consulte xref:maintenance:maintenance.adoc#_disable_blickfeld_services[Desactivar Blickfeld Services].
+* Asigne a cada persona y a cada programa una cuenta o una clave de aplicación propia, con el nivel de acceso más bajo que sea suficiente, consulte xref:working_principles:user-management.adoc[] y xref:working_principles:authentication.adoc#_application_key[Claves de aplicación].
+* Los sensores de una instalación pueden utilizar certificados de su propia autoridad de certificación, consulte xref:protocol:blickfeld/secure/services/device_credentials.adoc#Set[DeviceCredentials.Set].

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290" data-i18n="true"
+     role="img" aria-label="Die Vordergrundpunktwolke wird im Erkennungsschritt zu drei Objekten gruppiert, und der Verfolgungsschritt listet jedes Objekt mit seiner ID, Position, Ausrichtung, Lebensdauer und zurückgelegten Strecke auf.">
+  <title>Objekterkennung und -verfolgung</title>
+  <desc>
+    Drei Stufen von links nach rechts. Die Vordergrundpunktwolke: graue Punkte in drei Gruppen und zwei einzelne Punkte. Erkennung: Die Gruppen sind als drei Objekte in Rot, Grün und Gelb umrahmt; die beiden einzelnen Punkte gehören zu keinem Objekt. Verfolgung: jedes Objekt mit seiner ID und seinen Eigenschaften, zum Beispiel id=7 mit lifetime=26.3 s und distance=13.5 m, id=23 mit lifetime=12.26 s und distance=1.1 m, id=42 mit lifetime=2.6 s und distance=0.3 m, jeweils auch mit Position und Ausrichtung.
+  </desc>
+
+  <defs><marker id="ot-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+  <rect x="10" y="40" width="200" height="220" rx="10" fill="currentColor" fill-opacity=".05"/>
+  <circle cx="26" cy="108" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="44" cy="102" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="62.6" cy="96" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="38" cy="120.6" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="56.6" cy="114.6" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="50.6" cy="133.2" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="109.4" cy="108" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="96.8" cy="120.6" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="91.4" cy="133.2" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="109.4" cy="133.2" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="127.4" cy="133.2" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="79.4" cy="145.8" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="103.4" cy="145.8" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="121.4" cy="145.8" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="85.4" cy="158.4" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="109.4" cy="158.4" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="97.4" cy="171" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="153.2" cy="108" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="153.2" cy="120.6" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="165.2" cy="133.2" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="153.2" cy="145.8" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="177.2" cy="145.8" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="153.2" cy="158.4" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="177.2" cy="158.4" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="201.2" cy="158.4" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="165.2" cy="171" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="189.2" cy="171" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="110" cy="92.4" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="176" cy="90" r="6" fill="currentColor" fill-opacity=".4"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="110" y="244" text-anchor="middle">Vordergrundpunktwolke</text>
+  <rect x="250" y="20" width="220" height="260" rx="10" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="1.6"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="currentColor" x="360" y="46" text-anchor="middle">Erkennung</text>
+  <circle cx="270" cy="114" r="6" fill="#FF5014"/>
+  <circle cx="288" cy="108" r="6" fill="#FF5014"/>
+  <circle cx="306.6" cy="102" r="6" fill="#FF5014"/>
+  <circle cx="282" cy="126.6" r="6" fill="#FF5014"/>
+  <circle cx="300.6" cy="120.6" r="6" fill="#FF5014"/>
+  <circle cx="294.6" cy="139.2" r="6" fill="#FF5014"/>
+  <rect x="260" y="92" width="56.6" height="57.2" fill="none" stroke="#FF5014" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="353.4" cy="114" r="6" fill="#64CDBF"/>
+  <circle cx="340.8" cy="126.6" r="6" fill="#64CDBF"/>
+  <circle cx="335.4" cy="139.2" r="6" fill="#64CDBF"/>
+  <circle cx="353.4" cy="139.2" r="6" fill="#64CDBF"/>
+  <circle cx="371.4" cy="139.2" r="6" fill="#64CDBF"/>
+  <circle cx="323.4" cy="151.8" r="6" fill="#64CDBF"/>
+  <circle cx="347.4" cy="151.8" r="6" fill="#64CDBF"/>
+  <circle cx="365.4" cy="151.8" r="6" fill="#64CDBF"/>
+  <circle cx="329.4" cy="164.4" r="6" fill="#64CDBF"/>
+  <circle cx="353.4" cy="164.4" r="6" fill="#64CDBF"/>
+  <circle cx="341.4" cy="177" r="6" fill="#64CDBF"/>
+  <rect x="313.4" y="104" width="68" height="83" fill="none" stroke="#64CDBF" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="397.2" cy="114" r="6" fill="#FFDF63"/>
+  <circle cx="397.2" cy="126.6" r="6" fill="#FFDF63"/>
+  <circle cx="409.2" cy="139.2" r="6" fill="#FFDF63"/>
+  <circle cx="397.2" cy="151.8" r="6" fill="#FFDF63"/>
+  <circle cx="421.2" cy="151.8" r="6" fill="#FFDF63"/>
+  <circle cx="397.2" cy="164.4" r="6" fill="#FFDF63"/>
+  <circle cx="421.2" cy="164.4" r="6" fill="#FFDF63"/>
+  <circle cx="445.2" cy="164.4" r="6" fill="#FFDF63"/>
+  <circle cx="409.2" cy="177" r="6" fill="#FFDF63"/>
+  <circle cx="433.2" cy="177" r="6" fill="#FFDF63"/>
+  <rect x="387.2" y="104" width="68" height="83" fill="none" stroke="#FFDF63" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="354" cy="98.4" r="6" fill="currentColor" fill-opacity=".4"/>
+  <circle cx="420" cy="96" r="6" fill="currentColor" fill-opacity=".4"/>
+  <rect x="510" y="20" width="260" height="260" rx="10" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="1.6"/>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="currentColor" x="640" y="46" text-anchor="middle">Verfolgung</text>
+  <circle cx="530" cy="76" r="3" fill="#FF5014"/>
+  <circle cx="539" cy="73" r="3" fill="#FF5014"/>
+  <circle cx="548.3" cy="70" r="3" fill="#FF5014"/>
+  <circle cx="536" cy="82.3" r="3" fill="#FF5014"/>
+  <circle cx="545.3" cy="79.3" r="3" fill="#FF5014"/>
+  <circle cx="542.3" cy="88.6" r="3" fill="#FF5014"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="currentColor" x="566" y="84" text-anchor="start">id=7</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="500" fill="currentColor" x="566" y="100" text-anchor="start">position=[...], orientation=[...], ...</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="500" fill="currentColor" x="566" y="116" text-anchor="start">lifetime=26.3 s, distance=13.5 m</text>
+  <circle cx="548.3" cy="136" r="3" fill="#64CDBF"/>
+  <circle cx="542" cy="142.3" r="3" fill="#64CDBF"/>
+  <circle cx="539.3" cy="148.6" r="3" fill="#64CDBF"/>
+  <circle cx="548.3" cy="148.6" r="3" fill="#64CDBF"/>
+  <circle cx="557.3" cy="148.6" r="3" fill="#64CDBF"/>
+  <circle cx="533.3" cy="154.9" r="3" fill="#64CDBF"/>
+  <circle cx="545.3" cy="154.9" r="3" fill="#64CDBF"/>
+  <circle cx="554.3" cy="154.9" r="3" fill="#64CDBF"/>
+  <circle cx="536.3" cy="161.2" r="3" fill="#64CDBF"/>
+  <circle cx="548.3" cy="161.2" r="3" fill="#64CDBF"/>
+  <circle cx="542.3" cy="167.5" r="3" fill="#64CDBF"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="currentColor" x="566" y="150" text-anchor="start">id=23</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="500" fill="currentColor" x="566" y="166" text-anchor="start">position=[...], orientation=[...], ...</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="500" fill="currentColor" x="566" y="182" text-anchor="start">lifetime=12.26 s, distance=1.1 m</text>
+  <circle cx="530" cy="202" r="3" fill="#FFDF63"/>
+  <circle cx="530" cy="208.3" r="3" fill="#FFDF63"/>
+  <circle cx="536" cy="214.6" r="3" fill="#FFDF63"/>
+  <circle cx="530" cy="220.9" r="3" fill="#FFDF63"/>
+  <circle cx="542" cy="220.9" r="3" fill="#FFDF63"/>
+  <circle cx="530" cy="227.2" r="3" fill="#FFDF63"/>
+  <circle cx="542" cy="227.2" r="3" fill="#FFDF63"/>
+  <circle cx="554" cy="227.2" r="3" fill="#FFDF63"/>
+  <circle cx="536" cy="233.5" r="3" fill="#FFDF63"/>
+  <circle cx="548" cy="233.5" r="3" fill="#FFDF63"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="currentColor" x="566" y="216" text-anchor="start">id=42</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="500" fill="currentColor" x="566" y="232" text-anchor="start">position=[...], orientation=[...], ...</text>
+  <text font-family="system-ui, sans-serif" font-size="11.5" font-weight="500" fill="currentColor" x="566" y="248" text-anchor="start">lifetime=2.6 s, distance=0.3 m</text>
+  <path d="M214 150 H244" stroke="currentColor" stroke-width="2" marker-end="url(#ot-a)"/>
+  <path d="M474 150 H504" stroke="currentColor" stroke-width="2" marker-end="url(#ot-a)"/>
+</svg>

@@ -1,0 +1,68 @@
+= Use the point cloud in your system
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+// tag::body[]
+// tag::lead[]
+QbBasic delivers the 3D point cloud of the sensor to your own software, which processes the points.
+It is built into OEM and integrator systems, robots and research setups.
+You configure the sensor in the WebGUI and fetch the point cloud through the API.
+// end::lead[]
+
+// tag::details[]
+== Applications
+
+The point cloud serves any application in which your own software interprets the scene, for example:
+
+[cols="2,3,3",options="header"]
+|===
+| Application | What your software gets | Set-up hint
+
+| Robots and mobile platforms
+| A 3D point cloud of the surroundings, to detect obstacles and map the environment.
+| Fetch the point cloud with the ROS 2 driver or a client library. Choose a frame rate that suits the speed of the platform.
+
+| Mapping and spatial monitoring
+| Cartesian coordinates and intensity of every return, with timestamps, to build a 3D model of the scene.
+| A low frame rate gives the densest point cloud per frame.
+
+| OEM and integrator systems, such as crowd analytics or smart infrastructure
+| The raw data for analytics of your own, on your own hardware.
+| Create an application key for your software, and set the scan pattern from it if your system needs to switch it.
+
+| Research and development
+| Up to three returns per laser pulse and the data of the built-in inertial measurement unit.
+| Start with the guides that fetch the point cloud.
+|===
+
+== What QbBasic delivers
+
+* Cartesian coordinates and intensity for every return, up to three returns per laser pulse, with timestamps.
+* Acceleration data of the built-in inertial measurement unit.
+* The Viewer in the WebGUI to check the point cloud live.
+* Scan patterns you configure yourself: 1 to 50 frames per second, 2 to 400 scanlines per frame, a horizontal spacing of 0.25°, 0.5° or 0.75°.
+* A TLS-secured gRPC API with client libraries for Python and C++ and a ROS 2 driver.
+* User management and application keys.
+
+All products are compared in xref:manuals::index.adoc#_product_comparison[the overview of the Qb-Series].
+
+== Set it up
+
+. Mount the sensor and connect it, see xref:installation_and_integration:mounting.adoc[] and xref:installation_and_integration:power_and_network_ethernet_interface.adoc[].
+. Log in for the first time and secure the sensor, see xref:operation:authentication.adoc[].
+. Create the scan pattern your software needs, see xref:setup:scan-pattern.adoc#_create_a_custom_pattern[Create a custom pattern].
+. Check the point cloud in the Viewer, see xref:introduction:viewer.adoc[].
+. Create an application key for your software, see xref:working_principles:authentication.adoc[].
+
+== Fetch the point cloud
+
+Install a client library and fetch the first frames:
+
+* xref:developer:client_libraries/index.adoc[Client libraries] for Python, C++ and ROS 2.
+* xref:guides:core_processing_point_cloud.adoc[] and xref:guides:core_processing_point_cloud_o3d.adoc[].
+* xref:guides:system_scan_pattern.adoc[] from your software.
+
+The coordinates are given in the coordinate system of the sensor, see xref:working_principles:coordinate_system.adoc[].
+// end::details[]
+// end::body[]

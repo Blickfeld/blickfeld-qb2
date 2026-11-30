@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 350" width="660" height="350" data-i18n="true"
+     role="img" aria-label="Un dispositivo Qb en un poste (1), un protector contra sobretensiones exterior (2) en el poste y otro en el edificio, ambos puestos a tierra, el equipo de alimentación PoE (3) en el interior y la conexión a la red del edificio (4).">
+  <title>Protección contra sobretensiones en exteriores</title>
+  <desc>
+    A la izquierda, un poste con el dispositivo Qb (1) arriba. Su cable baja hasta un protector contra sobretensiones exterior (2) en el poste, puesto a tierra. Desde allí el cable va hasta la pared del edificio, donde hay un segundo protector exterior (2), también puesto a tierra. Detrás sigue el equipo de alimentación PoE Gigabit (3), y una flecha lleva a la red de la instalación del edificio (4).
+  </desc>
+
+  <defs><marker id="sp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+  <rect x="60" y="20" width="16" height="300" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M76 44 H114" stroke="currentColor" stroke-width="3"/>
+  <rect x="114" y="35" width="4" height="27" rx="1" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.4"/>
+  <g data-device="side" data-plug="angled" data-x="144.4" data-y="56" data-scale="0.8" data-rotate="0">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M118 66.6 L111.36 66.6 L111.36 65.68 L89.36 65.68 L89.36 78.48 L90.16 78.48 L90.96 94.88 L100.64 94.88 L101.36 78.48 L111.36 78.48 L111.36 77.4 L118 77.4 Z" fill="#33383A" stroke="currentColor" stroke-width="0.81" stroke-linejoin="round"/>
+    <path d="M118 39.88 L114.56 39.88 L114.56 44.92 L118 44.92 Z" fill="#33383A" stroke="currentColor" stroke-width="0.81" stroke-linejoin="round"/>
+    <path d="M118 26.92 L124.48 26.92 L124.48 26 L128.48 26 C129.6 26 130.56 26.56 130.56 27.28 L157.68 27.76 Q160.08 27.76 160.08 30.16 L160.08 81.84 Q160.08 84.24 157.68 84.24 L130.56 84.72 C130.56 85.44 129.6 86 128.48 86 L124.48 86 L124.48 85.08 L118 85.08 Z" fill="#33383A" stroke="currentColor" stroke-width="1.48" stroke-linejoin="round"/>
+    <path d="M124.48 26.92 L124.48 85.08" fill="none" stroke="#CDD2D5" opacity=".45" stroke-width="0.81"/>
+    <path d="M128.48 26 L128.48 86" fill="none" stroke="#CDD2D5" opacity=".45" stroke-width="0.81"/>
+    <path d="M157.68 36 L160.08 36 L160.08 80.4 L157.68 80.4 Z" fill="#CDD2D5"/>
+  </g>
+  <rect x="470" y="110" width="16" height="210" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.4"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="478" y="100" text-anchor="middle">Edificio</text>
+  <path d="M95.8 94 V150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <path d="M96 210 Q96 290 200 290 H400 Q440 290 440 240 V214" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <path d="M452 214 V280 Q452 300 480 300 H520 Q540 300 540 280 V264" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <path d="M560 264 V300 Q560 312 584 312 H604" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <path d="M602 304 L616 312 L602 320 Z" fill="currentColor"/>
+  <rect x="80" y="150" width="50" height="64" rx="4" fill="#CDD2D5" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M80 206 H54 V246 M44 246 H64 M48 251 H60 M52 256 H56" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <rect x="420" y="150" width="50" height="64" rx="4" fill="#CDD2D5" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M420 206 H394 V246 M384 246 H404 M388 251 H400 M392 256 H396" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <rect x="520" y="200" width="50" height="64" rx="4" fill="#CDD2D5" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="178" cy="54" r="10" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <text font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="currentColor" x="178" y="58.3" text-anchor="middle">1</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="193" y="58.5" text-anchor="start">Dispositivo Qb</text>
+  <circle cx="105" cy="182" r="10" fill="none" stroke="#33383A" stroke-width="1.3"/>
+  <text font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#33383A" x="105" y="186.3" text-anchor="middle">2</text>
+  <circle cx="445" cy="182" r="10" fill="none" stroke="#33383A" stroke-width="1.3"/>
+  <text font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#33383A" x="445" y="186.3" text-anchor="middle">2</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="276" y="176" text-anchor="middle">Protectores</text>
+  <path d="M226 172 H140 M326 172 H410" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+  <circle cx="545" cy="232" r="10" fill="none" stroke="#33383A" stroke-width="1.3"/>
+  <text font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#33383A" x="545" y="236.3" text-anchor="middle">3</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="545" y="190" text-anchor="middle">Fuente PoE</text>
+  <circle cx="628" cy="312" r="10" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <text font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="currentColor" x="628" y="316.3" text-anchor="middle">4</text>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="628" y="342" text-anchor="end">A la red del edificio</text>
+</svg>

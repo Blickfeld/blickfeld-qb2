@@ -1,0 +1,121 @@
+syntax = "proto3";
+
+import "blickfeld/base/options.proto";
+import "blickfeld/diagnostics/data/incident.proto";
+import "google/protobuf/empty.proto";
+package blickfeld.diagnostics.services;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_AUTHORIZED
+};
+
+// Request to list the incidents
+message IncidentsListRequest {
+  // Requested time span up to now. An incident which ended before is not listed.
+  //  
+  // Default: 7 days
+  uint32 time_span = 1 [(.blickfeld.base.unit) = "s", (.blickfeld.base.validate) = {
+    number {
+      greater_or_equal: 60
+      less_or_equal: 7776000
+    }
+    optional: true
+  }];
+  // List only the incidents which are ongoing
+  bool ongoing = 2 [(.blickfeld.base.validate) = {
+    optional: true
+  }];
+  // List only the incidents which are not acknowledged
+  bool unacknowledged = 3 [(.blickfeld.base.validate) = {
+    optional: true
+  }];
+}
+
+// Response to list the incidents
+message IncidentsListResponse {
+  // Incidents, the newest first
+  repeated .blickfeld.diagnostics.data.Incident incidents = 1;
+}
+
+// Request to watch the incidents
+message IncidentsWatchRequest {
+  // Time an incident has to last before it is reported as started.
+  // An incident which ends or is acknowledged before is never reported as started, only as it ends or is
+  // acknowledged.
+  //  
+  // Default: 0 s
+  uint32 delay = 1 [(.blickfeld.base.unit) = "s", (.blickfeld.base.validate) = {
+    number {
+      less_or_equal: 86400
+    }
+    optional: true
+  }];
+}
+
+// Stream response of the incidents
+message IncidentsWatchResponse {
+  // What happened to the incident
+  enum Event {
+    // Not specified
+    EVENT_UNSPECIFIED = 0;
+    // The incident started, or its module is a cause again within a minute after it ended, and it lasted the
+    // requested delay since
+    EVENT_STARTED = 1;
+    // The incident got worse or affects more modules
+    EVENT_CHANGED = 2;
+    // The incident ended: its module is no cause any more. `end` is when it stopped causing it.
+    EVENT_ENDED = 3;
+    // The incident was acknowledged
+    EVENT_ACKNOWLEDGED = 4;
+  }
+  // What happened to the incident
+  .blickfeld.diagnostics.services.IncidentsWatchResponse.Event event = 1;
+  // The incident as it is now
+  .blickfeld.diagnostics.data.Incident incident = 2;
+}
+
+// Request to acknowledge incidents
+message IncidentsAcknowledgeRequest {
+  // Identifiers of the incidents
+  repeated uint64 ids = 1 [(.blickfeld.base.validate) = {
+    repeated {
+      minimum: 1
+    }
+  }];
+  // Comment of the user
+  string comment = 2 [(.blickfeld.base.validate) = {
+    string {
+      maximum: 1024
+    }
+    optional: true
+  }];
+}
+
+// The incidents of the device, on a swarm leader of the swarm, as they start and end.
+//  
+// They are kept on the device for 90 days, at most 1000 of them.
+service Incidents {
+  option (.blickfeld.base.access_control_service) = {
+    level: LEVEL_AUTHORIZED
+  };
+  option (.blickfeld.base.protocol_maturity_service) = {
+    level: LEVEL_MAINTAINED
+  };
+  // Returns the incidents, the newest first
+  rpc List(.blickfeld.diagnostics.services.IncidentsListRequest) returns (.blickfeld.diagnostics.services.IncidentsListResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+  // Streams the incidents as they start, change and end.
+  //  
+  // The ongoing incidents are sent at the start of the stream.
+  rpc Watch(.blickfeld.diagnostics.services.IncidentsWatchRequest) returns (stream .blickfeld.diagnostics.services.IncidentsWatchResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+  // Acknowledges incidents
+  rpc Acknowledge(.blickfeld.diagnostics.services.IncidentsAcknowledgeRequest) returns (.google.protobuf.Empty);
+}
+

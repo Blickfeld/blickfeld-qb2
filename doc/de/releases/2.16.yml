@@ -1,0 +1,37 @@
+version: '2.16'
+codename: SILVIO
+date: '2026-05-20'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.16
+intro: A maintenance release with smaller improvements to ONVIF, volume zones and the sensor setup.
+highlights:
+- title: Turn off the RTSP overlay
+  image:
+  application: security
+  summary: You can turn off the overlay in the RTSP video stream.
+  see:
+  - operation:onvif/rtsp.adoc
+- title: Less noise in volume zones
+  image:
+  application: volume
+  summary: Volume zones filter and handle noise points better.
+  see:
+  - setup:zones.adoc#_set_a_volume_zone
+- title: Sensor setup selects a sensor
+  image:
+  application: platform
+  qbbasic: false
+  summary: The sensor setup selects the first available sensor for you.
+  see:
+  - setup:sensor-setup.adoc
+gallery: []
+sections:
+- title: Patch Release v2.16.4
+  text: '* Enhanced ONVIF compatibility: Support for HTTP Digest Authentication'
+breaking: []
+fixes:
+- Starting and stopping the device no longer shows a brief error state (2.16).
+- text: ONVIF compatibility is improved (2.16).
+  application: security
+- The device time zone is loaded correctly after you log in (2.16).
+- text: ONVIF supports HTTP Digest authentication (2.16.4).
+  application: security

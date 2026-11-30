@@ -1,0 +1,46 @@
+.Features of the Qb-Series products
+[width="100%",cols="60%,10%,10%,10%,10%",options="header",]
+|===
+| Feature |Qb2 |QbProtect |QbVolume |QbBasic
+5+h|Point cloud
+|3D LiDAR data generation |✅ |✅ |✅ |✅
+|3D point cloud viewer |✅ |✅ |✅ |✅
+|3D point cloud recorder |✅ |✅ |✅ |❌
+|3D point cloud alignment in the WebGUI |✅ |✅ |✅ |❌
+|Multi-sensor point cloud fusion in the WebGUI |✅ |✅ |✅ |❌
+|Scan pattern configuration in the WebGUI |✅ |✅ |✅ |✅
+|Geolocation data |✅ |✅ |✅ |❌
+
+5+h|Perception
+|On-device perception software |✅ |✅ |✅ |❌
+|Object detection and tracking |✅ |✅ |❌ |❌
+|Object classification by size (small, medium, large) |✅ |✅ |❌ |❌
+|Fine-tuning of the perception parameters |✅ |✅ |❌ |❌
+
+5+h|Zones
+|Security zones |✅ |✅ |❌ |❌
+|Volume zones |✅ |❌ |✅ |❌
+|Traffic lane zones |✅ |❌ |❌ |❌
+|Occupancy zones |✅ |✅ |✅ |❌
+|Exclusion zones |✅ |✅ |✅ |❌
+
+5+h|Events
+|Event history of security alarms |✅ |✅ |❌ |❌
+|Event history of occupancy zones that generate events |✅ |✅ |✅ |❌
+|Event history of vehicles in traffic lane zones |✅ |❌ |❌ |❌
+|ONVIF-compatible events |✅ |✅ |❌ |❌
+
+5+h|Integration and administration
+|RTSP stream for VMS integration |✅ |✅ |❌ |❌
+|Built-in low-code tool (Blickfeld Flow) |✅ |✅ |✅ |❌
+|Volume monitoring dashboard hosted by Blickfeld (optional) |✅ |❌ |✅ |❌
+|MQTT telemetry configuration in the WebGUI |✅ |✅ |✅ |❌
+|gRPC API access |✅ |✅ |✅ |✅
+|User management |✅ |✅ |✅ |✅
+|===
+
+[NOTE]
+====
+A Qb2 license includes all features of QbProtect, QbVolume and QbBasic, and adds the traffic lane zone. Only one type of processing runs on a sensor at a time: security, volume or traffic.
+A QbProtect S license includes the features of QbProtect, and a QbVolume Hemispherical license includes the features of QbVolume.
+====

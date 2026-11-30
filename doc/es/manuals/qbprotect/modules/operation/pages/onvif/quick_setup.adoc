@@ -1,0 +1,72 @@
+= Configurar ONVIF
+:page-lang: es
+:page-translation: ai
+
+El sensor solo responde a un VMS cuando una cuenta de usuario tiene una clave de aplicación para ONVIF.
+La tarjeta *ONVIF* del *Panel de configuración* crea esa clave para la cuenta con la que ha iniciado sesión y muestra el nombre de usuario y la contraseña que necesita el VMS.
+
+[IMPORTANT]
+====
+Inicie sesión con la cuenta cuyo nombre debe utilizar el VMS. La clave pertenece a esa cuenta, por lo que ONVIF no se puede configurar mientras haya iniciado sesión sin una cuenta de usuario, consulte xref:working_principles:user-management.adoc[Gestión de usuarios].
+====
+
+[[_create_the_credentials]]
+== Crear las credenciales
+
+. En la barra lateral, haga clic en *Configuración*.
+. Busque la tarjeta *ONVIF* en la columna *Salida*. Sin clave, indica *ONVIF no está configurado*.
++
+.La tarjeta *ONVIF* antes de la configuración
+image::ROOT:webgui/onvif-card-not-configured.png["La tarjeta ONVIF en la parte superior de la columna Salida del Panel de configuración, que indica ONVIF no está configurado, con el botón Configurar",400]
+. Haga clic en *Configurar*.
++
+El sensor crea una clave de aplicación con *Acceso ONVIF / RTSP* para su cuenta, con la finalidad `ONVIF / RTSP-Video Streaming`.
+Si la cuenta ya tiene su clave ONVIF, esa clave se elimina y se sustituye por una con el mismo nivel de acceso y el mismo ajuste *Solo lectura*. Los usuarios ONVIF que un VMS haya creado en la cuenta se mantienen sin cambios.
+Una primera clave recibe el nivel de acceso `AUTHORIZED`, de modo que el VMS trabaja como _Operator_: recibe el vídeo y los eventos, pero no ajusta la hora ni la red del sensor. Consulte xref:onvif/authentication.adoc#_user_levels[Qué puede hacer un VMS].
+. Copie las credenciales que aparecen en *Utilice las siguientes credenciales:* con los botones de copiar situados junto a ellas:
++
+* *Nombre de usuario*: el nombre de su cuenta.
+* *Contraseña*: el secreto de la nueva clave de aplicación.
++
+La tarjeta solo muestra la contraseña hasta que el VMS se ha conectado o usted abandona la página. Guárdela donde pueda encontrarla la persona que configura el VMS.
++
+.Las credenciales para el VMS en la tarjeta *ONVIF*
+image::ROOT:webgui/onvif-card-credentials.png["Tarjeta ONVIF justo después de Configurar, con el enlace a las guías de configuración de VMS, Nombre de usuario admin y una contraseña de ejemplo con botones de copiar, y el progreso Esperando la conexión del VMS / la suscripción de eventos",400]
+
+[[_connect_the_vms]]
+== Conectar el VMS
+
+. Añada el sensor al VMS con estas credenciales, como describe la xref:onvif/vms/index.adoc[guía de su VMS].
++
+Mientras espera, la tarjeta muestra *Esperando la conexión del VMS / la suscripción de eventos* y después *Esperando la conexión RTSP / de vídeo*.
+. Compruebe la tarjeta. Una vez que el VMS se ha suscrito a los eventos y reproduce el vídeo, ambas líneas indican *Activo*:
++
+[cols="1,2,2",options="header"]
+|===
+| Línea | *Activo* | *Inactivo*, en rojo
+
+| *Suscripción de eventos*
+| Al menos un VMS se ha suscrito a los eventos mediante Pull-Point. Las suscripciones mediante WS-BaseNotification no se muestran aquí.
+| Ningún VMS se ha suscrito a los eventos, por ejemplo mientras el VMS está desconectado o solo reproduce el vídeo.
+
+| *Flujo de vídeo / RTSP*
+| Al menos un VMS o reproductor de vídeo reproduce el vídeo.
+| Ningún cliente reproduce el vídeo.
+|===
++
+.Un VMS está conectado: la suscripción a eventos y el flujo de vídeo están activos
+image::ROOT:webgui/onvif-card-active.png["Tarjeta ONVIF que muestra Suscripción de eventos Activo y Flujo de vídeo / RTSP Activo",400]
++
+.ONVIF está configurado, pero no hay ningún VMS conectado
+image::ROOT:webgui/onvif-card-not-active.png["Tarjeta ONVIF que muestra Suscripción de eventos y Flujo de vídeo / RTSP como Inactivo en rojo, con el mensaje Suscripción de eventos ONVIF inactiva",400]
+
+[[_check_the_connections_in_the_diagnostics]]
+== Comprobar las conexiones en el diagnóstico
+
+En *Sistema* > *Diagnóstico*, haga clic en el recuadro *Eventos ONVIF* o *Vídeo RTSP* de la columna *Integraciones* del gráfico.
+*Clientes* en *Eventos ONVIF* cuenta las suscripciones a eventos de los VMS mediante Pull-Point, no las realizadas mediante WS-BaseNotification.
+*Vídeo RTSP* muestra el número de clientes RTSP y las xref:onvif/rtsp.adoc#_check_the_stream[tasas del procesamiento de vídeo].
+Un recuadro con una advertencia o un fallo nombra su condición; xref:onvif/index.adoc#_troubleshooting[Solución de problemas] indica qué cambiar.
+
+.Diagnóstico del flujo de vídeo con un cliente conectado
+image::ROOT:webgui/diagnostics-video-client.png["Gráfico de diagnóstico con los recuadros Eventos ONVIF con 1 cliente VMS y Vídeo RTSP con 1 cliente en Integraciones, Vídeo RTSP seleccionado, y sus detalles con Clientes, Tasa de obtención, Tasa de renderizado y Tasa de envío",800]

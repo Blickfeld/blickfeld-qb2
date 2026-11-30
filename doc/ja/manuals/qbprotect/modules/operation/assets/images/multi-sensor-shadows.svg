@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 268" width="480" height="268" data-i18n="true"
+     role="img" aria-label="中央に柱があるエリアを、向かい合う壁に取り付けた2台のセンサーで監視する平面図。各センサーの影は柱から始まり、センサーから柱の角をかすめる光線に沿って広がります。もう一方のセンサーはその中を見ることができますが、そのセンサーの横で視野の外にある隅は除きます。">
+  <title>向かい合う2台のセンサーで互いの影をカバー</title>
+  <desc>
+    平面図です。左の壁のセンサー1と右の壁のセンサー2が、中央に柱があるエリアを挟んで向かい合い、それぞれ90度の視野を持っています。センサー1から柱の角をかすめる光線が影の境界になり、影は柱から始まって右の壁に向かって広がります。続いてセンサー2も同様で、その影は左の壁に向かって広がります。両方を合わせると、各センサーはもう一方の影の中を見ることができ、各センサーの横で視野の外にある隅だけがハッチングのまま残ります。
+  </desc>
+
+  <!-- WebGUI bf colours: yellow #FFDF63, green #64CDBF, red #FF5014, dark #33383A, greys #CDD2D5 and #F4F5F6 -->
+
+  <defs>
+    <!-- what sensor 1 sees: its field of view without the pillar and its shadow -->
+    <mask id="ms-seen1" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="268">
+      <polygon points="31.88,130 131.88,30 460,30 460,230 131.88,230" fill="#fff"/>
+      <polygon points="210,110 460,81.93 460,178.07 210,150" fill="#000"/>
+    </mask>
+    <!-- the field of view of sensor 1, where it covers the shadow of the other sensor -->
+    <clipPath id="ms-fov1"><polygon points="31.88,130 131.88,30 460,30 460,230 131.88,230"/></clipPath>
+    <!-- what sensor 2 sees: its field of view without the pillar and its shadow -->
+    <mask id="ms-seen2" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="268">
+      <polygon points="448.12,130 348.12,30 20,30 20,230 348.12,230" fill="#fff"/>
+      <polygon points="250,110 20,86.78 20,173.22 250,150" fill="#000"/>
+    </mask>
+    <!-- the field of view of sensor 2, where it covers the shadow of the other sensor -->
+    <clipPath id="ms-fov2"><polygon points="448.12,130 348.12,30 20,30 20,230 348.12,230"/></clipPath>
+    <!-- hatch of a shadow -->
+    <pattern id="ms-shade" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-45)">
+      <path d="M0 0 L0 7" stroke="currentColor" stroke-width="1" opacity=".3"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="30" width="440" height="200" fill="#F4F5F6" stroke="currentColor" stroke-width="2"/>
+
+  <!-- field of view of sensor 1, 90°, without its shadow -->
+  <g mask="url(#ms-seen1)">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.02;0.06;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <polygon points="31.88,130 131.88,30 460,30 460,230 131.88,230" fill="#FFDF63" opacity=".3"/>
+  </g>
+  <!-- field of view of sensor 2, 90°, without its shadow -->
+  <g mask="url(#ms-seen2)">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.32;0.36;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <polygon points="448.12,130 348.12,30 20,30 20,230 348.12,230" fill="#64CDBF" opacity=".26"/>
+  </g>
+  <!-- shadow of sensor 1: bounded by its rays past the pillar's corners, the pillar left out -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2;0.25;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g clip-path="url(#ms-fov2)" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2;0.25;0.64;0.70;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      <polygon points="210,110 460,81.93 460,178.07 210,150 250,150 250,110" fill="currentColor" opacity=".07"/>
+      <polygon points="210,110 460,81.93 460,178.07 210,150 250,150 250,110" fill="url(#ms-shade)"/>
+    </g>
+    <polygon points="406.1,87.98 460,81.93 460,178.07 406.1,172.02 448.12,130" fill="currentColor" opacity=".1"/>
+    <polygon points="406.1,87.98 460,81.93 460,178.07 406.1,172.02 448.12,130" fill="url(#ms-shade)"/>
+  </g>
+  <!-- shadow of sensor 2: bounded by its rays past the pillar's corners, the pillar left out -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5;0.55;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <g clip-path="url(#ms-fov1)" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5;0.55;0.64;0.70;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+      <polygon points="250,110 20,86.78 20,173.22 250,150 210,150 210,110" fill="currentColor" opacity=".07"/>
+      <polygon points="250,110 20,86.78 20,173.22 250,150 210,150 210,110" fill="url(#ms-shade)"/>
+    </g>
+    <polygon points="70.05,91.83 20,86.78 20,173.22 70.05,168.17 31.88,130" fill="currentColor" opacity=".1"/>
+    <polygon points="70.05,91.83 20,86.78 20,173.22 70.05,168.17 31.88,130" fill="url(#ms-shade)"/>
+  </g>
+  <!-- rays from each sensor past the pillar's corners, and the edges of the shadow they leave -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.08;0.09;0.27;0.31;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <line x1="31.88" y1="130" x2="460" y2="81.93" stroke="#E0B800" stroke-width="1.4" stroke-linecap="round"><animate attributeName="x2" values="31.88;31.88;210;460;460" keyTimes="0;0.08;0.13;0.2;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animate attributeName="y2" values="130;130;110;81.93;81.93" keyTimes="0;0.08;0.13;0.2;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></line>
+    <line x1="31.88" y1="130" x2="460" y2="178.07" stroke="#E0B800" stroke-width="1.4" stroke-linecap="round"><animate attributeName="x2" values="31.88;31.88;210;460;460" keyTimes="0;0.08;0.13;0.2;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animate attributeName="y2" values="130;130;150;178.07;178.07" keyTimes="0;0.08;0.13;0.2;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></line>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2;0.22;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <line x1="210" y1="110" x2="460" y2="81.93" stroke="#E0B800" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <line x1="210" y1="150" x2="460" y2="178.07" stroke="#E0B800" stroke-width="1.4" stroke-dasharray="5 4"/>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.38;0.39;0.57;0.61;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <line x1="448.12" y1="130" x2="20" y2="86.78" stroke="#3FA99B" stroke-width="1.4" stroke-linecap="round"><animate attributeName="x2" values="448.12;448.12;250;20;20" keyTimes="0;0.38;0.43;0.5;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animate attributeName="y2" values="130;130;110;86.78;86.78" keyTimes="0;0.38;0.43;0.5;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></line>
+    <line x1="448.12" y1="130" x2="20" y2="173.22" stroke="#3FA99B" stroke-width="1.4" stroke-linecap="round"><animate attributeName="x2" values="448.12;448.12;250;20;20" keyTimes="0;0.38;0.43;0.5;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animate attributeName="y2" values="130;130;150;173.22;173.22" keyTimes="0;0.38;0.43;0.5;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></line>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5;0.52;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <line x1="250" y1="110" x2="20" y2="86.78" stroke="#3FA99B" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <line x1="250" y1="150" x2="20" y2="173.22" stroke="#3FA99B" stroke-width="1.4" stroke-dasharray="5 4"/>
+  </g>
+  <!-- labels of the shadows -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2;0.25;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <text font-family="system-ui, sans-serif" font-size="12" fill="currentColor" x="434" y="134" text-anchor="end" opacity=".85">センサー1の影</text>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5;0.55;0.93;0.98;1" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+    <text font-family="system-ui, sans-serif" font-size="12" fill="currentColor" x="46" y="134" opacity=".85">センサー2の影</text>
+  </g>
+
+  <!-- pillar -->
+  <rect x="210" y="110" width="40" height="40" fill="#CDD2D5" stroke="currentColor" stroke-width="2"/>
+
+  <!-- sensors on opposite walls -->
+  <g data-device="top" data-x="31.88" data-y="130" data-scale="0.36" data-rotate="0">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M20 136.21 L17.01 136.21 L17.01 141.07 L20 141.07 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M20 139.67 L18.45 139.67 L18.45 141.93 L20 141.93 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M20 107.14 L22.92 107.14 L22.92 106.24 L24.72 106.24 C25.22 106.24 25.65 106.49 25.65 106.82 L37.86 107.03 Q38.94 107.03 38.94 108.11 L38.94 144.33 Q38.94 145.41 37.86 145.41 L25.65 145.62 C25.65 145.95 25.22 146.2 24.72 146.2 L22.92 146.2 L22.92 145.3 L20 145.3 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M36.54 116.32 L38.94 116.32 L38.94 143.68 L36.54 143.68 Z" fill="#CDD2D5"/>
+  </g>
+  <g data-device="top" data-x="448.12" data-y="130" data-scale="0.36" data-rotate="180">
+    <!-- written by scripts/device_views.py from the data- attributes, edit those and run it -->
+    <path d="M460 123.79 L462.99 123.79 L462.99 118.93 L460 118.93 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M460 120.33 L461.55 120.33 L461.55 118.07 L460 118.07 Z" fill="#33383A" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M460 152.86 L457.08 152.86 L457.08 153.76 L455.28 153.76 C454.78 153.76 454.35 153.51 454.35 153.18 L442.14 152.97 Q441.06 152.97 441.06 151.89 L441.06 115.67 Q441.06 114.59 442.14 114.59 L454.35 114.38 C454.35 114.05 454.78 113.8 455.28 113.8 L457.08 113.8 L457.08 114.7 L460 114.7 Z" fill="#33383A" stroke="currentColor" stroke-width="1.22" stroke-linejoin="round"/>
+    <path d="M443.46 143.68 L441.06 143.68 L441.06 116.32 L443.46 116.32 Z" fill="#CDD2D5"/>
+  </g>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="20" y="254" text-anchor="start">センサー1</text>
+  <text font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor" x="460" y="254" text-anchor="end">センサー2</text>
+</svg>

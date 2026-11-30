@@ -1,0 +1,61 @@
+= Contenu de la livraison
+:page-lang: fr
+:page-translation: ai
+
+[[_what_is_in_the_box]]
+== Contenu du carton
+
+* Le [.only-security]##QbProtect##[.only-volume]##QbVolume##[.only-qb2]##Qb2##[.only-basic]##QbBasic## dans la variante commandée, avec des capuchons de protection sur ses ports.
+
+//-
+[.not-security]
+* L'antenne WiFi.
+
+//-
+* Le xref:ROOT:attachment$qb2_quick_start_manual_and_safety_information.pdf[guide de démarrage rapide et les consignes de sécurité], qui comprennent les informations de conformité.
+
+Le carton d'expédition porte une étiquette avec le numéro de série du capteur et un code QR qui contient le numéro de série et le mot de passe initial. Les deux sont également imprimés sur l'étiquette située sous le boîtier.
+Notez-les avant de monter le capteur, voir xref:operation:authentication.adoc#_factory_credentials[Identifiants d'usine].
+
+[[_what_you_order_separately]]
+== Ce que vous pouvez commander séparément auprès de Blickfeld
+
+[cols="1,3",options="header"]
+|===
+| Accessoire | Description
+
+| Câble Ethernet
+| Longueurs de 3 m, 7 m et 10 m. Connecteur M12 à codage X côté capteur, RJ45 de l'autre côté, catégorie 6a, résistant aux UV, sans halogène, avec gaine PUR.
+
+| Support de montage orientable
+| Maintient le capteur sur un mur ou un mât et permet de le faire pivoter et de l'incliner pour l'orientation.
+
+| Toit de protection contre les intempéries
+| Accessoire pour les installations en extérieur, assemblé avec le support de montage orientable.
+
+| [.only-security]#Support double capteur#
+| Maintient deux capteurs sur un même mât, l'un orienté vers l'avant et l'autre vers l'arrière le long d'une clôture, voir xref:mounting.adoc#_dual_sensor_mount[Support double capteur].
+|===
+
+Contactez sales@blickfeld.com pour les accessoires et les solutions de montage.
+
+[[_check_the_delivery]]
+== Vérifier la livraison
+
+. Vérifiez que le carton n'a pas été endommagé pendant le transport avant de l'ouvrir.
+. Vérifiez que les pièces énumérées ci-dessus se trouvent dans le carton.
+. Notez le numéro de série figurant sur l'étiquette du carton, pour distinguer les capteurs sur site.
+. Vérifiez que le boîtier et la fenêtre ne sont pas endommagés. N'utilisez pas un capteur visiblement endommagé.
+
+Si quelque chose manque ou est endommagé, contactez le xref:service_and_maintenance:customer_service.adoc[support Blickfeld] en indiquant le numéro de série figurant sur l'étiquette du carton : support@blickfeld.com.
+
+[[_handle_and_store_the_sensor]]
+== Manipuler et stocker le capteur
+
+* Conservez le capteur dans son emballage d'origine jusqu'à son montage, et stockez-le dans cet emballage dans un endroit sec.
+* Ne laissez pas tomber le capteur. Les chocs violents et les vibrations peuvent endommager durablement son optique.
+* Laissez les capuchons de protection sur chaque port auquel rien n'est raccordé.
+* Évitez de toucher la fenêtre avec les doigts.
+* Si la fenêtre est recouverte d'un film de protection, retirez-le avant de mettre le capteur en service.
+* Pour le transport, utilisez l'emballage d'origine, marquez le carton comme fragile et choisissez un transporteur fiable avec assurance.
+* Conservez le guide de démarrage rapide avec le capteur.

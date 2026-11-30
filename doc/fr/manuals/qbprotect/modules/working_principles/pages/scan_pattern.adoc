@@ -1,0 +1,96 @@
+= Motif de balayage
+:page-lang: fr
+:page-translation: ai
+:imagesdir: ../assets/images
+:stem: latexmath
+
+Le motif de balayage est le trajet que suit le faisceau laser à travers le champ de vision pendant une image.
+Deux miroirs du capteur créent ce trajet. Plus une image compte de lignes de balayage, plus la fréquence d'images est basse.
+Pour choisir ou créer un motif de balayage dans la WebGUI, voir xref:setup:scan-pattern.adoc[].
+
+L'appareil Qb est un LiDAR à balayage. Contrairement à un LiDAR flash, il ne couvre pas l'ensemble du champ de vision en une seule fois : il mesure une direction après l'autre, chaque mesure produisant un ou quelques points, et couvre le champ de vision pendant la durée d'une image.
+Deux miroirs MEMS dévient le faisceau laser, voir xref:operating_principle.adoc[]. Les angles des deux miroirs définissent la direction de la mesure, et une mesure du temps de vol détermine la distance à l'objet dans cette direction.
+Les deux miroirs oscillent à leur fréquence propre, et leur phase relative définit le trajet du faisceau. Le trajet à l'amplitude maximale des deux miroirs délimite le champ de vision.
+
+[[_simplified_mathematical_description_of_the_blickfeld_scanner]]
+== Description mathématique simplifiée du scanner Blickfeld
+
+Les deux miroirs oscillent à la même fréquence. Ils sont identiques et ne diffèrent que par leur orientation (l'un vertical, l'autre horizontal), leur phase relative et leur amplitude.
+Ensemble, ils tracent une courbe de Lissajous avec un rapport de fréquences de stem:[1:1], un décalage de phase d'un quart de période et un rapport d'amplitudes variable.
+
+[[_horizontal_mirror]]
+=== Miroir horizontal
+
+Les deux miroirs oscillent à la fréquence propre stem:[f] et créent un motif de balayage de durée d'image stem:[T]. La durée d'image est toujours un multiple entier de stem:[1/f].
+Le miroir horizontal oscille selon un mouvement sinusoïdal continu. L'angle horizontal résultant stem:[\theta_H] est :
+
+[stem]
+++++
+\theta_H(t) = \theta_{H,max} / 2 \times \cos(2\pi f t)
+++++
+
+stem:[\theta_{H,max}] est le champ de vision horizontal, qui peut être choisi librement dans les limites physiques du miroir horizontal.
+
+La courbe du miroir horizontal de la figure <<MIRROR_MOVEMENT>> montre l'angle horizontal stem:[\theta_H] pour une image d'exemple avec un champ de vision horizontal stem:[\theta_{H,max}=80^{\circ}] et 40 lignes de balayage, soit 20 périodes du miroir et une durée d'image de stem:[T=20/f].
+
+[[_vertical_mirror]]
+=== Miroir vertical
+
+Le miroir vertical est en retard d'un quart de période sur le miroir horizontal, ce qui transforme le cosinus en sinus, et son amplitude suit la fonction de rampe stem:[r(t)].
+L'angle vertical est :
+
+[stem]
+++++
+\theta_V(t) = r(t) \times \theta_{V,max} / 2 \times \sin(2 \pi f t)
+++++
+
+Le champ de vision vertical stem:[\theta_{V,max}] peut également être choisi librement dans les limites physiques du miroir vertical.
+
+[[_ramp_function]]
+=== Fonction de rampe
+
+La fonction de rampe se compose de deux segments. Pendant la première partie de l'image, elle croît strictement de 0 à 1 ; pendant le reste de l'image, elle décroît strictement de 1 à 0.
+Ces deux phases sont appelées phase de montée et phase de descente.
+Voici un exemple de fonction composée de deux segments linéaires :
+
+[stem]
+++++
+r(t) = 4/3 t / T      \ \text{for} \ t \in [ 0; 3/4 T ]
+++++
+[stem]
+++++
+r(t) = 4 - 4t / T     \ \text{for} \ t \in ] 3/4 T; T ]
+++++
+
+Ces fonctions linéaires ne sont qu'un exemple. Des fonctions de rampe avec d'autres pentes, ou des fonctions de rampe non linéaires, donnent aux lignes de balayage une densité différente à travers le champ de vision. La pente maximale est limitée par les caractéristiques du miroir.
+L'espacement des lignes de balayage est donc contrôlé par la fonction de rampe stem:[r(t)].
+
+La courbe du miroir vertical de la figure <<MIRROR_MOVEMENT>> montre l'angle vertical stem:[\theta_V] pour la même image d'exemple avec un champ de vision vertical stem:[\theta_{V,max}=30^{\circ}] et la fonction de rampe ci-dessus.
+
+.Mouvement du miroir horizontal et du miroir vertical
+[[MIRROR_MOVEMENT]]
+image::working_principles:scan-pattern-mirror-movement.svg["Tracé de l'angle d'azimut du miroir horizontal et de l'angle d'élévation du miroir vertical sur une image, avec le début de l'image, la fin de la phase de montée et la fin de l'image marqués"]
+
+[[_scanlines]]
+=== Lignes de balayage
+
+Une ligne de balayage correspond à une demi-période du miroir horizontal : un passage du faisceau laser de gauche à droite ou de droite à gauche.
+
+Le nombre de lignes de balayage par image stem:[N] est :
+
+[stem]
+++++
+N = 2 T f
+++++
+
+Modifier le nombre de lignes de balayage par image modifie proportionnellement la durée d'image stem:[T]. La fréquence d'images est stem:[1/T] ; elle est donc inversement proportionnelle au nombre de lignes de balayage par image.
+Dans la WebGUI, une *Fréquence d'images cible* plus faible donne donc davantage de lignes de balayage et un nuage de points plus dense, voir xref:setup:scan-pattern.adoc#_fine_tune[Ajuster finement].
+
+Le miroir horizontal commence à gauche et se déplace vers la droite. Le miroir vertical commence à zéro et se déplace vers le bas.
+Comme le montre la figure <<LASER_MOVEMENT>>, la ligne de balayage 0 est presque une ligne droite passant par le milieu, de gauche à droite. La ligne 1 se situe au-dessus et va de droite à gauche. La ligne 2 se situe sous la ligne 0 et va de gauche à droite. La ligne 3 se situe au-dessus de la ligne 1 et va de droite à gauche, et ainsi de suite.
+
+Comme le miroir vertical passe par zéro chaque fois que le miroir horizontal change de sens, le champ de vision vertical se rétrécit vers les bords gauche et droit. Cela donne au motif de balayage sa forme d'œil.
+
+.Mouvement du faisceau laser
+[[LASER_MOVEMENT]]
+image::working_principles:scan-pattern-buildup.svg["Dix lignes de balayage numérotées de 0 à 9 depuis le début de l'image vers l'extérieur : 0 passant par le milieu, les numéros impairs au-dessus allant de droite à gauche, les numéros pairs en dessous allant de gauche à droite"]

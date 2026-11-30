@@ -1,0 +1,181 @@
+= Leer los datos de los vehículos
+:page-lang: es
+:page-translation: ai
+
+Cada carril notifica dos tipos de datos:
+
+[cols="1,4",options="header"]
+|===
+| Datos | Qué contienen
+
+| Estado
+| Los vehículos que se encuentran ahora mismo dentro del carril, con su posición, tamaño, velocidad, clase y puntos. Se actualiza con cada fotograma.
+
+| Evento
+| Un evento por cada vehículo cuando sale del carril, con su clase, velocidad y tamaño definitivos y los puntos recogidos a su paso.
+|===
+
+La WebGUI muestra ambos en el *Visor*: el estado como vehículos que se desplazan por los carriles, los eventos en el *Historial de eventos*.
+Cómo sigue el sensor a los vehículos se explica en xref:how-it-works.adoc[].
+
+[[_watch_the_vehicles_in_the_viewer]]
+== Observar los vehículos en el visor
+
+. En la barra lateral, haga clic en image:ROOT:icons/material-visibility.svg[Ojo,16] *Visor*.
++
+Cada vehículo dentro de un carril se dibuja como una nube de puntos azul. Los puntos de un vehículo se recogen mientras recorre el carril, de modo que los vehículos largos se completan a medida que se acercan.
+. Pulse kbd:[B] para dibujar una caja alrededor de cada vehículo. Vuelva a pulsarla para ocultar las cajas.
+. Para obtener una vista en planta de todos los carriles, haga clic en el botón *Visor* de la parte superior derecha de la escena y luego en *Cámara* > *Superior*, consulte xref:introduction:viewer.adoc#_change_the_view[Cambiar la vista].
+
+.Un vehículo en un carril, con su caja
+image::ROOT:webgui/traffic-viewer-vehicles.png[Visor en 3D con una zona de carril larga y amarilla y un vehículo dibujado como una nube de puntos azul dentro de una caja azul,640]
+
+Un vehículo desaparece de la imagen en cuanto sale de su carril. A continuación aparece en el historial de eventos.
+
+[[_read_the_event_history]]
+== Leer el historial de eventos
+
+El *Historial de eventos*, a la derecha del visor, enumera una entrada por cada vehículo que ha salido de un carril, primero las más recientes.
+Se muestra cuando *Historial de eventos* está activado en los ajustes de detección, consulte xref:setup:background.adoc#_further_settings_in_the_same_panel[Otros parámetros].
+
+.Historial de eventos con varios vehículos
+image::ROOT:webgui/traffic-event-history.png["Historial de eventos con entradas de un camión, dos coches, una furgoneta, otro coche y una motocicleta, cada una con la hora, la velocidad, la longitud y la altura",380]
+
+Cada entrada muestra:
+
+[cols="1,4",options="header"]
+|===
+| Campo | Qué muestra
+
+| Título
+| La clase del vehículo, por ejemplo *Coche* o *Semirremolque*. Consulte xref:how-it-works.adoc#_classification[Clasificación].
+
+| Hora
+| Cuándo salió el vehículo del carril. Pase el ratón por encima para ver la fecha y la zona horaria.
+
+| Velocidad
+| La velocidad en km/h. Un rayo en lugar del velocímetro, con la información emergente *Velocidad, por encima de la esperada en el carril*, marca un vehículo que circula aproximadamente un 3 % más rápido que la *Velocidad esperada* de su carril.
+
+| Longitud
+| La longitud del vehículo en m, junto a una regla.
+
+| Altura
+| La altura del vehículo sobre el suelo en m, junto a una flecha hacia arriba y hacia abajo.
+
+| Lluvia, Niebla
+| Se muestra cuando el tiempo ha perturbado la medición. *Lluvia* significa que el filtro de lluvia ha eliminado puntos de este vehículo.
+|===
+
+La entrada no indica el carril. Para ver el carril, muestre el vehículo en la nube de puntos.
+
+La lectura, la fijación, la carga de entradas más antiguas y la exportación funcionan igual para todos los eventos y se describen en xref:security:event-history.adoc[].
+
+[[_show_a_vehicle_in_the_point_cloud]]
+=== Mostrar un vehículo en la nube de puntos
+
+. Mueva el ratón sobre una entrada.
++
+El visor muestra el vehículo tal como salió del carril: al final de su carril, con todos los puntos recogidos a su paso.
+. Haga clic en la entrada para fijarla. Vuelva a hacer clic en ella, o en image:ROOT:icons/cross.svg[Cruz,16] de la barra del reproductor, para volver a la vista en directo.
+
+.Un vehículo fijado: el visor lo muestra tal como salió del carril
+image::ROOT:webgui/traffic-viewer-pinned.png["Visor con la entrada de un coche resaltada en el Historial de eventos, el coche dibujado como una nube de puntos azul en una caja azul en el extremo cercano de la zona de carril amarilla, y la barra del reproductor debajo de la escena",900]
+
+[[_replay_a_vehicle]]
+=== Reproducir un vehículo
+
+. Haga clic en la entrada para fijarla.
+. Haga clic en image:ROOT:icons/material-play-arrow.svg[Reproducir,16] de la barra del reproductor debajo de la escena o pulse kbd:[Space].
++
+El visor reproduce los 10 segundos anteriores y posteriores a la salida del vehículo del carril: el vehículo recorre el carril tal como se grabó.
+. Haga clic en image:ROOT:icons/cross.svg[Cruz,16] de la barra del reproductor para detenerlo.
+
+La barra del reproductor se describe con más detalle en xref:security:event-history.adoc#_replay_an_event[Reproducir un evento].
+
+Utilice la reproducción para comprobar una clase, una velocidad o una longitud dudosas.
+
+[[_count_vehicles]]
+== Contar vehículos
+
+Cuente los eventos, no los vehículos del estado.
+Un vehículo aparece en el estado en cada fotograma que pasa en el carril, pero genera exactamente un evento, cuando sale.
+
+* Para contar por carril, cuente los eventos por su `zone_uuid`, el carril del que proceden.
+* Para contar por clase, cuéntelos por la clase del vehículo.
+* Para contar en un periodo, cuéntelos por su hora.
+
+El historial de eventos está pensado para comprobar vehículos concretos, no para contar. Cuente con una de las vías siguientes.
+
+[[_get_the_data_into_your_system]]
+== Llevar los datos a su sistema
+
+[cols="1,3,2",options="header"]
+|===
+| Vía | Qué hace | Cómo
+
+| Push por MQTT
+| El sensor envía por sí mismo cada evento a un broker MQTT.
+| Elija el origen `EVENT`, consulte xref:operation:push.adoc[].
+
+| API de Python
+| Un script breve transmite cada vehículo que sale de un carril.
+| Consulte xref:guides:stream_vehicles.adoc[].
+
+| Blickfeld Flow
+| Un flujo en el sensor reenvía los eventos por MQTT, REST, Websocket o Kafka, por ejemplo a un sistema de gestión del tráfico.
+| Consulte xref:operation:blickfeld_flow.adoc[].
+|===
+
+En los datos, la velocidad se indica en m/s y los tamaños en m.
+Las posiciones se indican en el sistema de coordenadas del carril, no en el del sensor, y la posición a lo largo del carril es la de la parte delantera del vehículo.
+Los mensajes se definen en la referencia de la API: el xref:protocol:blickfeld/percept_processing/data/event.adoc#_blickfeld_percept_processing_data_Event_Traffic[evento de tráfico], el xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_TrafficLane[estado del carril] y el xref:protocol:blickfeld/percept_processing/data/vehicle.adoc[vehículo].
+
+[[_troubleshooting]]
+== Solución de problemas
+
+Compruebe primero un vehículo dudoso con su entrada en el historial de eventos: muéstrelo en la nube de puntos y reprodúzcalo.
+
+[cols="2,2,3,3",options="header"]
+|===
+| Síntoma | Causa | Qué comprobar | Qué cambiar
+
+| Los conteos son demasiado altos
+| Se cuentan los vehículos de los estados. Un vehículo aparece en el estado de cada fotograma que pasa en el carril.
+| Si su sistema cuenta los estados o los eventos.
+| Cuente los eventos, consulte <<_count_vehicles>>.
+
+| Los conteos son demasiado altos en carriles vecinos
+| Las zonas de los carriles vecinos se solapan.
+| Las zonas desde arriba, con *Cámara* > *Superior* en el botón *Visor* de la parte superior derecha de la escena.
+| Haga cada zona tan ancha como su carril, sin solapamiento, consulte xref:plan-site.adoc#_lay_out_one_zone_per_lane[Disponer una zona por carril].
+
+| No se notifica ningún vehículo
+| El sensor no ejecuta el procesamiento de tráfico porque hay una zona de volumen activada. O bien los vehículos atraviesan la zona en la dirección equivocada, o la zona es demasiado pequeña para que quepan los vehículos.
+| La *Lista de zonas*, la dirección de la zona y su altura en la vista 3D.
+| Desactive la zona de volumen. Gire la zona 180° alrededor de *z* si los vehículos circulan en sentido contrario, y déjela apoyada en el suelo, más alta que el vehículo más alto. Consulte xref:set-up-lanes.adoc#_place_the_zone_along_the_lane[Colocar la zona a lo largo del carril].
+
+| Faltan vehículos concretos
+| La zona llega más allá de lo que ve el sensor, por lo que el vehículo desaparece antes de salir de la zona. Un vehículo en un carril cercano al sensor también puede ocultar a otro en un carril más alejado.
+| Dónde termina el campo de visión sobre la calzada, comparado con el extremo de la zona cercano al sensor, y si los vehículos del carril cercano ocultan el carril lejano.
+| Haga que la zona termine donde termina el campo de visión. Monte el sensor por encima de los carriles para evitar vehículos ocultos, consulte xref:plan-site.adoc#_choose_the_mounting[Elegir el montaje].
+
+| Los vehículos se notifican demasiado cortos
+| El extremo de la zona cercano al sensor queda antes del final del campo de visión, por lo que los vehículos salen de la zona antes de que el sensor los haya visto por completo.
+| El extremo de la zona con la etiqueta, comparado con el lugar donde termina el campo de visión.
+| Acerque ese extremo al sensor, consulte xref:set-up-lanes.adoc#_place_the_zone_along_the_lane[Colocar la zona a lo largo del carril].
+
+| Los vehículos tienen una clase incorrecta
+| El vehículo se notificó demasiado corto, el filtro de lluvia eliminó algunos de sus puntos o el modelo de clasificación no estaba seguro de él, lo que da *Otro*.
+| La longitud de la entrada y una marca *Lluvia*.
+| Corrija el extremo de la zona como para los vehículos notificados demasiado cortos. Consulte xref:how-it-works.adoc#_classification[Clasificación].
+
+| Todas las entradas muestran un rayo
+| La *Velocidad esperada* del carril es inferior a la velocidad del tráfico, o sigue en 0 km/h.
+| La *Velocidad esperada* en *Seguimiento* en los ajustes del carril.
+| Ajústela a la velocidad habitual en el carril, consulte xref:set-up-lanes.adoc#_set_the_expected_velocity[Ajustar la velocidad esperada].
+
+| La velocidad no es correcta
+| El vehículo se ha visto en muy pocos fotogramas para estimar su velocidad: el tráfico es rápido y la zona es corta, o la frecuencia de fotogramas es baja.
+| La longitud de la zona y la *Frecuencia de fotogramas objetivo* del patrón de escaneo activo.
+| Haga la zona tan larga como permita el campo de visión y utilice la alta frecuencia de fotogramas del patrón de escaneo de tráfico, consulte xref:setup:scan-pattern.adoc[].
+|===

@@ -1,0 +1,75 @@
+= Read the health
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:imagesdir: ../assets/images
+
+The xref:protocol:blickfeld/diagnostics/services/health.adoc[`Health` service] in `blickfeld_qb2.diagnostics.services` returns the health state of the sensor, aggregated over every software module, on the leader of a swarm over every device of the swarm. The WebGUI shows it under xref:maintenance:diagnostics.adoc[*System* > *Diagnostics*].
+The examples use the xref:developer:client_libraries/python.adoc[Python library] and sign in with an xref:working_principles:authentication.adoc#_application_key[application key]. Replace `qb2-xxxxxxxxx` with the hostname or IP address of your sensor and `application-key-for-qb2-xxxxxxxxx` with the secret of your key.
+
+[[_getting_the_health_of_qb2]]
+== Get the health
+
+The method xref:protocol:blickfeld/diagnostics/services/health.adoc#Get[`get`] returns the current health state.
+
+[source,python]
+----
+include::example$health_get.py[]
+----
+
+Output, one field per line, with the numbers of `state` defined in xref:protocol:blickfeld/base/data/health.adoc[]:
+
+[,console]
+----
+include::example$health_get.out[]
+----
+
+[[_watching_the_health_of_qb2]]
+== Watch the health
+
+The method xref:protocol:blickfeld/diagnostics/services/health.adoc#Watch[`watch`] streams a health message at regular intervals. The example prints the state of each and stops after three messages.
+
+[source,python]
+----
+include::example$health_watch.py[]
+----
+
+Output:
+
+[,console]
+----
+include::example$health_watch.out[]
+----
+
+== Read the fields of the health
+
+Each module in `module` of the xref:protocol:blickfeld/diagnostics/data/health.adoc[health message] carries, besides `state` and `state_reason`:
+
+* `state_since`: since when the module is OK, or since when it is not OK.
+* `error_flags`: the xref:protocol:blickfeld/diagnostics/data/error_flags.adoc[error flags] of the module that are set, only while it is not OK. They are a message with a boolean field per flag, grouped by module, for example `percept_pipeline.data_loss`; the health message of each module documents its flags.
+* `ignored`: the state is ignored as configured, and neither changes the aggregated state nor causes an incident.
+
+The health of the device carries:
+
+* `incidents`: the modules that fail or have a warning, and not because of another module, the worst first. Each lists in `affected_modules` the modules that are not OK because of it, the nearest first. The cause can also be `device` (a follower that does not answer), `hardware` (the service of the laser, the detector and both mirrors) or `self_test`.
+* `device`: on the leader of a swarm only, the health of every device of the swarm by serial number, the leader included. A follower that does not answer is `STATE_FAILED` with the error flag `device_unreachable`.
+* `error_flags`: the xref:protocol:blickfeld/diagnostics/data/error_flags.adoc[error flags] of the device as a whole, for example `self_test_running` or `device_shutting_down`.
+
+A module that is starting or stopping is `STATE_BUSY`, with the error flag `module_starting` or `module_stopping`; one whose software does not run is `STATE_FAILED` with `module_not_running`.
+
+== Ignore a known condition
+
+The methods xref:protocol:blickfeld/diagnostics/services/health.adoc#SetConfig[`set_config`] and xref:protocol:blickfeld/diagnostics/services/health.adoc#GetConfig[`get_config`] of the `Health` service hold the rules in xref:protocol:blickfeld/diagnostics/config/health.adoc[`ignores`]. A rule names the `module`, the xref:protocol:blickfeld/diagnostics/data/error_flags.adoc[`error_flags`] it covers, set to true (none: every condition of the module), the worst `state` it covers (default `STATE_WARNING`) and a `note`.
+A module is ignored while every error flag it has set is one of the rule. A rule applies on the device of the module; the leader of a swarm follows what its followers ignore.
+
+== Read the incidents and the health history
+
+The xref:protocol:blickfeld/diagnostics/services/incidents.adoc[`Incidents` service], with access level `AUTHORIZED`, keeps every incident for 90 days, at most 1000, across restarts; on the leader of a swarm those of the swarm.
+
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#List[`list`] returns the incidents of the last `time_span` seconds (default 7 days), the newest first, optionally only the `ongoing` or `unacknowledged` ones.
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#Watch[`watch`] streams each incident as it starts, changes, ends and is acknowledged. With `delay`, an incident is only reported as started once it lasted that many seconds, for example 300 to be alerted after 5 minutes and not for every short failure. An incident shorter than the delay is still reported as it ends, without a start before it: a client that pairs starts with ends has to expect an end alone.
+* xref:protocol:blickfeld/diagnostics/services/incidents.adoc#Acknowledge[`acknowledge`] marks the incidents of the given `ids` as acknowledged, with an optional `comment`.
+
+An incident is reported as ended, with its `end` time, as soon as its module is no cause any more. When the module is the cause again within a minute, the same incident, with the same `id`, is reported as started again, without `end` and with its `recurrences` counted up. Its `error_flags` are the error flags its cause set during it.
+
+The method xref:protocol:blickfeld/diagnostics/services/time_series.adoc#GetHealthEvents[`get_health_events`] of the xref:protocol:blickfeld/diagnostics/services/time_series.adoc[`TimeSeries` service] returns the changes of the health states of the modules of the device, with their error flags, for the last `time_span` seconds (default 24 hours). Each device records its own modules; ask each device of a swarm.

@@ -1,0 +1,204 @@
+= Qbメソッドノード
+:page-lang: ja
+:page-translation: ai
+
+xref:operation:blickfeld_flow.adoc[Blickfeld Flow]の**Blickfeld Qb Method**ノードは、gRPC APIのメソッドを呼び出します。呼び出し先は、フローが動作しているセンサー、またはネットワーク内の他のセンサーです。リクエストとレスポンスは、フロー内のメッセージとして定義、処理されます。
+
+[[_the_node_editor]]
+== ノードエディター
+
+**blickfeld-qb2-method**ノードをフローにドラッグし、ダブルクリックするとエディターが開きます。
+
+.Blickfeld Qb Methodノードのエディター
+image::ROOT:webgui/flow-method-edit.png["Event/Streamという名前のblickfeld-qb2-methodノードの編集ダイアログ。Connection Local device、Method percept_processing.Event/Stream、Request、Response、Response Format JSON、Timeout、Auto reconnect server-side streams on error、Reconnect intervalが表示されています",520]
+
+[[_connect_to_a_sensor]]
+== センサーに接続する
+
+**Connection**では、ノードがセンサーに接続する方法を選択します。
+
+[cols="1,3",options="header"]
+|===
+| 接続 | 内容
+
+| *Local device*
+| デフォルトです。フローが動作しているセンサーに``qb2.local``として接続します。この名前はセンサー自身の上でのみ名前解決されます。キーは不要です。
+
+| *Device configuration*
+| 共有の**blickfeld-device**設定ノードを使用します。ネットワーク内の別のセンサーに接続する場合や、複数のメソッドノードが同じセンサーと通信する場合に使用します。
+
+| *Legacy configuration*
+| メソッドノード自体に**IP or FQDN**と**Key**のフィールドを表示します。古いフロー用です。
+|===
+
+**Local device**と**Legacy configuration**では、受信したメッセージで接続を上書きできます：
+
+* ``msg.fqdn``は、フローが動作しているセンサーの代わりに別のセンサーを呼び出し先にします。**Legacy configuration**では、**IP or FQDN**が空の場合にのみ適用されます。
+* ``msg.key``は、アプリケーションキーを設定します。
+
+**Device configuration**では、ノードはどちらも無視します。
+
+TIP: ネットワーク内の別のセンサーを呼び出し先にする場合は、そのセンサーのxref:working_principles:authentication.adoc#_application_key[アプリケーションキー]を、**blickfeld-device**ノードまたは``msg.key``で指定してください。
+
+[[_the_blickfeld_device_configuration_node]]
+=== blickfeld-device設定ノード
+
+**blickfeld-device**ノードは、1台のセンサーの接続情報を保存し、任意の数のメソッドノードがそれを使用できます。
+メソッドノードの**Device**フィールドから追加するか（__Add new blickfeld-device...__を選択してimage:ROOT:icons/fa-pencil.svg[鉛筆,16]をクリック）、image:ROOT:icons/fa-bars.svg[メニュー,16] > **Configuration nodes**から追加します。
+
+.blickfeld-device設定ノード
+image::ROOT:webgui/flow-device-config.png["blickfeld-device設定ノードを追加するダイアログ。Name、IP or FQDN、Serial、TestボタンのあるKey、Auth timeoutがあり、その下にUsername、Password、Generate application keyがあります",640]
+
+[cols="1,3,1",options="header"]
+|===
+| 設定 | 内容 | デフォルト
+
+| *IP or FQDN*
+| センサーのアドレスです。設定すると、ノードが接続してセンサーのシリアル番号（**Serial**）を読み取ります。
+| 空
+
+| *Serial*
+| **IP or FQDN**を設定すると、センサーから入力されます。入力する必要はありません。ノードはこれを使用してセンサーのTLS IDを検証します。
+| 検出値
+
+| *Key*
+| アプリケーションキーです。暗号化された認証情報として保存され、エクスポートされたフローには書き込まれません。btn:[Test]をクリックすると確認できます。ダイアログを開いたときにもノードが確認します。
+| 空
+
+| *Auth timeout*
+| サインインを待機する時間（秒）です。
+| `10`
+|===
+
+アプリケーションキーの取得方法については、xref:working_principles:authentication.adoc#_create_an_application_key[アプリケーションキーを作成する]を参照してください。
+
+[[_select_a_method]]
+== メソッドを選択する
+
+**Method**フィールドでAPIメソッドを選択します（例：``diagnostics.Health/Get``）。
+フィールドの下には、呼び出し方式、メソッドの説明、および完全なスキーマをダイアログで開く**View request / response schema**リンクが簡潔に表示されます。
+呼び出し方式は、_Single request / response_、_Server stream (multiple responses)_、_Client stream (multiple requests)_、_Bi-directional stream_のいずれかです。
+
+[[_view_the_request_and_response_schema]]
+=== リクエストとレスポンスのスキーマを表示する
+
+選択したメソッドのスキーマは、**Help**サイドバー（サイドバーの**Help**タブ、またはkbd:[Ctrl+H]）で、ノードのヘルプの末尾にある**API reference**の下、または**View request / response schema**リンクから開くダイアログで確認できます。
+ネストされたリクエストとレスポンスのフィールドが、型、列挙値、``repeated``/``oneof``マーカー、およびプロトコルに記載された各フィールドの説明とともに一覧表示されます。
+
+.Helpサイドバーのメソッドスキーマ
+image::ROOT:webgui/flow-method-help-schema.png["diagnostics.Health/GetのAPI referenceを表示したHelpサイドバー。メソッドの説明と、型と列挙値を含むレスポンスのネストされたフィールドが表示されています",300]
+
+[[_build_the_request_interactively]]
+== リクエストを対話的に作成する
+
+**Request**を**JSON**に設定すると、API referenceが対話的になり、各リクエストフィールドに**⊕**アイコンが表示されます。
+アイコンをクリックすると、そのフィールドが完全なパスで、必要な親オブジェクトとプレースホルダー値とともにリクエストJSONに挿入されます。フィールドをクリックしてリクエストを組み立て、その後JSONを微調整します。
+この操作には全画面のJSONエディターをお勧めします。**Request**フィールドのbtn:[...]ボタンで開くと、クリックした各フィールドがすぐにエディターに表示されます。
+
+.Helpサイドバーの対話型リクエストビルダー
+image::ROOT:webgui/flow-method-request-builder.png["percept_processing.Event/StreamのAPI referenceを表示したHelpサイドバー。リクエストフィールドidとreverseの前にそれぞれプラスアイコンがあります",300]
+
+[[_map_the_request_and_the_response]]
+== リクエストとレスポンスを対応付ける
+
+[cols="1,3,1",options="header"]
+|===
+| 設定 | 内容 | デフォルト
+
+| *Request*
+a| ノードがリクエストとして送信する内容です：
+
+* **Forward complete message**：``msg.payload``をリクエスト全体として送信します。
+* **JSON**：ノードに設定した固定のJSON値を送信します。<<_build_the_request_interactively,リクエストを対話的に作成する>>を参照してください。
+* ``request.``とフィールドパス：``msg.payload``をそのリクエストフィールドに設定します。
+
+リクエストフィールドのないメソッドでは、**Empty request**のみを選択できます。
+|
+
+| *Response*
+| ノードが送信メッセージの``msg.payload``に設定する内容です。``response.``とフィールドパスを指定するとレスポンスの1つのフィールドを、**Forward complete message**を指定するとレスポンス全体を設定します。
+|
+
+| *Response Format*
+| **JSON**、**Protobuf-ts Object**、または**Protobuf Binary Buffer**です。
+| *JSON*
+
+| *Timeout*
+| ストリームではない呼び出しのタイムアウト（秒）です。サーバー側ストリームでは空にします。
+| `10`
+|===
+
+NOTE: **Response Format**が**JSON**の場合、レスポンス全体では、``false``、``0``、空のテキストなど、デフォルト値を持つフィールドはすべて省略されます。**Forward complete message**の``msg.payload``を読み取るフローでは、存在しないフィールドをそのデフォルト値として扱う必要があります。``response.``とフィールドパスを指定した場合は、デフォルト値であってもフィールドが含まれます。
+
+[[_test_a_method_in_the_editor]]
+== エディターでメソッドをテストする
+
+btn:[Test method]をクリックすると、フローをデプロイせずにセンサーに対して呼び出しを実行します。ダイアログにレスポンスまたはエラーが表示されます。
+これは、リクエストが空であるか、ここでJSONとして設定されている自己完結型の呼び出しで機能します。受信した``msg``を必要とする呼び出しは単独ではテストできません。
+ストリームの場合、ダイアログには最初のメッセージが表示されます。
+
+.エディターでのメソッドのテスト
+image::ROOT:webgui/flow-method-test.png["Method diagnostics.Health/Getのメソッドノードの編集ダイアログ。Test methodの下に結果SuccessとJSONのレスポンスが表示されています",520]
+
+[[_trigger_with_a_button]]
+== ボタンでトリガーする
+
+自己完結型の呼び出しでは、**Show a trigger button on the node (replaces the input)**にチェックを入れます。
+するとノードは、injectノードと同様に、キャンバス上にボタンを表示します。ボタンをクリックすると、デプロイ済みの呼び出しが実行されます。たとえば、健康状態の読み取りや設定の切り替えに使用します。
+
+.トリガーボタン付きのメソッドノード
+image::ROOT:webgui/flow-method-inject-button.png["キャンバス上のメソッドノードdiagnostics.Health/Get。入力の代わりに左側にボタンがあり、debugノードに接続されています",470]
+
+[[_streaming_and_auto_reconnect]]
+== ストリーミングと自動再接続
+
+サーバー側ストリーミングメソッド（``Health/Watch``や``Event/Stream``など）は開いたままとなり、受信した項目ごとに1つのメッセージを出力します。
+
+実行中のストリームを停止するには、``msg.reset``を``true``に設定したメッセージを、たとえばinjectノードから送信します。ノードは呼び出しを終了し、再接続しません。
+
+**Auto reconnect server-side streams on error**を有効にすると、ストリームが維持されます。エラーや予期しない終了の後、ノードは**Reconnect interval**で設定した間隔で接続の回復を試みます。
+失敗した試行ごとのエラーは、引き続き接続された**catch**ノードとノードのステータスに報告されます。
+この設定はデフォルトで有効で、サーバーストリーミングメソッドが選択されている場合にのみ表示されます。
+
+[[_examples]]
+== 例
+
+ノードのサンプルフローをインポートするには、次の手順を実行します。
+
+. **Import**ダイアログを開きます。右上のimage:ROOT:icons/fa-bars.svg[メニュー,16] > **Import**、またはkbd:[Ctrl+I]を使用します。
+. 左側の**Examples**タブを選択します。
+. *flows* > **node-red-contrib-blickfeld-qb2-method**を展開し、サンプルを選択します。
+. **current flow**または**new flow**を選択し、btn:[Import]をクリックします。
+
+.Examplesタブからのサンプルフローのインポート
+image::ROOT:webgui/flow-examples-import.png["Examplesタブを開いたImport nodesダイアログ。flowsとnode-red-contrib-blickfeld-qb2-methodの下でevents_fetchingが選択され、Import toはnew flowに設定されています",600]
+
+events_fetching:: フロー**Fetch perception events**をインポートします。このフローは、自動再接続を有効にして検出イベントをストリーミングします。
+
+[.not-basic]
+pause_alarm_history:: フロー**Pause alarm history**をインポートします。このフローは、現在の設定を読み取り、``history.pause``を切り替えて書き戻すことで、xref:security:event-history.adoc#_pause_the_event_history[イベント履歴]を毎日のスケジュールで一時停止および再開します。
+
+**Fetch perception events**フローには、ストリームを開始するinjectノード、メソッドノード、および再接続エラーを報告するcatchノードが含まれています。
+
+.インポートしたイベント取得のサンプルフロー
+image::ROOT:webgui/flow-examples-flow.png["キャンバス上のフロー。コメントFetch perception events、メソッドノードEvent/Streamとdebugノードeventに接続されたinjectノードStart streaming、debugノードreconnect errorに接続されたcatchノードstream errorsがあります",600]
+
+このフローのJSON：
+
+[source,json]
+----
+[
+    {"id":"ex_events_inject","type":"inject","z":"f","name":"Start streaming","props":[],"once":true,"onceDelay":0.5,"topic":"events","x":200,"y":120,"wires":[["ex_events_method"]]},
+    {"id":"ex_events_method","type":"blickfeld-qb2-method","z":"f","name":"Event/Stream","device":"","fqdn":"qb2.local","key":"","method":"/blickfeld.percept_processing.services.Event/Stream","request":"","request-type":"*","response":"","response-type":"*","response-format":"json","timeout":"","autoReconnect":true,"reconnectInterval":"5","x":430,"y":120,"wires":[["ex_events_debug"]]},
+    {"id":"ex_events_debug","type":"debug","z":"f","name":"event","active":true,"tosidebar":true,"complete":"payload","x":650,"y":120,"wires":[]},
+    {"id":"ex_events_catch","type":"catch","z":"f","name":"stream errors","scope":["ex_events_method"],"uncaught":false,"x":210,"y":200,"wires":[["ex_events_error"]]},
+    {"id":"ex_events_error","type":"debug","z":"f","name":"reconnect error","active":true,"tosidebar":true,"complete":"error","x":440,"y":200,"wires":[]}
+]
+----
+
+[[_references]]
+== 参考資料
+
+* https://nodered.org/docs/[Node-REDドキュメント]および https://nodered.org/docs/tutorials/first-flow[チュートリアル]
+* すべてのgRPCサービス、メソッド、メッセージを掲載したxref:protocol:index.adoc[APIリファレンス]
+* GitHub上の https://github.com/Blickfeld/blickfeld-qb2/tree/main/protocol/blickfeld[Blickfeld Qbプロトコル定義]

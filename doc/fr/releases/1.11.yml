@@ -1,0 +1,65 @@
+version: '1.11'
+codename: MINHTHƯ
+date: '2023-12-18'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.11
+intro: Volume coverage tells you how much of a volume measurement is measured rather than interpolated, and the diagnostics page shows more in one view.
+highlights:
+- title: Diagnostics page with key parameters
+  text: ''
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/e14fc719-3884-444b-9ee6-1597891e94a2
+  application: platform
+  summary: The diagnostics page in the WebGUI shows more details and the key performance parameters of the sensor in a single view.
+  see:
+  - maintenance:diagnostics.adoc
+- title: Volume coverage
+  text: ''
+  image:
+  application: volume
+  summary: Volume coverage states the relation between the measured and the interpolated regions of a volume. It gives you an estimate of how confident a volume measurement is.
+  see:
+  - volume:read-measurements.adoc
+  - volume:how-it-works.adoc
+- title: Firmware update through the API
+  text: ''
+  image:
+  application: platform
+  summary: An API call updates the sensor to the latest or to a specified firmware.
+  see:
+  - protocol:blickfeld/system/services/firmware.adoc
+  - guides:system_firmware_update.adoc
+- title: Log streaming
+  text: ''
+  image:
+  application: platform
+  summary: A diagnostics service streams logs through the API. It starts with the logs of the Blickfeld Proxy, which let you trace gRPC calls.
+  see:
+  - protocol:blickfeld/diagnostics/services/log.adoc
+- title: More point cloud filters
+  text: ''
+  image:
+  application: platform
+  summary: The PointCloud service has more filter parameters, so you can select the returns you need more precisely.
+  see:
+  - protocol:blickfeld/core_processing/config/point_cloud.adoc
+  - protocol:blickfeld/core_processing/services/point_cloud.adoc
+- title: Faster scan pattern, start and stop calls
+  text: ''
+  image:
+  application: platform
+  summary: The SetScanPattern, Start and Stop API calls are better synchronized and take effect with less delay.
+  see:
+  - protocol:blickfeld/system/services/scan_pattern.adoc
+  - protocol:blickfeld/hardware/services/device_operation.adoc
+gallery:
+- caption: Diagnostics Page
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/e14fc719-3884-444b-9ee6-1597891e94a2
+- caption: Extract of restructured Qb2 Manual
+  image: https://github.com/Blickfeld/blickfeld-qb2/assets/61976394/a9dacba3-c933-4de7-af80-f61d1b907c61
+sections:
+- title: Patch Release v1.11.2
+  text: "* Improve blickfeld_qb2 Python package: Fix synchronous client stream methods and add missing imports\n* Improve robustness of laser control circuit"
+breaking:
+- Plan for the fact that you cannot downgrade to an earlier release after the update.
+fixes:
+- The blickfeld_qb2 Python package fixes its synchronous client stream methods and adds missing imports (1.11.2).
+- The laser control circuit is more robust (1.11.2).

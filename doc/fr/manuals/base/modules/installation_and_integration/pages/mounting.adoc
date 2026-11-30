@@ -1,0 +1,170 @@
+= Monter le capteur
+:page-lang: fr
+:page-translation: ai
+
+[.only-volume]
+Les positions des capteurs proviennent de la simulation du site dans xref:manual-qbvolume:volume:plan-site.adoc[Planifier une installation de mesure de volume].
+Montez chaque capteur à la position, à la hauteur et dans l'orientation de la simulation ; c'est seulement ainsi que les tas sont couverts comme prévu.
+
+[.not-basic.not-volume]
+Planifiez d'abord les positions et le nombre de capteurs dans [.only-security]##xref:manual-qbprotect:security:plan-site.adoc[Planifier une installation de sécurité]##[.only-traffic]##xref:manual-qb2:traffic:plan-site.adoc[Planifier une installation de trafic]##[.only-qb2]## et, pour le comptage de personnes, xref:manual-qb2:people:plan-site.adoc[Planifier le comptage de personnes]##.
+
+[IMPORTANT]
+====
+N'utilisez l'appareil Qb qu'après l'avoir installé sur une base de montage stable.
+Lisez les consignes de sécurité du xref:ROOT:attachment$qb2_quick_start_manual_and_safety_information.pdf[guide de démarrage rapide] avant de commencer.
+====
+
+[TIP]
+====
+Les données CAO du capteur peuvent être téléchargées sur https://www.blickfeld.com/resources[www.blickfeld.com].
+====
+
+[[_choose_the_position]]
+== Vérifier la position de montage
+
+Vérifiez chaque position de montage :
+
+* Le champ de vision du capteur n'est pas obstrué.
+* La structure ne bouge pas et ne vibre pas.
+* Un espace suffisant par rapport aux structures environnantes dans toutes les directions, 20 cm recommandés.
+* Aucune source de champ magnétique à proximité immédiate. Elles peuvent dégrader la mesure et, dans des cas extrêmes, entraîner un dysfonctionnement temporaire.
+* Aucun autre émetteur radio ni aucune autre antenne à côté du capteur.
+* Seul un personnel formé et autorisé peut accéder au capteur.
+* L'environnement respecte les limites ci-dessous. Le capteur n'est pas autorisé dans les atmosphères explosives ou corrosives.
+* Le capteur reste accessible ultérieurement, pour le nettoyage de la fenêtre et pour l'entretien.
+* Si possible, la fenêtre ne fait pas directement face au soleil ni à ses reflets.
+
+[.only-volume]
+Si une position prévue ne remplit pas l'un de ces points, consultez votre interlocuteur Blickfeld avant de monter le capteur ailleurs : une autre position modifie la couverture de la simulation.
+
+Le capteur n'est pas un appareil portatif ni porté sur le corps. Comme l'indiquent les consignes de sécurité du guide de démarrage rapide, maintenez une distance d'au moins 5 cm par rapport à celui-ci afin d'éviter une exposition nocive prolongée à ses champs électromagnétiques.
+
+[[_environmental_limits]]
+== Limites environnementales
+
+[.not-volume.not-qb2]
+Le capteur est livré dans le boîtier ETR, référence QB2-AWP-ETRxxx sur l'étiquette.
+
+.Limites environnementales, d'après les caractéristiques techniques du guide de démarrage rapide
+[cols="2,2,2",options="header"]
+|===
+| Condition | QB2-AWP-ST1xxx | QB2-AWP-ETRxxx
+
+| Température ambiante de fonctionnement
+| -30 °C à +40 °C
+| -30 °C à +60 °C
+
+| Humidité
+2+| Au maximum 90 % à 30 °C, sans condensation
+
+| Altitude maximale
+2+| 2000 m au-dessus du niveau de la mer
+
+| Indice de protection
+2+| IP67 (CEI 60529), lorsqu'un câble de classe IP67 ou le capuchon de protection est vissé sur le port Ethernet
+|===
+
+[[_mounting_interfaces]]
+== Interfaces de montage
+
+Fixez le capteur uniquement au niveau de ses interfaces de montage : les trous taraudés M4 à l'arrière et, uniquement sur la variante ETR, les trous taraudés 1/4" sur le dessus et le dessous.
+
+.Interfaces de montage de la variante standard (à gauche), de la variante ETR (à droite) et du dessus de la variante ETR (en dessous)
+image::installation_and_integration:mounting-interfaces.svg["Vues arrière de la variante standard et de la variante ETR avec la position des quatre trous de fixation M4, et vue de dessus de la variante ETR avec la position du filetage 1/4-20 UNC"]
+
+[cols="2,2,2",options="header"]
+|===
+| Propriété | QB2-AWP-ST1xxx | QB2-AWP-ETRxxx
+
+| Dimensions (H × L × P)
+| environ 75 mm × 111 mm × 53 mm
+| environ 75 mm × 111 mm × 83 mm
+
+| Poids
+| environ 400 g
+| environ 535 g
+|===
+
+Blickfeld propose un support de montage orientable pour murs et mâts ainsi qu'un toit de protection contre les intempéries en xref:scope_of_delivery.adoc#_what_you_order_separately[accessoires].
+L'échelle d'angle du support permet de noter une orientation puis de la régler à nouveau, par exemple sur un capteur remplacé.
+Les éléments de fixation pour le mur ou le mât ne sont pas fournis.
+[.only-security]#Pour deux capteurs sur un même mât, il existe également un <<_dual_sensor_mount,support double capteur>>.#
+Pour d'autres solutions de montage, contactez sales@blickfeld.com.
+
+[[_mount_and_align]]
+== Monter et orienter
+
+. Laissez les capuchons de protection sur les ports jusqu'à ce que vous raccordiez le câble.
+. Assemblez le support de montage orientable, avec le toit de protection contre les intempéries si vous en utilisez un, et fixez-y le capteur.
+. Fixez l'ensemble au mât ou au mur.
+. Faites pivoter et inclinez le capteur approximativement vers la zone qu'il doit couvrir.
++
+Pour un montage horizontal, le côté de 90° du champ de vision est horizontal. Pour un montage vertical, le capteur est tourné de 90° autour de son axe de visée.
+[.only-security]#Pour une clôture, avec un montage vertical, la meilleure orientation est d'environ 45° par rapport au sol.#
+. Raccordez le câble, voir xref:power_and_network_ethernet_interface.adoc[].
+. Ouvrez le *Visualiseur* dans la WebGUI et ajustez l'orientation jusqu'à ce que le capteur voie toute la zone. Vérifiez qu'aucun élément proche du capteur ne masque une partie de la zone.
+. Serrez toutes les vis et tous les leviers du support.
+
+[.not-basic]
+Mettez ensuite le nuage de points à l'horizontale par rapport au sol dans xref:setup:sensor-setup.adoc[Configuration du capteur].
+
+[.only-basic]
+Le capteur fournit le nuage de points dans le xref:working_principles:coordinate_system.adoc[système de coordonnées du capteur]. Vérifiez l'orientation dans le xref:introduction:viewer.adoc[Visualiseur].
+
+[CAUTION]
+====
+Surface chaude.
+Après plus de 5 minutes de fonctionnement, le boîtier et la surface de montage du capteur peuvent devenir suffisamment chauds pour brûler la peau.
+Évitez de les toucher pendant le fonctionnement, et laissez le capteur refroidir avant d'intervenir dessus.
+====
+
+[.only-security]
+[[_dual_sensor_mount]]
+=== Support double capteur
+
+Le support double capteur maintient deux capteurs sur un même mât, voir les dispositions de clôture dans xref:manual-qbprotect:security:plan-site.adoc#_shadows_and_more_sensors[Planifier une installation de sécurité].
+
+[.only-security]
+.Le support double capteur : deux supports de montage orientables sous le capot de protection contre les intempéries, sur le bras de la fixation pour mât
+image::dual-sensor-mount.png["Dessin du support double capteur sur un mât : un collier de fixation avec un bras qui porte le capot de protection contre les intempéries, et deux capteurs sur des supports de montage orientables en dessous",400]
+
+[.only-security]
+Il se compose de :
+
+[.only-security]
+* Un collier de fixation pour mâts de 80 mm à 100 mm de diamètre.
+* Un capot supérieur de protection contre les intempéries et un capot inférieur.
+* Deux supports de montage orientables réglables, un pour chaque capteur.
+
+[.only-security]
+Pour le monter :
+
+[.only-security]
+. Assemblez les deux supports de montage orientables sur le bras de la fixation pour mât.
+. Assemblez le capot de protection contre les intempéries sur le bras.
+. Fixez les capteurs aux supports de montage orientables.
+. Montez l'ensemble ainsi préparé sur le mât.
+. Orientez chaque capteur le long de sa section de clôture, et vérifiez les deux dans le Visualiseur avant de serrer les supports.
+
+[.only-traffic]
+[[_align_for_traffic]]
+=== Orienter pour le trafic
+
+[.only-traffic]
+Orientez le capteur comme décrit dans xref:manual-qb2:traffic:plan-site.adoc#_choose_the_mounting[Choisir le montage], qui présente les trois façons de le monter pour le trafic.
+
+[.only-qb2]
+[[_align_for_people_counting]]
+=== Orienter pour le comptage de personnes
+
+Montez le capteur en hauteur au-dessus du passage et inclinez-le vers le bas jusqu'à ce qu'il vise le passage.
+Maintenez la tête des personnes les plus grandes à au moins 1 m du capteur.
+Dans le Visualiseur, vérifiez que le sol devant et derrière la ligne de comptage est dans le champ de vision et que chaque personne est suivie comme un seul objet.
+
+[.only-volume]
+[[_align_for_volume]]
+=== Orienter pour le volume
+
+Faites pivoter et inclinez le capteur dans l'orientation de la simulation.
+Dans le Visualiseur, vérifiez que le capteur voit la partie des tas et des trémies que lui attribue la simulation, y compris le sommet du tas le plus haut.

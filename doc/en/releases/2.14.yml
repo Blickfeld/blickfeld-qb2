@@ -1,0 +1,73 @@
+version: '2.14'
+codename: JAKOB
+date: '2026-01-19'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.14
+intro: Motion detection gives cleaner results, and events can be exported through the API.
+highlights:
+- title: Cleaner dynamic motion detection
+  text: "We have significantly enhanced our dynamic motion detection to deliver more reliable and cleaner foreground detection. By optimizing the Gaussian Mixture Model parametrization, moving objects can now be separated more reliably from nearby static surfaces, leading to cleaner and more stable detection results.\n\nIn addition, a newly introduced radial foreground filter adapts dynamically to local background variances, effectively reducing noise caused by indoor structures, nearby vegetation, and targets with low reflectivity."
+  image: https://github.com/user-attachments/assets/5765efc1-ce74-46ad-a9d8-1486cb119ec2
+  application: platform
+  qbbasic: false
+  summary: Dynamic motion detection tells moving objects apart from static surfaces next to them more reliably. A new radial foreground filter follows how much the background varies locally, which suppresses noise from indoor structures, vegetation close by and weakly reflecting targets.
+  see:
+  - operation:motion_detection/dynamic.adoc
+- title: Event export through the API
+  text: "The event export feature has been reworked to a more robust and performant architecture. \n\nEvent export is now also available via the gRPC API, supporting automatic event collection."
+  image: https://github.com/user-attachments/assets/a3df5104-17ca-4db8-b10a-5f5ea168e97d
+  application: security
+  summary: Event export is more robust and faster, and you can collect events automatically through the gRPC API.
+  see:
+  - security:event-history.adoc
+  - protocol:blickfeld/toolkit/services/event_export.adoc
+- title: Vehicle classification model included
+  text: The firmware now includes the default 8+1 vehicle classification model for traffic applications.
+  image:
+  application: traffic
+  summary: The firmware ships with the default 8+1 vehicle classification model for traffic applications.
+  see:
+  - operation:object_tracking/classification.adoc
+  - traffic:how-it-works.adoc
+- title: Noise filter for rain and snow
+  text: An adaptive noise filter improves detection reliability in rain and snow.
+  image:
+  application: platform
+  qbbasic: false
+  summary: An adaptive noise filter keeps detection reliable in rain and snow.
+  see:
+  - protocol:blickfeld/percept_pipeline/config/point_cloud_filter.adoc
+- title: Dynamic background kept across restarts
+  text: Dynamic background data is now persisted across reboots, zone changes, and pipeline restarts, ensuring consistent system behavior.
+  image:
+  application: platform
+  qbbasic: false
+  summary: The dynamic background is kept when the device reboots, a zone changes or the pipeline restarts, so the system behaves the same afterwards.
+  see:
+  - operation:motion_detection/dynamic.adoc
+- title: Request validation (beta)
+  text: A beta version of advanced gRPC request validation has been introduced.
+  image:
+  application: platform
+  summary: Requests to the gRPC API are validated in more detail, available as a beta.
+  see: []
+gallery: []
+sections:
+- title: Patch Release v2.14.6
+  text: '* Improved performance of dynamic motion detection'
+- title: Patch Release v2.14.7
+  text: "* Disabled adaptive noise filter by default (performance issues in indoor environments)\n* Improved noise filtering of dynamic motion detection"
+- title: Patch Release v2.14.8
+  text: '* Bugfix: Periodic resets of RTSP stream when used as ONVIF encoder in BoschVMS over HTTP'
+breaking: []
+fixes:
+- text: RTSP and video stream integrations get better error handling and clearer documentation (2.14).
+  application: security
+- Installing a firmware is faster (2.14).
+- text: ONVIF works better with a Geutebrück VMS (2.14).
+  application: security
+- text: Dynamic motion detection runs faster (2.14.6).
+  qbbasic: false
+- text: The adaptive noise filter is off by default because it caused performance issues indoors, and noise filtering of dynamic motion detection is improved (2.14.7).
+  qbbasic: false
+- text: The RTSP stream no longer resets periodically when Bosch VMS uses it as ONVIF encoder over HTTP (2.14.8).
+  application: security

@@ -1,0 +1,132 @@
+= What's new
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+This page lists the changes in each firmware release, starting with the most recent. Each release links to its release notes on GitHub, which describe all of its changes and any steps to take before updating.
+
+== https://github.com/Blickfeld/blickfeld-qb2/releases[Firmware 3.2]
+
+[.only-basic]
+*Incidents with their cause.* The diagnostics page shows each incident with the component that caused it and the parts it affects, keeps a log of the last 90 days and lets a known condition be ignored. Read more: xref:maintenance:diagnostics.adoc[], xref:guides:diagnostics_health.adoc[].
+
+[.only-security]
+*Replay events and recordings in the Viewer.* Click an event to replay the 10 seconds before and after it in the Viewer, with a player bar for play, frame steps, speed and coloured alarm marks. A recording made in the Viewer opens in it again and replays the same way. Read more: xref:security:event-history.adoc#_replay_an_event[Replay an event], xref:introduction:viewer.adoc#_record_the_point_cloud[Record the point cloud].
+
+[.only-security]
+*Officially ONVIF Profile S conformant.* The sensor is officially conformant with ONVIF Profile S, the profile for video streaming, so a video management system with Profile S support adds it like a camera. Read more: xref:operation:onvif/index.adoc[].
+
+[.only-volume]
+*QbVolume Hemispherical.* On a rotation stage, the QbVolume captures the whole upper hemisphere and measures the volume on each capture. Sensor Setup calibrates the mounting of the sensor on the stage. Read more: xref:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical], xref:setup:sensor-setup.adoc[].
+
+[.only-basic]
+*IPv6 for the WebGUI.* The sensor serves the WebGUI over IPv6 as well as IPv4, including its link-local address, and takes time servers from DHCP and DHCPv6. Read more: xref:operation:firmware_networking.adoc[], xref:operation:time_synchronization.adoc[].
+
+*The WebGUI in five languages, with help from the manual.* The WebGUI is available in English, German, French, Spanish and Japanese; the language button at the bottom of the sidebar switches it, and the sign-in and setup pages offer it too. Each view and many settings have a help button that opens the matching page of the manual of the product, which is stored on the sensor. Read more: xref:operation:webgui-tour.adoc#_help_and_documentation[Help and documentation].
+
+[.not-basic]
+*Incidents with their cause, for the whole swarm.* The diagnostics page shows each incident with the component that caused it and the parts it affects, keeps a log of the last 90 days and lets a known condition be ignored. On the leader of a swarm it covers every device. Read more: xref:maintenance:diagnostics.adoc[], xref:guides:diagnostics_health.adoc[].
+
+*Forgot password and setup without factory credentials.* The sign-in page offers Forgot password? to regain access by tapping the device and resetting it, or with a one-time token from Blickfeld Support that keeps the configuration. A device without an administrator opens a setup in which you create the first account. Read more: xref:operation:authentication.adoc#_forgot_password[Forgot password], xref:operation:authentication.adoc#_set_up_the_device[Set up the device].
+
+[.not-security.not-basic]
+*Replay recordings in the Viewer.* A recording made in the Viewer opens in it again and replays there, with a player bar for play, frame steps and speed. Read more: xref:introduction:viewer.adoc#_record_the_point_cloud[Record the point cloud].
+
+[.not-basic]
+*IPv6 for the WebGUI, ONVIF and the video stream.* The sensor serves the WebGUI, ONVIF and the RTSP stream over IPv6 as well as IPv4, including its link-local address, and takes time servers from DHCP and DHCPv6. Read more: xref:operation:firmware_networking.adoc[], xref:operation:time_synchronization.adoc[].
+
+[.not-basic]
+*Recordings with tracked objects.* Recordings include the tracked objects and the state of the dynamic background. Read more: xref:guides:recording.adoc[].
+
+[.not-basic]
+*Sensors with certificates of your own.* Sensors that you gave certificates of one issuer connect to each other in the Sensor Setup and in a swarm. Read more: xref:protocol:blickfeld/secure/services/device_credentials.adoc[].
+
+== https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v3.1[Firmware 3.1] (2026-09-23)
+
+[.only-security]
+*PTZ cameras over ONVIF.* Add a PTZ camera in the WebGUI and calibrate it against the point cloud. Its video is then captured together with every event, so an alarm can be reviewed with the camera's view. Read more: xref:protocol:blickfeld/percept_pipeline/services/camera.adoc[], xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+[.only-security]
+*Full HD, MJPEG and event filters for ONVIF.* The ONVIF video stream is available in Full HD resolution and with MJPEG encoding, and a VMS can filter the events it subscribes to. Read more: xref:operation:onvif/rtsp.adoc[], xref:operation:onvif/events.adoc[].
+
+[.only-security]
+*Swarm event export with every background.* An event exported from a swarm replays the background of every sensor, not only of the leader. Read more: xref:security:event-history.adoc[].
+
+[.only-volume]
+*QbVolume Hemispherical.* The QbVolume Hemispherical variant for stockpile management from a rotation stage is supported. Its license includes every QbVolume feature. Read more: xref:volume:plan-site.adoc[].
+
+[.only-qb2]
+*Bicycles and vehicle speed.* A bicycle riding next to a car, or closely behind another bicycle, is tracked and reported as a vehicle of its own, and the speed of a vehicle is measured from its rear. Read more: xref:traffic:read-vehicles.adoc[].
+
+[.only-security]
+*ONVIF access levels and ONVIF users.* A VMS works as an Administrator, an Operator or a User, depending on the access level and the read-only access of its ONVIF key. Keys with the access level ADMIN can carry ONVIF / RTSP access, and a VMS with administrator rights manages ONVIF users of its own, which the account page lists with their usernames. Read more: xref:operation:onvif/authentication.adoc[], xref:working_principles:authentication.adoc[].
+
+[.not-basic]
+*Registration reports its result.* When several sensors are registered into one scene, the sensor setup reports how well the result fits and offers to move the existing zones along with the sensors. Read more: xref:setup:sensor-setup.adoc[].
+
+[.not-basic]
+*Zone management on the new 3D viewer.* Zone management uses the new 3D viewer and warns when the sensor setup has not been completed yet. Read more: xref:setup:zones.adoc[].
+
+[.not-basic]
+*Occupancy events in the event history.* Occupancy zones can report when they become occupied and free again. The events appear in the event history together with the points that raised them. Read more: xref:setup:zones.adoc#_occupancy[Occupancy].
+
+*Viewer labels without internet access.* The 3D viewer renders its labels without loading anything from the internet, so it works the same on isolated networks. Read more: xref:introduction:viewer.adoc[].
+
+== https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v3.0[Firmware 3.0] (2026-08-28)
+
+[.only-security]
+*Automatic ONVIF device discovery.* A compatible VMS finds the device on the network through ONVIF WS-Discovery, so you no longer enter its IP address by hand. You can configure discovery, or turn it off, on the device or from the VMS. Read more: xref:operation:onvif/quick_setup.adoc[], xref:operation:onvif/vms/index.adoc[].
+
+[.only-qb2]
+*Better vehicle detection and classification.* Vehicles at intersections and in other demanding scenes are detected with more accurate dimensions and shape, which makes tracking and classification more reliable. The classification model was trained with more real traffic data and recognises motorbikes and buses better. Read more: xref:operation:object_tracking/classification.adoc[], xref:traffic:how-it-works.adoc[].
+
+[.only-security]
+*Tampering defaults for new security zones.* A new security zone starts with tampering detection settings that are tuned as defaults. Read more: xref:setup:zones.adoc#_output_linked_zones_and_tampering[Output, linked zones and tampering].
+
+[.not-basic]
+*More robust swarm mode.* When single sensors drop out, the leader sensor keeps working and names the sensors it could not synchronize. Occupancy zones, zone coverage and tampering detection take every sensor of the swarm into account, and without an external time server the leader serves as the common time source. Read more: xref:manual-qbprotect:operation:sensor_setup.adoc[], xref:setup:zones.adoc#_occupancy[Occupancy], xref:protocol:blickfeld/system/config/time_synchronization.adoc[], xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+*Lower latency and CPU load.* Point clouds arrive with less latency, the CPU load is lower and fewer frames are lost, most noticeably in busy scenes.
+
+*Refreshed WebGUI with a top-down map.* The WebGUI has an updated design in light and dark mode, and the 3D viewer adds a 2D top-down map for orientation. Read more: xref:introduction:viewer.adoc[].
+
+[.not-basic]
+*Duplicate zones and a matching Flow editor.* Zone management duplicates a zone with one click, and the Flow editor shares the updated design of the WebGUI. Read more: xref:setup:zones.adoc#_duplicate_a_zone[Duplicate a zone], xref:operation:blickfeld_flow.adoc[].
+
+[.not-basic]
+*Blickfeld Flow on Node-RED 5.0.* Flow stores device credentials once for reuse across nodes and reconnects streams after an interruption. Schema guidance, JSON validation, method testing, example flows and a built-in guide help you build and test flows, and Flow runs on Node-RED 5.0. Read more: xref:operation:blickfeld_flow.adoc[], xref:guides:flow_qb2_method.adoc[], xref:protocol:blickfeld/flow/services/credentials.adoc[].
+
+[.not-basic]
+*Release swarm followers in the WebGUI.* You release a follower from the swarm in the WebGUI, and you open the WebGUI of a follower without logging in again. Read more: xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+*Operating system upgrade.* The operating system of the device is upgraded, which makes it considerably faster and more secure.
+
+== Earlier releases
+
+The release notes of earlier releases are published on https://github.com/Blickfeld/blickfeld-qb2/releases[GitHub].
+
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.17[Firmware 2.17] (2026-07-09)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.16[Firmware 2.16] (2026-05-20)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.15[Firmware 2.15] (2026-03-04)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.14[Firmware 2.14] (2026-01-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.13[Firmware 2.13] (2025-11-24)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.12[Firmware 2.12] (2025-10-07)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.11[Firmware 2.11] (2025-09-14)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.10[Firmware 2.10] (2025-07-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.9[Firmware 2.9] (2025-06-16)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.8[Firmware 2.8] (2025-05-21)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.7[Firmware 2.7] (2025-03-04)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.6[Firmware 2.6] (2025-01-30)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.5[Firmware 2.5] (2024-12-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.4[Firmware 2.4] (2024-11-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.3[Firmware 2.3] (2024-09-13)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.2[Firmware 2.2] (2024-08-02)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.1[Firmware 2.1] (2024-06-28)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.0[Firmware 2.0] (2024-04-05)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.12[Firmware 1.12] (2024-01-22)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.11[Firmware 1.11] (2023-12-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.10[Firmware 1.10] (2023-11-13)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.9[Firmware 1.9] (2023-10-17)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.8[Firmware 1.8] (2023-09-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.7[Firmware 1.7] (2023-08-17)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.6.3[Firmware 1.6] (2023-07-11)

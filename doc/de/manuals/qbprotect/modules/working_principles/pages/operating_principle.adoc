@@ -1,0 +1,42 @@
+= Wie der LiDAR misst
+:page-lang: de
+:page-translation: ai
+:imagesdir: ../assets/images
+:stem: latexmath
+
+Das Qb-Gerät ist ein scannender LiDAR-Sensor (Light Detection and Ranging).
+Er misst die Entfernung zu allem in seinem Sichtfeld und liefert das Ergebnis Frame für Frame als 3D-Punktwolke.
+Wie der Verlauf des Strahls einen Frame bildet, ist in xref:scan_pattern.adoc[] erklärt.
+
+[[_time_of_flight]]
+== Laufzeit
+
+Der Sensor sendet kurze Laserpulse aus und erfasst den kleinen Teil des Lichts, den ein Objekt zurückwirft.
+Er misst die Zeit zwischen dem Aussenden eines Pulses und der Erfassung seiner Reflexion, die Laufzeit (Time of Flight).
+Die Entfernung stem:[d] ist die Lichtgeschwindigkeit stem:[c] multipliziert mit der gemessenen Hin- und Rücklaufzeit stem:[t], geteilt durch 2:
+
+[stem]
+++++
+d = \frac{c \times t}{2}
+++++
+
+Die Laserquelle ist eine Laserdiode mit einer Wellenlänge von 905 nm und einer Strahldivergenz von 0,25° x 0,25°. Der Laser gehört zur Klasse 1 und ist augensicher.
+Wie dicht der Sensor entlang einer Scanlinie feuert, hängt vom Scanmuster ab.
+Ein Muster vom Typ Gleichmäßig berechnet die homogenste Punktwolke, die es aus seinen Einstellungen erzeugen kann; ein Muster vom Typ Klassisch feuert mit einem festen horizontalen Abstand von 0,25°, 0,5° oder 0,75°. Siehe xref:setup:scan-pattern.adoc[].
+
+[[_mems_scanner]]
+== MEMS-Scanner
+
+Der Sensor lenkt den Laserstrahl mit dem MEMS-Scanner von Blickfeld ab: zwei Strahlablenkeinheiten, senkrecht zueinander montiert.
+Der erste Spiegel lenkt den Strahl vertikal ab, der zweite horizontal.
+Während der Scanner läuft, schwingen beide Spiegel. Ihre kombinierte Bewegung bestimmt den Weg des Laserstrahls und erzeugt das augenförmige Scanmuster, das für Qb-Geräte typisch ist.
+
+.Funktionsprinzip des Sensors
+[[WORKING_PRINCIPLE]]
+image::working_principles:lidar-operating-principle.svg["Schema der Laserquelle, des Strahlteilers, der beiden Strahlablenkeinheiten, eines Objekts im Sichtfeld und des Fotodetektors"]
+. Laserquelle
+. Laserpuls
+. Strahlteiler
+. Strahlablenkeinheiten
+. Objekt im Sichtfeld
+. Fotodetektor

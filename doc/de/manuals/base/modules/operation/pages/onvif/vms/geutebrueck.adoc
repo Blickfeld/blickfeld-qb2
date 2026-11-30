@@ -1,0 +1,106 @@
+= Geutebrück G-Core
+:page-lang: de
+:page-translation: ai
+
+Fügen Sie den Sensor über ONVIF zu Geutebrück G-Core hinzu und lösen Sie in G-View einen Alarm aus, wenn in eine Sicherheitszone eingedrungen wird.
+Sie benötigen den Benutzernamen und das Passwort aus der xref:onvif/quick_setup.adoc[ONVIF-Einrichtung] des Sensors.
+
+[NOTE]
+====
+Die Schritte wurden mit G-Core Server, G-Set, G-View und G-PLC Simulator 8.2.0.870 getestet.
+====
+
+[[add-device]]
+== Sensor hinzufügen
+
+[IMPORTANT]
+====
+G-Core liest die Ereignis-Topics der Sicherheitszonen, wenn die Ereignisbehandlung eingeschaltet wird. Legen Sie zuerst alle Sicherheitszonen in der WebGUI an. Wenn Sie später eine Zone hinzufügen, schalten Sie *Enable Event Handling with...* aus und wieder ein, senden Sie die Konfiguration an den G-Core-Server und klicken Sie erneut auf *Get event info!*.
+====
+
+. Starten Sie G-Set und verbinden Sie sich mit dem aktiven G-Core-Server.
+. Gehen Sie zu *Media channels/Hardware* > *Hardware* > *Hardware module list* > *Add device* > *ONVIF IPC IP camera plugin settings*.
+. Gehen Sie zu *Module channel* > *Hardware settings* und geben Sie dem Gerät einen Namen wie `QbProtect`.
+. Öffnen Sie den Tab *Connection*.
+. Geben Sie den Hostnamen oder die IP-Adresse des Sensors in das Feld *Hostname* sowie den ONVIF-Benutzernamen und das Passwort ein.
+. Wählen Sie *Use Https* für eine verschlüsselte ONVIF-Verbindung und einen verschlüsselten Videostream auf Port 443.
++
+.Die Hardwareeinstellungen in G-Set
+image::operation:onvif/vms/geutebrueck/add/g_set_hardware.png["Hardwarekonfiguration von QbProtect in G-Set mit Hostname, Zugangsdaten und Use Https auf Port 443",800]
+. Gehen Sie zu *Media channels/Hardware* > *Media channels* > *Live Streaming* und wählen Sie `Channel 001` als Quelle des Medienkanals.
+. Senden Sie die Konfiguration mit der Schaltfläche oben links an den G-Core-Server.
+. Prüfen Sie das Video der Punktwolke im Vorschaufenster von G-Set.
++
+.Der Medienkanal in G-Set
+image::operation:onvif/vms/geutebrueck/add/g_set_channel.png["Konfiguration des Medienkanals Channel 001 in G-Set mit der Vorschau des Sensors",800]
+. Starten Sie G-View und verbinden Sie sich mit dem aktiven G-Core-Server.
+. Ziehen Sie den Sensor aus den Videokanälen in den Viewer.
++
+.Das Video des Sensors in G-View
+image::operation:onvif/vms/geutebrueck/add/g_view_add.png["G-View mit dem Live-Video des Sensors auf Channel 001",800]
+
+[[_use_the_events]]
+== Ereignisse nutzen
+
+In diesem Beispiel ist in der WebGUI eine Sicherheitszone namens `Security Zone 1` konfiguriert.
+
+.Die Ansicht der WebGUI und G-View mit einer Sicherheitszone
+image::operation:onvif/vms/geutebrueck/events/zone.png["Die Ansicht der WebGUI mit Security Zone 1 neben dem Video des Sensors in G-View",800]
+
+[[configure-events]]
+=== Ereignisbehandlung konfigurieren
+
+. Ist G-Set nicht geöffnet, starten Sie es und verbinden Sie sich mit dem aktiven G-Core-Server.
+. Gehen Sie zu *Media channels/Hardware* > *Hardware* > *Hardware module list* > `QbProtect` > *Module channel*.
+. Schalten Sie auf dem Tab *Event handling* die Option *Enable Event Handling with...* ein und wählen Sie *WS-BaseNotification*.
+. Schalten Sie *Send unknown events as...* ein und wählen Sie *OnvifNotificationMessage Action*.
+. Senden Sie die Konfiguration mit der Schaltfläche oben links an den G-Core-Server.
+. Klicken Sie auf *Get event info!*, um die Liste der Ereignisse des Sensors abzurufen.
+. Suchen Sie in der Liste das xref:onvif/events.adoc[Topic] `tns1:Blickfeld/IntrusionZoneSecurityZone1` von `Security Zone 1`.
++
+.Die Ereignisbehandlung und die Ereignisse des Sensors in G-Set
+image::operation:onvif/vms/geutebrueck/events/exposed.png["Tab Event handling in G-Set mit WS-BaseNotification und der Liste der verfügbaren Ereignisse des Sensors",800]
+. Starten Sie den G-PLC Simulator und verbinden Sie sich mit dem aktiven G-Core-Server.
+. Prüfen Sie, ob das Serverprotokoll Einträge `OnvifNotificationMessage` mit den Ereignissen des Sensors zeigt.
++
+.Die eingehenden Ereignisse im G-PLC Simulator
+image::operation:onvif/vms/geutebrueck/events/g_plc.png["Protokoll des G-PLC Simulator mit Einträgen OnvifNotificationMessage des Sensors",800]
+
+[[configure-alarms]]
+=== Regelkette konfigurieren
+
+Dieses Beispiel verwendet ein G-Core-*Event* statt einer *Behaviour rule*. Ein Event startet und stoppt mit den Auslösern *StartBy* und *StopBy* und führt Aktionen bei *OnStart* und *OnStop* aus.
+
+. Gehen Sie zu *Events/Behaviour rules* > *Events* > *Event List* > *Add new event*.
+. Benennen Sie das Event auf dem Tab *Event* im Feld *Name*, zum Beispiel `Security Zone 1 Intrusion`, und schalten Sie *Active* ein.
++
+.Der Name des Events
+image::operation:onvif/vms/geutebrueck/events/g_set_event.png["Event-Konfiguration in G-Set mit dem Namen Security Zone 1 Intrusion und eingeschaltetem Active",800]
+. Benennen Sie den Alarm auf dem Tab *Alarm* im Feld *Alarm Name*, zum Beispiel `Security Zone 1 Intrusion Alarm`, und schalten Sie *Active* ein.
+. Fügen Sie auf dem Tab *Media channels* des Tabs *Alarm* `Channel 001` als Quelle hinzu.
++
+.Der Name des Alarms
+image::operation:onvif/vms/geutebrueck/events/g_set_alarm.png["Tab Alarm in G-Set mit dem Namen Security Zone 1 Intrusion Alarm, eingeschaltetem Active und Channel 001",800]
+. Klicken Sie mit der rechten Maustaste auf *StartBy*, klicken Sie auf *Add* und wählen Sie *Onvif Notification Message*. Wählen Sie `Channel 001` als Kanal, setzen Sie das Topic auf `tns1:Blickfeld/IntrusionZoneSecurityZone1`, den *data name* auf `State` und den *data value* auf `True`.
++
+.Der Startauslöser des Events
+image::operation:onvif/vms/geutebrueck/events/g_set_startby.png["Auslöser StartBy in G-Set mit Channel 001, dem Topic tns1:Blickfeld/IntrusionZoneSecurityZone1, data name State und data value True",800]
+. Klicken Sie mit der rechten Maustaste auf *StopBy*, klicken Sie auf *Add* und wählen Sie *Onvif Notification Message*. Wählen Sie `Channel 001` als Kanal, setzen Sie das Topic auf `tns1:Blickfeld/IntrusionZoneSecurityZone1`, den *data name* auf `State` und den *data value* auf `False`.
++
+.Der Stoppauslöser des Events
+image::operation:onvif/vms/geutebrueck/events/g_set_stopby.png["Auslöser StopBy in G-Set mit Channel 001, dem Topic tns1:Blickfeld/IntrusionZoneSecurityZone1, data name State und data value False",800]
+. Klicken Sie mit der rechten Maustaste auf *OnStart*, klicken Sie auf *Add* und wählen Sie *Viewer show alarm by type*. Wählen Sie `Security Zone 1 Intrusion` als *alarm type* und weisen Sie die ID des Viewers zu.
++
+.Die Aktion des Events
+image::operation:onvif/vms/geutebrueck/events/g_set_onstart.png["Aktion OnStart in G-Set mit Viewer show alarm by type, dem Viewer und dem Alarmtyp Security Zone 1 Intrusion",800]
+. Senden Sie die Konfiguration mit der Schaltfläche oben links an den G-Core-Server.
+. Starten Sie G-View, um die Alarme und die Alarmhistorie zu sehen.
+. Prüfen Sie, ob G-View Serveralarme verarbeitet: Gehen Sie zu *Options* > *User Options*, öffnen Sie den Tab *Alarms* und schalten Sie *Process Server alarms* ein.
++
+.Alarmverarbeitung in G-View
+image::operation:onvif/vms/geutebrueck/events/g_view_process_alarm.png["Optionen von G-View mit dem Tab Alarms und eingeschaltetem Process server alarms",800]
+
+Ein Eindringen in `Security Zone 1` löst nun einen Alarm in G-View aus.
+
+.Ein Eindringen in die Sicherheitszone löst einen Alarm in G-View aus
+image::operation:onvif/vms/geutebrueck/events/g_view_raised_alarm.png["G-View mit dem Video des Sensors, dem Alarmfenster Security Zone 1 Intrusion Alarm und der Alarmliste",800]

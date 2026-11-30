@@ -1,0 +1,5 @@
+= 体積の読み取り
+:page-lang: ja
+:page-translation: ai
+
+include::shared:partial$volume/api-example.adoc[]

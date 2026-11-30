@@ -1,0 +1,17 @@
+<script>
+(function () {
+  function filterToc() {
+    document.querySelectorAll('.toc a[href^="#"]').forEach(function (link) {
+      var target = document.getElementById(link.getAttribute('href').slice(1));
+      var section = target && target.closest('.sect1, .sect2, .sect3');
+      var item = link.closest('li') || link;
+      item.style.display = section && section.offsetParent === null ? 'none' : '';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', filterToc);
+  window.addEventListener('load', function () {
+    filterToc();
+    setTimeout(filterToc, 200);
+  });
+})();
+</script>

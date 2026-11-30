@@ -1,0 +1,72 @@
+= ONVIF einrichten
+:page-lang: de
+:page-translation: ai
+
+Der Sensor antwortet einem VMS erst, wenn ein Benutzerkonto einen Anwendungsschlüssel für ONVIF hat.
+Die Karte *ONVIF* in der *Konfigurationsübersicht* legt diesen Schlüssel für das Konto an, mit dem Sie angemeldet sind, und zeigt den Benutzernamen und das Passwort an, die das VMS benötigt.
+
+[IMPORTANT]
+====
+Melden Sie sich mit dem Konto an, dessen Namen das VMS verwenden soll. Der Schlüssel gehört zu diesem Konto, daher lässt sich ONVIF nicht einrichten, solange Sie ohne Benutzerkonto angemeldet sind, siehe xref:working_principles:user-management.adoc[Benutzerverwaltung].
+====
+
+[[_create_the_credentials]]
+== Zugangsdaten anlegen
+
+. Klicken Sie in der Seitenleiste auf *Konfiguration*.
+. Suchen Sie die Karte *ONVIF* in der Spalte *Ausgabe*. Ohne Schlüssel zeigt sie *ONVIF ist nicht konfiguriert*.
++
+.Die Karte *ONVIF* vor der Einrichtung
+image::ROOT:webgui/onvif-card-not-configured.png["Die Karte ONVIF oben in der Spalte Ausgabe der Konfigurationsübersicht mit dem Text ONVIF ist nicht konfiguriert und der Schaltfläche Einrichten",400]
+. Klicken Sie auf *Einrichten*.
++
+Der Sensor legt für Ihr Konto einen Anwendungsschlüssel mit *ONVIF/RTSP-Zugriff* und dem Verwendungszweck `ONVIF / RTSP-Video Streaming` an.
+Hat das Konto bereits seinen ONVIF-Schlüssel, wird dieser gelöscht und durch einen Schlüssel mit derselben Zugriffsstufe und derselben Einstellung *Nur Lesezugriff* ersetzt. ONVIF-Benutzer, die ein VMS auf dem Konto angelegt hat, bleiben unverändert.
+Ein erster Schlüssel erhält die Zugriffsstufe `AUTHORIZED`, das VMS arbeitet also als Operator: Es erhält das Video und die Ereignisse, stellt aber weder die Uhrzeit noch das Netzwerk des Sensors ein. Siehe xref:onvif/authentication.adoc#_user_levels[Was ein VMS tun darf].
+. Kopieren Sie die Zugangsdaten unter *Verwenden Sie die folgenden Zugangsdaten:* mit den Kopierschaltflächen daneben:
++
+* *Benutzername*: der Name Ihres Kontos.
+* *Passwort*: das Geheimnis des neuen Anwendungsschlüssels.
++
+Die Karte zeigt das Passwort nur an, bis sich das VMS verbunden hat oder Sie die Seite verlassen. Bewahren Sie es dort auf, wo die Person, die das VMS einrichtet, es finden kann.
++
+.Die Zugangsdaten für das VMS auf der Karte *ONVIF*
+image::ROOT:webgui/onvif-card-credentials.png["Karte ONVIF direkt nach Einrichten mit dem Link zu den VMS-Einrichtungsanleitungen, Benutzername admin und einem Beispielpasswort mit Kopierschaltflächen sowie dem Fortschritt Warten auf VMS-Verbindung/Ereignisabonnement",400]
+
+[[_connect_the_vms]]
+== VMS verbinden
+
+. Fügen Sie den Sensor mit diesen Zugangsdaten zum VMS hinzu, wie es die xref:onvif/vms/index.adoc[Anleitung für Ihr VMS] beschreibt.
++
+Während sie wartet, zeigt die Karte *Warten auf VMS-Verbindung/Ereignisabonnement* und dann *Warten auf RTSP-/Videoverbindung*.
+. Prüfen Sie die Karte. Sobald das VMS die Ereignisse abonniert hat und das Video abspielt, zeigen beide Zeilen *Aktiv*:
++
+[cols="1,2,2",options="header"]
+|===
+| Zeile | *Aktiv* | *Nicht aktiv*, in Rot
+
+| *Ereignisabonnement*
+| Mindestens ein VMS hat die Ereignisse über einen Pull-Point abonniert. Abonnements über WS-BaseNotification werden hier nicht angezeigt.
+| Kein VMS hat die Ereignisse abonniert, zum Beispiel während das VMS getrennt ist oder nur das Video abspielt.
+
+| *Video-/RTSP-Stream*
+| Mindestens ein VMS oder Videoplayer spielt das Video ab.
+| Kein Client spielt das Video ab.
+|===
++
+.Ein VMS ist verbunden: Ereignisabonnement und Videostream sind aktiv
+image::ROOT:webgui/onvif-card-active.png["Karte ONVIF mit Ereignisabonnement Aktiv und Video-/RTSP-Stream Aktiv",400]
++
+.ONVIF ist eingerichtet, aber kein VMS ist verbunden
+image::ROOT:webgui/onvif-card-not-active.png["Karte ONVIF mit Ereignisabonnement und Video-/RTSP-Stream als Nicht aktiv in Rot, mit der Meldung ONVIF-Ereignisabonnement inaktiv",400]
+
+[[_check_the_connections_in_the_diagnostics]]
+== Verbindungen in der Diagnose prüfen
+
+Klicken Sie unter *System* > *Diagnose* in der Spalte *Integrationen* des Graphen auf den Kasten *ONVIF-Ereignisse* oder *RTSP-Video*.
+*Clients* unter *ONVIF-Ereignisse* zählt die Ereignisabonnements von VMS über Pull-Points, nicht die über WS-BaseNotification.
+*RTSP-Video* zeigt die Anzahl der RTSP-Clients und die xref:onvif/rtsp.adoc#_check_the_stream[Raten der Videopipeline].
+Ein Kasten mit einer Warnung oder einem Fehler nennt seine Bedingung; xref:onvif/index.adoc#_troubleshooting[Fehlerbehebung] führt auf, was Sie ändern.
+
+.Diagnose des Videostreams mit einem verbundenen Client
+image::ROOT:webgui/diagnostics-video-client.png["Diagnosegraph mit den Kästen ONVIF-Ereignisse mit 1 VMS-Client und RTSP-Video mit 1 Client unter Integrationen, RTSP-Video ausgewählt, und seinen Details mit Clients, Abrufrate, Renderrate und Push-Rate",800]

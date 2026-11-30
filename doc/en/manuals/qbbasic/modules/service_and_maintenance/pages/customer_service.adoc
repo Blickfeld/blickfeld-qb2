@@ -1,0 +1,71 @@
+= Support and repair
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+[WARNING]
+====
+Never open the housing of the sensor.
+It contains an embedded laser of class 3B and, while powered, hazardous voltages.
+The sensor contains no parts that you can service. Repairs may only be performed by technicians authorized by Blickfeld.
+
+Do not operate a sensor that shows obvious damage or abnormal behavior.
+====
+
+Blickfeld Support helps with technical questions, problems and repair requests for Qb devices.
+The cable can be replaced on site; it is connected from outside and is not part of the sensor.
+[.not-security]#So can the antenna; use only the antenna supplied by Blickfeld.#
+
+== Contact Blickfeld Support
+
+[%autowidth,cols="1h,3"]
+|===
+| E-mail
+| support@blickfeld.com
+
+| Online form
+| https://www.blickfeld.com/contact
+|===
+
+The recovery page of the WebGUI links to the same online form with the card *Contact Blickfeld Support*.
+
+For accessories, mounting solutions and licenses, contact sales@blickfeld.com.
+
+== What to include in a request
+
+* The serial number and the installed firmware. The status bar at the bottom of the WebGUI shows both, after `S/N:` and `Firmware:`. The serial number is also on the device label and the label of the shipping box.
+* A description of the problem: what happens, since when, and what changed before.
+* A xref:maintenance:diagnostics.adoc#_download_a_diagnostics_report[diagnostics report], generated while the problem is present.
+* The result file of the xref:maintenance:diagnostics.adoc#_run_the_self_test[self test].
+
+Check xref:maintenance:troubleshooting.adoc[] first.
+
+== Remote access for Blickfeld Support
+
+If the device can open outbound HTTPS connections, Blickfeld Support can analyse a problem on the device itself.
+You allow this with *Blickfeld Services* in *System* > *Maintenance*. Without it, Support works with the diagnostics report you send.
+
+[[_send_a_device_in_for_repair]]
+== Send a device to Blickfeld
+
+IMPORTANT: Do not send a device to Blickfeld without prior authorization.
+
+Blickfeld Support helps you to find the cause and decides with you whether a repair is necessary.
+To send a device in, contact Blickfeld Support. It authorizes the return and sends you the instructions for packing and shipping.
+
+== Take a device out of service
+
+=== Store the device
+
+* Power the device down and store it in a dry place, in its original packaging.
+* Keep the storage within the environmental conditions for long-term storage given in the data sheet.
+* Keep the Quick Start Manual with the device.
+
+=== Dispose of the device
+
+. Erase the personal data stored on the device, such as IP addresses and device names, with a xref:maintenance:maintenance.adoc#_reset_to_the_factory_state[factory reset] with *Erase everything*.
+. Dispose of the device in an environmentally friendly way, according to the local ordinances, regulations and laws.
+
+Within the EU, the device is marked with the crossed-out wheeled bin symbol (WEEE Directive 2012/19/EU). It must not be disposed of with unsorted municipal waste. Take it, and the electronic parts delivered with it, to a separate collection for electronic waste.
+
+Customers in Germany can return decommissioned devices to Blickfeld. Contact support@blickfeld.com for details.

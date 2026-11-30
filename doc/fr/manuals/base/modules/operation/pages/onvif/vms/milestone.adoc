@@ -1,0 +1,103 @@
+= Milestone XProtect
+:page-lang: fr
+:page-translation: ai
+
+Ajoutez le capteur à Milestone XProtect via ONVIF et écrivez une entrée de journal lors d'une intrusion dans une zone de sécurité.
+Il vous faut le nom d'utilisateur et le mot de passe issus de la xref:onvif/quick_setup.adoc[configuration ONVIF] du capteur.
+
+[NOTE]
+====
+Les étapes ont été testées avec :
+
+* Milestone XProtect VMS 2025 R1
+* Milestone XProtect VMS Device Pack 13.5a
+====
+
+[[add-device]]
+== Ajouter le capteur
+
+[IMPORTANT]
+====
+XProtect lit les topics d'événements des zones de sécurité lors de l'ajout du capteur. Créez d'abord toutes les zones de sécurité dans la WebGUI. Si vous ajoutez une zone par la suite, ajoutez ou remplacez de nouveau le capteur dans XProtect Management Client.
+====
+
+. Démarrez XProtect Management Client et connectez-vous à l'XProtect Recording Server actif.
+. Allez dans *Servers* > *Recording Servers*.
+. Cliquez avec le bouton droit sur le serveur d'enregistrement, cliquez sur *Add Hardware* et sélectionnez *Manual*.
++
+.Ajout manuel de matériel
+image::operation:onvif/vms/milestone/add/manual.png["Assistant Add Hardware de XProtect Management Client avec l'option Manual",800]
+. Saisissez le nom d'utilisateur et le mot de passe ONVIF. Activez *Include* pour ces identifiants, cliquez sur *Add*, puis sur *Next*.
++
+.Les identifiants ONVIF du capteur
+image::operation:onvif/vms/milestone/add/credentials.png["Page des identifiants de l'assistant Add Hardware avec le nom d'utilisateur et le mot de passe ONVIF inclus",800]
+. Sélectionnez *Other* > *ONVIF Conformant device* et cliquez sur *Next*.
++
+.Le pilote ONVIF conforme
+image::operation:onvif/vms/milestone/add/driver.png["Sélection du pilote dans l'assistant Add Hardware avec ONVIF Conformant device sélectionné",800]
+. Saisissez le nom d'hôte ou l'adresse IP du capteur dans le champ d'adresse, activez *Use HTTPS* pour une connexion ONVIF chiffrée et cliquez sur *Next*.
++
+.Le capteur est ajouté au serveur d'enregistrement
+image::operation:onvif/vms/milestone/add/added.png["Assistant Add Hardware indiquant que le capteur a été ajouté avec succès",800]
+. Attendez que l'appareil soit ajouté et cliquez sur *Next*. Laissez *Hardware* tel quel et cliquez sur *Next*. Laissez le groupe par défaut tel quel et cliquez sur *Finish*.
++
+.Le matériel à ajouter
+image::operation:onvif/vms/milestone/add/enabled_hw.png["Assistant Add Hardware avec le matériel du capteur activé",800]
+. Dans les *Settings* du capteur, réglez *Streaming method* sur le xref:onvif/rtsp.adoc#_transports[transport] de la vidéo et cliquez sur l'icône *Save* en haut à gauche. Testé avec *RTP/RTSP/HTTP/TCP*, RTSP tunnelisé via HTTP.
+
+La vue *Properties* affiche les informations de l'appareil sous *Info*, les paramètres du flux vidéo sous *Settings* et la vidéo dans la fenêtre *Preview*.
+
+.La vidéo du capteur dans XProtect Management Client
+image::operation:onvif/vms/milestone/add/preview.png["XProtect Management Client avec les propriétés du capteur et l'aperçu de sa vidéo",800]
+
+[[_use_the_events]]
+== Utiliser les événements
+
+Dans cet exemple, une zone de sécurité nommée `Security Zone 1` est configurée dans la WebGUI. Les xref:onvif/events.adoc[événements] du capteur apparaissent dans XProtect sous forme d'https://doc.milestonesys.com/latest/en-US/onvifdriver/overview_of_dynamic_events.htm[événements dynamiques].
+
+.Le Visualiseur de la WebGUI et XProtect Management Client
+image::operation:onvif/vms/milestone/events/zone.png["Le Visualiseur de la WebGUI avec Security Zone 1 à côté de XProtect Management Client",800]
+
+[[configure-events]]
+=== Configurer le traitement des événements
+
+. Ouvrez l'onglet *Events* dans la vue *Properties* et cliquez sur *Add*.
+. Repérez dans la liste des événements le topic `Blickfeld/IntrusionZoneSecurityZone1` de `Security Zone 1`.
++
+.Les événements du capteur dans XProtect Management Client
+image::operation:onvif/vms/milestone/events/exposed.png["Liste des événements proposés par le capteur dans XProtect Management Client avec Blickfeld/IntrusionZoneSecurityZone1",800]
+. Sélectionnez le topic, cliquez sur *Next*, puis sur l'icône *Save* en haut à gauche pour vous y abonner.
++
+.L'abonnement à l'événement de la zone de sécurité
+image::operation:onvif/vms/milestone/events/enabled.png["Onglet Events du capteur dans XProtect Management Client avec le topic auquel vous êtes abonné",800]
+
+[[configure-alarms]]
+=== Configurer la chaîne de règles d'alarme
+
+. Dans la *Site Navigation* à gauche, allez dans *Rules and Events*. Cliquez avec le bouton droit sur *Rules*, cliquez sur *Add Rule* et nommez la règle, par exemple `Intrusion`.
++
+.La règle d'intrusion dans XProtect Management Client
+image::operation:onvif/vms/milestone/events/rule.png["Boîte de dialogue Manage Rule dans XProtect Management Client avec le nom Intrusion",800]
+. Sous *Events* > *Devices* > *Configurable Events*, sélectionnez l'événement *(Dynamic) Blickfeld/IntrusionZoneSecurityZone1 Rising* et cliquez sur *Ok*.
++
+.L'événement de la zone de sécurité comme déclencheur
+image::operation:onvif/vms/milestone/events/select_zone.png["Sélection de l'événement dans XProtect Management Client avec (Dynamic) Blickfeld/IntrusionZoneSecurityZone1 Rising",800]
+. Sélectionnez le capteur comme source de l'événement, cliquez sur *Add*, puis sur *Ok*.
++
+.Le capteur comme source de l'événement
+image::operation:onvif/vms/milestone/events/select_source.png["Sélection de l'appareil dans XProtect Management Client avec le capteur comme source de l'événement",800]
+. Cliquez sur *Next*. Sous *Select Actions to perform*, sélectionnez *Make new log entry*, saisissez le texte à journaliser et cliquez sur *Ok*. Cliquez sur *Next*, puis sur *Finish*.
++
+.Une entrée de journal comme action
+image::operation:onvif/vms/milestone/events/log_entry.png["Sélection de l'action dans XProtect Management Client avec Make new log entry et son texte",800]
+
+.La règle complète dans XProtect Management Client
+image::operation:onvif/vms/milestone/events/chain.png["La règle Intrusion dans XProtect Management Client avec son événement, sa source et son action",800]
+
+Une intrusion dans `Security Zone 1` crée désormais une entrée dans le journal de XProtect.
+
+.Une intrusion dans la zone de sécurité, vue dans l'aperçu de XProtect Management Client
+image::operation:onvif/vms/milestone/events/raised_event.png["Aperçu du capteur dans XProtect Management Client avec un objet pénétrant dans Security Zone 1",800]
+
+.L'entrée de journal de l'intrusion dans XProtect Management Client
+image::operation:onvif/vms/milestone/events/raised_log.png["Journal de XProtect Management Client avec l'entrée écrite pour l'intrusion",800]

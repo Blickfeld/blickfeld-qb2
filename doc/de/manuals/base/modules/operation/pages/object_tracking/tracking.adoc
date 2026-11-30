@@ -1,0 +1,61 @@
+= Verfolgung
+:page-lang: de
+:page-translation: ai
+
+Die Verfolgung ist der zweite Schritt der xref:object_tracking/index.adoc[Objektverfolgung]. Sie verfolgt die erkannten Objekte über die Zeit, sodass jedes Objekt eine Identität behält, solange es sich in der Szene befindet.
+Die Verfolgung hat in der WebGUI keine Einstellungen.
+
+Durch die Verfolgung erhält jedes Objekt:
+
+* Eine eindeutige ID, die es von Frame zu Frame behält.
+* Seine Lebensdauer, Geschwindigkeit und Ausrichtung.
+* Die zurückgelegte Strecke und seinen Weg.
+
+[.only-security]
+Die objektbasierten Sicherheitszonen und die Richtungszonen verwenden diese Attribute, zum Beispiel eine xref:setup:zones.adoc#_object[Mindestlebensdauer oder eine Mindeststrecke] vor einem Alarm.
+
+[.only-qb2]
+Die Sicherheitszonen, die Personen zählen, verwenden diese Verfolgung: Die ID unterscheidet die Personen, und der Weg zeigt, ob eine Person die Zähllinie überquert hat.
+
+[NOTE.only-traffic]
+====
+Fahrspuren verwenden diese Verfolgung nicht. Jede Fahrspur verfolgt ihre Fahrzeuge mit einem eigenen Tracker, siehe xref:manual-qb2:traffic:how-it-works.adoc#_tracking[Verfolgung der Fahrspur].
+====
+
+[[_parameters]]
+== Parameter
+
+Alle Parameter und ihre Standardwerte sind in der xref:protocol:blickfeld/percept_pipeline/config/tracking.adoc[API-Definition] aufgeführt.
+
+[[_limitations]]
+== Einschränkungen
+
+Schwer zu parametrieren:: Die Verfolgung hat viele Parameter, und diese beeinflussen sich gegenseitig. Geänderte Werte können unerwünschtes Verhalten verstärken. Behalten Sie die Standardwerte bei, sofern der Blickfeld-Support nichts anderes empfiehlt.
+
+[[_algorithm]]
+== Algorithmus
+
+Die Verfolgung identifiziert jedes Objekt durchgängig über seine gesamte Lebensdauer, mit einem Bewegungsmodell, das eine konstante Geschwindigkeit annimmt. Sie arbeitet pro Frame in drei Stufen.
+
+[[_predict_tracks]]
+=== Tracks vorhersagen
+
+Die Position jedes verfolgten Objekts im nächsten Frame wird aus seiner Position, Ausrichtung und Geschwindigkeit vorhergesagt.
+Das Modell konstanter Geschwindigkeit ergibt zusammen mit dem konfigurierten Beschleunigungsrauschen Vorhersagen, die entlang des Wegs des Objekts gestreut sind.
+
+Während der Vorhersage wird die Existenzwahrscheinlichkeit jedes Tracks mit der konfigurierten Überlebenswahrscheinlichkeit multipliziert.
+
+[[_update_tracks]]
+=== Tracks aktualisieren
+
+Die erkannten Objekte werden den vorhergesagten Zuständen aller Tracks zugeordnet.
+Passt eine Erkennung zu einer Vorhersage und zum Bewegungsmodell, wird der Track aktualisiert: Er übernimmt die gemessene Position, eine neu geschätzte Geschwindigkeit und eine Ausrichtung, die aus der Differenz seiner letzten Positionen abgeleitet wird.
+
+Jeder Track, der mit einer neuen Erkennung aktualisiert wurde, gewinnt an Existenzwahrscheinlichkeit.
+
+[[_create_and_delete_tracks]]
+=== Tracks anlegen und löschen
+
+Jedes erkannte Objekt, das zu keinem Track passt, startet einen neuen Track mit einer eindeutigen ID. Der neue Track beginnt an der Position der Erkennung mit einer Standard-Existenzwahrscheinlichkeit.
+
+Ein Track, der zu keinem erkannten Objekt passt, verliert mit jedem Frame an Existenzwahrscheinlichkeit. Der Track wird gelöscht, wenn seine Existenzwahrscheinlichkeit unter die minimale Existenzwahrscheinlichkeit fällt.

@@ -1,0 +1,108 @@
+= Bosch BVMS
+:page-lang: ja
+:page-translation: ai
+
+ONVIFを介してセンサーをBosch BVMSに追加し、セキュリティゾーンへの侵入時にOperator Clientでアラームを作動させ、アラームの映像を録画します。
+センサーのxref:onvif/quick_setup.adoc[ONVIFセットアップ]で得たユーザー名とパスワードが必要です。
+
+[NOTE]
+====
+手順は以下の環境でテストされています。
+
+* BVMS Configuration Client 13.0 (build 13.0.0.292)
+* BVMS Operator Client 13.0 (build 13.0.0.292)
+* BVMS Video Streaming Gateway (VSG) 9.4.0.13
+====
+
+[[add-device]]
+== センサーの追加
+
+[IMPORTANT]
+====
+BVMSは、センサーが追加された時点でセキュリティゾーンのイベントトピックを読み込みます。先にWebGUIですべてのセキュリティゾーンを作成してください。後からゾーンを追加した場合は、BVMS Configuration Clientを開き直して、イベント一覧に新しいゾーンのトピックを読み込ませてください。
+====
+
+BVMSのセットアップには、有効で設定済みのVideo Recording Manager（VRM）、録画プール、Video Streaming Gateway（VSG）、iSCSIストレージが必要です。
+
+. BVMS Configuration Clientを起動し、BVMSのパスワードでサインインします。
+. **Devices**タブで**VRM Devices**に移動し、VRMのIPアドレスの下にある設定済みのプール（この例では``Pool 0``）を選択します。**Streaming Gateway**を右クリックし、**Add Encoder/camera**をクリックして**ONVIF Encoder**を選択します。
++
+.Video Streaming GatewayへのONVIFエンコーダーの追加
+image::operation:onvif/vms/bosch/add/add_vsg.png["Streaming Gatewayのコンテキストメニュー、Add Encoder/camera、ONVIF Encoderが表示されたConfiguration Client",800]
+. デバイスに``QbProtect``などの名前を付け、**Network address**にセンサーのIPアドレスを入力します。暗号化接続のために**Port number**を``443``に設定し、**Secure connection**をオンにして、**ONVIF profile**を**Profile T**に設定します。
++
+.プロファイルと認証情報が設定されたONVIFエンコーダー
+image::operation:onvif/vms/bosch/add/add_profile.png["名前、ネットワークアドレス、ポート443、Secure connection、ユーザー名、パスワード、ONVIFプロファイルProfile Tが設定されたAdd ONVIF encoderダイアログ",800]
+. 認証情報の欄に、ONVIFのユーザー名とパスワードを入力します。
+. **Authenticate**をクリックし、続いて**OK**をクリックします。
++
+.認証の成功
+image::operation:onvif/vms/bosch/add/add_authenticate.png["メッセージAuthentication was successfulが表示されたAdd ONVIF encoderダイアログ",800]
+. ``QbProtect``をクリックし、**ONVIF Encoder**タブでデバイス情報を確認します。
++
+.センサーのデバイス情報
+image::operation:onvif/vms/bosch/add/add_device_info.png["センサーの識別情報と機能が表示されたONVIF Encoderタブ",600]
+. **Maps and structure**タブで**Logical Tree**を開き、センサーのカメラを**Device Tree**から**Logical Tree**にドラッグします。
++
+.論理ツリー内のセンサー
+image::operation:onvif/vms/bosch/add/add_logical_tree.png["論理ツリーにセンサーのカメラがあるMaps and structureタブ",800]
+. **Save**アイコンをクリックし、**Activate Working Copy of Configuration**をクリックします。**Force activation for all Operator Clients**をオンにして**OK**をクリックします。
++
+.設定の有効化
+image::operation:onvif/vms/bosch/add/add_force.png["Force activation for all Operator ClientsがオンになったActivate Configurationダイアログ",400]
+. BVMS Operator Clientを起動し、BVMSのパスワードでサインインします。
+. カメラ``QbProtect``を**Logical Tree**から**Image Pane**にドラッグします。画像ペインにポイントクラウドの映像が表示されます。
++
+.Operator Clientに表示されたセンサーの映像
+image::operation:onvif/vms/bosch/add/added.png["画像ペインにセンサーのライブ映像が表示されたOperator Client",800]
+
+[[_use_the_events]]
+== イベントの使用
+
+この例では、WebGUIで``Security Zone 1``という名前のセキュリティゾーンを1つ設定しています。
+
+.セキュリティゾーンが1つあるWebGUIのビューアとOperator Client
+image::operation:onvif/vms/bosch/events/events_webgui.png["Security Zone 1が表示されたWebGUIのビューアと、Operator Clientのセンサーの映像",800]
+
+[[configure-events]]
+=== イベント処理の設定
+
+. Configuration Clientが開いていない場合は起動し、BVMSのパスワードでサインインします。
+. **Devices**タブで**VRM Devices**に移動し、設定済みのプール（この例では``Pool 0``）を選択して**Streaming Gateway**を開き、デバイス``QbProtect``をクリックします。
+. **ONVIF Encoder Events**タブで**retrieve ONVIF events from ONVIF encoder directly**を選択します。
+. プラス記号をクリックしてマッピングテーブルを作成し、**BLICKFELD GMBH**を選択します。
+. **Events and Alarms**ツリーで**Onvif Generic Data 01**をクリックし、**Add row**をクリックします。**ONVIF Topic**の一覧にセンサーのxref:onvif/events.adoc[イベント]が表示されます。
++
+.Configuration Clientに表示されたセンサーのイベント
+image::operation:onvif/vms/bosch/events/events_list.png["センサーのONVIFトピック一覧が表示されたONVIF Encoder Eventsタブ",800]
+. **ONVIF Topic**を``IntrusionZoneSecurityZone1``、**ONVIF Data Name**を``State``、**ONVIF Data Type**を``boolean``、**ONVIF Data Value**を``True``に設定します。**Save**アイコンをクリックします。
++
+.侵入イベントのマッピング
+image::operation:onvif/vms/bosch/events/events_intrusion.png["トピックtns1:Blickfeld/IntrusionZoneSecurityZone1、データ名State、タイプboolean、値Trueが設定されたマッピングテーブル",800]
+. **Activate Working Copy of Configuration**をクリックし、**Force activation for all Operator Clients**をオンにして**OK**をクリックします。
+
+[[configure-alarms]]
+=== アラームルールチェーンの設定
+
+. **Events**タブで**ONVIF camera** > **Onvif Generic Data 01** > **Settings for Onvif Generic Data 01**をクリックします。**Trigger Alarm**、**Log**、**Script**のスケジュールを**Always**に設定し、**Save**アイコンをクリックします。
++
+.イベントのスケジュール
+image::operation:onvif/vms/bosch/events/events_schedule.png["Trigger Alarm、Log、ScriptがAlwaysに設定されたSettings for Onvif Generic Data 01",800]
+. **Alarms**タブで**ONVIF camera** > **Onvif Generic Data 01**をクリックします。**Alarm Image Panes**で**Camera1**に``QbProtect``を選択し、**Instant Playback**をオンにして**OK**をクリックします。
+. アラームに``Zone Intrusion``などのタイトルと色を設定し、**Save**アイコンをクリックします。
++
+.Configuration Clientのアラーム
+image::operation:onvif/vms/bosch/events/events_alarm.png["Onvif Generic Data 01に対するアラームZone Intrusionと、Instant Playbackが設定された画像ペインが表示されたAlarmsタブ",800]
+. **Cameras and recording**タブで**VSG**を選択します。**Stream 1**で``media_profile``を、**Live Video**で**Stream 1 (via VSG)**を選択します。**Save**アイコンをクリックします。
++
+.録画の設定
+image::operation:onvif/vms/bosch/events/events_recording.png["VSG、Stream 1にmedia_profile、Live VideoにStream 1 (via VSG)が設定されたCameras and recordingタブ",800]
+. **Activate Working Copy of Configuration**をクリックし、**Force activation for all Operator Clients**をオンにして**OK**をクリックし、Operator Clientが再起動するまで待ちます。
+. これで、``Security Zone 1``への侵入により、Operator Clientのライブビューでアラームが作動します。
++
+.侵入によるアラームの作動
+image::operation:onvif/vms/bosch/events/events_triggered.png["センサーの映像とZone Intrusionアラームの一覧が表示されたOperator Client",800]
+. 録画は**Playback Mode**で確認できます。
++
+.録画された映像
+image::operation:onvif/vms/bosch/events/events_recorded.png["センサーの録画映像とそのタイムラインが表示された再生モードのOperator Client",800]

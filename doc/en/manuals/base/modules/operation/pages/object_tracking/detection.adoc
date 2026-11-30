@@ -1,0 +1,68 @@
+= Detection
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+include::partial$blickfeld_urls.adoc[]
+:stem: latexmath
+
+Detection is the first step of xref:object_tracking/index.adoc[object tracking]. It finds the objects in each frame of the foreground point cloud.
+You set its filter under *Foreground neighbor filter* in the xref:setup:background.adoc#_further_settings_in_the_same_panel[Detection settings].
+
+. A filter https://www.open3d.org/docs/latest/tutorial/geometry/pointcloud_outlier_removal.html#Point-cloud-outlier-removal[removes outlier points], such as noise.
+. A variant of the https://ieeexplore.ieee.org/document/9356727[DBSCAN clustering algorithm] divides the remaining points into cohesive clusters, the detected objects.
+
+[.only-traffic]
+Traffic lanes use the same filter and the same clustering, each on the foreground points inside its lane.
+
+== Parameters
+
+=== Foreground neighbor filter
+
+For the API, see xref:protocol:blickfeld/percept_pipeline/config/point_cloud_filter.adoc#_blickfeld_percept_pipeline_config_PointCloudFilter_RadiusOutlier[RadiusOutlier].
+
+[cols="2,5,1,2",options="header"]
+|===
+| Setting | What it does | Default | Range
+
+| *Minimum points*
+| The number of neighbours a point needs within the *Neighbor radius* to be kept. Points with fewer neighbours are removed as noise. A higher number removes more noise points. In the API: `min_neighbor_points`.
+| 3
+| 1 to 30
+
+| *Neighbor radius*
+| The radius within which the neighbours are counted. A smaller radius removes more noise points. In the API: `neighbor_radius`.
+| 0.5 m
+| 0.1 to 3.0 m
+|===
+
+=== DBSCAN clustering
+
+The clustering has no settings in the WebGUI.
+For advanced use, see xref:protocol:blickfeld/percept_pipeline/config/clustering.adoc#_blickfeld_percept_pipeline_config_Clustering_DBScan[DBScan] in the API.
+
+== Limitations
+
+[cols="1,3",options="header"]
+|===
+| Limitation | What it means
+
+| Objects appear merged
+| When objects are close together or overlap, for example a person walking in front of a moving car, they can appear as a single object. Two persons walking side by side, or a group of people, are then one object.
+|===
+
+== Algorithm
+
+=== Foreground neighbor filter
+
+Before the filter, the foreground is reduced to one point per 5 cm voxel.
+The https://www.open3d.org/docs/latest/tutorial/geometry/pointcloud_outlier_removal.html#Radius-outlier-removal[radius outlier filter] then removes the points that have fewer neighbours than the *Minimum points* within the *Neighbor radius*.
+
+=== Clustering
+
+DBSCAN is a density-based clustering algorithm that uses the Euclidean distance between points.
+Two points belong to the same cluster when they are closer than a radius of 0.2 m, which grows by 0.025 m for every metre of distance from the sensor. A cluster needs at least 10 points; points that belong to no cluster are dropped.
+These are the defaults of the API parameters `radius`, `distance_dependent_radius` and `min_points`.
+
+=== Post-processing
+
+Each cluster becomes a detected object with its point cloud and a bounding box. The size used for the xref:object_tracking/classification.adoc[classification] is computed from the bounding box.

@@ -1,0 +1,5 @@
+= Volumen auslesen
+:page-lang: de
+:page-translation: ai
+
+include::shared:partial$volume/api-example.adoc[]

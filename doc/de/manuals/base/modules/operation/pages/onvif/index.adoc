@@ -1,0 +1,237 @@
+= ONVIF-Übersicht
+:page-lang: de
+:page-translation: ai
+
+Der Sensor spricht https://www.onvif.org/profiles-add-ons-specifications/[ONVIF], das Protokoll, über das IP-Sicherheitskameras mit einem Videomanagementsystem (VMS) kommunizieren.
+Das VMS fügt den Sensor wie eine Kamera hinzu: Es zeigt die Punktwolke als Live-Video an und empfängt die Alarme der Sicherheitszonen als ONVIF-Ereignisse, die seine eigenen Regeln in Alarme, Aufzeichnungen oder Meldungen umsetzen.
+
+Die ONVIF-Seiten richten sich an den Integrator, der den Sensor an das VMS anbindet.
+Die Sicherheitszonen selbst richten Sie in der WebGUI ein, siehe xref:setup:zones.adoc#_set_a_security_zone[Sicherheitszone einstellen].
+
+.Der Sensor in Senstar Symphony: Ein Eindringen in eine Sicherheitszone löst neben dem Live-Video einen Alarm aus
+image::operation:onvif/vms/senstar/events/zone_intrusion.png["Senstar Symphony Client mit dem Punktwolkenvideo des Sensors und einem Eindringalarm",800]
+
+[[_what_the_sensor_offers_over_onvif]]
+== Was der Sensor über ONVIF bietet
+
+[cols="1,3,1",options="header"]
+|===
+| Funktion | Was sie leistet | Details
+
+| Videostream
+| Die Punktwolke, als Video gerendert und über RTSP bereitgestellt. Das VMS erhält die Adresse des Streams über ONVIF.
+| xref:onvif/rtsp.adoc[]
+
+| Ereignisse
+| Eindringen pro Sicherheitszone und für die gesamte Szene, Sabotage des Sensors und einzelner Sicherheitszonen, Bewegung und der Zustand des Sensors.
+| xref:onvif/events.adoc[]
+
+| Geräteerkennung
+| Der Sensor macht sich mit ONVIF WS-Discovery bekannt, sodass ein VMS im lokalen Netzwerk ihn ohne seine Adresse findet.
+| <<_troubleshooting_find,Das VMS findet den Sensor nicht>>
+
+| Authentifizierung
+| Das VMS meldet sich mit dem Namen eines Benutzerkontos des Sensors und einem Anwendungsschlüssel dieses Kontos an. Die Zugriffsstufe des Schlüssels entscheidet, ob das VMS als Administrator, Operator oder User arbeitet.
+| xref:onvif/authentication.adoc[]
+
+| Benutzer
+| Ein VMS mit Administratorrechten kann auf dem Sensor eigene ONVIF-Benutzer anlegen.
+| xref:onvif/authentication.adoc#_onvif_users[ONVIF-Benutzer]
+|===
+
+Der Sensor ist offiziell konform zu ONVIF https://www.onvif.org/profiles/profile-s/[Profile S], dem Profil für Videostreaming.
+
+[[_how_a_connection_is_made]]
+== Wie eine Verbindung hergestellt wird
+
+. Richten Sie ONVIF in der WebGUI in der *Konfigurationsübersicht* ein. Dabei wird das Passwort erzeugt, mit dem sich das VMS anmeldet.
+. Legen Sie die Sicherheitszonen an, bevor Sie den Sensor hinzufügen.
+. Fügen Sie den Sensor im VMS als ONVIF-Gerät mit dem Benutzernamen und dem Passwort aus dem ersten Schritt hinzu.
+. Abonnieren Sie im VMS die benötigten Ereignisse und verknüpfen Sie sie mit Alarmen.
+. Prüfen Sie zurück in der WebGUI auf der Karte *ONVIF*, ob das Ereignisabonnement und der Videostream aktiv sind.
+
+[[_video_management_systems_vms]]
+== Videomanagementsysteme
+
+Der Sensor funktioniert mit jedem VMS oder PSIM, das ONVIF Profile S unterstützt.
+Für die von Blickfeld getesteten Systeme führt eine Anleitung durch das Hinzufügen des Sensors und, wo das System die Ereignisse des Sensors empfängt, durch deren Umsetzung in Alarme: Senstar Symphony, Milestone XProtect, Genetec Security Center, Bosch BVMS, Avigilon Unity, HxGN dC3, G-Core und Mirasys VMS. Dallmeier SeMSy Compact zeigt nur das Video an.
+Weitere Systeme, die mit dem Sensor funktionieren, und was Sie bei einem nicht aufgeführten System prüfen sollten, finden Sie in xref:onvif/vms/index.adoc[].
+
+[[_troubleshooting]]
+== Fehlerbehebung
+
+Die Karte *ONVIF* in der *Konfigurationsübersicht* zeigt, ob ein VMS die Ereignisse abonniert hat (*Ereignisabonnement*) und ob ein Client das Video abspielt (*Video-/RTSP-Stream*).
+Unter *System* > *Diagnose* zeigen die Kästen *ONVIF-Ereignisse* und *RTSP-Video* unter *Integrationen* die Anzahl der Clients oder den Grund einer Warnung oder eines Fehlers.
+
+.Die Karte ONVIF in der Konfigurationsübersicht
+image::ROOT:webgui/onvif-card-not-active.png["Karte ONVIF mit Ereignisabonnement und Video-/RTSP-Stream als Nicht aktiv in Rot, mit der Meldung ONVIF-Ereignisabonnement inaktiv",400]
+
+Probleme, die für ein VMS spezifisch sind, stehen in seiner Anleitung.
+
+.ONVIF-Ereignisse und RTSP-Video unter Integrationen in der Diagnose
+image::ROOT:webgui/diagnostics-integrations.png["Abhängigkeitsgraph der Diagnose von Dieses Gerät über Sensor und Verarbeitung zu den Kästen ONVIF-Ereignisse mit 1 VMS-Client und RTSP-Video mit 1 Client unter Integrationen",800]
+
+[[_troubleshooting_find]]
+=== Das VMS findet den Sensor nicht
+
+[cols="2,2,2",options="header"]
+|===
+| Ursache | Was Sie prüfen | Was Sie ändern
+
+| Das VMS befindet sich in einem anderen Netzwerksegment als der Sensor. Die Geräteerkennung erreicht nur Geräte im selben Segment.
+| Die IP-Adressen und Subnetze des VMS und des Sensors.
+| Geben Sie den Hostnamen oder die IP-Adresse des Sensors im VMS von Hand ein. Wie Sie die Adresse finden, ist in xref:authentication.adoc[] beschrieben.
+
+| Ein VMS hat die Geräteerkennung auf dem Sensor über ONVIF ausgeschaltet. Der Sensor antwortet dann nicht auf Discovery-Anfragen.
+| Ob ein VMS, das den Sensor verwaltet, eine Einstellung zur Geräteerkennung für ihn anbietet.
+| Geben Sie die Adresse von Hand ein, oder schalten Sie die Geräteerkennung von einem VMS mit Administratorrechten wieder ein.
+|===
+
+[[_troubleshooting_connect]]
+=== Das VMS kann sich nicht verbinden oder meldet, dass es nicht autorisiert ist
+
+[cols="2,2,2",options="header"]
+|===
+| Ursache | Was Sie prüfen | Was Sie ändern
+
+| ONVIF ist nicht eingerichtet: Kein aktives Benutzerkonto hat einen Anwendungsschlüssel mit *ONVIF/RTSP-Zugriff*.
+| Die Karte *ONVIF* zeigt *ONVIF ist nicht konfiguriert*.
+| Klicken Sie auf der Karte auf *Einrichten*.
+
+| Der Benutzername ist nicht der Name des Kontos.
+| Der *Benutzername*, den die Karte *ONVIF* anzeigt. Der Verwendungszweck des Schlüssels ist nicht der Benutzername.
+| Geben Sie den Kontonamen oder den Namen des ONVIF-Benutzers als Benutzernamen ein.
+
+| Das Passwort gehört zu einem Schlüssel, den es nicht mehr gibt, zum Beispiel nachdem erneut auf *Einrichten* geklickt wurde.
+| Die Liste der Anwendungsschlüssel auf der Kontoseite: Der verwendete Schlüssel trägt die Kennzeichnung *ONVIF*.
+| Geben Sie das Passwort des aktuellen Schlüssels ein, oder klicken Sie erneut auf *Einrichten* und geben Sie das neue Passwort in jedem VMS und Videoplayer ein.
+
+| Der Schlüssel hat keinen *ONVIF/RTSP-Zugriff*.
+| Der Schlüssel trägt in der Liste auf der Kontoseite keine Kennzeichnung *ONVIF*.
+| Legen Sie einen Schlüssel mit *ONVIF/RTSP-Zugriff* an.
+
+| Das Konto ist gesperrt oder wartet auf die Aktivierung.
+| Die Kennzeichnung des Kontos in der xref:working_principles:user-management.adoc[Benutzerverwaltung]: *Gesperrt* oder *Aktivierung ausstehend*.
+| Setzen Sie das Passwort des Kontos zurück und melden Sie sich damit an, um es zu aktivieren, oder verwenden Sie den Schlüssel eines anderen aktiven Kontos.
+
+| Das VMS sendet das Passwort mit HTTP Basic oder im Klartext. Der Sensor akzeptiert nur HTTP Digest und das WS-Security UsernameToken mit Passwort-Digest.
+| Die Authentifizierungseinstellung des Geräts im VMS, sofern es eine hat.
+| Wählen Sie HTTP Digest oder WS-UsernameToken.
+
+| Das VMS verwendet einen Port, auf dem der Sensor kein ONVIF bereitstellt.
+| Der Port des Geräts im VMS.
+| Verwenden Sie `80` für HTTP oder `443` für HTTPS.
+
+| Die Uhren des VMS und des Sensors weichen zu stark voneinander ab. Die Authentifizierung der ONVIF-Benutzer prüft die Uhrzeit jeder Anfrage.
+| Die Uhrzeit des Sensors im Bereich *Zeitsynchronisation* unter *Konfiguration* > *Netzwerkeinrichtung*, verglichen mit der Uhrzeit des VMS.
+| Synchronisieren Sie den Sensor und das VMS mit demselben Zeitserver.
+|===
+
+[[_troubleshooting_rights]]
+=== Das VMS kann weder die Uhrzeit noch das Netzwerk einstellen oder den Sensor neu starten
+
+[cols="2,2,2",options="header"]
+|===
+| Ursache | Was Sie prüfen | Was Sie ändern
+
+| Der Schlüssel hat die Zugriffsstufe `AUTHORIZED` oder ist schreibgeschützt, sodass das VMS als Operator oder User arbeitet und für diese Vorgänge *Not authorized* erhält.
+| Die Zugriffsstufe des Schlüssels in der Liste auf der Kontoseite.
+| Legen Sie von einem Konto mit der Zugriffsstufe `ADMIN` einen nicht schreibgeschützten Schlüssel mit dieser Stufe an, siehe xref:onvif/authentication.adoc#_user_levels[Was ein VMS tun darf]. Geben Sie das neue Geheimnis im VMS ein.
+|===
+
+[[_troubleshooting_video]]
+=== Das VMS zeigt kein Video
+
+[cols="2,2,2",options="header"]
+|===
+| Ursache | Was Sie prüfen | Was Sie ändern
+
+| Ein anderer Client streamt mit der anderen Art von xref:onvif/rtsp.adoc#_transports[Transport]: einfachem oder getunneltem RTSP.
+| Den Transport, der in jedem VMS und Videoplayer eingestellt ist, der den Sensor verwendet.
+| Stellen Sie alle auf dieselbe Art ein.
+
+| Eine Firewall zwischen dem VMS und dem Sensor blockiert die dynamischen UDP-Ports von RTP/AVP (UDP).
+| Ob das Video mit RTP/AVP/TCP (interleaved) abgespielt wird.
+| Stellen Sie den Transport auf TCP interleaved oder einen Tunnel um, oder öffnen Sie die Ports in der Firewall.
+
+| Die Videopipeline startet gerade, zum Beispiel nach einem Neustart.
+| *RTSP-Video* in der Diagnose zeigt *Sensor is warming up or video pipeline is starting*.
+| Warten Sie, bis der Zustand OK wird.
+
+| Die Videopipeline ist ausgefallen.
+| *RTSP-Video* in der Diagnose zeigt einen Fehler mit seinem Grund.
+| Notieren Sie den Grund und wenden Sie sich an den xref:service_and_maintenance:customer_service.adoc[].
+
+| Das Medienprofil oder die Videoeinstellungen im VMS passen nicht mehr zu denen des Sensors, zum Beispiel nach einem Firmware-Update. Einige VMS behalten die Einstellungen, die sie zuvor gelesen haben.
+| Das Medienprofil und die Videoeinstellungen des Geräts im VMS.
+| Lesen Sie die Geräteeinstellungen im VMS erneut ein, oder fügen Sie den Sensor erneut hinzu, und wählen Sie das Medienprofil neu aus.
+
+| Das VMS spielt den Stream ab, aber das Bild zeigt die Szene aus einem ungünstigen Blickwinkel.
+| Die Perspektive im Video.
+| xref:onvif/rtsp.adoc#_set_the_perspective[Legen Sie die Perspektive fest].
+|===
+
+[[_troubleshooting_events]]
+=== Das VMS empfängt keine Ereignisse
+
+[cols="2,2,2",options="header"]
+|===
+| Ursache | Was Sie prüfen | Was Sie ändern
+
+| Das VMS spielt nur das Video ab und hat keine Ereignisse abonniert, zum Beispiel weil es einen generischen RTSP-Treiber verwendet.
+| *Ereignisabonnement* auf der Karte *ONVIF* zeigt *Nicht aktiv*, oder die Karte meldet *ONVIF-Ereignisabonnement inaktiv*.
+| Fügen Sie den Sensor mit dem ONVIF-Treiber des VMS hinzu und abonnieren Sie die Ereignisse, wie es die xref:onvif/vms/index.adoc[Anleitung Ihres VMS] beschreibt.
+
+| Die Sicherheitszone wurde angelegt oder umbenannt, nachdem der Sensor hinzugefügt wurde, und das VMS verwendet die Zonen-Topics im Namespace `Blickfeld`.
+| Ob das VMS das Topic der Zone auflistet.
+| Fügen Sie den Sensor erneut zum VMS hinzu, oder lesen Sie die Topics erneut ein, wie es die Anleitung Ihres VMS beschreibt. Kann das VMS nach dem Regelnamen filtern, erfasst `tns1:RuleEngine/FieldDetector/ObjectsInside` auch später angelegte Zonen.
+
+| Der Sensor stellt die Ereignis-Topics von Firmware 2.9 oder älter bereit.
+| Die Topics beginnen mit `tnsblickfeld:`.
+| Wechseln Sie zu den xref:onvif/events.adoc#legacy-topics[aktuellen Topics].
+
+| Das VMS verwendet nur die Standard-ONVIF-Topics.
+| Das VMS listet keine Topics auf, die mit `tns1:Blickfeld/` beginnen.
+| Verwenden Sie `tns1:RuleEngine/FieldDetector/ObjectsInside` mit dem Zonennamen als Regel und `tns1:VideoSource/GlobalSceneChange/AnalyticsService` für das Abdecken oder Bewegen des Sensors.
+
+| Die Regel des VMS liest das falsche Datenelement.
+| Den Datennamen, den die Regel verwendet.
+| Der Wert eines Ereignisses, wahr solange es andauert, ist das Datenelement `IsInside` für `tns1:RuleEngine/FieldDetector/ObjectsInside` und `State` für jedes andere Topic. Verwenden Sie diesen Namen in der Regel.
+
+| Das VMS hat mit Base Notification abonniert, bei dem der Sensor jedes Ereignis an eine Adresse sendet, die das VMS angibt, und der Sensor kann diese Adresse nicht erreichen.
+| Der Kasten *ONVIF-Ereignisse* in der Diagnose zählt den VMS-Client, aber das VMS empfängt nichts.
+| Erlauben Sie dem Sensor, sich durch die Firewall mit dem VMS zu verbinden, oder stellen Sie das VMS auf Pull-Point um, bei dem das VMS die Ereignisse abholt.
+
+| Die Sicherheitszone hat keinen Alarm ausgelöst.
+| Ob die xref:security:event-history.adoc[Ereignishistorie] der WebGUI den Alarm zeigt.
+| xref:security:understand-alarm.adoc[Prüfen Sie die Zone und ihre Einstellungen].
+|===
+
+[[_troubleshooting_timing]]
+=== Ereignisse kommen verspätet an, dauern zu lange oder zeigen die falsche Zeit
+
+[cols="2,2,2",options="header"]
+|===
+| Ursache | Was Sie prüfen | Was Sie ändern
+
+| Die zeitlichen Filter der Sicherheitszone verzögern den Alarm: *Min. Eindringdauer* und *Eindringkonfidenz*, bei objektbasierten Zonen außerdem *Mindestlebensdauer* und *Mindeststrecke*.
+| Die Einstellungen der Zone.
+| Senken Sie sie, wo die Falschalarmrate es zulässt, siehe xref:security:how-it-works.adoc[].
+
+| Die *Haltedauer* der Zone hält den Alarm nach dem Ende des Eindringens aufrecht.
+| Die *Haltedauer* der Zone.
+| Verkürzen Sie sie. Eine Zone mit einer Sabotage-*Mindestabdeckung* über 0 benötigt mindestens 3 s.
+
+| Die Verbindung zwischen dem VMS und dem Sensor war unterbrochen. Ein VMS, das sich innerhalb von 5 Minuten mit Pull-Point wieder verbindet, erhält die verpassten Ereignisse verspätet.
+| Das Verbindungsprotokoll des VMS.
+| Sorgen Sie für ein stabiles Netzwerk zwischen dem VMS und dem Sensor.
+
+| Die Uhr des Sensors geht falsch. Jedes Ereignis trägt die Zeit des Sensors.
+| Den Bereich *Zeitsynchronisation* unter *Konfiguration* > *Netzwerkeinrichtung*.
+| Synchronisieren Sie den Sensor mit einem Zeitserver, siehe xref:time_synchronization.adoc[].
+|===
+
+[[_troubleshooting_card]]
+=== Die Karte *ONVIF* fehlt in der *Konfigurationsübersicht*
+
+Die Lizenz des Sensors enthält ONVIF nicht. Wenden Sie sich mit der Seriennummer des Sensors an den xref:service_and_maintenance:customer_service.adoc[].

@@ -1,0 +1,139 @@
+= Plan a volume installation
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+QbVolume measures the volume of bulk material in piles, bunkers and silos, such as sand, gravel, feed or waste, from the surface it sees in 3D.
+
+[IMPORTANT]
+====
+The sensors measure only the surface they see.
+A side of a pile that no sensor sees is estimated from the angle of repose of the material, not measured.
+The simulation of the site places the sensors so that the surface of every pile is seen as completely as possible.
+====
+
+== Step 1: Specify what you need
+
+These points decide the number of zones, the measurement interval and the integration.
+
+[cols="2,5",options="header"]
+|===
+| Need | What it determines
+
+| Areas to measure
+| *Entire stock*: one volume zone over all of it. +
+*Individual bunkers or piles*: one volume zone per bunker or pile. +
+*Deliveries*: one volume zone over the delivery area.
+
+| How often a value is needed
+| *At short intervals*: a measurement down to every 10 seconds. +
+*Hourly or daily*: a longer interval, up to every few days. For a daily stock report, one measurement per hour or per day is enough. +
+*On request*: the value is read when your system asks for it.
+
+| Where the values go
+| *Blickfeld Dashboard*: the standard option, used by most volume customers. It runs on ThingsBoard. Ask your Blickfeld contact for the setup. +
+*A material management or ERP system*: an integration over MQTT or the API, and a network path from the sensors to that system.
+
+| Key figures
+| *A message when the minimum stock is reached*, or a similar threshold: the logic in the receiving system, or a flow on the sensor that compares the volume with the threshold.
+|===
+
+== Step 2: Simulate the site and plan the setup
+
+Collect the conditions on site:
+
+* The dimensions of the warehouse or the outdoor area.
+* Existing structures that can carry sensors: ceilings, beams, walls, poles.
+* The shapes the piles take, and the maximum height of the material.
+* Where material is dumped and where it is removed.
+
+From these, Blickfeld simulates the site in 3D before anything is mounted. Ask your Blickfeld contact.
+The simulation decides how many sensors the site needs, which sensor type hangs where, and the position, height and orientation of each, so that the sensors overlap and as few shadows as possible remain.
+
+Then work out how to build the mounts at the positions of the simulation:
+
+[cols="1,1,3",options="header"]
+|===
+| Mounting | Where | What to plan
+
+| Ceiling or wall
+| Indoors
+| The ceiling or a beam usually reaches the planned position without extra structures.
+
+| Mast or pole
+| Outdoors
+| There is often nothing high enough. Plan masts or poles that bring the sensors to the planned height.
+|===
+
+[IMPORTANT]
+====
+Mount every sensor at the position, height and orientation of the simulation.
+Only then are the piles covered as intended.
+====
+
+=== Why one sensor or several
+
+One sensor is enough when the area fits into its field of view and nothing inside the area hides part of it.
+The simulation places several sensors when one of these applies:
+
+* The area is too large or has corners that one sensor cannot see around.
+* The area is far from the sensor. The range of the sensor is limited, and shorter on dark material that reflects little light. Within the range, the point spacing grows with the distance, so a sensor closer to the material measures it more densely.
+* Walls, pillars or the piles themselves cast shadows. A sensor from another angle sees into them.
+
+.Two sensors facing each other cover their shadows
+image::operation:multi-sensor-shadows.svg["Plan view of two sensors on opposite walls with a pillar between them: the shadow of each sensor behind the pillar lies in the field of view of the other",480]
+
+[[_cover_piles_from_two_sides]]
+A single sensor sees the side of a pile that faces it; the volume map fills in the opposite side with the angle of repose.
+That estimate is good for a regular, freshly dumped cone, and poor for a pile that has been dug into from the far side.
+Large piles, and piles from which material is removed on the side away from the sensor, are therefore covered by a second sensor on the opposite side.
+
+With several sensors, the sensor whose WebGUI holds the setup fetches the point clouds of the other sensors and measures on all of them together.
+By default, the setup fails when one of its sensors is not available; *Allow failures* in xref:setup:sensor-setup.adoc#_add_another_sensor[Sensor Setup] keeps it working with the remaining sensors.
+Once the setup works, export the configuration of every sensor, so that a replaced sensor can be set up again, see xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Export and import the configuration].
+
+=== Overlap for registration
+
+With several sensors, the point clouds are combined into one scene before the volume is computed.
+Neighbouring sensors must see a common part of the scene, for example the floor, a wall or a bunker edge, to be registered onto each other.
+Sensors whose point clouds do not overlap cannot be registered; their point clouds stay where you place them by hand, so measure their positions on site precisely.
+If the overlapping part holds few distinct structures, place an object there for the registration, for example a rectangular box, at a time when the scene is empty.
+
+=== QbVolume Hemispherical
+
+The QbVolume Hemispherical is the QbVolume variant for stockpile management from a rotation stage.
+Its license includes every QbVolume feature.
+Ask your Blickfeld contact whether this variant suits your site.
+
+The stage turns the sensor through its positions and combines their frames into one point cloud of the upper hemisphere, a capture. The volume is measured on each capture.
+With a measurement interval of 2 minutes or less, the stage captures continuously. With a longer interval, it takes one capture per interval and rests in between, see xref:setup:sensor-setup.adoc#_process_at_an_interval[Process at an interval].
+
+Until the first capture is complete, the health of the processing shows its progress, for example *Capturing hemispherical point cloud: position 3/35*.
+
+IMPORTANT: The QbVolume Hemispherical is currently sold only in Germany, as a prototype. It is not CE certified.
+
+=== Protection against dust and water
+
+* The sensor is rated IP67 when the Ethernet cable or the protective cap is screwed on completely.
+* Outdoors, a weather protection roof protects the sensor from rain, snow, dirt and dust.
+* Dust that settles on the window degrades the measurement. Plan access to the sensors for xref:service_and_maintenance:cleaning.adoc[cleaning].
+* Route cables downwards from the sensor first, so that water does not run to the connector. See xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Cabling best practices].
+
+=== Network and IT
+
+Plan the cabling to every mounting point. Each sensor is powered over Ethernet (IEEE 802.3af or 802.3at) and needs a cable to a PoE switch or injector.
+Check the network conditions on site and plan how the values reach the target system: xref:operation:push.adoc[push over MQTT], the xref:guides:read_volumes.adoc[API], or a xref:operation:blickfeld_flow.adoc[Blickfeld Flow] on the sensor.
+
+== Step 3: Install and configure
+
+. xref:installation_and_integration:mounting.adoc[Mount] the sensors at the positions of the simulation and xref:installation_and_integration:power_and_network_ethernet_interface.adoc[connect] them.
+. Align the sensors and, with several sensors, register them into one point cloud in xref:setup:sensor-setup.adoc[Sensor Setup].
+. Set the measurement interval with xref:setup:sensor-setup.adoc#_process_at_an_interval[*Trigger mode*].
+. xref:setup:zones.adoc#_set_a_volume_zone[Create one volume zone] per measured area. Keep walls, pillars and other structures outside the zones; only the material should be measured.
+
+== Step 4: Keep the system healthy
+
+* Check the xref:maintenance:diagnostics.adoc[health of the sensors] regularly.
+* Install xref:maintenance:firmware.adoc[firmware updates].
+* Clean the windows when dust has settled on them.
+* Watch the coverage of each zone. A coverage that drops over time points to a blocked or dirty sensor, or to a sensor that has moved.

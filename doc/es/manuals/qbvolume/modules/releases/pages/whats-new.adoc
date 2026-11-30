@@ -1,0 +1,135 @@
+= Novedades
+:page-lang: es
+:page-translation: ai
+
+Esta página enumera los cambios de cada versión del firmware, empezando por la más reciente. Cada versión enlaza con sus notas de la versión en GitHub, que describen todos sus cambios y los pasos que hay que seguir antes de actualizar.
+
+[[_firmware_3_2]]
+== https://github.com/Blickfeld/blickfeld-qb2/releases[Firmware 3.2]
+
+[.only-basic]
+*Incidentes con su causa.* La página de diagnóstico muestra cada incidente con el componente que lo causó y las partes a las que afecta, conserva un registro de los últimos 90 días y permite ignorar una condición conocida. Más información: xref:maintenance:diagnostics.adoc[], xref:guides:diagnostics_health.adoc[].
+
+[.only-security]
+*Reproducir eventos y grabaciones en el Visor.* Haga clic en un evento para reproducir los 10 segundos anteriores y posteriores en el Visor, con una barra de reproducción para reproducir, avanzar fotograma a fotograma, ajustar la velocidad y ver marcas de alarma en color. Una grabación realizada en el Visor se vuelve a abrir en él y se reproduce de la misma manera. Más información: xref:security:event-history.adoc#_replay_an_event[Reproducir un evento], xref:introduction:viewer.adoc#_record_the_point_cloud[Grabar la nube de puntos].
+
+[.only-security]
+*Conformidad oficial con ONVIF Profile S.* El sensor es oficialmente conforme con ONVIF Profile S, el perfil para la transmisión de vídeo, por lo que un sistema de gestión de vídeo compatible con Profile S lo añade como una cámara. Más información: xref:operation:onvif/index.adoc[].
+
+[.only-volume]
+*QbVolume Hemispherical.* Sobre una plataforma giratoria, el QbVolume captura todo el hemisferio superior y mide el volumen en cada captura. La configuración del sensor calibra el montaje del sensor sobre la plataforma. Más información: xref:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical], xref:setup:sensor-setup.adoc[].
+
+[.only-basic]
+*IPv6 para la WebGUI.* El sensor ofrece la WebGUI tanto por IPv6 como por IPv4, incluida su dirección de enlace local, y obtiene los servidores de hora por DHCP y DHCPv6. Más información: xref:operation:firmware_networking.adoc[], xref:operation:time_synchronization.adoc[].
+
+*La WebGUI en cinco idiomas, con ayuda del manual.* La WebGUI está disponible en inglés, alemán, francés, español y japonés; el botón de idioma en la parte inferior de la barra lateral la cambia, y las páginas de inicio de sesión y de configuración también lo ofrecen. Cada vista y muchos ajustes tienen un botón de ayuda que abre la página correspondiente del manual del producto, que está almacenado en el sensor. Más información: xref:operation:webgui-tour.adoc#_help_and_documentation[Ayuda y documentación].
+
+[.not-basic]
+*Incidentes con su causa, para todo el enjambre.* La página de diagnóstico muestra cada incidente con el componente que lo causó y las partes a las que afecta, conserva un registro de los últimos 90 días y permite ignorar una condición conocida. En el líder de un enjambre abarca todos los dispositivos. Más información: xref:maintenance:diagnostics.adoc[], xref:guides:diagnostics_health.adoc[].
+
+*Contraseña olvidada y configuración sin credenciales de fábrica.* La página de inicio de sesión ofrece ¿Ha olvidado su contraseña? para recuperar el acceso tocando el dispositivo y restableciéndolo, o con un token de un solo uso del soporte de Blickfeld que conserva la configuración. Un dispositivo sin administrador abre una configuración en la que se crea la primera cuenta. Más información: xref:operation:authentication.adoc#_forgot_password[Contraseña olvidada], xref:operation:authentication.adoc#_set_up_the_device[Configurar el dispositivo].
+
+[.not-security.not-basic]
+*Reproducir grabaciones en el Visor.* Una grabación realizada en el Visor se vuelve a abrir en él y se reproduce allí, con una barra de reproducción para reproducir, avanzar fotograma a fotograma y ajustar la velocidad. Más información: xref:introduction:viewer.adoc#_record_the_point_cloud[Grabar la nube de puntos].
+
+[.not-basic]
+*IPv6 para la WebGUI, ONVIF y el flujo de vídeo.* El sensor ofrece la WebGUI, ONVIF y el flujo RTSP tanto por IPv6 como por IPv4, incluida su dirección de enlace local, y obtiene los servidores de hora por DHCP y DHCPv6. Más información: xref:operation:firmware_networking.adoc[], xref:operation:time_synchronization.adoc[].
+
+[.not-basic]
+*Grabaciones con objetos seguidos.* Las grabaciones incluyen los objetos seguidos y el estado del fondo dinámico. Más información: xref:guides:recording.adoc[].
+
+[.not-basic]
+*Sensores con certificados propios.* Los sensores a los que usted ha dado certificados de un mismo emisor se conectan entre sí en la configuración del sensor y en un enjambre. Más información: xref:protocol:blickfeld/secure/services/device_credentials.adoc[].
+
+[[_firmware_3_1_2026_09_23]]
+== https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v3.1[Firmware 3.1] (2026-09-23)
+
+[.only-security]
+*Cámaras PTZ mediante ONVIF.* Añada una cámara PTZ en la WebGUI y calíbrela con respecto a la nube de puntos. A partir de entonces, su vídeo se captura junto con cada evento, de modo que una alarma se puede revisar con la imagen de la cámara. Más información: xref:protocol:blickfeld/percept_pipeline/services/camera.adoc[], xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+[.only-security]
+*Full HD, MJPEG y filtros de eventos para ONVIF.* El flujo de vídeo ONVIF está disponible en resolución Full HD y con codificación MJPEG, y un VMS puede filtrar los eventos a los que se suscribe. Más información: xref:operation:onvif/rtsp.adoc[], xref:operation:onvif/events.adoc[].
+
+[.only-security]
+*Exportación de eventos del enjambre con todos los fondos.* Un evento exportado de un enjambre reproduce el fondo de cada sensor, no solo el del líder. Más información: xref:security:event-history.adoc[].
+
+[.only-volume]
+*QbVolume Hemispherical.* Se admite la variante QbVolume Hemispherical para la gestión de montones desde una plataforma giratoria. Su licencia incluye todas las funciones de QbVolume. Más información: xref:volume:plan-site.adoc[].
+
+[.only-qb2]
+*Bicicletas y velocidad de los vehículos.* Una bicicleta que circula junto a un coche, o muy cerca detrás de otra bicicleta, se sigue y se notifica como un vehículo propio, y la velocidad de un vehículo se mide desde su parte trasera. Más información: xref:traffic:read-vehicles.adoc[].
+
+[.only-security]
+*Niveles de acceso ONVIF y usuarios ONVIF.* Un VMS trabaja como _Administrator_, _Operator_ o _User_, según el nivel de acceso y el acceso de solo lectura de su clave ONVIF. Las claves con el nivel de acceso ADMIN pueden tener la opción Acceso ONVIF / RTSP, y un VMS con derechos de administrador gestiona sus propios usuarios ONVIF, que la página de la cuenta muestra con sus nombres de usuario. Más información: xref:operation:onvif/authentication.adoc[], xref:working_principles:authentication.adoc[].
+
+[.not-basic]
+*El registro informa de su resultado.* Cuando se registran varios sensores en una misma escena, la configuración del sensor indica en qué medida encaja el resultado y ofrece mover las zonas existentes junto con los sensores. Más información: xref:setup:sensor-setup.adoc[].
+
+[.not-basic]
+*Gestión de zonas en el nuevo visor 3D.* La gestión de zonas utiliza el nuevo visor 3D y avisa cuando la configuración del sensor aún no se ha completado. Más información: xref:setup:zones.adoc[].
+
+[.not-basic]
+*Eventos de ocupación en el historial de eventos.* Las zonas de ocupación pueden informar de cuándo pasan a estar ocupadas y cuándo vuelven a quedar libres. Los eventos aparecen en el historial de eventos junto con los puntos que los generaron. Más información: xref:setup:zones.adoc#_occupancy[Ocupación].
+
+*Etiquetas del visor sin acceso a internet.* El visor 3D representa sus etiquetas sin cargar nada de internet, por lo que funciona igual en redes aisladas. Más información: xref:introduction:viewer.adoc[].
+
+[[_firmware_3_0_2026_08_28]]
+== https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v3.0[Firmware 3.0] (2026-08-28)
+
+[.only-security]
+*Descubrimiento automático de dispositivos ONVIF.* Un VMS compatible encuentra el dispositivo en la red mediante ONVIF WS-Discovery, por lo que ya no es necesario introducir su dirección IP manualmente. Puede configurar el descubrimiento, o desactivarlo, en el dispositivo o desde el VMS. Más información: xref:operation:onvif/quick_setup.adoc[], xref:operation:onvif/vms/index.adoc[].
+
+[.only-qb2]
+*Mejor detección y clasificación de vehículos.* Los vehículos en intersecciones y en otras escenas exigentes se detectan con dimensiones y forma más precisas, lo que hace más fiables el seguimiento y la clasificación. El modelo de clasificación se ha entrenado con más datos de tráfico real y reconoce mejor las motocicletas y los autobuses. Más información: xref:operation:object_tracking/classification.adoc[], xref:traffic:how-it-works.adoc[].
+
+[.only-security]
+*Valores predeterminados de sabotaje para nuevas zonas de seguridad.* Una nueva zona de seguridad comienza con ajustes de detección de sabotaje optimizados como valores predeterminados. Más información: xref:setup:zones.adoc#_output_linked_zones_and_tampering[Salida, zonas vinculadas y sabotaje].
+
+[.not-basic]
+*Modo de enjambre más robusto.* Cuando fallan sensores individuales, el sensor líder sigue funcionando e indica los sensores que no pudo sincronizar. Las zonas de ocupación, la cobertura de zona y la detección de sabotaje tienen en cuenta todos los sensores del enjambre, y sin un servidor de hora externo el líder actúa como fuente horaria común. Más información: xref:manual-qbprotect:operation:sensor_setup.adoc[], xref:setup:zones.adoc#_occupancy[Ocupación], xref:protocol:blickfeld/system/config/time_synchronization.adoc[], xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+*Menor latencia y menor carga de CPU.* Las nubes de puntos llegan con menos latencia, la carga de CPU es menor y se pierden menos fotogramas, sobre todo en escenas con mucha actividad.
+
+*WebGUI renovada con mapa cenital.* La WebGUI tiene un diseño actualizado en modo claro y oscuro, y el visor 3D añade un mapa cenital 2D para orientarse. Más información: xref:introduction:viewer.adoc[].
+
+[.not-basic]
+*Duplicar zonas y un editor de Flow a juego.* La gestión de zonas duplica una zona con un solo clic, y el editor de Flow comparte el diseño actualizado de la WebGUI. Más información: xref:setup:zones.adoc#_duplicate_a_zone[Duplicar una zona], xref:operation:blickfeld_flow.adoc[].
+
+[.not-basic]
+*Blickfeld Flow sobre Node-RED 5.0.* Flow guarda las credenciales del dispositivo una sola vez para reutilizarlas en todos los nodos y vuelve a conectar los flujos de datos tras una interrupción. La ayuda sobre esquemas, la validación JSON, la prueba de métodos, los flujos de ejemplo y una guía integrada le ayudan a crear y probar flujos, y Flow se ejecuta sobre Node-RED 5.0. Más información: xref:operation:blickfeld_flow.adoc[], xref:guides:flow_qb2_method.adoc[], xref:protocol:blickfeld/flow/services/credentials.adoc[].
+
+[.not-basic]
+*Liberar seguidores del enjambre en la WebGUI.* Puede liberar un seguidor del enjambre en la WebGUI y abrir la WebGUI de un seguidor sin volver a iniciar sesión. Más información: xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc[].
+
+*Actualización del sistema operativo.* El sistema operativo del dispositivo se ha actualizado, lo que lo hace considerablemente más rápido y seguro.
+
+[[_earlier_releases]]
+== Versiones anteriores
+
+Las notas de las versiones anteriores están publicadas en https://github.com/Blickfeld/blickfeld-qb2/releases[GitHub].
+
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.17[Firmware 2.17] (2026-07-09)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.16[Firmware 2.16] (2026-05-20)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.15[Firmware 2.15] (2026-03-04)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.14[Firmware 2.14] (2026-01-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.13[Firmware 2.13] (2025-11-24)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.12[Firmware 2.12] (2025-10-07)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.11[Firmware 2.11] (2025-09-14)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.10[Firmware 2.10] (2025-07-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.9[Firmware 2.9] (2025-06-16)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.8[Firmware 2.8] (2025-05-21)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.7[Firmware 2.7] (2025-03-04)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.6[Firmware 2.6] (2025-01-30)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.5[Firmware 2.5] (2024-12-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.4[Firmware 2.4] (2024-11-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.3[Firmware 2.3] (2024-09-13)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.2[Firmware 2.2] (2024-08-02)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.1[Firmware 2.1] (2024-06-28)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.0[Firmware 2.0] (2024-04-05)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.12[Firmware 1.12] (2024-01-22)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.11[Firmware 1.11] (2023-12-18)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.10[Firmware 1.10] (2023-11-13)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.9[Firmware 1.9] (2023-10-17)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.8[Firmware 1.8] (2023-09-19)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.7[Firmware 1.7] (2023-08-17)
+* https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v1.6.3[Firmware 1.6] (2023-07-11)

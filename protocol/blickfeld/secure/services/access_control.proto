@@ -15,15 +15,36 @@ message AccessControlGetResponse {
   .blickfeld.secure.config.AccessControl access_control = 1;
 }
 
+// Request to enable or disable factory reset recovery
+message AccessControlSetFactoryResetRecoveryRequest {
+  // whether a factory reset recovery can be requested
+  bool enabled = 1;
+}
+
 // Service to configure the access control behaviour.
 service AccessControl {
+  option (.blickfeld.base.protocol_maturity_service) = {
+    level: LEVEL_MAINTAINED
+  };
   // If called, token-based access is permanently prohibited for Blickfeld support.
   // This can be enabled to harden the security of the device.
   //  
   // [WARNING]
-  // When the password to the admin account is lost, access can not be recovered.
-  // The device is bricked and can only be recovered with a full erase during rework.
+  // When the password to the admin account is lost, Blickfeld support can not recover it any more.
+  // If factory reset recovery is disabled as well, the device is bricked and can only be recovered with a full
+  // erase during rework.
   rpc ProhibitSupportAccess(.google.protobuf.Empty) returns (.google.protobuf.Empty) {
+    option (.blickfeld.base.access_control_method) = {
+      level: LEVEL_ADMIN
+    };
+  }
+  // 
+  // Enable or disable the recovery of a device by factory reset (start_factory_reset on Recovery/Recover).
+  //  
+  // [WARNING]
+  // When the password to the admin account is lost and support access is prohibited as well, the device is bricked
+  // and can only be recovered with a full erase during rework.
+  rpc SetFactoryResetRecovery(.blickfeld.secure.services.AccessControlSetFactoryResetRecoveryRequest) returns (.google.protobuf.Empty) {
     option (.blickfeld.base.access_control_method) = {
       level: LEVEL_ADMIN
     };

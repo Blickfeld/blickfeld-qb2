@@ -1,0 +1,102 @@
+= Senstar Symphony
+:page-lang: de
+:page-translation: ai
+
+Fügen Sie den Sensor über ONVIF zu Senstar Symphony hinzu und lösen Sie in Symphony Client einen Alarm aus, wenn in eine Sicherheitszone eingedrungen wird.
+Sie benötigen den Benutzernamen und das Passwort aus der xref:onvif/quick_setup.adoc[ONVIF-Einrichtung] des Sensors.
+
+[NOTE]
+====
+Die Schritte wurden getestet mit:
+
+* Senstar Symphony Analytics Pack 8.6.2.9
+* Senstar Symphony Server 8.6.2.9
+* Senstar Symphony Server Device Pack 3.6.1.16
+====
+
+[[add-device]]
+== Sensor hinzufügen
+
+[IMPORTANT]
+====
+Symphony liest die Ereignis-Topics der Sicherheitszonen, wenn der Sensor hinzugefügt wird. Legen Sie zuerst alle Sicherheitszonen in der WebGUI an. Wenn Sie eine Zone hinzufügen oder umbenennen, fügen Sie den Sensor erneut zum Symphony-Server hinzu.
+====
+
+. Öffnen Sie die IP-Adresse des Senstar Symphony Server in einem Webbrowser.
+. Gehen Sie zu *Devices* > *Cameras* > *Add Camera Manually*.
+. Geben Sie den Hostnamen oder die IP-Adresse des Sensors in das Adressfeld ein.
+. Wählen Sie den Treiber *ONVIF_Legacy*.
+. Geben Sie den ONVIF-Benutzernamen und das Passwort ein.
+. Klicken Sie auf *Connect*.
++
+.Den Sensor zu Senstar Symphony hinzufügen
+image::operation:onvif/vms/senstar/add/add.png["Add Camera Manually in Senstar Symphony mit der Adresse des Sensors, dem Treiber ONVIF_Legacy und den Zugangsdaten",800]
+. Prüfen Sie, ob der Sensor mit dem Status *OK* gefunden wird.
++
+.Der Sensor wird gefunden
+image::operation:onvif/vms/senstar/add/added.png["Der Sensor in der Liste der gefundenen Kameras mit dem Status OK",800]
+. Klicken Sie auf *Next*, geben Sie dem Gerät einen Namen wie `QbProtect`, klicken Sie auf *Add 1 Selected Camera* und warten Sie, bis das Gerät hinzugefügt ist.
+
+.Der Sensor in Senstar Symphony mit der Vorschau seines Videos
+image::operation:onvif/vms/senstar/add/preview.png["Ansicht General des Sensors in Senstar Symphony mit Geräteinformationen, Streameinstellungen und Videovorschau",800]
+
+Symphony Client und dessen Webversion zeigen nun das Video der Punktwolke.
+
+[[_use_the_events]]
+== Ereignisse nutzen
+
+In diesem Beispiel ist in der WebGUI eine Sicherheitszone namens `Security Zone 1` konfiguriert. Die Ansicht *Events* des Geräts in Senstar Symphony listet die xref:onvif/events.adoc[Ereignisse des Sensors] auf.
+
+.Die Ereignisse des Sensors in Senstar Symphony neben der Ansicht der WebGUI
+image::operation:onvif/vms/senstar/events/exposed.png["Ansicht Events des Sensors in Senstar Symphony neben der Ansicht der WebGUI mit Security Zone 1",800]
+
+[[configure-events]]
+=== Ereignisbehandlung konfigurieren
+
+. Gehen Sie zu *Devices* > *Cameras*, wählen Sie `QbProtect` aus, klicken Sie auf *Edit* und gehen Sie zu *Events*.
+. Schalten Sie das Ereignis *Blickfeld IntrusionZoneSecurityZone1 activated* ein, geben Sie ihm einen Alias wie `SecurityZone1` und klicken Sie auf *Save*, um das Ereignis zu abonnieren.
++
+.Das Ereignis der Sicherheitszone abonnieren
+image::operation:onvif/vms/senstar/events/subscribe.png["Ereignisse des Sensors in Senstar Symphony mit eingeschaltetem Ereignis Blickfeld IntrusionZoneSecurityZone1 activated und seinem Alias",800]
+. Gehen Sie zu *Rules* > *Events* und klicken Sie auf *New Event*.
++
+.Ein neues Ereignis in Senstar Symphony
+image::operation:onvif/vms/senstar/events/new_event.png["Leere Ereignisliste in Senstar Symphony mit der Schaltfläche New Event",800]
+. Klicken Sie auf *Add Sources* > *Camera Events* > *Devices*, schalten Sie `QbProtect` ein und klicken Sie auf *Ok*.
+. Schalten Sie den Alias `SecurityZone1` ein, benennen Sie das Ereignis `Security Zone 1 Event` und klicken Sie auf *Save*.
++
+.Die Quelle des Ereignisses
+image::operation:onvif/vms/senstar/events/new_event_alias.png["Neues Ereignis in Senstar Symphony mit dem Alias SecurityZone1 des Sensors als Quelle",800]
+. Prüfen Sie, ob das Ereignis in der Liste erscheint.
++
+.Das Ereignis `Security Zone 1 Event` in Senstar Symphony
+image::operation:onvif/vms/senstar/events/created_event.png["Ereignisliste in Senstar Symphony mit Security Zone 1 Event",800]
+
+[[configure-alarms]]
+=== Alarm-Regelkette konfigurieren
+
+. Gehen Sie zu *Rules* > *Rules* und klicken Sie auf *Add*.
++
+.Eine neue Regelkette in Senstar Symphony
+image::operation:onvif/vms/senstar/events/new_rule.png["Rules in Senstar Symphony mit der Schaltfläche Add",800]
+. Benennen Sie die Regelkette unter *Properties*, zum Beispiel `Zone Intrusion`.
+. Fügen Sie unter *Events* `Security Zone 1 Event` hinzu.
+. Wählen Sie unter *Actions* die Option *Manual Alarm Action*.
+. Klicken Sie bei der manuellen Aktion auf *Edit* und gehen Sie zu *Alarm* > *Devices*. Schalten Sie `QbProtect` und *Raise Alarm* ein, wählen Sie unter *Choose a Camera* `QbProtect` aus und klicken Sie auf *Save*.
++
+.Die manuelle Alarmaktion
+image::operation:onvif/vms/senstar/events/configuration_action.png["Manuelle Alarmaktion in Senstar Symphony, die einen Alarm auf der Kamera QbProtect auslöst",800]
+. Wählen Sie unter *Schedule* die Option *Manual Alarm Schedule*.
+. Klicken Sie auf *Save*.
++
+.Die vollständige Regelkette
+image::operation:onvif/vms/senstar/events/configuration_rule.png["Regelkette Zone Intrusion in Senstar Symphony mit Ereignis, Aktion und Zeitplan",800]
+. Prüfen Sie, ob die Regelkette `Zone Intrusion` unter *Rules* aufgeführt und aktiviert ist.
++
+.Die Regelkette `Zone Intrusion` in Senstar Symphony
+image::operation:onvif/vms/senstar/events/configured_rule.png["Regelliste in Senstar Symphony mit der aktivierten Regelkette Zone Intrusion",800]
+
+Ein Eindringen in `Security Zone 1` löst nun einen Alarm in Senstar Symphony Client aus.
+
+.Ein Eindringen in die Sicherheitszone löst einen Alarm in Senstar Symphony Client aus
+image::operation:onvif/vms/senstar/events/zone_intrusion.png["Senstar Symphony Client mit dem Punktwolkenvideo und dem Eindringalarm des Sensors",800]

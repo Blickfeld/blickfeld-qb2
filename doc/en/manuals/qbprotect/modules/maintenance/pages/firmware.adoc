@@ -1,0 +1,140 @@
+= Update the firmware
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+[CAUTION]
+====
+Keep the power and the network connection of the Qb device stable until the update has finished and the device has rebooted.
+A firmware update that is interrupted puts the device into xref:recovery.adoc[recovery mode].
+====
+
+Blickfeld publishes every firmware release on the https://github.com/Blickfeld/blickfeld-qb2/releases[GitHub release page].
+The *System > Firmware* page installs a release from the internet or from an uploaded bundle.
+The update keeps the configuration of the device. Before a major update, xref:maintenance.adoc#_export_and_import_the_configuration[export the configuration].
+Scripts update many devices with the xref:guides:system_firmware_update.adoc[firmware update API].
+
+The *Firmware* page is available to accounts with write access. Read-only accounts do not see it.
+
+== Check the installed firmware
+
+. In the sidebar, click *System* > *Firmware*.
+. Read the firmware label below the product name, for example `Firmware: LOA v3.1.8`.
++
+If a newer release is available, the card shows a badge with the type of update, `Major update available`, `Minor update available` or `Patch update available`.
+
+[.only-qb2]
+.Firmware page of a Qb2
+image::ROOT:webgui/firmware-update-options.png["Firmware page showing the image of the Qb2, the product name Qb2 with the installed firmware, the switch Install update automatically, the row Fetch & install with the latest release and its button, and the row Manual update with the button Upload",800]
+
+[.only-security]
+.Firmware page of a QbProtect
+image::ROOT:webgui/firmware-update-options-security.png["Firmware page showing the image of the QbProtect, the product name QbProtect with the installed firmware, the switch Install update automatically, the row Fetch & install with the latest release and its button, and the row Manual update with the button Upload",800]
+
+[.only-volume]
+.Firmware page of a QbVolume
+image::ROOT:webgui/firmware-update-options-volume.png["Firmware page showing the image of the QbVolume, the product name QbVolume with the installed firmware, the switch Install update automatically, the row Fetch & install with the latest release and its button, and the row Manual update with the button Upload",800]
+
+[.only-basic]
+.Firmware page of a QbBasic
+image::ROOT:webgui/firmware-update-options-basic.png["Firmware page showing the image of the QbBasic, the product name QbBasic with the installed firmware, the switch Install update automatically, the row Fetch & install with the latest release and its button, and the row Manual update with the button Upload",800]
+
+== Update from the internet
+
+Use this way when the Qb device itself can reach the internet, not only your computer.
+The device downloads the bundle from GitHub over HTTPS; the firewall must allow this.
+
+. Open *System > Firmware*.
+. Check the version in the row *Fetch & install*, for example `Fetch & install v3.1.8`. It is the newest patch version of the newest release.
+. Click *Update to latest firmware*.
++
+If the device already runs this version or a newer one, the button reads *Reinstall latest firmware* instead.
+. Wait while the dialog *Installation on-going* shows the progress.
+. When the dialog shows *Installation completed.*, the device reboots. The WebGUI reloads by itself after two minutes.
+. Check the firmware label. Sign in first if the WebGUI asks for it.
+
+== Update with a bundle file
+
+Use this way when the Qb device has no internet access.
+You need a computer that can reach both the internet and the device.
+
+. Open the https://github.com/Blickfeld/blickfeld-qb2/releases[GitHub release page] and pick the release.
+. Under *Assets*, download the bundle that matches the firmware the device runs now. Bundles are files with the extension `.raucb`.
++
+[cols="2,3",options="header"]
+|===
+| Installed firmware | Bundle to download
+
+| v2.17.8 or newer
+| `qb-family-bundle-v<version>.raucb`
+
+| older than v2.17.8, updating to a 3.x release
+| `qb-bundle-legacy-v<version>.raucb`
+
+| older than v2.17.8, updating to 2.17
+| `qb2-bundle-v<version>.raucb`
+|===
++
+A device on v2.17.8 or newer rejects a `qb2-bundle` or `qb-bundle-legacy`.
+Take the highest `<version>` of the release, for example `qb-family-bundle-v3.0.9.raucb`.
+. In the WebGUI, open *System > Firmware*.
+. In the row *Manual update*, click *Upload* and select the bundle file.
++
+A bar at the bottom of the row shows the upload progress. The device checks the bundle after the upload.
++
+.Upload of a bundle in progress
+image::ROOT:webgui/firmware-upload-progress.png["Rows Fetch & install and Manual update with their buttons, and the yellow progress bar about half way along the bottom of Manual update",800]
+. A card *Firmware* appears with the label of the uploaded firmware. Check the label and click *Install*.
++
+.The uploaded bundle, ready to install
+image::ROOT:webgui/firmware-uploaded-bundle.png["Below the rows Fetch & install and Manual update with greyed-out buttons, the card Firmware with the version of the uploaded bundle and the buttons Cancel and Install",800]
++
+Click *Cancel* instead if you do not want to install it. The device keeps the uploaded bundle until it restarts, so the card is back when you reload the page.
+. Wait while the dialog *Installation on-going* shows the progress.
+. When the dialog shows *Installation completed.*, the device reboots. The WebGUI reloads by itself after two minutes.
+. Check the firmware label. Sign in first if the WebGUI asks for it.
+
+== Install a specific release
+
+The *Releases* list shows the releases on the https://github.com/Blickfeld/blickfeld-qb2/releases[release page], newest first.
+The computer running the browser loads this list from GitHub (`api.github.com`), so the list, the versions and the release notes only appear when that computer has internet access.
+The installation itself is a download by the device, as in an update from the internet.
+
+. Open *System > Firmware* and scroll down to *Releases*.
+. Click a release, for example `LOA v3.1`, to read its release notes. Click it again to close them.
++
+.Release notes of a release, expanded in the Releases list
+image::ROOT:webgui/firmware-release-notes.png["Releases list with the release LOA v3.1 expanded, showing the button Install v3.1.8 and the release notes with the heading Highlights and the items ONVIF camera integration and Occupancy zone events in alarm history",800]
+. Press and hold *Install <version>* for three seconds, until the progress in the button is complete.
++
+A short click does nothing. The tooltip reads *Hold to install*.
+. Wait for the dialogs *Installation on-going* and *Installation completed.* as above.
+
+A release only has an *Install* button if the device may install it.
+Releases below the downgrade limit of the installed firmware, and releases without a `qb-family-bundle`, have none.
+
+.Releases list: only v3.1 can be installed, older releases cannot
+image::ROOT:webgui/firmware-releases-list.png["Releases list with the entry LOA v3.1 with the button Install v3.1.8, and AMINA v3.0, MIRIAM v2.17, SILVIO v2.16 and CLEO v2.15 without an install button",800]
+
+== Downgrade limits
+
+Each firmware defines the oldest version it can be downgraded to.
+The device rejects a bundle below this version, whether you upload it or install it from the *Releases* list.
+
+* After an update to 3.0, you can downgrade to v2.17.8 or newer, not further.
+* After an update to 2.17, you cannot downgrade to an earlier release.
+
+The section "Before you update" of each release in xref:releases:whats-new.adoc[] lists its limits and breaking changes.
+
+== Troubleshooting
+
+The device runs a newer firmware than the newest release::
++
+Blickfeld Support has installed a pre-release. The row then reads, for example, `Fetch & install v3.0.9` with the button *Reinstall latest firmware*, which installs that older firmware.
++
+WARNING: Do not click it unless you want to go back to that release.
+
+The browser was closed during the installation::
++
+The installation runs on the device and does not need the browser.
+Open *System > Firmware* again: while the installation is running, the WebGUI shows the dialog *Installation on-going* with the current progress.

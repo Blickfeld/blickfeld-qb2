@@ -1,0 +1,147 @@
+= Volumeninstallation planen
+:page-lang: de
+:page-translation: ai
+
+QbVolume misst das Volumen von Schüttgut in Halden, Bunkern und Silos, etwa Sand, Kies, Futtermittel oder Abfall, anhand der Oberfläche, die es in 3D sieht.
+
+[IMPORTANT]
+====
+Die Sensoren messen nur die Oberfläche, die sie sehen.
+Eine Seite einer Halde, die kein Sensor sieht, wird anhand des Schüttwinkels des Materials geschätzt, nicht gemessen.
+Die Simulation des Standorts platziert die Sensoren so, dass die Oberfläche jeder Halde möglichst vollständig gesehen wird.
+====
+
+[[_step_1_specify_what_you_need]]
+== Schritt 1: Anforderungen festlegen
+
+Diese Punkte bestimmen die Anzahl der Zonen, das Messintervall und die Integration.
+
+[cols="2,5",options="header"]
+|===
+| Bedarf | Was er bestimmt
+
+| Zu messende Bereiche
+| *Gesamter Bestand*: eine Volumenzone über den gesamten Bestand. +
+*Einzelne Bunker oder Halden*: eine Volumenzone pro Bunker oder Halde. +
+*Anlieferungen*: eine Volumenzone über den Anlieferungsbereich.
+
+| Wie oft ein Wert benötigt wird
+| *In kurzen Abständen*: eine Messung bis hinunter zu alle 10 Sekunden. +
+*Stündlich oder täglich*: ein längeres Intervall, bis zu alle paar Tage. Für einen täglichen Bestandsbericht genügt eine Messung pro Stunde oder pro Tag. +
+*Auf Anfrage*: Der Wert wird gelesen, wenn Ihr System ihn abfragt.
+
+| Wohin die Werte gelangen
+| *Blickfeld Dashboard*: die Standardlösung, die die meisten Volumenkunden nutzen. Es läuft auf ThingsBoard. Fragen Sie Ihren Ansprechpartner bei Blickfeld nach der Einrichtung. +
+*Ein Materialwirtschafts- oder ERP-System*: eine Integration über MQTT oder die API und ein Netzwerkpfad von den Sensoren zu diesem System.
+
+| Kennzahlen
+| *Eine Meldung, wenn der Mindestbestand erreicht ist*, oder ein ähnlicher Schwellenwert: die Logik im empfangenden System oder ein Flow auf dem Sensor, der das Volumen mit dem Schwellenwert vergleicht.
+|===
+
+[[_step_2_simulate_the_site_and_plan_the_setup]]
+== Schritt 2: Standort simulieren und Einrichtung planen
+
+Erfassen Sie die Bedingungen vor Ort:
+
+* Die Abmessungen der Halle oder der Außenfläche.
+* Vorhandene Strukturen, die Sensoren tragen können: Decken, Träger, Wände, Masten.
+* Die Formen, die die Halden annehmen, und die maximale Höhe des Materials.
+* Wo Material abgekippt und wo es entnommen wird.
+
+Daraus simuliert Blickfeld den Standort in 3D, bevor etwas montiert wird. Fragen Sie Ihren Ansprechpartner bei Blickfeld.
+Die Simulation legt fest, wie viele Sensoren der Standort benötigt, welcher Sensortyp wo hängt und welche Position, Höhe und Ausrichtung jeder hat, sodass sich die Sensoren überlappen und möglichst wenige Schatten bleiben.
+
+Erarbeiten Sie dann, wie die Halterungen an den Positionen der Simulation gebaut werden:
+
+[cols="1,1,3",options="header"]
+|===
+| Montage | Wo | Was Sie planen
+
+| Decke oder Wand
+| Innenräume
+| Die Decke oder ein Träger erreicht die geplante Position meist ohne zusätzliche Strukturen.
+
+| Mast oder Stange
+| Außenbereich
+| Oft gibt es nichts, das hoch genug ist. Planen Sie Masten oder Stangen, die die Sensoren auf die geplante Höhe bringen.
+|===
+
+[IMPORTANT]
+====
+Montieren Sie jeden Sensor an der Position, in der Höhe und mit der Ausrichtung der Simulation.
+Nur dann werden die Halden wie vorgesehen abgedeckt.
+====
+
+[[_why_one_sensor_or_several]]
+=== Warum ein Sensor oder mehrere
+
+Ein Sensor genügt, wenn der Bereich in sein Sichtfeld passt und nichts im Bereich einen Teil davon verdeckt.
+Die Simulation plant mehrere Sensoren, wenn einer dieser Fälle zutrifft:
+
+* Der Bereich ist zu groß oder hat Ecken, um die ein Sensor nicht herumsehen kann.
+* Der Bereich ist weit vom Sensor entfernt. Die Reichweite des Sensors ist begrenzt, und auf dunklem Material, das wenig Licht reflektiert, ist sie kürzer. Innerhalb der Reichweite wächst der Punktabstand mit der Entfernung, daher misst ein Sensor näher am Material es dichter.
+* Wände, Säulen oder die Halden selbst werfen Schatten. Ein Sensor aus einem anderen Winkel sieht hinein.
+
+.Zwei gegenüberliegende Sensoren decken ihre Schatten ab
+image::operation:multi-sensor-shadows.svg["Draufsicht auf zwei Sensoren an gegenüberliegenden Wänden mit einer Säule dazwischen: Der Schatten jedes Sensors hinter der Säule liegt im Sichtfeld des anderen",480]
+
+[[_cover_piles_from_two_sides]]
+Ein einzelner Sensor sieht die ihm zugewandte Seite einer Halde; die Volumenkarte füllt die gegenüberliegende Seite mit dem Schüttwinkel auf.
+Diese Schätzung ist gut für einen regelmäßigen, frisch aufgeschütteten Kegel und schlecht für eine Halde, an der von der abgewandten Seite Material abgetragen wurde.
+Große Halden und Halden, von denen auf der dem Sensor abgewandten Seite Material entnommen wird, werden daher von einem zweiten Sensor auf der gegenüberliegenden Seite abgedeckt.
+
+Bei mehreren Sensoren ruft der Sensor, dessen WebGUI die Einrichtung enthält, die Punktwolken der anderen Sensoren ab und misst auf allen gemeinsam.
+Standardmäßig schlägt die Einrichtung fehl, wenn einer ihrer Sensoren nicht verfügbar ist; *Ausfälle zulassen* in der xref:setup:sensor-setup.adoc#_add_another_sensor[Sensoreinrichtung] hält sie mit den übrigen Sensoren in Betrieb.
+Sobald die Einrichtung funktioniert, exportieren Sie die Konfiguration jedes Sensors, damit ein ausgetauschter Sensor wieder eingerichtet werden kann, siehe xref:maintenance:maintenance.adoc#_export_and_import_the_configuration[Konfiguration exportieren und importieren].
+
+[[_overlap_for_registration]]
+=== Überlappung für die Registrierung
+
+Bei mehreren Sensoren werden die Punktwolken zu einer Szene zusammengeführt, bevor das Volumen berechnet wird.
+Benachbarte Sensoren müssen einen gemeinsamen Teil der Szene sehen, zum Beispiel den Boden, eine Wand oder eine Bunkerkante, um aufeinander registriert zu werden.
+Sensoren, deren Punktwolken sich nicht überlappen, lassen sich nicht registrieren; ihre Punktwolken bleiben dort, wo Sie sie von Hand platzieren, messen Sie ihre Positionen vor Ort daher genau.
+Wenn der überlappende Bereich wenige markante Strukturen enthält, platzieren Sie dort ein Objekt für die Registrierung, zum Beispiel eine rechteckige Kiste, zu einem Zeitpunkt, an dem die Szene leer ist.
+
+[[_qbvolume_hemispherical]]
+=== QbVolume Hemispherical
+
+Der QbVolume Hemispherical ist die QbVolume-Variante für die Haldenverwaltung von einem Drehtisch aus.
+Seine Lizenz umfasst jede QbVolume-Funktion.
+Fragen Sie Ihren Ansprechpartner bei Blickfeld, ob diese Variante zu Ihrem Standort passt.
+
+Der Drehtisch dreht den Sensor durch seine Positionen und fügt deren Frames zu einer Punktwolke der oberen Hemisphäre zusammen, einer Erfassung. Das Volumen wird bei jeder Erfassung gemessen.
+Bei einem Messintervall von 2 Minuten oder weniger erfasst der Drehtisch fortlaufend. Bei einem längeren Intervall nimmt er eine Erfassung pro Intervall auf und ruht dazwischen, siehe xref:setup:sensor-setup.adoc#_process_at_an_interval[In einem Intervall verarbeiten].
+
+Bis die erste Erfassung abgeschlossen ist, zeigt der Zustand der Verarbeitung ihren Fortschritt, zum Beispiel *Capturing hemispherical point cloud: position 3/35*.
+
+IMPORTANT: Der QbVolume Hemispherical wird derzeit nur in Deutschland als Prototyp verkauft. Er ist nicht CE-zertifiziert.
+
+[[_protection_against_dust_and_water]]
+=== Schutz vor Staub und Wasser
+
+* Der Sensor erreicht die Schutzart IP67, wenn das Ethernet-Kabel oder die Schutzkappe vollständig aufgeschraubt ist.
+* Im Außenbereich schützt ein Wetterschutzdach den Sensor vor Regen, Schnee, Schmutz und Staub.
+* Staub, der sich auf dem Fenster absetzt, beeinträchtigt die Messung. Planen Sie den Zugang zu den Sensoren für die xref:service_and_maintenance:cleaning.adoc[Reinigung] ein.
+* Führen Sie Kabel vom Sensor zuerst nach unten, damit kein Wasser zum Steckverbinder läuft. Siehe xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Empfehlungen zur Verkabelung].
+
+[[_network_and_it]]
+=== Netzwerk und IT
+
+Planen Sie die Verkabelung zu jedem Montagepunkt. Jeder Sensor wird über Ethernet versorgt (IEEE 802.3af oder 802.3at) und benötigt ein Kabel zu einem PoE-Switch oder Injektor.
+Prüfen Sie die Netzwerkbedingungen vor Ort und planen Sie, wie die Werte das Zielsystem erreichen: xref:operation:push.adoc[Push über MQTT], die xref:guides:read_volumes.adoc[API] oder ein xref:operation:blickfeld_flow.adoc[Blickfeld Flow] auf dem Sensor.
+
+[[_step_3_install_and_configure]]
+== Schritt 3: Installieren und konfigurieren
+
+. xref:installation_and_integration:mounting.adoc[Montieren] Sie die Sensoren an den Positionen der Simulation und xref:installation_and_integration:power_and_network_ethernet_interface.adoc[schließen] Sie sie an.
+. Richten Sie die Sensoren aus und registrieren Sie sie bei mehreren Sensoren in der xref:setup:sensor-setup.adoc[Sensoreinrichtung] zu einer Punktwolke.
+. Stellen Sie das Messintervall mit xref:setup:sensor-setup.adoc#_process_at_an_interval[*Triggermodus*] ein.
+. xref:setup:zones.adoc#_set_a_volume_zone[Erstellen Sie eine Volumenzone] pro gemessenem Bereich. Halten Sie Wände, Säulen und andere Strukturen außerhalb der Zonen; nur das Material soll gemessen werden.
+
+[[_step_4_keep_the_system_healthy]]
+== Schritt 4: System in gutem Zustand halten
+
+* Prüfen Sie regelmäßig den xref:maintenance:diagnostics.adoc[Zustand der Sensoren].
+* Installieren Sie xref:maintenance:firmware.adoc[Firmware-Updates].
+* Reinigen Sie die Fenster, wenn sich Staub darauf abgesetzt hat.
+* Beobachten Sie die Abdeckung jeder Zone. Eine mit der Zeit sinkende Abdeckung deutet auf einen verdeckten oder verschmutzten Sensor hin oder auf einen Sensor, der sich bewegt hat.

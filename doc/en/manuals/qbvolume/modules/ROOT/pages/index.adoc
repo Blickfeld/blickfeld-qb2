@@ -1,0 +1,41 @@
+= QbVolume
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:page-pagination: next
+
+image::qbvolume.png[QbVolume,210,float=right]
+
+QbVolume measures the volume of bulk materials in free-standing stockpiles, bunkers, silos and other storage areas. The sensor calculates the volume and a surface map on the device at a configurable interval, and transmits the results to your systems via MQTT, Blickfeld Flow or the API. This manual also applies to a Qb2 used for volume measurement.
+
+QbVolume can be used in a wide range of applications, see xref:volume:how-it-works.adoc#_applications[Applications]. This manual takes a QbVolume from site planning to the first volume measurement in your system.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:volume:plan-site.adoc[Install it]*
+
+Specify what you need, simulate the site, plan and mount the sensors.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Set it up]*
+
+Align the sensors, check the point cloud in the Viewer, draw the volume zones, tare them and set the measurement interval.
+
+a|
+*xref:operation:push.adoc[Connect it]*
+
+Send the volume information to your system over MQTT, with Blickfeld Flow or through the API, or use the Blickfeld Dashboard.
+
+a|
+*xref:volume:read-measurements.adoc[Operate it]*
+
+Read the volume, the volume map and the coverage of every zone.
+|===
+
+New to the sensor? xref:volume:how-it-works.adoc[] explains every step from the point cloud to the result. What changed recently is in xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+These pages supplement the xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Quick Start Manual] shipped with each unit. Its safety information applies at all times and takes precedence over this documentation.
+====

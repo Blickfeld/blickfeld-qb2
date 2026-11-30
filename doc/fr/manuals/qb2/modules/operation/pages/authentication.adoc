@@ -1,0 +1,221 @@
+= Première connexion
+:page-lang: fr
+:page-translation: ai
+
+Un appareil neuf n'a aucun compte utilisateur et ne propose que sa configuration. La première personne qui ouvre la WebGUI y crée le compte administrateur. La WebGUI et toutes les autres interfaces, comme l'API, ne sont utilisables qu'après une connexion avec un compte.
+
+[[_initial_login]]
+== Connexion initiale
+
+Raccordez d'abord l'appareil à l'alimentation et au réseau, voir xref:installation_and_integration:power_and_network_ethernet_interface.adoc[].
+L'appareil est joignable sous le nom d'hôte `qb2-` suivi de son numéro de série figurant sur l'<<_factory_credentials,étiquette>>.
+
+. Dans votre navigateur, ouvrez `https://qb2-ABC123XYZ.local/`, avec le numéro de série de votre appareil.
+. Le navigateur avertit que la connexion n'est pas privée, par exemple avec `NET::ERR_CERT_AUTHORITY_INVALID`. Poursuivez vers la page.
++
+[#_accept_the_certificate%collapsible]
+.Pourquoi le navigateur avertit, et comment poursuivre dans Chrome
+====
+L'appareil n'accepte que le HTTPS sur le port 443, avec un certificat lié à son numéro de série et signé par l'autorité de certification de Blickfeld GmbH.
+Les navigateurs ne connaissent pas cette autorité et affichent un avertissement ; la connexion n'en est pas moins chiffrée.
+
+. Le navigateur affiche `NET::ERR_CERT_AUTHORITY_INVALID`.
++
+image::ROOT:webgui/browser-certificate-warning.png["Page Chrome Your connection is not private pour qb2-ABC123XYZ.local avec NET::ERR_CERT_AUTHORITY_INVALID et les boutons Advanced et Back to safety",600]
+. Cliquez sur *Advanced*.
++
+image::ROOT:webgui/browser-certificate-proceed.png["La même page Chrome après un clic sur Advanced, avec le lien Proceed to qb2-ABC123XYZ.local (unsafe) en bas",600]
+. Cliquez sur *Proceed to qb2-ABC123XYZ.local (unsafe)*.
+
+Les autres navigateurs affichent un avertissement similaire, avec leur propre moyen d'accéder à la page.
+====
+. La WebGUI ouvre *Configurer l'appareil*, comme sur tout appareil sans compte administrateur, par exemple après une réinitialisation d'usine.
+
+Un nouveau mot de passe doit comporter au moins 8 caractères et ne doit pas être trop facile à deviner. Un cadre rouge et un message tel que *Mot de passe trop faible.* vous invitent à en choisir un autre.
+
+Configurez l'appareil avant de le raccorder à un réseau utilisé par d'autres personnes.
+
+[[_set_up_the_device]]
+=== Configurer l'appareil
+
+Sur la page *Configurer l'appareil*, vous créez le compte administrateur.
+Auparavant, vous prouvez que vous avez l'appareil à portée de main : vous le tapotez, ou vous saisissez le mot de passe initial indiqué sur son étiquette.
+
+. Cliquez sur *Démarrer*.
++
+.La page de démarrage de la configuration
+image::ROOT:webgui/setup-start.png["Page Configurer l'appareil avec le premier des trois points de progression, le bouton de langue, le texte Cet appareil n'a pas encore d'administrateur. Créez le compte qui gère l'appareil et ses utilisateurs. et le bouton Démarrer",400]
+. La page indique *Prouvez que vous avez l'appareil à portée de main*. Choisissez l'une des deux preuves.
++
+.Le choix de la preuve
+image::ROOT:webgui/setup-proof.png["Page Configurer l'appareil avec le titre Prouvez que vous avez l'appareil à portée de main et les deux choix Tapoter l'appareil, Touchez le dessus de l'appareil trois fois, et Mot de passe de l'étiquette, Saisissez le mot de passe initial imprimé sur l'étiquette de l'appareil",400]
++
+.Tapoter l'appareil
+[%collapsible]
+====
+Cliquez sur *Démarrer*, puis touchez doucement le dessus de l'appareil du bout du doigt, trois fois à un rythme régulier, dans les 3 minutes que la page décompte. Dès que l'appareil a reconnu les tapotements, la page affiche *Tapotements reconnus* et laisse 10 minutes pour les étapes suivantes.
+
+.L'appareil attend les tapotements
+image::ROOT:webgui/setup-taps-waiting.png["Page Configurer l'appareil Tapoter l'appareil avec un dessin de l'appareil et trois tapotements au même rythme, le texte Touchez doucement le dessus de l'appareil du bout du doigt, trois fois à un rythme régulier, et Il reste 2:55",400]
+====
++
+.Mot de passe de l'étiquette
+[%collapsible]
+====
+Saisissez le mot de passe initial figurant sur l'<<_factory_credentials,étiquette>> sous *Mot de passe initial* et cliquez sur *Suivant*.
+
+.Le mot de passe initial de l'étiquette
+image::ROOT:webgui/setup-label.png["Page Configurer l'appareil Mot de passe de l'étiquette avec le champ Mot de passe initial rempli et le bouton Suivant",400]
+====
+. Sous *Nom d'utilisateur*, conservez `admin` ou saisissez un autre nom de 1 à 100 lettres, chiffres, `.`, `_` et `-`.
++
+.Le formulaire du compte
+image::ROOT:webgui/setup-account-empty.png["Page Configurer l'appareil avec le Nom d'utilisateur admin, les champs vides Nouveau mot de passe et Confirmation, le bouton Configurer grisé et le lien Retour",400]
+. Saisissez le mot de passe sous *Nouveau mot de passe* et répétez-le sous *Confirmation*.
++
+.Le formulaire du compte rempli
+image::ROOT:webgui/setup-account-filled.png["Page Configurer l'appareil avec le Nom d'utilisateur admin, les deux champs de mot de passe remplis, le cadre vert d'un mot de passe suffisamment robuste autour de Nouveau mot de passe et le bouton Configurer activé",400]
++
+[.only-security]
+Laissez *Créer des identifiants ONVIF pour un système de gestion vidéo* coché pour créer les identifiants ONVIF de votre VMS.
++
+[.only-security]
+.Le formulaire du compte avec la case ONVIF
+image::ROOT:webgui/setup-account-onvif.png["Page Configurer l'appareil avec le Nom d'utilisateur admin, les deux champs de mot de passe remplis, la case cochée Créer des identifiants ONVIF pour un système de gestion vidéo. Ils s'affichent une fois l'appareil configuré. et le bouton Configurer",400]
+. Cliquez sur *Configurer*.
+
+La page indique *L'appareil est configuré. Vous êtes connecté en tant que* suivi du nom.
+
+.L'appareil est configuré
+image::ROOT:webgui/setup-done.png["Page Configurer l'appareil avec les trois points de progression, la barre verte L'appareil est configuré. Vous êtes connecté en tant que admin. et le bouton Continuer",400]
+
+[.only-security]
+Si la case ONVIF est cochée, elle affiche aussi le *Nom d'utilisateur* et le *Mot de passe* ONVIF avec des boutons de copie. Le nom d'utilisateur est le nom du compte administrateur, et le mot de passe est une xref:onvif/authentication.adoc[clé d'application] de ce compte. Le mot de passe n'est affiché qu'une seule fois ; saisissez les deux dans votre VMS.
+
+[.only-security]
+.L'appareil est configuré, avec les identifiants ONVIF
+image::ROOT:webgui/setup-done-onvif.png["Page Configurer l'appareil avec la barre verte L'appareil est configuré. Vous êtes connecté en tant que admin., les identifiants ONVIF Nom d'utilisateur admin et Mot de passe avec des boutons de copie, la remarque indiquant qu'ils ne seront plus affichés, et le bouton Continuer",400]
+
+Cliquez sur *Continuer* pour ouvrir le tableau de bord.
+
+[.only-security]
+.Le tableau de bord après la configuration
+image::ROOT:webgui/webgui-tour-dashboard-security.png["WebGUI avec la barre latérale, le compte admin et le Tableau de bord avec l'image produit Blickfeld QbProtect",800]
+
+[.only-volume]
+.Le tableau de bord après la configuration
+image::ROOT:webgui/webgui-tour-dashboard-volume.png["WebGUI avec la barre latérale, le compte admin et le Tableau de bord avec l'image produit Blickfeld QbVolume",800]
+
+[.only-basic]
+.Le tableau de bord après la configuration
+image::ROOT:webgui/webgui-tour-dashboard-basic.png["WebGUI avec la barre latérale, le compte admin et le Tableau de bord avec l'image produit Blickfeld QbBasic",800]
+
+[.only-qb2]
+.Le tableau de bord après la configuration
+image::ROOT:webgui/webgui-tour-dashboard.png["WebGUI avec la barre latérale, le compte admin et le Tableau de bord avec l'image produit Blickfeld Qb2",800]
+
+La prochaine fois que vous ouvrez la WebGUI, elle affiche la page *Se connecter*.
+Tant que le seul compte s'appelle `admin`, elle ne demande que le *Mot de passe*. Sinon, elle demande aussi le *Nom d'utilisateur*.
+Le sélecteur de langue sous image:ROOT:icons/question-mark-circle.svg[Point d'interrogation,16] définit la langue de la WebGUI.
+
+.La page de connexion d'un appareil avec plusieurs comptes
+image::ROOT:webgui/login-sign-in.png["Page Se connecter avec le logo Blickfeld, le point d'interrogation menant à ce guide, le sélecteur de langue Français, les champs Nom d'utilisateur et Mot de passe, l'interrupteur Se souvenir de moi et le bouton Se connecter",320]
+
+[[_factory_credentials]]
+== Identifiants d'usine
+
+Chaque appareil Qb possède ses propres identifiants. Ils sont imprimés sur l'étiquette située sous le boîtier.
+
+.Étiquette de l'appareil avec le numéro de série (S/N) et le mot de passe initial (PW)
+image::operation:device-label.png["Étiquette de l'appareil avec les logos Blickfeld et Qb2, un code QR, le type, le numéro de série S/N ABC123XYZ, les deux adresses MAC, le mot de passe initial PW password1234, les marquages de certification et les avertissements laser",600]
+
+S/N:: Le numéro de série, dans cet exemple `ABC123XYZ`. Il fait partie du nom d'hôte de l'appareil.
+PW:: Le mot de passe initial, dans cet exemple `password1234`. La configuration l'accepte comme preuve que vous avez l'appareil à portée de main, et *Tapoter l'appareil* fonctionne aussi.
+
+Notez les deux avant de monter l'appareil, car l'étiquette est ensuite difficile d'accès.
+
+[[_forgot_password]]
+== Mot de passe oublié
+
+Lorsque le mot de passe d'un administrateur est perdu et qu'aucun autre administrateur ne peut le réinitialiser, cliquez sur *Mot de passe oublié ?* sur la page *Se connecter*.
+La page *Mot de passe oublié* propose les moyens que cet appareil autorise. Les deux peuvent être désactivés, voir xref:guides:security_hardening.adoc[].
+
+.La page Mot de passe oublié avec les deux moyens
+image::ROOT:webgui/forgot-password.png["Page Mot de passe oublié avec les choix Réinitialiser l'appareil, Confirmez l'accès physique en tapotant l'appareil, et Récupérer avec le support Blickfeld, et le lien Retour à la connexion",400]
+
+[[_reset_device]]
+=== Réinitialiser l'appareil
+
+[WARNING]
+====
+Cette opération efface tous les comptes, paramètres et configurations de l'appareil, y compris ses paramètres réseau.
+====
+
+. Cliquez sur *Réinitialiser l'appareil*, puis sur *Démarrer*.
++
+.Réinitialiser l'appareil avant le démarrage
+image::ROOT:webgui/forgot-password-reset-device.png["Page Réinitialiser l'appareil avec l'avertissement jaune indiquant que tous les comptes, paramètres et configurations sont effacés, les étapes Tapotez trois fois l'appareil, Téléchargez le rapport de diagnostic et Effacer et redémarrer, et le bouton Démarrer",400]
+. Dans les 3 minutes que la page décompte, touchez doucement le dessus de l'appareil du bout du doigt, trois fois à un rythme régulier.
++
+.La page attend les tapotements
+image::ROOT:webgui/forgot-password-reset-taps.png["Page Réinitialiser l'appareil avec un dessin de trois tapotements au même rythme sur l'appareil, l'instruction de toucher le dessus de l'appareil, Il reste 2:55, le bouton Annuler et les étapes en attente Téléchargez le rapport de diagnostic et Effacer et redémarrer",400]
++
+La page affiche *Tapotements reconnus*. Les étapes suivantes doivent être effectuées dans les 10 minutes.
+. Cliquez sur *Télécharger le rapport de diagnostic*. Il conserve une copie de ce qui se trouve sur l'appareil pour le Support Blickfeld.
++
+Si le téléchargement échoue, réessayez, ou cliquez sur *continuez sans*.
+. Maintenez enfoncé *Effacer et redémarrer*.
+
+L'appareil redémarre en trois minutes environ avec les paramètres réseau de sa livraison : il obtient une adresse par DHCP et dispose aussi de l'adresse `192.168.26.26`.
+Si la page a été ouverte à cette adresse, elle mène à *Configurer l'appareil*. Sinon, ouvrez l'appareil à sa nouvelle adresse.
+
+Jusqu'à *Effacer et redémarrer*, *Annuler*, la fermeture de la page ou l'expiration du délai arrêtent la réinitialisation sans rien modifier.
+
+[[_recover_with_blickfeld_support]]
+=== Récupérer avec le support Blickfeld
+
+La configuration de l'appareil est conservée.
+
+. Cliquez sur *Récupérer avec le support Blickfeld*.
+. Copiez le code de récupération avec le bouton de copie et envoyez-le au xref:service_and_maintenance:customer_service.adoc[Support Blickfeld].
++
+.Le code de récupération et le champ Jeton
+image::ROOT:webgui/forgot-password-recovery-code.png["Page Récupérer avec le support Blickfeld avec le code de récupération abc123xyz.q7Hn2kWx9Lp3Rt5V.4f1e, son bouton de copie, la remarque Valable jusqu'à 24 heures, sauf si l'appareil redémarre avant, et le champ Jeton vide",400]
++
+Le code est valable jusqu'à 24 heures, sauf si l'appareil redémarre avant.
+. Collez sous *Jeton* le jeton que le Support Blickfeld vous renvoie.
++
+La page indique *Jeton accepté*.
+. Sous *Compte administrateur*, sélectionnez le compte à récupérer.
+. Saisissez le nouveau mot de passe sous *Nouveau mot de passe* et *Confirmation*, puis cliquez sur *Définir le nouveau mot de passe*.
++
+.Jeton accepté et nouveau mot de passe saisi
+image::ROOT:webgui/forgot-password-recovery-token.png["Page Récupérer avec le support Blickfeld avec un exemple de jeton sous Jeton, Jeton accepté, Compte administrateur admin, les deux champs de mot de passe remplis et le bouton Définir le nouveau mot de passe",400]
+. Lorsque la page indique *Le mot de passe de* suivi du compte *a été défini.*, cliquez sur *Se connecter*.
++
+.Le mot de passe a été défini
+image::ROOT:webgui/forgot-password-recovered.png["Barre verte Le mot de passe de admin a été défini. avec le bouton Se connecter",400]
+
+[[_advanced]]
+== Dépannage
+
+L'étiquette est absente ou illisible::
+Le numéro de série figure aussi sur l'étiquette du carton d'expédition. Le code QR de cette étiquette contient le numéro de série et le mot de passe initial en texte brut, séparés par deux-points.
++
+.Contenu du code QR : numéro de série et mot de passe initial
+image::operation:qr-code-content.svg["Code QR décodé indiquant ABC123XYZ:password1234",400]
++
+De nombreuses applications d'appareil photo ne réagissent qu'aux liens ou aux contacts contenus dans un code QR. Utilisez une application qui affiche le texte brut.
+Si aucune des deux étiquettes n'est disponible, configurez l'appareil en le tapotant.
+
+Le nom d'hôte `qb2-ABC123XYZ.local` ne peut pas être résolu::
+Ouvrez l'appareil par l'adresse IP que le serveur DHCP lui a attribuée, par exemple `https://192.168.1.42/`, et poursuivez avec l'avertissement de certificat. Sans serveur DHCP, utilisez l'xref:firmware_networking.adoc#_fall_back_ip_address[adresse IP de secours].
+
+La page affiche `Exceeded maximum number of login attempts - Please retry in` suivi d'un nombre de secondes::
+Après cinq mots de passe erronés, l'appareil refuse toute nouvelle tentative pendant cinq minutes au maximum. Attendez le temps indiqué, puis connectez-vous avec le bon mot de passe.
+
+La page indique *Les tapotements n'ont pas été détectés.*::
+L'appareil n'a pas reconnu trois tapotements à temps. Réessayez. Le tapotement peut ne pas fonctionner dans tous les environnements ; si les tapotements échouent toujours, utilisez *Récupérer avec le support Blickfeld*.
+
+Le jeton est refusé::
+*Ce jeton est destiné à un autre appareil.* ou *Ce jeton correspond à un code de récupération antérieur. Envoyez le code actuel au support Blickfeld.* : le code de récupération a changé, après un redémarrage ou au plus tard après 24 heures. Envoyez le code actuel.

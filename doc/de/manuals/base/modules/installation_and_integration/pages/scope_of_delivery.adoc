@@ -1,0 +1,61 @@
+= Lieferumfang
+:page-lang: de
+:page-translation: ai
+
+[[_what_is_in_the_box]]
+== Was im Karton enthalten ist
+
+* Der [.only-security]##QbProtect##[.only-volume]##QbVolume##[.only-qb2]##Qb2##[.only-basic]##QbBasic## in der bestellten Variante, mit Schutzkappen auf den Anschlüssen.
+
+//-
+[.not-security]
+* Die WLAN-Antenne.
+
+//-
+* Die xref:ROOT:attachment$qb2_quick_start_manual_and_safety_information.pdf[Kurzanleitung und Sicherheitshinweise], die auch die Konformitätsangaben enthält.
+
+Der Versandkarton trägt ein Etikett mit der Seriennummer des Sensors und einem QR-Code, der die Seriennummer und das Initialpasswort enthält. Beides ist auch auf dem Etikett an der Unterseite des Gehäuses aufgedruckt.
+Notieren Sie beides, bevor Sie den Sensor montieren, siehe xref:operation:authentication.adoc#_factory_credentials[Werkszugangsdaten].
+
+[[_what_you_order_separately]]
+== Was Sie separat bei Blickfeld bestellen können
+
+[cols="1,3",options="header"]
+|===
+| Zubehör | Beschreibung
+
+| Ethernet-Kabel
+| Längen von 3 m, 7 m und 10 m. X-codierter M12-Steckverbinder auf der Sensorseite, RJ45 auf der anderen Seite, Cat. 6a, UV-beständig, halogenfrei, mit PUR-Mantel.
+
+| Schwenk-Neige-Halterung
+| Hält den Sensor an einer Wand oder einem Mast und ermöglicht das Drehen und Neigen zur Ausrichtung.
+
+| Wetterschutzdach
+| Zusatz für Außeninstallationen, wird zusammen mit der Schwenk-Neige-Halterung montiert.
+
+| [.only-security]#Doppelsensorhalterung#
+| Hält zwei Sensoren an einem Mast, einen entlang eines Zauns nach vorne und einen nach hinten gerichtet, siehe xref:mounting.adoc#_dual_sensor_mount[Doppelsensorhalterung].
+|===
+
+Wenden Sie sich für Zubehör und Montagelösungen an sales@blickfeld.com.
+
+[[_check_the_delivery]]
+== Lieferung prüfen
+
+. Prüfen Sie den Karton auf Transportschäden, bevor Sie ihn öffnen.
+. Prüfen Sie, ob die oben aufgeführten Teile im Karton enthalten sind.
+. Notieren Sie die Seriennummer vom Kartonetikett, um die Sensoren vor Ort zu unterscheiden.
+. Prüfen Sie Gehäuse und Fenster auf Beschädigungen. Betreiben Sie keinen sichtbar beschädigten Sensor.
+
+Wenn etwas fehlt oder beschädigt ist, wenden Sie sich mit der Seriennummer vom Kartonetikett an den xref:service_and_maintenance:customer_service.adoc[Blickfeld-Support]: support@blickfeld.com.
+
+[[_handle_and_store_the_sensor]]
+== Sensor handhaben und lagern
+
+* Bewahren Sie den Sensor bis zur Montage in seiner Originalverpackung auf und lagern Sie ihn darin an einem trockenen Ort.
+* Lassen Sie den Sensor nicht fallen. Starke Stöße und Vibrationen können seine Optik dauerhaft beschädigen.
+* Lassen Sie die Schutzkappen auf jedem Anschluss, an dem nichts angeschlossen ist.
+* Vermeiden Sie es, das Fenster mit den Fingern zu berühren.
+* Wenn das Fenster eine Schutzfolie trägt, entfernen Sie diese, bevor Sie den Sensor in Betrieb nehmen.
+* Verwenden Sie für den Transport die Originalverpackung, kennzeichnen Sie den Karton als zerbrechlich und wählen Sie einen zuverlässigen Spediteur mit Versicherung.
+* Bewahren Sie die Kurzanleitung beim Sensor auf.

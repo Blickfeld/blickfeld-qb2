@@ -1,3 +1,0 @@
-* Introduction
-** xref:introduction:feature_availability_by_product.adoc[]
-** xref:introduction:webgui_tutorial.adoc[]

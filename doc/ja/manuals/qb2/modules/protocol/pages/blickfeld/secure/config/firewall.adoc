@@ -1,0 +1,49 @@
+[#_blickfeld_secure_config_Firewall]
+= Firewall
+
+Configuration options for the firewall. A change takes effect immediately.
+
+.Available fields in blickfeld.secure.config.Firewall
+|===
+| Field | Type | Default | Unit
+
+.2+| *disable_insecure_network_ports* | optional bool| - | - 
+3+| Disable all insecure, unencrypted & unauthenticated, network interface ports. 
+ 
+[NOTE] 
+This might break compatibility with client applications e.g. a normal  HTTP call 
+to http://qb2-xxxxx will fail.
+
+.2+| *flow_port_forwardings* | repeated xref:blickfeld/secure/config/firewall.adoc#_blickfeld_secure_config_Firewall_PortForwarding[PortForwarding] | - | - 
+3+| The given ports are forwarded to custom applications in the blickfeld flow.
+
+.2+| *rtsp_port* | optional uint32| - | - 
+3+| The port the RTSP video stream is served on. Zero means the default, 554.
+
+.2+| *disable_rtsp_port* | optional bool| - | - 
+3+| Refuse the RTSP video stream entirely: the port is not opened and nothing listens on it.
+
+|===
+
+[#_blickfeld_secure_config_Firewall_PortForwarding]
+== Port Forwarding
+
+Rule for port forwarding
+
+.Available fields in blickfeld.secure.config.Firewall.PortForwarding
+|===
+| Field | Type | Default | Unit
+
+.2+| *port* | uint32| - | - 
+3+| Port which should be forwarded. 
+ 
+NOTE: Due to security policies, only ports between 10000 to 10099 are allowed.
+
+.2+| *from_ip_network* | string| - | - 
+3+| The port forwarding is only allowed for the given IP address or subnet. 
+ 
+The address should be specified in dot-decimal format (quad-dotted notation of four decimal 
+integers, ranging from 0 to 255 each) including netmask prefix as follows "ip_address/prefix".
+
+|===
+

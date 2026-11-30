@@ -1,0 +1,134 @@
+= Service: License
+
+NOTE: This API is officially released and maintained.
+
+License service to assign a product variant and metadata to a Qb2. 
+ 
+The license is cryptographically singed and configured during production. 
+A configured license can only be replaced by another valid license for this device. 
+ 
+A license contains the specific product variant and can additionally contain 
+arbitrary metadata for the specfic customer or application.
+
+.Available methods
+|===
+| Method | Request | Response
+
+| *xref:#Get[]* | https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]| xref:blickfeld/secure/services/license.adoc#_blickfeld_secure_services_LicenseGetResponse[LicenseGetResponse]
+| *xref:#Set[]* | xref:blickfeld/secure/services/license.adoc#_blickfeld_secure_services_LicenseSetRequest[LicenseSetRequest]| https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]
+| *xref:#Activate[]* | xref:blickfeld/secure/services/license.adoc#_blickfeld_secure_services_LicenseActivateRequest[LicenseActivateRequest]| xref:blickfeld/secure/services/license.adoc#_blickfeld_secure_services_LicenseActivateResponse[LicenseActivateResponse]
+|===
+[#Get]
+== Get
+
+Get configured license, and the activation of a QbOS installation
+
+[#_blickfeld_secure_services_LicenseGetResponse]
+=== Response
+
+Response containing licensed product variant and metadata
+
+.Available fields in blickfeld.secure.services.LicenseGetResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *license* | xref:blickfeld/secure/data/license.adoc[data.License] | - | - 
+3+| The configured license
+
+.2+| *activation* | xref:blickfeld/secure/services/license.adoc#_blickfeld_secure_services_LicenseGetResponse_Activation[Activation] | - | - 
+3+| Unset on a device that is not a QbOS installation
+
+|===
+
+[#_blickfeld_secure_services_LicenseGetResponse_Activation]
+==== Activation
+
+Activation of a QbOS installation: locked until an activation file issued for its fingerprint is applied
+
+.Available fields in blickfeld.secure.services.LicenseGetResponse.Activation
+|===
+| Field | Type | Default | Unit
+
+.2+| *state* | xref:blickfeld/secure/services/license.adoc#_blickfeld_secure_services_LicenseGetResponse_Activation_State[State] | - | - 
+3+| Whether the installation is activated on this machine
+
+.2+| *fingerprint* | string| - | - 
+3+| Identifies this installation on this machine; an activation file is issued for it
+
+|===
+
+[#_blickfeld_secure_services_LicenseGetResponse_Activation_State]
+===== State
+
+Whether the installation is activated on this machine
+
+.Available values for blickfeld.secure.services.LicenseGetResponse.Activation.State enum
+[cols='25h,5,~']
+|===
+| Name | Value | Description
+
+| STATE_UNSPECIFIED ^| 0 | Not reported
+| STATE_LOCKED ^| 1 | Waiting for an activation file
+| STATE_ACTIVATED ^| 2 | Activated on this machine
+|===
+
+[#Set]
+== Set
+
+Set license
+
+[#_blickfeld_secure_services_LicenseSetRequest]
+=== Request
+
+Request to assign license to this Qb2
+
+.Available fields in blickfeld.secure.services.LicenseSetRequest
+|===
+| Field | Type | Default | Unit
+
+.2+| *token* | string| - | - 
+3+| JWT license string
+
+|===
+
+[#Activate]
+== Activate
+
+Activate a locked QbOS installation with an activation file issued for its fingerprint. The file carries 
+serial number, device credentials, license and the keys of the installation. The device reboots afterwards.
+
+[#_blickfeld_secure_services_LicenseActivateRequest]
+=== Request
+
+Activation file to apply
+
+.Available fields in blickfeld.secure.services.LicenseActivateRequest
+|===
+| Field | Type | Default | Unit
+
+.2+| *file* | bytes| - | - 
+3+| Serialized blickfeld.secure.data.Activation.File
+
+.2+| *admin_password* | string| - | - 
+3+| Password of the administrator account set up with the activation
+
+.2+| *admin_username* | string| - | - 
+3+| Name of the administrator account created with admin_password, `admin` if empty
+
+|===
+
+[#_blickfeld_secure_services_LicenseActivateResponse]
+=== Response
+
+Result of an activation
+
+.Available fields in blickfeld.secure.services.LicenseActivateResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *token* | string| - | - 
+3+| Access token of the administrator account created with admin_password, for a setup to continue signed in 
+after the reboot
+
+|===
+

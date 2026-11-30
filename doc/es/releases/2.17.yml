@@ -1,0 +1,95 @@
+version: '2.17'
+codename: MIRIAM
+date: '2026-07-09'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v2.17
+intro: Security zones can be tested on demand, and swarm mode moves to a leader and follower model.
+highlights:
+- title: Test alarms of security zones
+  text: Security zone intrusions can now be triggered manually via the zone management view — ideal for testing relay outputs and VMS integrations without entering the detection area. A flask icon next to each security zone lets operators inject test events (intrusion or tampering) on demand with a fixed 1-second duration. These injected test events appear in the viewer and alarm history with a dedicated flask icon. The feature is also accessible via the Flow API.
+  image: https://github.com/user-attachments/assets/3f71b553-7693-49f0-8d7b-0fb92cfe2117
+  application: security
+  summary: Trigger an intrusion or tampering test event for a security zone from zone management, for example to check relay outputs and the VMS without walking into the zone. Test events last 1 second, are marked with a flask icon in the event history, and can also be injected through the Flow API.
+  see:
+  - setup:zones.adoc#_test_a_security_zone
+  - security:event-history.adoc
+  - protocol:blickfeld/percept_processing/config/event_inject.adoc
+- title: Swarm with one leader sensor
+  text: 'The swarm mode has a new architecture for greater stability and scalability in security deployments. The swarm mode now follows a clear leader/follower model: the leader-sensor distributes configuration changes across all swarm members (scan pattern, perception settings, zones) and merges the combined foreground and object list, while follower-sensors handle motion detection and clustering independently. Frame synchronization ensures all sensors trigger the start of each frame, eliminating warping and sync artifacts in merged point clouds. Firmware version mismatches and missing data are surfaced as health warnings, giving operators clear visibility into swarm state.'
+  image: https://github.com/user-attachments/assets/d2995037-fe1b-493b-bb72-fcff8fffb6e8
+  application: platform
+  qbbasic: false
+  summary: A swarm has one leader sensor that distributes scan pattern, perception settings and zones to its followers and merges their foreground and object lists. All sensors start each frame together, so merged point clouds have no sync artifacts, and firmware mismatches or missing data appear as health warnings.
+  see:
+  - manual-qbprotect:operation:sensor_setup.adoc
+  - protocol:blickfeld/percept_pipeline/config/data_source.adoc
+- title: Lighter recordings
+  text: Recordings can now be further specified to e.g. only use a specific point cloud type or disable zone states, in order to reduce data load and file sizes where background data is not needed. This supports longer recording times.
+  image: https://github.com/user-attachments/assets/dd4d4ead-f75d-493c-90ff-aa113a2e3328
+  application: platform
+  qbbasic: false
+  summary: Choose what a recording contains, for example only one point cloud type or no zone states. Smaller files let you record for longer.
+  see:
+  - guides:recording.adoc
+  - protocol:blickfeld/toolkit/services/record.adoc
+- title: Turnaround detection in object-based zones
+  text: 'Directional security zones now detect turnarounds: objects entering from the allowed side and changing direction inside the zone will raise an alarm, restoring behavior needed for gateway and exit scenarios.'
+  image: https://github.com/user-attachments/assets/bc9fca28-46b4-43d8-8596-3b5e7704dd10
+  application: security
+  summary: With *Turnaround Detection*, an object-based security zone with a movement direction also raises an intrusion when an object that is already inside the zone turns around into the direction of the arrow, as needed at gateways and exits.
+  see:
+  - setup:zones.adoc#_object
+- title: WiFi off by default
+  text: The WiFi chip, integrated in the device, is now disabled by default. The WiFi feature can be activated by a button in the network setup and requires a device reboot.
+  image: https://github.com/user-attachments/assets/9360db74-444c-481c-b48e-ecf24d2eae96
+  application: platform
+  summary: The built-in WiFi is disabled by default. Turn it on with a button in the network setup; the device then needs a reboot.
+  see:
+  - operation:firmware_networking.adoc
+- title: Remote access for Blickfeld Support
+  image:
+  application: platform
+  summary: A button in the maintenance tab of the WebGUI grants Blickfeld Support remote access to your device. The device needs outbound HTTPS access for this.
+  see:
+  - service_and_maintenance:customer_service.adoc
+- title: ONVIF events survive disconnects
+  image:
+  application: security
+  summary: Pull-point subscriptions recover on their own when the VMS disconnects or the RTSP stream is interrupted, and events from up to 5 minutes are delivered on reconnect. The health service shows the HTTP agent name, so you can see which VMS is connected.
+  see:
+  - operation:onvif/events.adoc
+- title: Turn off support access
+  image:
+  application: platform
+  summary: For high-security sites you can disable token-based access for Blickfeld Support through the API.
+  see:
+  - protocol:blickfeld/secure/services/access_control.adoc
+gallery: []
+sections:
+- title: Swarm  Breaking Change
+  text: "The swarm architecture has changed from multi-master to a single leader/follower concept. **Existing swarms will be deactivated after upgrading** and must be manually re-enabled on the designated leader device.\n\nNote: Swarm remains in **BETA**. A stable release with significant performance improvements is planned for August.\n\n**Upgrade flow:**\n\n1. Export / backup the configuration of all swarm devices\n2. Upgrade all devices to the new firmware\n3. Choose one sensor as the leader and re-enable the swarm in the sensor setup\n4. Ensure that all alarm rule chains are attached to the leader"
+- title: Downgrade not supported after update
+  text: Due to security enhancements, downgrading to a previous release is not supported after updating.
+- title: Patch Release v2.17.8
+  text: "* Added support for [Genetec VMS](https://docs.blickfeld.com/qb2/Qb2/operation/onvif/vms/genetec.html)\n* Security enhancements"
+- title: Patch Release v2.17.9
+  text: '* Bugfix: Fix socket leak on cancelled percept pipeline teardown'
+- title: Patch Release v2.17.10
+  text: '* Bugfix: Frequent motion events could flush the persistent alarm history'
+- title: Bundle selection
+  text: Devices running firmware below v2.17.8 should use the qb2-bundle for this update. Once on v2.17.8 or newer, the qb-family bundle is used for all subsequent updates.
+breaking:
+- text: 'Export the configuration of every swarm device before the update: existing swarms are deactivated by it.'
+  qbbasic: false
+- text: Update all swarm devices, then re-enable the swarm in the sensor setup of the sensor you choose as leader.
+  qbbasic: false
+- text: Attach all alarm rule chains to the leader sensor.
+  qbbasic: false
+- Update a device that runs firmware older than 2.17.8 with the qb2-bundle; from 2.17.8 on, use the qb-family bundle.
+- Plan for the fact that you cannot downgrade to an earlier release after the update.
+fixes:
+- text: Genetec VMS is supported, and security is improved (2.17.8).
+  application: security
+- text: A socket leak when the percept pipeline is torn down is fixed (2.17.9).
+  qbbasic: false
+- text: Frequent motion events no longer flush the persistent alarm history (2.17.10).
+  application: security

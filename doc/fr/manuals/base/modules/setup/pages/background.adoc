@@ -1,0 +1,170 @@
+= Apprendre l'arrière-plan
+:page-lang: fr
+:page-translation: ai
+
+La détection de mouvement compare chaque image à un modèle appris de la scène, l'arrière-plan.
+Les points qui lui correspondent appartiennent à l'arrière-plan, comme le sol, les murs et les clôtures. Tout le reste constitue le premier plan.
+
+[.not-volume.not-basic]
+Le suivi d'objets[.not-qb2]## et les zones de sécurité##[.only-qb2]##, les zones de sécurité et les voies de circulation## travaillent sur le premier plan.
+[.only-qb2]#Les zones d'occupation comptent tous les points qu'elles contiennent et ne dépendent pas de l'arrière-plan.#
+
+[.not-volume.not-basic]
+[cols="1,3,2",options="header"]
+|===
+| Type | Gestion de l'arrière-plan | À utiliser pour
+
+| xref:operation:motion_detection/dynamic.adoc[*Dynamique*]
+| S'adapte en permanence et intègre lentement les changements durables.
+| Scènes extérieures et changeantes
+
+| xref:operation:motion_detection/static.adoc[*Statique*]
+| Appris une fois et conservé jusqu'à ce que vous le réinitialisiez. Tout changement de la scène reste au premier plan.
+| Scènes intérieures fixes
+|===
+
+[IMPORTANT.not-volume.not-basic]
+====
+Ne réinitialisez l'arrière-plan que lorsque la scène est vide.
+Tout ce qui se trouve dans la scène pendant l'apprentissage de l'arrière-plan en devient partie intégrante, et plus rien ne peut ensuite être détecté à cet endroit.
+Avec la détection de mouvement statique, apprenez l'arrière-plan avec un motif de balayage au moins aussi dense que tous les motifs que vous utiliserez.
+====
+
+[.not-volume.not-basic]
+[[_reset_the_background_from_the_configuration_dashboard]]
+== Réinitialiser l'arrière-plan
+
+. Assurez-vous que rien ne bouge dans le champ de vision du capteur.
+. Cliquez sur image:ROOT:icons/refresh.svg[Flèches circulaires,16] à l'un de ces deux endroits :
++
+* Dans la barre latérale, cliquez sur *Configuration*. Sur la carte *Détection de mouvement*, cliquez sur image:ROOT:icons/refresh.svg[Flèches circulaires,16] à côté de *Réinitialiser l'arrière-plan*. Son infobulle indique *reconstruire le modèle d'arrière-plan*. La carte affiche *réinitialisation de l'arrière-plan* jusqu'à ce que le capteur ait accepté la demande.
++
+.Carte Détection de mouvement du tableau de bord de configuration
+image::ROOT:webgui/configuration-motion-detection.png[Carte Détection de mouvement avec le bouton Réinitialiser l'arrière-plan,340]
+* Dans la barre latérale, cliquez sur *Configuration* > *Gestion des zones*. Dans la ligne *Détection* en bas du panneau de gauche, cliquez sur image:ROOT:icons/refresh.svg[Flèches circulaires,16], *Réinitialiser/reconstruire l'arrière-plan*. Vous voyez ici immédiatement le résultat sur le nuage de points en direct.
++
+.Configuration > Gestion des zones : le bouton de réinitialisation dans la ligne Détection en bas du panneau de gauche
+image::ROOT:webgui/zone-management-reset-background.png["Gestion des zones avec la barre latérale, le panneau de gauche et le nuage de points en direct : en bas du panneau de gauche, dans la ligne Détection, les flèches circulaires sont mises en évidence et affichent l'infobulle Réinitialiser/reconstruire l'arrière-plan",800]
+. Maintenez la scène vide pendant que le capteur enregistre les images d'initialisation. Selon la fréquence d'images et le nombre d'*Images d'initialisation*, cela peut prendre jusqu'à 60 secondes.
+
+[.not-volume.not-basic]
+[[_choose_static_or_dynamic_motion_detection]]
+== Choisir la détection de mouvement statique ou dynamique
+
+. Dans *Configuration* > *Gestion des zones*, fermez toute zone ouverte.
+. Dans la ligne *Détection*, cliquez sur image:ROOT:icons/cog.svg[Engrenage,16], *Paramètres de détection*.
++
+Le panneau *Paramètres de détection* s'ouvre à droite.
+. Sous *Soustraction d'arrière-plan*, choisissez le *Type* : *Dynamique* ou *Statique*.
++
+.Soustraction d'arrière-plan avec le *Type* *Statique*
+image::ROOT:webgui/perception-configuration-static.png["Panneau Paramètres de détection avec Soustraction d'arrière-plan, Type Statique sélectionné, Images d'initialisation 10 et Distance minimale 0.15 m",384]
+. Ajustez les paramètres de ce type, voir ci-dessous.
+. Cliquez sur *Appliquer*.
+. Réinitialisez l'arrière-plan avec la scène vide.
+
+.Paramètres de détection avec soustraction d'arrière-plan dynamique
+image::ROOT:webgui/perception-configuration.png["Panneau Paramètres de détection avec Soustraction d'arrière-plan de type Dynamique, Images d'initialisation, Modèle d'arrière-plan avec Pente de confiance et Confiance minimale, Prise en compte des objets avec Durée de fusion automatique des objets, Filtre de voisinage de premier plan avec Points minimum et Rayon de voisinage, l'interrupteur Filtre de bruit adaptatif et les boutons Fermer et Appliquer",384]
+
+[[_static]]
+=== Statique
+
+[cols="2,5,1,1",options="header"]
+|===
+| Paramètre | Effet | Plage | Valeur par défaut
+
+| *Images d'initialisation*
+| Images utilisées pour apprendre l'arrière-plan. Davantage d'images donnent un modèle plus précis, et la scène doit rester vide plus longtemps.
+| 1 à 30
+| 10
+
+| *Distance minimale*
+| Distance qu'un point doit avoir par rapport à l'arrière-plan pour être considéré comme premier plan. Une valeur plus faible est plus sensible et peut provoquer du bruit ou de fausses détections.
+| 0,05 à 0,5 m
+| 0,15 m
+|===
+
+[[_dynamic]]
+=== Dynamique
+
+[cols="2,5,1,1",options="header"]
+|===
+| Paramètre | Effet | Plage | Valeur par défaut
+
+| *Images d'initialisation*
+| Images utilisées pour apprendre le premier arrière-plan.
+| 1 à 30
+| 10
+
+| *Pente de confiance*
+| Vitesse de mise à jour de l'arrière-plan. Une valeur plus élevée intègre plus rapidement le bruit, comme la végétation qui bouge, mais peut aussi intégrer des objets qui devraient déclencher une alarme.
+| 0,0001 à 0,01
+| 0,005
+
+| *Confiance minimale*
+| Niveau de bruit attendu pour l'arrière-plan et le premier plan.
+| 0,1 à 0,5
+| 0,25
+
+| *Prise en compte des objets*
+| Lorsque cette option est activée, l'arrière-plan n'est pas mis à jour autour des objets détectés. Cela empêche les objets qui restent immobiles un certain temps, ou qui suivent toujours les mêmes trajectoires, de devenir arrière-plan.
+| Activé ou désactivé
+| Activé
+
+| *Durée de fusion automatique des objets*
+| Avec l'option *Prise en compte des objets* activée : lorsqu'un objet a été suivi pendant ce temps, sa zone est apprise à nouveau et l'objet devient arrière-plan. 0 désactive la fusion automatique.
+| 0 à 20 min
+| 10 min
+|===
+
+Sous ces deux paramètres, *L'intégration dans l'arrière-plan prendra ... images* indique le nombre d'images nécessaires pour qu'un nouvel élément qui reste en place devienne partie de l'arrière-plan. Il est calculé à partir de la *Pente de confiance* et de la *Confiance minimale*.
+
+[[_further_settings_in_the_same_panel]]
+=== Autres paramètres du même panneau
+
+[cols="1,4",options="header"]
+|===
+| Paramètre | Effet
+
+| *Filtre de voisinage de premier plan*
+| Supprime les points du premier plan ayant trop peu de voisins : moins de *Points minimum* dans le *Rayon de voisinage*. Voir xref:operation:object_tracking/detection.adoc[].
+
+| *Filtre de bruit adaptatif 🚧*
+| Supprime les points du premier plan à faible réflectivité. Disponible uniquement lorsque le filtre de voisinage du premier plan est activé.
+
+| *Historique des événements*
+| Enregistre les états et les objets 10 secondes avant et après chaque événement pour l'xref:security:event-history.adoc[historique des événements].
+|===
+
+[.not-volume.not-basic]
+*Surface minimale des objets* définit la surface de la boîte englobante en m² au-delà de laquelle un objet est considéré comme *Petit*, *Moyen* ou *Grand*, voir xref:operation:object_tracking/classification.adoc[].
+[.only-traffic]##Les zones de sécurité qui comptent les personnes utilisent ces classes. Les voies de circulation classent plutôt les véhicules selon leur hauteur ou un modèle et ignorent ces limites, voir xref:manual-qb2:traffic:how-it-works.adoc#_classification[Classification].##
+
+Les boutons en bas :
+
+[cols="1,4",options="header"]
+|===
+| Bouton | Effet
+
+| *Appliquer*
+| Enregistre les paramètres. Grisé tant que rien n'a changé.
+
+| *Fermer*
+| Ferme le panneau. Indique *Réinitialiser* dès que vous avez modifié quelque chose, et restaure alors les paramètres enregistrés.
+
+| *Réinitialisation d'usine*
+| Maintenez *Fermer* ou *Réinitialiser* enfoncé. Restaure les paramètres de détection d'usine.
+|===
+
+[.not-volume.not-basic]
+[[_troubleshooting]]
+== Dépannage
+
+Après un changement de motif de balayage, toute la scène est au premier plan::
+Avec la détection de mouvement dynamique, attendez les images d'initialisation ; l'arrière-plan est appris à nouveau de lui-même. Avec la détection de mouvement statique, réinitialisez l'arrière-plan avec la scène vide.
+
+La végétation qui bouge continue d'apparaître au premier plan::
+Utilisez la détection de mouvement dynamique, augmentez légèrement la *Pente de confiance* ou, si l'application le permet, placez une xref:zones.adoc#_exclusion[zone d'exclusion] autour de la végétation.
+
+Un objet retiré laisse derrière lui un objet fantôme::
+Le sol situé derrière lui était masqué pendant l'apprentissage de l'arrière-plan. La détection de mouvement dynamique l'intègre avec le temps. Avec la détection de mouvement statique, réinitialisez l'arrière-plan.

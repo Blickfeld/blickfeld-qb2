@@ -1,0 +1,37 @@
+= Open3Dでのポイントクラウド
+:page-lang: ja
+:page-translation: ai
+:imagesdir: ../assets/images
+
+センサーのポイントクラウドを https://www.open3d.org/[Open3D]で表示します。
+これらの例は xref:developer:client_libraries/python.adoc[Pythonライブラリ]を使用し、xref:working_principles:authentication.adoc#_application_key[アプリケーションキー]でサインインします。``qb2-xxxxxxxxx`` をお使いのセンサーのホスト名またはIPアドレスに、``application-key-for-qb2-xxxxxxxxx`` をキーのシークレットに置き換えてください。
+
+まずOpen3Dをインストールします。
+
+[,console]
+----
+pip install open3d
+----
+
+ポイントクラウドフレームを取得します。
+
+[source,python]
+----
+include::example$point_cloud_get.py[]
+----
+
+その `frame` の各ポイントの直交座標と強度を取得します。強度は0から1のグレー値になります。
+
+[source,python]
+----
+include::example$open3d_points.py[]
+----
+
+ポイントクラウド `pcd` をファイルに保存して表示します。
+
+[source,python]
+----
+include::example$open3d_show.py[]
+----
+
+ウィンドウ内の表示はマウスで回転できます。`draw_geometries` のパラメーター `front`、`lookat`、`up`、`zoom` は、ウィンドウが開く前のカメラを設定します。

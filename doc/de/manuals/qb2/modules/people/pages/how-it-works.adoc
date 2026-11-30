@@ -1,0 +1,108 @@
+= Wie der Qb2 Personen zählt
+:page-lang: de
+:page-translation: ai
+
+Der Qb2 zählt Personen mit seinen Sicherheitsfunktionen: Die Objektverfolgung verfolgt jede Person, Sicherheitszonen machen aus den Personen, die sie passieren, Ereignisse, und Belegungszonen melden, ob ein Bereich belegt ist.
+
+[IMPORTANT]
+====
+Die Personenzählung mit diesen Funktionen ist derzeit experimentell und wurde nicht an einem Gerät validiert. Prüfen Sie die Ergebnisse mit einer unabhängigen Zählung, bevor Sie sich darauf verlassen.
+====
+
+[[_applications]]
+== Anwendungen
+
+Personen zählen, die einen Eingang passieren:: Ein Ereignis, wenn eine Person die Zone in Pfeilrichtung durchquert.
+Ein- und Ausgänge zählen:: Dasselbe, einmal für jede Richtung.
+Sehen, wer sich in einem Bereich befindet:: Ein Ereignis, wenn die erste Person eintritt, und die im Bereich verfolgten Personen.
+Wissen, ob ein Bereich belegt ist:: Belegt oder frei und ein Ereignis bei jeder Änderung, auch für stillstehende Personen und dichte Menschenmengen.
+Die Zählungen weitergeben:: Die Ereignisse und die Zustände der Zonen, in Ihrem eigenen System. Die Ereignishistorie des Viewers summiert die Ereignisse nicht.
+
+[[_the_processing_behind_the_counts]]
+== Die Verarbeitung hinter den Zählungen
+
+Die Personenzählung nutzt die Sicherheitsverarbeitung: Die Bewegungserkennung trennt den bewegten Vordergrund vom statischen Hintergrund, die Objektverfolgung verfolgt die Vordergrundobjekte, und die Zonen werten sie in jedem Frame aus.
+
+[[_one_processing_per_sensor]]
+=== Eine Verarbeitung pro Sensor
+
+Ein Sensor führt jeweils eine Verarbeitung aus. Auf einem Qb2 entscheiden seine aktivierten Zonen, welche:
+
+. Solange eine Volumenzone aktiviert ist, misst der Sensor Volumen. Sicherheitszonen werden nicht ausgewertet. Der Zustand warnt davor nur bei einer punktbasierten Sicherheitszone, nicht bei den Zonen mit der Strategie *Objekt* oder *Richtung*.
+. Solange eine Fahrspurzone aktiviert ist, führt der Sensor die Verkehrsverarbeitung aus. Sie wertet nur Fahrspur- und Ausschlusszonen aus. Sicherheits- und Belegungszonen werden nicht ausgewertet, und es wird keine Warnung angezeigt.
+. Andernfalls führt der Sensor die Sicherheitsverarbeitung aus, die Sicherheits-, Belegungs- und Ausschlusszonen auswertet und Personen zählt.
+
+Planen Sie einen Sensor für die Personenzählung und einen weiteren für Fahrzeuge auf Fahrspuren.
+
+[[_object_tracking_detects_and_follows_people]]
+== Die Objektverfolgung erkennt und verfolgt Personen
+
+Die xref:operation:object_tracking/detection.adoc[Erkennung] gruppiert Punkte, die näher als 0,2 m beieinander liegen, zuzüglich 0,025 m pro Meter Entfernung vom Sensor, zu einem Objekt.
+Die xref:operation:object_tracking/tracking.adoc[Verfolgung] verfolgt jedes Objekt mit einer eindeutigen ID und fügt seinem Pfad etwa alle 1 m einen Punkt hinzu.
+Die xref:operation:object_tracking/classification.adoc[Klassifizierung] gibt ihm eine Größenklasse anhand der größeren vertikalen Seite seines Begrenzungsquaders: Eine einzelne frei stehende Person ist *Mittel*, eine Personengruppe meist ein *Groß*-Objekt.
+
+.Nur Objekte der ausgewählten Größen zählen
+image::shared:explainers/intrusion-detection.svg["Animierte Draufsicht auf eine Zone, in der ein Kleintier ignoriert und eine Person erkannt wird",480]
+
+* Der Begrenzungsquader umschließt nur die gemessenen Punkte. Von steil oben sind das hauptsächlich Kopf und Schultern, daher kann die Person in eine kleinere Klasse fallen. Eine teilweise verdeckte Person, ein Kind oder eine Person mit Gepäck oder Kinderwagen kann ebenfalls in eine andere Klasse fallen. Prüfen Sie die Klassen vor Ort.
+* Bei dynamischer Bewegungserkennung wird eine Person, die lange genug stillsteht, Teil des Hintergrunds und nicht mehr verfolgt. *Objektwahrnehmung* in den Erkennungseinstellungen verzögert dies, siehe xref:setup:background.adoc#_dynamic[Dynamisch]. Bei xref:operation:motion_detection/static.adoc[statischer Bewegungserkennung], für feste Innenraumszenen, bleibt die Person im Vordergrund.
+
+[[_count_crossings_with_a_directional_zone]]
+== Überquerungen mit einer Richtungszone zählen
+
+Eine Sicherheitszone mit der Strategie xref:setup:zones.adoc#_direction[*Richtung*] reagiert auf jedes verfolgte Objekt einer ausgewählten Größe, dessen Pfad die Mittelebene des Quaders in Richtung ihres Pfeils überquert, innerhalb der Breite und Höhe des Quaders.
+
+* Die Zone wertet jeden Track in Abschnitten von etwa 1 m aus. Eine Person muss etwa 1 m vor der Linie verfolgt worden sein und wird gezählt, sobald sie sich bis etwa 1 m über die Linie hinaus bewegt hat. Geht sie entgegen der Pfeilrichtung zurück, wird sie aus der Zählung der Zone entfernt.
+* Der *Alarm*-Zustand wird gesetzt, wenn die erste Person überquert, und bleibt gesetzt, solange eine Person, die überquert hat, noch verfolgt und gesehen wird, danach für die *Haltedauer*.
+* Jedes Mal, wenn der Alarm ausgelöst wird, protokolliert die Ereignishistorie ein Ereignis *«Zone» ausgelöst*, zusammen mit seiner Endzeit, sobald der Alarm endet.
+* Der Zustand der Zone listet die Track-ID jeder Person, die überquert hat und noch verfolgt wird.
+
+[cols="1,2,2",options="header"]
+|===
+| Wie Personen passieren | Ereignisse | Zustand der Zone
+
+| Eine Person nach der anderen
+| Ein Ereignis pro Person, die überquert, nachdem die vorherige das Sichtfeld verlassen hat und die Haltedauer abgelaufen ist.
+| Eine ID pro Person.
+
+| Zwei Personen kurz nacheinander
+| Der Alarm ist von der ersten noch gesetzt, daher kein zweites Ereignis.
+| Zwei IDs, solange die Verfolgung sie getrennt hält.
+
+| Zwei Personen nebeneinander
+| Enger beieinander als der Clustering-Abstand sind sie ein Objekt und überqueren einmal. Ist dieses Objekt *Groß* und zählt die Zone nur *Mittelgroße Objekte*, wird nichts gezählt.
+| Eine ID, oder keine, wenn das Objekt nicht eine der ausgewählten Größen hat.
+|===
+
+Neue IDs im Zustand der Zone zu zählen ist genauer, als Ereignisse zu zählen.
+
+[[_see_who_is_in_an_area_with_an_object_zone]]
+== Mit einer objektbasierten Zone sehen, wer sich in einem Bereich befindet
+
+Eine Sicherheitszone mit der Strategie xref:setup:zones.adoc#_object[*Objekt*] reagiert auf jedes verfolgte Objekt einer ausgewählten Größe, dessen Mittelpunkt sich in ihrem Quader befindet. Bedingungen wie eine Mindestlebensdauer oder Mindeststrecke verzögern den Alarm.
+
+* Der Alarm ist gesetzt, solange sich mindestens eine Person darin befindet. Seine Ereignisse zählen, wie oft der Bereich betreten wurde, nachdem er leer war, nicht wie viele Personen ihn betreten haben.
+* Der Zustand listet in jedem Frame die verfolgten Objekte der ausgewählten Größen im Quader.
+
+Der xref:protocol:blickfeld/percept_processing/services/objects.adoc[Objects-Dienst] der API liefert jedes verfolgte Objekt mit seiner Größenklasse, seiner Position und seinen objektbasierten Zonen, zum Zählen in einem beliebigen Bereich.
+
+[[_know_whether_an_area_is_occupied_with_an_occupancy_zone]]
+== Mit einer Belegungszone wissen, ob ein Bereich belegt ist
+
+Eine xref:setup:zones.adoc#_occupancy[Belegungszone] zählt die Punkte in ihrem Quader, bewegt oder nicht, reduziert auf einen Punkt pro Würfel von 5 cm, und ist ab ihrer *Mindestpunktzahl* belegt.
+Sie benötigt weder Bewegungserkennung noch Verfolgung, daher werden stillstehende Personen und dichte Menschenmengen erfasst.
+
+* Sie meldet belegt oder frei, keine Personenzahl. Feste Gegenstände im Quader zählen ebenfalls mit.
+* *Zustand invertieren* meldet belegt, solange sie weniger Punkte enthält, zum Beispiel für einen leeren Bahnsteig.
+* *Ereignisse erzeugen* führt jede Änderung in der Ereignishistorie als *«Zone» belegt* auf, mit ihrer Dauer.
+* Eine Sicherheitszone, die unter *Belegungszonen verknüpfen* verknüpft ist, ist ausgeschaltet, solange die Belegungszone belegt ist.
+
+[[_limits]]
+== Grenzen
+
+* Eine Zählung von Ereignissen ist nur genau, solange Personen einzeln passieren und die vorherige Person aus dem Blickfeld ist.
+* Personen, die enger als der Clustering-Abstand, etwa 0,2 m bis 0,3 m, beieinander sind, sind ein Objekt. In einer dichten Menschenmenge kann weder eine Richtungszone noch eine objektbasierte Zone sie zählen, und ein zweiter Sensor trennt sie nicht. Eine Belegungszone meldet weiterhin die Belegung.
+* Das Datenblatt nennt einen Einsatzbereich ab 1 m. Halten Sie die Köpfe der größten Personen mindestens 1 m vom Sensor entfernt.
+* Keine Prognosen, Warteschlangen oder Wartezeiten. Der Sensor meldet Überquerungen, Personen in einem Bereich und Belegung, während sie stattfinden.
+* Objektbasierte Zonen und Richtungszonen über mehrere Sensoren erfordern einen xref:setup:sensor-setup.adoc[Schwarm]. Andernfalls meldet der Zustand, dass diese Zonen mit mehreren Geräten nur im Schwarmmodus unterstützt werden.
+* Das LiDAR zeigt die Form einer Person, nicht das Gesicht oder andere identifizierende Merkmale. Mit einer Kamera in der Sensoreinrichtung speichert die Ereignishistorie zusätzlich das Kameravideo rund um jedes Ereignis, das Personen zeigen kann.

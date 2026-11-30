@@ -1,0 +1,41 @@
+= QbProtect
+:page-lang: de
+:page-translation: ai
+:page-pagination: next
+
+image::qbprotect.png[QbProtect,210,float=right]
+
+QbProtect schützt Perimeter, Fassaden, Tore, Objekte und Räume. Er verarbeitet seine 3D-Punktwolke direkt auf dem Gerät und erzeugt daraus Alarme: Er erkennt jedes bewegte Objekt, misst seine Größe und seine Bewegungsbahn und löst einen Alarm aus, wenn eine Person eine Sicherheitszone betritt. Die Alarme werden über ONVIF an das Videomanagementsystem (VMS) gesendet, zusammen mit einem RTSP-Videostream der Punktwolke. Dieses Handbuch gilt auch für QbProtect S und für einen Qb2, der für Sicherheitsanwendungen eingesetzt wird.
+
+Dieses Handbuch begleitet einen QbProtect vom Auspacken bis zum ersten Alarm und anschließend durch den täglichen Betrieb.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:security:plan-site.adoc[Installieren]*
+
+Planen Sie den Standort, wählen Sie die Montage und das Scanmuster, montieren und verbinden Sie die Sensoren.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Einrichten]*
+
+Wählen Sie das Scanmuster, richten Sie die Sensoren aus, prüfen Sie die Punktwolke in der Ansicht, lernen Sie den Hintergrund ein und zeichnen Sie die Sicherheitszonen.
+
+a|
+*xref:operation:onvif/index.adoc[Verbinden]*
+
+Senden Sie die Alarme und das Video über ONVIF an Ihr VMS oder mit MQTT, Blickfeld Flow oder der API an andere Systeme.
+
+a|
+*xref:security:event-history.adoc[Betreiben]*
+
+Sehen Sie sich Ereignisse an, verstehen Sie einen Alarm und unterscheiden Sie ein echtes Eindringen von einem Falschalarm.
+|===
+
+Neu beim Sensor? xref:security:how-it-works.adoc[] erläutert die Verarbeitung hinter jedem Alarm, und xref:operation:motion_detection/index.adoc[] und xref:operation:object_tracking/index.adoc[] gehen in die Details. Lesen Sie sie, bevor Sie die Szene einrichten.
+Was sich zuletzt geändert hat, steht in xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+Diese Seiten ergänzen die jedem Gerät beiliegende xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Kurzanleitung]. Ihre Sicherheitshinweise gelten jederzeit und haben Vorrang vor dieser Dokumentation.
+====

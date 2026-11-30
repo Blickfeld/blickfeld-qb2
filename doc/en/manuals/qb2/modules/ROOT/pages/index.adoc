@@ -1,0 +1,73 @@
+= Qb2
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:page-pagination: next
+
+image::qb2.png[Qb2,210,float=right]
+
+The Qb2 is Blickfeld's smart 3D LiDAR. It delivers high-precision 3D point cloud data and actionable insights such as object detection and tracking, as well as event triggering for applications in, for example, traffic management, smart infrastructure and automation.
+The Qb2 includes all features of the Qb-Series, for example the security zones of QbProtect and the volume measurement of QbVolume.
+In addition, this manual covers traffic lane detection, people counting and crowd management.
+A Qb2 used for security or volume measurement is described in the xref:manual-qbprotect::index.adoc[QbProtect] and xref:manual-qbvolume::index.adoc[QbVolume] manuals.
+
+[cols="2,3,2",options="header"]
+|===
+| Application | What the Qb2 reports | Read more
+
+| Traffic counting per lane
+| One event for each vehicle that leaves a lane, so you can count the vehicles per lane, per class and per period.
+| xref:traffic:how-it-works.adoc#_applications[Traffic applications]
+
+| Speed, size and class of vehicles
+| The speed, length, width and height of each vehicle, and its class in the 8+1 vehicle classification.
+| xref:traffic:how-it-works.adoc[]
+
+| People counting at entrances
+| Each person who passes a door, a gate or a security check one at a time, in each direction.
+| xref:people:how-it-works.adoc#_applications[People counting applications]
+
+| Occupancy of areas
+| Whether an area such as a platform or a waiting area is occupied or empty, and the persons tracked inside it.
+| xref:people:how-it-works.adoc#_applications[People counting applications]
+|===
+
+A sensor runs either traffic lanes or people counting, not both.
+
+[IMPORTANT]
+====
+People counting uses the security and occupancy zones, which are described in the xref:manual-qbprotect::index.adoc[QbProtect] manual. It is not a finished product: it does not count the people in a dense crowd, follow queues or estimate waiting times. See xref:people:how-it-works.adoc[].
+====
+
+This manual takes a Qb2 from the planning of the site to the first vehicle or count in your system.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:traffic:plan-site.adoc[Install it]*
+
+Plan the mounting above the xref:traffic:plan-site.adoc[lane] or the xref:people:plan-site.adoc[passage], then mount and connect the sensor.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Set it up]*
+
+Choose the scan pattern, align the sensor, check the point cloud in the Viewer, and lay out xref:traffic:set-up-lanes.adoc[one traffic lane zone per lane] or the xref:setup:zones.adoc[zones that count people].
+
+a|
+*xref:operation:push.adoc[Connect it]*
+
+Send vehicles, events and zone states to your system over MQTT, with Blickfeld Flow or through the API.
+
+a|
+*xref:traffic:read-vehicles.adoc[Operate it]*
+
+Read the xref:traffic:read-vehicles.adoc[vehicle data], or the events of the zones that count people in the xref:security:event-history.adoc[event history].
+|===
+
+New to the sensor? xref:traffic:how-it-works.adoc[] and xref:people:how-it-works.adoc[] explain the processing behind the results, and xref:operation:motion_detection/index.adoc[] and xref:operation:object_tracking/index.adoc[] go into the details. Read them before you set up the scene.
+What changed recently is in xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+These pages supplement the xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Quick Start Manual] shipped with each unit. Its safety information applies at all times and takes precedence over this documentation.
+====

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" data-i18n="true"
+     role="img" aria-label="2つのモデルポイントと、それぞれを中心とする最小距離の円、その付近に並ぶ一列のポイント。円の内側のポイントは背景、外側のポイントは前景に分類されます。">
+  <title>静的背景モデル</title>
+  <desc>
+    2つのモデルポイントがあり、それぞれに最小距離を半径とする緑色の点線の円が描かれています。その下を測定ポイントが一列に並び、一部は円の中を通っています。円の内側のポイントは輪で描かれ、背景です。両方の円の外側にあるポイントは黄色の点で描かれ、前景です。
+  </desc>
+
+  <defs><marker id="st-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+  <circle cx="240" cy="150" r="92" fill="#64CDBF" fill-opacity=".08" stroke="#64CDBF" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+  <circle cx="360" cy="150" r="92" fill="#64CDBF" fill-opacity=".08" stroke="#64CDBF" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+  <circle cx="240" cy="150" r="11" fill="currentColor" fill-opacity=".3"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="240" y="128" text-anchor="middle">モデルポイント</text>
+  <circle cx="360" cy="150" r="11" fill="currentColor" fill-opacity=".3"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="360" y="128" text-anchor="middle">モデルポイント</text>
+  <path d="M228 150 H150" stroke="currentColor" stroke-width="1.4" marker-end="url(#st-a)"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="140" y="140" text-anchor="end">最小距離</text>
+  <circle cx="60" cy="180" r="12" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="100" cy="180" r="12" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="140" cy="180" r="12" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="180" cy="180" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="220" cy="180" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="260" cy="180" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="300" cy="180" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="340" cy="180" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="380" cy="180" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="420" cy="180" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <circle cx="460" cy="180" r="12" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="500" cy="180" r="12" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <circle cx="540" cy="180" r="12" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor" x="590" y="50" text-anchor="start">分類結果：</text>
+  <circle cx="600" cy="72" r="7" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="616" y="76" text-anchor="start">背景</text>
+  <circle cx="600" cy="98" r="8" fill="#FFDF63" stroke="#33383A" stroke-width=".8" stroke-opacity=".4"/>
+  <text font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="currentColor" x="616" y="102" text-anchor="start">前景</text>
+</svg>

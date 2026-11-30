@@ -1,0 +1,21 @@
+Read the current volume of every volume zone with the Python client. Install the xref:developer:client_libraries/python.adoc[`blickfeld_qb2` library], save the script below as `read_volumes.py` and run it with the hostname of the sensor and the secret of an xref:working_principles:authentication.adoc#_application_key[application key] created in the WebGUI:
+
+[source,console]
+----
+pip install -U blickfeld_qb2
+python3 read_volumes.py qb2-<serial number> <application key>
+----
+
+[source,python]
+.read_volumes.py
+----
+include::shared:attachment$read_volumes.py[]
+----
+
+Output (example):
+
+[source,console]
+----
+include::shared:example$read_volumes.out[]
+----
+

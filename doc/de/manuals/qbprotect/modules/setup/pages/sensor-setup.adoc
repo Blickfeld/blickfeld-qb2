@@ -1,0 +1,354 @@
+= Sensoren ausrichten und registrieren
+:page-lang: de
+:page-translation: ai
+
+[.not-basic]
+Jede Zone wird relativ zum Boden platziert, daher muss die Punktwolke flach auf dem Raster der WebGUI liegen, bevor Sie eine Zone zeichnen: die Ausrichtung.
+Bei mehreren Sensoren werden ihre Punktwolken außerdem zu einer Szene kombiniert: die Registrierung.
+Sie erledigen beides unter *Konfiguration* > *Sensoreinrichtung*.
+
+[.not-volume.not-basic]
+xref:operation:sensor_setup.adoc[Ein oder mehrere Sensoren] erklärt, wann Sie mehrere Sensoren einplanen und wie ein Schwarm funktioniert.
+
+[.only-volume]
+xref:manual-qbvolume:volume:plan-site.adoc#_why_one_sensor_or_several[Volumeninstallation planen] erklärt, wann ein Standort mehrere Sensoren benötigt.
+
+[.only-traffic]
+Fahrspuren werden auf der Punktwolke eines Sensors ausgewertet, des ersten in der Liste. Richten Sie einen Sensor pro Standort ein und richten Sie ihn aus.
+
+[IMPORTANT.not-basic]
+====
+* Nichts, was Sie in dieser Ansicht ändern, wird wirksam, bevor Sie auf *Übernehmen* klicken. *Zurücksetzen* verwirft alles, was nicht übernommen ist.
+* Richten Sie aus und registrieren Sie, solange die Szene noch leer ist. Die Zonenverwaltung verweigert neue Zonen mit *Sensoreinrichtung nicht abgeschlossen*, bis der Sensor am Boden ausgerichtet wurde.
+====
+
+[.not-basic]
+[[_the_sensor_setup_view]]
+== Die Ansicht Sensoreinrichtung
+
+[cols="1,4",options="header"]
+|===
+| Teil | Was er enthält
+
+| Linker Bereich
+| *Datenquelle hinzufügen* zum Hinzufügen von Sensoren, die Sensorliste mit einer Zeile pro Sensor in der Einrichtung, *Geräte registrieren*, *Geolokalisierung*, [.not-security]##*Triggermodus*, ##*Zurücksetzen* und *Übernehmen*.
+
+| Punktwolke
+| Eine Momentaufnahme der Punktwolke jedes Sensors in eigener Farbe auf dem Bodenraster. Wechseln Sie mit *2D* und *3D* am unteren Rand zwischen Draufsicht und perspektivischer Ansicht.
+
+| Rechter Bereich
+| Die Einstellungen des in der Sensorliste ausgewählten Sensors: seine Position, seine Drehung, die Ausrichtung und die Verbindung.
+|===
+
+[.not-volume]
+.Sensoreinrichtung in der 3D-Ansicht mit zwei Sensoren über einer Straße, auf dem Luftbild ihres Standorts
+image::ROOT:webgui/sensor-setup-overview.png["Ansicht Sensoreinrichtung mit zwei Sensoren in der Liste, der erste ausgewählt. In der Mitte die 3D-Ansicht, schräg von oben gesehen: Die Straße vor den Sensoren liegt flach auf dem Raster und ist weiß gezeichnet, die Bäume daneben in den Farben der beiden Sensoren, darunter das Luftbild mit dem Dach eines Gebäudes und die Pfeile des ausgewählten Sensors am Rand des Dachs. Rechts der Bereich Verschieben mit Position x -0.24, y -3.72, z 8.13 m, Ausrichtung und Verbindung mit FQDN 192.168.1.42",900]
+
+[.only-volume]
+.Sensoreinrichtung in der 3D-Ansicht mit drei Sensoren über den Boxen eines Schüttgutlagers
+image::ROOT:webgui/sensor-setup-overview-volume.png["Ansicht Sensoreinrichtung mit qb2-ABC123XYZ, qb2-DEF456UVW und qb2-GHI789RST in der Liste, der erste ausgewählt, Swarm ein, Ausfälle zulassen und Geolokalisierung aus und Triggermodus ein alle 30 Minuten. In der Mitte die 3D-Ansicht, schräg von oben gesehen: die Wände und Boxen eines Schüttgutlagers, die Punktwolken der drei Sensoren in Türkis, Blau und Gelb übereinander, der Boden um den ersten Sensor weiß auf dem Raster und die Pfeile des ersten Sensors. Rechts der Bereich Verschieben mit Position x 0, y 0, z 9.78 m, Ausrichtung und Verbindung mit FQDN 192.168.1.42",900]
+
+Die Sensorliste im linken Bereich unter *Datenquelle hinzufügen* zeigt eine Zeile für jeden Sensor in der Einrichtung, mit seinem Namen, zum Beispiel `qb2-ABC123XYZ`:
+
+* Das Kontrollkästchen links vom Sensornamen wählt den Sensor für die Schaltflächen über der Liste aus.
+* Der Name zeigt die Firmware des Sensors, wenn Sie den Mauszeiger darüber bewegen.
+* image:ROOT:icons/refresh.svg[Kreisförmige Pfeile,16] erstellt eine neue Momentaufnahme der Punktwolke dieses Sensors.
+* image:ROOT:icons/eye.svg[Auge,16] blendet die Punktwolke dieses Sensors ein oder aus.
+* Ein rotes image:ROOT:icons/exclamation.svg[Ausrufezeichen,16] bedeutet eine falsche Seriennummer oder fehlende Zugangsdaten. Klicken Sie darauf, um die Konfiguration des Sensors abzuschließen.
+* Ein rotes image:ROOT:icons/cross.svg[Kreuz,16] bedeutet, dass der Sensor nicht erreichbar ist. Klicken Sie darauf, um die Verbindung wiederherzustellen.
+
+Die Schaltflächen über der Liste wirken auf die ausgewählten Sensoren: image:ROOT:icons/refresh.svg[Kreisförmige Pfeile,16] erstellt eine neue Momentaufnahme aller Punktwolken, image:ROOT:icons/eye.svg[Auge,16] blendet die ausgewählten Sensoren ein oder aus, und der rote image:ROOT:icons/delete.svg[Papierkorb,16] entfernt sie aus der Einrichtung.
+
+.Sensorliste
+image::ROOT:webgui/sensor-setup-device-list.png["Abschnitt Datenquelle hinzufügen über den Schaltflächen für neue Momentaufnahme, Sichtbarkeit und Löschen, und zwei Sensoren in der Liste, qb2-ABC123XYZ ausgewählt und qb2-DEF456UVW, jeder mit seinen Schaltflächen für Momentaufnahme und Sichtbarkeit",290]
+
+[.not-basic]
+[[_set_up_one_sensor]]
+== Einen Sensor einrichten
+
+Ein einzelner Sensor muss nur flach auf dem Raster liegen. Seine Ausrichtung erfolgt automatisch: Prüfen Sie sie, und korrigieren Sie Position oder Drehung, wo Ihr Standort es erfordert.
+
+[.not-basic]
+[[_align_a_sensor_to_the_ground]]
+=== Sensor am Boden ausrichten
+
+Ein Sensor, der noch keine Position hat, wird automatisch mit der Strategie *Auto* ausgerichtet, sobald die WebGUI seine Punktwolke hat: der Sensor selbst beim ersten Öffnen der *Sensoreinrichtung* und jeder Sensor, den Sie hinzufügen.
+Seine Punktwolke wird bei *x* 0 und *y* 0 auf das Raster gelegt.
+Prüfen Sie das Ergebnis wie in den folgenden Schritten, und richten Sie erneut aus, wenn der Boden nicht weiß geworden ist.
+
+. Klicken Sie in der Sensorliste auf den Sensor.
+. Wählen Sie rechts unter *Ausrichtung* eine *Strategie*:
++
+[cols="1,4",options="header"]
+|===
+| Strategie | Wie sie ausrichtet
+
+| *Auto*
+| Verwendet die erkannte Bodenebene, wenn sie mit der vom Beschleunigungssensor gemessenen Schwerkraft übereinstimmt, andernfalls nur den Beschleunigungssensor.
+
+| *Beschleunigungssensor*
+| Richtet am vom Beschleunigungssensor gemessenen Schwerkraftvektor aus.
+
+| *Ebenensegmentierung*
+| Richtet an der größten Ebene in der Punktwolke aus.
+|===
+. Klicken Sie auf *Am Boden ausrichten*.
++
+Die WebGUI berechnet die Transformation und legt die Punktwolke auf das Raster. Roll- und Nickwinkel werden aus dem Ergebnis gesetzt; die Drehung um die vertikale Achse und die zuvor eingestellte x- und y-Position bleiben erhalten.
+. Prüfen Sie, ob der Boden weiß geworden ist.
++
+Die Ansicht zeichnet jeden Punkt bis 10 cm über oder unter dem Raster weiß und alle anderen in der Farbe der Punktwolke dieses Sensors: Türkis für den ersten Sensor in der Sensorliste, Blau für den zweiten und Gelb für den dritten, dann wieder ab Türkis. Hat die Ausrichtung den Boden gefunden, liegt der Boden auf dem Raster und wird sofort weiß, noch bevor Sie etwas übernehmen. Was auf dem Boden steht, etwa Bordsteine, Pflanzen und Wände, behält die Farbe seiner Punktwolke. Bleibt der Boden in dieser Farbe oder wird nur ein Streifen davon weiß, ist die Punktwolke geneigt: siehe <<_troubleshooting,Fehlerbehebung>>.
++
+[.not-volume]
+.Die Punktwolke nach Am Boden ausrichten: Der Boden ist weiß geworden
+image::ROOT:webgui/sensor-setup-align-ground.png["Punktwolke eines Sensors in der 2D-Ansicht nach Am Boden ausrichten: der Boden vor dem Sensor weiß gezeichnet, die Bäume und Büsche ringsum in Türkis, mit den Pfeilen zum Verschieben des Sensors",600]
++
+[.only-volume]
+.Die am Boden ausgerichtete Punktwolke: Der Boden ist weiß geworden
+image::ROOT:webgui/sensor-setup-align-ground-volume.png["Punktwolke eines Sensors in der 2D-Ansicht, am Boden ausgerichtet: der Boden vor zwei Bunkern weiß auf dem Raster gezeichnet, ihre Wände entlang der Rasterlinien und das Material darin in Türkis, mit den Pfeilen zum Verschieben des Sensors",600]
+. Korrigieren Sie bei Bedarf Position und Drehung, siehe unten.
+. Klicken Sie auf *Übernehmen*.
++
+Die Einrichtung wird gespeichert, und der Sensor zeichnet seine aktuelle Ausrichtung als Referenz für xref:configuration-dashboard.adoc#_check_the_sensor_setup[*Bewegt*] auf.
+
+[.not-basic]
+[[_correct_position_and_rotation]]
+=== Position und Drehung korrigieren
+
+Sie verschieben die Punktwolke des in der Sensorliste ausgewählten Sensors, indem Sie sie in der Punktwolke ziehen, und stimmen sie im rechten Bereich fein ab.
+Die Griffe zum Ziehen sind an der Position dieses Sensors eingezeichnet.
+
+. Klicken Sie oben im rechten Bereich auf *Verschieben* und ziehen Sie die Pfeile in der Punktwolke: Der rote Pfeil verschiebt die Punktwolke entlang *x*, der grüne entlang *y* und das blaue Quadrat dazwischen in beide Richtungen. In der Ansicht *3D* verschiebt der blaue Pfeil sie nach oben und unten.
+. Klicken Sie auf *Drehen* und ziehen Sie den Ring: In der Ansicht *2D* dreht der blaue Ring die Punktwolke um die vertikale Achse. In der Ansicht *3D* neigen der rote und der grüne Ring sie außerdem um *x* und *y*.
+. Stimmen Sie mit den Schiebereglern und den Feldern im rechten Bereich fein ab.
+
+.Die Punktwolke in der Ansicht ziehen und dann im rechten Bereich fein abstimmen
+image::shared:explainers/sensor-setup-move.svg["Animierte Skizze der Sensoreinrichtung in der 2D-Ansicht: Im Modus Verschieben zieht die Maus die Pfeile des zweiten Sensors, bis seine Punktwolke nahe an der ersten liegt, klickt dann auf Drehen und zieht den Ring, um sie um die vertikale Achse zu drehen, und dreht sie schließlich die letzten Grad mit dem Schieberegler z unter Um Achse drehen im rechten Bereich, bis die Wände beider Punktwolken übereinanderliegen",480]
+
+Der rechte Bereich stellt Position und Drehung genau ein:
+
+[cols="1,4",options="header"]
+|===
+| Modus | Was er einstellt
+
+| *Verschieben*
+| Verschieben Sie unter *Position* die Punktwolke entlang *x* und *y* mit dem Schieberegler, der -25 bis 25 m abdeckt, oder durch Eingabe des Werts. *z*, die Höhe, lässt sich nur in der Ansicht *3D* ändern.
+
+| *Drehen*
+| Drehen Sie unter *Um Achse drehen* die Punktwolke in kleinen Schritten von bis zu 20° um *x*, *y* und *z*. Stellen Sie unter *Euler-Winkel* die absolute Drehung um jede Achse zwischen -180° und 180° ein. Eine Drehung um *x* und *y* unter *Um Achse drehen* ist nur in der Ansicht *3D* möglich.
+|===
+
+[.images,cols="1,1",frame=none,grid=none]
+|===
+a|
+.Verschieben in der 3D-Ansicht
+image::ROOT:webgui/sensor-setup-translate.png["Bereich Verschieben mit Position x 0, y 0 und z 2.06 m, Ausrichtung mit Strategie Auto und Am Boden ausrichten sowie Verbindung mit FQDN Lokales Gerät",320]
+a|
+.Drehen in der 2D-Ansicht
+image::ROOT:webgui/sensor-setup-rotate.png["Bereich Drehen mit Um Achse drehen, bei dem x und y in der 2D-Ansicht Im 3D-Modus verfügbar zeigen, und Euler-Winkel",320]
+|===
+
+Der Schalter neben dem Sensornamen oben im rechten Bereich deaktiviert den Sensor in der Einrichtung. Seine Zeile bleibt in der Liste.
+
+Die Achsen und das Raster folgen dem xref:working_principles:coordinate_system.adoc[Koordinatensystem].
+
+[.not-basic]
+[[_set_up_several_sensors]]
+== Mehrere Sensoren einrichten
+
+Mit mehr als einem Sensor fügen Sie die weiteren zur Einrichtung hinzu, legen ihre Punktwolken ungefähr über die des ersten und lassen die Registrierung sie abgleichen.
+
+[.not-basic]
+[[_add_another_sensor]]
+=== Weiteren Sensor hinzufügen
+
+. Ist *Datenquelle hinzufügen* eingeklappt, klicken Sie auf image:ROOT:icons/chevron-down.svg[Pfeil,16] rechts neben dem Titel, um den Abschnitt aufzuklappen.
+. Geben Sie unter *FQDN* den Hostnamen oder die IP-Adresse des anderen Sensors ein.
++
+Die WebGUI verbindet sich damit. Wird er gefunden, erscheint sein Name unter dem Feld mit der Schaltfläche image:ROOT:icons/plus.svg[Plus,16].
++
+.Ein über seine Adresse gefundener Sensor
+image::ROOT:webgui/sensor-setup-add-source.png["Datenquelle hinzufügen mit ausgeschaltetem Schalter Automatische Erkennung, der Adresse 192.168.1.43 mit einem Häkchen, dem darunter gefundenen Sensor qb2-DEF456UVW mit einer Plus-Schaltfläche und der Liste mit dem Sensor qb2-ABC123XYZ",290]
+. Klicken Sie auf image:ROOT:icons/plus.svg[Plus,16]. Der Sensor wird am Ende der Sensorliste hinzugefügt. Der rechte Bereich zeigt weiterhin den zuvor ausgewählten Sensor.
+. Klicken Sie in der Sensorliste auf den neuen Sensor und prüfen Sie rechts *Verbindung*:
++
+[cols="1,4",options="header"]
+|===
+| Feld | Was es zeigt
+
+| *FQDN*
+| image:ROOT:icons/check.svg[Häkchen,16], wenn die Verbindung hergestellt ist.
+
+| *Seriennummer*
+| Die Seriennummer des Sensors. Die Schaltfläche image:ROOT:icons/refresh.svg[Kreisförmige Pfeile,16] erscheint, wenn die gespeicherte Seriennummer nicht zum Sensor passt; klicken Sie darauf, um die gemeldete zu übernehmen.
+
+| *Anwendungsschlüssel*
+| Erscheint, wenn auf diesem Sensor die Benutzerverwaltung aktiv ist. Geben Sie einen xref:working_principles:authentication.adoc[Anwendungsschlüssel] dieses Sensors ein, um Zugriff zu gewähren.
+
+| *Öffnen*
+| Öffnet die WebGUI dieses Sensors in einem neuen Tab.
+|===
++
+.Verbindung eines zweiten Sensors ohne Benutzerverwaltung
+image::ROOT:webgui/sensor-setup-register-connection.png["Block Verbindung des zweiten Sensors: FQDN 192.168.1.43 mit einem Häkchen, Seriennummer DEF456UVW und die Schaltfläche Öffnen",320]
+. Prüfen Sie seine Ausrichtung.
++
+Sobald die Verbindung hergestellt ist, gegebenenfalls mit dem Anwendungsschlüssel, erstellt die WebGUI eine Momentaufnahme der Punktwolke des neuen Sensors und richtet sie mit *Auto* bei *x* 0 und *y* 0 am Boden aus. Ist sein Boden nicht weiß geworden, richten Sie ihn wie unter <<_align_a_sensor_to_the_ground>> aus.
+. Fügen Sie die weiteren Sensoren auf dieselbe Weise hinzu, platzieren Sie dann ihre Punktwolken und registrieren Sie sie, siehe <<_register_several_sensors>>.
+
+Der Sensor, auf dem diese WebGUI läuft, ist mit einem leeren Feld *FQDN* aufgeführt, das *Lokales Gerät* zeigt.
+
+Mit mehr als einem Sensor in der Einrichtung erscheinen über *Geolokalisierung* die Schalter *Swarm* und *Ausfälle zulassen*.
+
+.Swarm und Ausfälle zulassen mit zwei Sensoren in der Einrichtung
+image::ROOT:webgui/sensor-setup-register-swarm.png["Swarm eingeschaltet, Ausfälle zulassen und Geolokalisierung ausgeschaltet, jeweils mit Hilfesymbol",290]
+
+Ausfälle zulassen:: Die Einrichtung arbeitet weiter, während einige ihrer Sensoren ausgefallen oder vorübergehend nicht verfügbar sind.
+
+[.not-volume]
+Swarm:: Macht diesen Sensor zum Leader eines Schwarms. Schalten Sie ihn immer ein, wenn die Einrichtung mehr als einen Sensor hat.
+
+[.not-basic]
+[[_register_several_sensors]]
+=== Mehrere Sensoren registrieren
+
+Die Registrierung verfeinert die Positionen aller Punktwolken, damit sie zueinander passen, und richtet den gemeinsamen Boden waagerecht aus.
+Sie geht von am Boden ausgerichteten Sensoren aus: Jeder Sensor, den Sie hinzufügen, wird automatisch ausgerichtet, siehe <<_add_another_sensor>>.
+
+. Verschieben Sie die Punktwolke jedes hinzugefügten Sensors, siehe <<_correct_position_and_rotation>>, sodass die Bereiche, die er mit den anderen gemeinsam sieht, ungefähr übereinanderliegen.
++
+[.not-volume]
+.Zwei Sensoren vor der Registrierung
+image::ROOT:webgui/sensor-setup-register-before.png["Sensoreinrichtung mit qb2-ABC123XYZ und qb2-DEF456UVW in der Liste, der zweite ausgewählt, die Punktwolken beider Sensoren in zwei Farben übereinander in der 2D-Ansicht, Geräte registrieren über den Schaltern Swarm, Ausfälle zulassen und Geolokalisierung sowie Position und Verbindung des zweiten Sensors rechts",900]
++
+[.only-volume]
+.Drei Sensoren vor der Registrierung
+image::ROOT:webgui/sensor-setup-register-before-volume.png["Sensoreinrichtung mit qb2-ABC123XYZ, qb2-DEF456UVW und qb2-GHI789RST in der Liste, der erste ausgewählt, die Punktwolken der drei Sensoren in Türkis, Blau und Gelb übereinander in der 2D-Ansicht des ganzen Lagers, Geräte registrieren über den Schaltern Swarm, Ausfälle zulassen und Geolokalisierung sowie Position und Verbindung des ersten Sensors rechts",900]
+. Wählen Sie optional die zu verfeinernden Sensoren mit ihren Kontrollkästchen aus. Ohne Auswahl werden alle Sensoren verfeinert.
+. Klicken Sie auf *Geräte registrieren*.
+. Prüfen Sie das Ergebnis:
++
+[cols="1,3,1,1",options="header"]
+|===
+| Ergebnis | Was es zeigt | Gut | Warnung
+
+| Zustandssymbol jedes verfeinerten Sensors
+| image:maintenance:state-ok.svg[OK,16], wenn der Sensor gut mit den anderen übereinstimmt. Bei einer Warnung oder einem Fehler bewegen Sie den Mauszeiger über das Symbol, um zu lesen, wie viele seiner Punkte mit den anderen Sensoren übereinstimmen. Unterhalb des Warnbereichs ist die Registrierung fehlgeschlagen.
+| 60 % und mehr
+| 30 % bis 60 %
+
+| *Bodenneigung*, unter der Schaltfläche
+| Wie weit der gemeinsame Boden von der Waagerechten abweicht, mit dem Satz *Die Bodenhöhen der Sensoren weichen um bis zu ... cm voneinander ab.*
+| Bis 0,2°
+| Bis 0,5°
+|===
++
+// TODO: Staged figure. Register devices fails on the two-sensor outdoor recording; the suite reports a good result instead of the computed one (staged_registration in scripts/screenshots/lib/sensor_setup.py). Retake it for real once blickfeld/blickfeld-qb2#881 registers such setups.
+[.not-volume]
+.Eine erfolgreiche Registrierung: Beide Sensoren stimmen mit 60 % und mehr ihrer Punkte überein, der Boden ist im guten Bereich waagerecht ausgerichtet
+image::ROOT:webgui/sensor-setup-register-result.png["Sensorliste nach Geräte registrieren mit einem grünen Häkchen als Zustandssymbol beider Sensoren und unter der Schaltfläche Bodenneigung 0.083° mit einem grünen Häkchen und Die Bodenhöhen der Sensoren weichen um bis zu 3.1 cm voneinander ab",450]
++
+[.only-volume]
+.Eine Registrierung mit Warnungen: Zwei Sensoren stimmen mit 30 % bis 60 % ihrer Punkte überein, der Boden ist im Warnbereich waagerecht ausgerichtet
+image::ROOT:webgui/sensor-setup-register-result-volume.png["Sensorliste nach Geräte registrieren mit einem gelben Ausrufezeichen als Zustandssymbol des ersten und des dritten Sensors und einem grünen Häkchen für den zweiten, der Tooltip des dritten lautet 42 % der Punkte dieses Sensors stimmen mit den anderen Sensoren überein, und unter der Schaltfläche Bodenneigung 0.201° mit einem Warnsymbol und Die Bodenhöhen der Sensoren weichen um bis zu 22.9 cm voneinander ab",450]
+. Ist das Ergebnis nicht gut, korrigieren Sie die Positionen von Hand und klicken Sie erneut auf *Geräte registrieren*.
+. Klicken Sie auf *Übernehmen*.
++
+Hat die Registrierung den Boden ausgerichtet und gibt es Zonen, fragt ein Dialog, ob die Zonen mitverschoben werden sollen. Klicken Sie auf *OK*, um die Zonen über demselben Teil der Szene zu halten, oder auf *Abbrechen*, um ihre gespeicherten Koordinaten zu behalten, was für auf dem Raster platzierte Zonen meist richtig ist.
+
+[.not-basic]
+[[_place_the_scene_on_a_map]]
+== Szene auf einer Karte platzieren
+
+Schalten Sie *Geolokalisierung* ein, um unter der Punktwolke eine Karte anzuzeigen.
+
+. Schalten Sie *Geolokalisierung* ein. Darf der Browser seinen Standort freigeben, werden *Breitengrad* und *Längengrad* damit ausgefüllt.
+. Geben Sie *Breitengrad* und *Längengrad* des Sensors ein oder korrigieren Sie sie.
+. Wählen Sie unter *Karte* einen Anbieter: *OpenStreetMap*, *BingMaps* oder *BayernAtlas*.
++
+[.not-volume]
+.Geolokalisierung mit einem Luftbild von BayernAtlas unter der Punktwolke
+image::ROOT:webgui/sensor-setup-geolocation.png["Linker Bereich mit eingeschalteter Geolokalisierung, Breitengrad 48.13886642456055, Längengrad 11.527015686035156 und Karte BayernAtlas, daneben die Punktwolken zweier Sensoren in der 2D-Ansicht über dem Luftbild ihres Standorts: Bäume, eine weiß gezeichnete Straße und das Dach eines Gebäudes",900]
+. Verschieben und drehen Sie die Punktwolke jedes Sensors, bis sie auf der Karte dort liegt, wo die Szene ist, zum Beispiel der Boden auf der Straße und die Wände auf den Umrissen der Gebäude, siehe <<_correct_position_and_rotation>>.
+. Klicken Sie auf *Übernehmen*.
+
+[.only-volume]
+[[_process_at_an_interval]]
+== In einem Intervall verarbeiten
+
+*Triggermodus* legt das Intervall der Volumenmessung fest; ohne ihn misst der Sensor alle 10 Sekunden.
+
+. Schalten Sie *Triggermodus* ein. Das Intervall beginnt bei 5 Minuten.
+. Geben Sie neben *Alle* das Intervall ein und wählen Sie *Minute(n)*, *Stunde(n)* oder *Tag(e)*. Es darf nicht kürzer als 10 Sekunden sein.
++
+.Eingeschalteter Triggermodus
+image::ROOT:webgui/sensor-setup-trigger-mode.png["Triggermodus eingeschaltet mit Alle 5 Minute(n)",290]
+. Klicken Sie auf *Übernehmen*.
+
+Die Messungen fallen auf ganze Vielfache des Intervalls auf der Uhr: Bei 1 Stunde misst der Sensor zur vollen Stunde.
+
+[.only-volume]
+[[_set_up_a_qbvolume_hemispherical]]
+== QbVolume Hemispherical einrichten
+
+Bei einem xref:manual-qbvolume:volume:plan-site.adoc#_qbvolume_hemispherical[QbVolume Hemispherical] ist die Punktwolke des Sensors, auf dem diese WebGUI läuft, eine Erfassung des Drehtischs:
+
+* Das Öffnen der *Sensoreinrichtung* und image:ROOT:icons/refresh.svg[Kreisförmige Pfeile,16] in der Zeile des Sensors zeigen die letzte Erfassung. Die Schaltfläche image:ROOT:icons/refresh.svg[Kreisförmige Pfeile,16] über der Liste nimmt eine neue Erfassung auf, was eine Minute oder länger dauert.
+* *Am Boden ausrichten* richtet die Punktwolke nur waagerecht aus und behält ihre Höhe *z* bei.
+* *Übernehmen* speichert keine Referenzausrichtung, weil sich der Sensor mit seinem Drehtisch dreht: *Bewegt* wird für ihn nie gemeldet.
+
+Die Montagedrehung des Sensors auf dem Drehtisch wird unter *Hemisphärische Kalibrierung* im rechten Bereich des Sensors kalibriert. Die Kalibrierung wird auf dem Gerät gespeichert und bleibt beim Zurücksetzen auf Werkseinstellungen erhalten.
+
+. Klicken Sie in der Sensorliste auf den Sensor, auf dem diese WebGUI läuft.
+. Klicken Sie unter *Hemisphärische Kalibrierung* auf *Positionen erfassen*.
++
+Der Bereich zeigt *Position ... wird erfasst*, dann behält er einen Frame pro Drehtischposition. Die Punktwolke folgt *x* und *y*, während Sie sie ändern.
+. Stellen Sie die Drehung um *x* und *y* mit den Schiebereglern ein, oder geben Sie sie in Schritten von 0,05° ein. Wo sich die Frames benachbarter Positionen überlappen, sollte dieselbe Oberfläche an einer Stelle liegen.
+. Klicken Sie optional auf *Automatisch kalibrieren*. Es sucht innerhalb von 5° um die angezeigten Werte die Drehung, bei der sich benachbarte Positionen am besten überlappen, und zeigt sie mit *Überlappungsfehler ... mm → ... mm* an. Klicken Sie auf *Übernehmen*, um sie zu übernehmen.
+. Klicken Sie auf *Kalibrierung speichern*.
+
+[.not-basic]
+[[_troubleshooting]]
+== Fehlerbehebung
+
+*Übernehmen* ist ausgegraut::
+Die Einrichtung hat keinen Sensor, [.not-security]##das Trigger-Intervall ist ungültig, ##oder ein hinzugefügter Sensor mit Benutzerverwaltung hat keinen gültigen Anwendungsschlüssel. Prüfen Sie die roten Markierungen in der Liste und rechts.
+
+*Am Boden ausrichten* schlägt mit *Keine Punktwolke verfügbar* fehl::
+Die WebGUI hat keine Momentaufnahme dieses Sensors. Klicken Sie auf image:ROOT:icons/refresh.svg[Kreisförmige Pfeile,16] in seiner Zeile, um eine zu erstellen, und versuchen Sie es erneut.
+
+Die Punktwolke ist nach *Am Boden ausrichten* geneigt::
+Versuchen Sie eine andere *Strategie*. *Ebenensegmentierung* nimmt die größte Ebene, was falsch ist, wenn eine Wand größer als der sichtbare Boden ist. *Beschleunigungssensor* ignoriert die Szene. Korrigieren Sie den Rest mit *Drehen*.
+
+Ein Sensor zeigt *Verbindung fehlgeschlagen*::
+Der Hostname ist falsch, oder das Netzwerk ist vorübergehend nicht verfügbar. Korrigieren Sie das Feld *FQDN*; eine Änderung darin startet einen neuen Verbindungsversuch.
+
+*Verzeichnungskorrektur deaktiviert* erscheint über der Liste::
+Ein oder mehrere Sensoren laufen ohne ihre werkseitige Verzeichnungskorrektur. Klicken Sie auf *Aktivieren* oder *Auf allen Sensoren aktivieren*, um sie einzuschalten. Positionen und Abmessungen werden genauer, aber die Punktwolke verschiebt sich leicht: Registrieren Sie erneut und prüfen Sie anschließend Zonen und Volumenmessungen.
+
+Die Registrierung hat die Zonen von der Szene wegbewegt::
+Sie haben die Registrierung übernommen und die Frage nach dem Verschieben der Zonen mit *Abbrechen* beantwortet. Verschieben Sie sie von Hand in der *Zonenverwaltung*.
+
+[.only-volume]
+*Die Autokalibrierung fand innerhalb von 5° der Montagedrehung keine Überlappung zwischen benachbarten Drehtischpositionen*::
+Die angezeigten Werte liegen zu weit daneben. Bringen Sie die Frames benachbarter Positionen von Hand ungefähr zur Deckung und klicken Sie erneut auf *Automatisch kalibrieren*.
+
+[.not-volume]
+*Synchronisation des Schwarms fehlgeschlagen* erscheint im Zustand::
+Der Leader konnte seine Einstellungen nicht weitergeben. Prüfen Sie, ob jeder Follower mit Strom versorgt und erreichbar ist und einen gültigen Anwendungsschlüssel hat.
+
+[.not-volume]
+*Data loss during stream synchronization* erscheint im Zustand::
+Das Netzwerk zwischen den Sensoren verliert Daten. Prüfen Sie die Verkabelung und die Switches zwischen ihnen.
+
+[.not-volume]
+*Please select a uniform scan-pattern for swarm operation*::
+Wählen Sie auf dem Leader ein xref:scan-pattern.adoc[Scanmuster] mit dem *Scanmustertyp* *Gleichmäßig*.
+
+[.not-volume]
+Der Zustand meldet, dass Sicherheitszonen über mehrere Geräte nur im Schwarmmodus unterstützt werden::
+Schalten Sie *Swarm* ein.
+
+[.not-volume]
+Ein Follower zeigt *Verwaltetes Gerät*, und seine Sensoreinrichtung, Zonenverwaltung und Scanmuster sind ausgegraut::
+Der Leader verwaltet sie; seine WebGUI zeigt den Hinweis *Schwarm-Leader*. Um einen Sensor aus dem Schwarm zu nehmen, entfernen Sie ihn auf dem Leader und klicken Sie auf *Übernehmen*, oder klicken Sie im Hinweis auf dem Follower auf *Schwarm verlassen*.

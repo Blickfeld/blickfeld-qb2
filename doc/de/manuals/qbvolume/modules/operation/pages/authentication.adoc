@@ -1,0 +1,221 @@
+= Erste Anmeldung
+:page-lang: de
+:page-translation: ai
+
+Ein neues Gerät hat kein Benutzerkonto und bietet nur seine Einrichtung an. Die erste Person, die die WebGUI öffnet, legt dort das Administratorkonto an. Die WebGUI und jede andere Schnittstelle, etwa die API, lassen sich erst nach der Anmeldung mit einem Konto verwenden.
+
+[[_initial_login]]
+== Erstanmeldung
+
+Schließen Sie das Gerät zuerst an die Stromversorgung und an das Netzwerk an, siehe xref:installation_and_integration:power_and_network_ethernet_interface.adoc[].
+Das Gerät ist unter dem Hostnamen `qb2-` gefolgt von seiner Seriennummer vom <<_factory_credentials,Etikett>> erreichbar.
+
+. Öffnen Sie in Ihrem Browser `https://qb2-ABC123XYZ.local/` mit der Seriennummer Ihres Geräts.
+. Der Browser warnt, dass die Verbindung nicht privat ist, zum Beispiel mit `NET::ERR_CERT_AUTHORITY_INVALID`. Fahren Sie zur Seite fort.
++
+[#_accept_the_certificate%collapsible]
+.Warum der Browser warnt und wie Sie in Chrome fortfahren
+====
+Das Gerät akzeptiert nur HTTPS auf Port 443, mit einem Zertifikat, das an seine Seriennummer gebunden und von der Zertifizierungsstelle der Blickfeld GmbH signiert ist.
+Browser kennen diese Zertifizierungsstelle nicht und warnen; die Verbindung ist dennoch verschlüsselt.
+
+. Der Browser zeigt `NET::ERR_CERT_AUTHORITY_INVALID`.
++
+image::ROOT:webgui/browser-certificate-warning.png["Chrome-Seite Your connection is not private für qb2-ABC123XYZ.local mit NET::ERR_CERT_AUTHORITY_INVALID und den Schaltflächen Advanced und Back to safety",600]
+. Klicken Sie auf *Advanced*.
++
+image::ROOT:webgui/browser-certificate-proceed.png["Dieselbe Chrome-Seite nach dem Klick auf Advanced, unten mit dem Link Proceed to qb2-ABC123XYZ.local (unsafe)",600]
+. Klicken Sie auf *Proceed to qb2-ABC123XYZ.local (unsafe)*.
+
+Andere Browser zeigen eine ähnliche Warnung mit ihrem eigenen Weg, zur Seite weiterzugehen.
+====
+. Die WebGUI öffnet *Gerät einrichten*, wie auf jedem Gerät ohne Administratorkonto, zum Beispiel nach einem Zurücksetzen auf Werkseinstellungen.
+
+Ein neues Passwort benötigt mindestens 8 Zeichen und darf nicht zu leicht zu erraten sein. Ein roter Rahmen und eine Meldung wie *Das Passwort ist zu schwach.* fordern Sie auf, ein anderes zu wählen.
+
+Richten Sie das Gerät ein, bevor Sie es an ein Netzwerk anschließen, das andere Personen nutzen.
+
+[[_set_up_the_device]]
+=== Gerät einrichten
+
+Auf der Seite *Gerät einrichten* legen Sie das Administratorkonto an.
+Zuvor weisen Sie nach, dass Sie das Gerät vor sich haben: Sie tippen darauf, oder Sie geben das Initialpasswort von seinem Etikett ein.
+
+. Klicken Sie auf *Starten*.
++
+.Die Startseite der Einrichtung
+image::ROOT:webgui/setup-start.png["Seite Gerät einrichten mit dem ersten von drei Fortschrittspunkten, der Sprachschaltfläche, dem Text Dieses Gerät hat noch keinen Administrator. Legen Sie das Konto an, das das Gerät und seine Benutzer verwaltet. und der Schaltfläche Starten",400]
+. Die Seite zeigt *Weisen Sie nach, dass Sie das Gerät vor sich haben*. Wählen Sie einen der beiden Nachweise.
++
+.Die Wahl des Nachweises
+image::ROOT:webgui/setup-proof.png["Seite Gerät einrichten mit dem Titel Weisen Sie nach, dass Sie das Gerät vor sich haben und den beiden Möglichkeiten Auf das Gerät tippen, Tippen Sie dreimal auf die Oberseite des Geräts, und Passwort auf dem Etikett, Geben Sie das Initialpasswort ein, das auf dem Etikett des Geräts aufgedruckt ist",400]
++
+.Auf das Gerät tippen
+[%collapsible]
+====
+Klicken Sie auf *Starten* und tippen Sie dann innerhalb der 3 Minuten, die die Seite herunterzählt, dreimal in gleichmäßigem Rhythmus sanft mit einer Fingerspitze auf die Oberseite des Geräts. Sobald das Gerät das Tippen erkannt hat, zeigt die Seite *Tippen erkannt* und lässt 10 Minuten für die nächsten Schritte.
+
+.Das Gerät wartet auf das Tippen
+image::ROOT:webgui/setup-taps-waiting.png["Seite Gerät einrichten Auf das Gerät tippen mit einer Zeichnung des Geräts und drei Tippern im gleichen Rhythmus, dem Text Tippen Sie mit einer Fingerspitze dreimal sanft und gleichmäßig auf die Oberseite des Geräts. und Noch 2:55",400]
+====
++
+.Passwort auf dem Etikett
+[%collapsible]
+====
+Geben Sie das Initialpasswort vom <<_factory_credentials,Etikett>> unter *Initialpasswort* ein und klicken Sie auf *Weiter*.
+
+.Das Initialpasswort vom Etikett
+image::ROOT:webgui/setup-label.png["Seite Gerät einrichten Passwort auf dem Etikett mit ausgefülltem Feld Initialpasswort und der Schaltfläche Weiter",400]
+====
+. Behalten Sie unter *Benutzername* `admin` bei oder geben Sie einen anderen Namen aus 1 bis 100 Buchstaben, Ziffern, `.`, `_` und `-` ein.
++
+.Das Kontoformular
+image::ROOT:webgui/setup-account-empty.png["Seite Gerät einrichten mit dem Benutzernamen admin, den leeren Feldern Neues Passwort und Passwort wiederholen, der ausgegrauten Schaltfläche Einrichten und dem Link Zurück",400]
+. Geben Sie das Passwort unter *Neues Passwort* ein und wiederholen Sie es unter *Passwort wiederholen*.
++
+.Das ausgefüllte Kontoformular
+image::ROOT:webgui/setup-account-filled.png["Seite Gerät einrichten mit dem Benutzernamen admin, beiden ausgefüllten Passwortfeldern, dem grünen Rahmen eines ausreichend starken Passworts um Neues Passwort und der aktiven Schaltfläche Einrichten",400]
++
+[.only-security]
+Lassen Sie *ONVIF-Zugangsdaten für ein Videomanagementsystem erstellen* angehakt, um die ONVIF-Zugangsdaten für Ihr VMS anzulegen.
++
+[.only-security]
+.Das Kontoformular mit dem ONVIF-Haken
+image::ROOT:webgui/setup-account-onvif.png["Seite Gerät einrichten mit dem Benutzernamen admin, beiden ausgefüllten Passwortfeldern, dem angehakten Kästchen ONVIF-Zugangsdaten für ein Videomanagementsystem erstellen. Sie werden angezeigt, sobald das Gerät eingerichtet ist. und der Schaltfläche Einrichten",400]
+. Klicken Sie auf *Einrichten*.
+
+Die Seite zeigt *Das Gerät ist eingerichtet. Sie sind angemeldet als*, gefolgt vom Namen.
+
+.Das Gerät ist eingerichtet
+image::ROOT:webgui/setup-done.png["Seite Gerät einrichten mit allen drei Fortschrittspunkten, der grünen Leiste Das Gerät ist eingerichtet. Sie sind angemeldet als admin. und der Schaltfläche Weiter",400]
+
+[.only-security]
+Mit dem ONVIF-Haken zeigt sie außerdem den ONVIF-*Benutzernamen* und das ONVIF-*Passwort* mit Kopierschaltflächen. Der Benutzername ist der Name des Administratorkontos, und das Passwort ist ein xref:onvif/authentication.adoc[Anwendungsschlüssel] dieses Kontos. Das Passwort wird nur einmal angezeigt; tragen Sie beides in Ihr VMS ein.
+
+[.only-security]
+.Das Gerät ist eingerichtet, mit den ONVIF-Zugangsdaten
+image::ROOT:webgui/setup-done-onvif.png["Seite Gerät einrichten mit der grünen Leiste Das Gerät ist eingerichtet. Sie sind angemeldet als admin., den ONVIF-Zugangsdaten Benutzername admin und Passwort mit Kopierschaltflächen, dem Hinweis, dass sie nicht erneut angezeigt werden, und der Schaltfläche Weiter",400]
+
+Klicken Sie auf *Weiter*, um das Dashboard zu öffnen.
+
+[.only-security]
+.Das Dashboard nach der Einrichtung
+image::ROOT:webgui/webgui-tour-dashboard-security.png["WebGUI mit der Seitenleiste, dem Konto admin und dem Dashboard mit dem Produktbild Blickfeld QbProtect",800]
+
+[.only-volume]
+.Das Dashboard nach der Einrichtung
+image::ROOT:webgui/webgui-tour-dashboard-volume.png["WebGUI mit der Seitenleiste, dem Konto admin und dem Dashboard mit dem Produktbild Blickfeld QbVolume",800]
+
+[.only-basic]
+.Das Dashboard nach der Einrichtung
+image::ROOT:webgui/webgui-tour-dashboard-basic.png["WebGUI mit der Seitenleiste, dem Konto admin und dem Dashboard mit dem Produktbild Blickfeld QbBasic",800]
+
+[.only-qb2]
+.Das Dashboard nach der Einrichtung
+image::ROOT:webgui/webgui-tour-dashboard.png["WebGUI mit der Seitenleiste, dem Konto admin und dem Dashboard mit dem Produktbild Blickfeld Qb2",800]
+
+Wenn Sie die WebGUI das nächste Mal öffnen, zeigt sie die Seite *Anmelden*.
+Solange das einzige Konto `admin` heißt, fragt sie nur nach dem *Passwort*. Andernfalls fragt sie auch nach dem *Benutzernamen*.
+Die Sprachauswahl unter image:ROOT:icons/question-mark-circle.svg[Fragezeichen,16] legt die Sprache der WebGUI fest.
+
+.Die Seite Anmelden eines Geräts mit mehreren Konten
+image::ROOT:webgui/login-sign-in.png["Seite Anmelden mit dem Blickfeld-Logo, dem Fragezeichen zu dieser Anleitung, der Sprachauswahl English, den Feldern Benutzername und Passwort, dem Schalter Angemeldet bleiben? und der Schaltfläche Anmelden",320]
+
+[[_factory_credentials]]
+== Werkszugangsdaten
+
+Jedes Qb-Gerät hat eigene Zugangsdaten. Sie sind auf dem Etikett an der Unterseite des Gehäuses aufgedruckt.
+
+.Geräteetikett mit der Seriennummer (S/N) und dem Initialpasswort (PW)
+image::operation:device-label.png["Geräteetikett mit den Logos von Blickfeld und Qb2, einem QR-Code, dem Typ, der Seriennummer S/N ABC123XYZ, den beiden MAC-Adressen, dem Initialpasswort PW password1234, den Prüfzeichen und den Laserwarnungen",600]
+
+S/N:: Die Seriennummer, in diesem Beispiel `ABC123XYZ`. Sie ist Teil des Hostnamens des Geräts.
+PW:: Das Initialpasswort, in diesem Beispiel `password1234`. Die Einrichtung nimmt es als Nachweis, dass Sie das Gerät vor sich haben, und *Auf das Gerät tippen* geht ebenfalls.
+
+Notieren Sie beides, bevor Sie das Gerät montieren, da das Etikett danach schwer zugänglich ist.
+
+[[_forgot_password]]
+== Passwort vergessen
+
+Ist das Passwort eines Administrators verloren und kann kein anderer Administrator es zurücksetzen, klicken Sie auf der Seite *Anmelden* auf *Passwort vergessen?*.
+Die Seite *Passwort vergessen* bietet die Wege an, die dieses Gerät erlaubt. Beide lassen sich abschalten, siehe xref:guides:security_hardening.adoc[].
+
+.Die Seite Passwort vergessen mit beiden Wegen
+image::ROOT:webgui/forgot-password.png["Seite Passwort vergessen mit den Möglichkeiten Gerät zurücksetzen, Bestätigen Sie den physischen Zugang, indem Sie auf das Gerät tippen, und Mit dem Blickfeld-Support wiederherstellen, und dem Link Zurück zur Anmeldung",400]
+
+[[_reset_device]]
+=== Gerät zurücksetzen
+
+[WARNING]
+====
+Dies löscht jedes Konto, jede Einstellung und jede Konfiguration auf dem Gerät, einschließlich seiner Netzwerkeinstellungen.
+====
+
+. Klicken Sie auf *Gerät zurücksetzen* und dann auf *Starten*.
++
+.Gerät zurücksetzen vor dem Start
+image::ROOT:webgui/forgot-password-reset-device.png["Seite Gerät zurücksetzen mit der gelben Warnung, dass jedes Konto, jede Einstellung und jede Konfiguration gelöscht wird, den Schritten Dreimal auf das Gerät tippen, Diagnosebericht herunterladen und Löschen und neu starten und der Schaltfläche Starten",400]
+. Tippen Sie innerhalb der 3 Minuten, die die Seite herunterzählt, dreimal in gleichmäßigem Rhythmus sanft mit einer Fingerspitze auf die Oberseite des Geräts.
++
+.Die Seite wartet auf das Tippen
+image::ROOT:webgui/forgot-password-reset-taps.png["Seite Gerät zurücksetzen mit einer Zeichnung von drei Tippern im gleichen Rhythmus auf das Gerät, der Anweisung, auf die Oberseite des Geräts zu tippen, Noch 2:55, der Schaltfläche Abbrechen und den ausstehenden Schritten Diagnosebericht herunterladen und Löschen und neu starten",400]
++
+Die Seite zeigt *Tippen erkannt*. Die nächsten Schritte müssen innerhalb von 10 Minuten erfolgen.
+. Klicken Sie auf *Diagnosebericht herunterladen*. Er bewahrt eine Kopie dessen, was sich auf dem Gerät befindet, für den Blickfeld-Support auf.
++
+Schlägt der Download fehl, versuchen Sie es erneut, oder klicken Sie auf *ohne ihn fortfahren*.
+. Halten Sie *Löschen und neu starten* gedrückt.
+
+Das Gerät startet in etwa drei Minuten mit den Netzwerkeinstellungen neu, mit denen es ausgeliefert wurde: Es bezieht eine Adresse per DHCP und hat zusätzlich die Adresse `192.168.26.26`.
+Wurde die Seite unter dieser Adresse geöffnet, führt sie zu *Gerät einrichten*. Andernfalls öffnen Sie das Gerät unter seiner neuen Adresse.
+
+Bis *Löschen und neu starten* beenden *Abbrechen*, das Schließen der Seite oder der Ablauf der Zeit das Zurücksetzen, ohne etwas zu ändern.
+
+[[_recover_with_blickfeld_support]]
+=== Mit dem Blickfeld-Support wiederherstellen
+
+Die Konfiguration des Geräts bleibt erhalten.
+
+. Klicken Sie auf *Mit dem Blickfeld-Support wiederherstellen*.
+. Kopieren Sie den Wiederherstellungscode mit der Kopierschaltfläche und senden Sie ihn an den xref:service_and_maintenance:customer_service.adoc[Blickfeld-Support].
++
+.Der Wiederherstellungscode und das Feld Token
+image::ROOT:webgui/forgot-password-recovery-code.png["Seite Mit dem Blickfeld-Support wiederherstellen mit dem Wiederherstellungscode abc123xyz.q7Hn2kWx9Lp3Rt5V.4f1e, seiner Kopierschaltfläche, dem Hinweis Bis zu 24 Stunden gültig, sofern das Gerät nicht vorher neu startet, und dem leeren Feld Token",400]
++
+Der Code ist bis zu 24 Stunden gültig, sofern das Gerät nicht vorher neu startet.
+. Fügen Sie das Token, das der Blickfeld-Support zurücksendet, unter *Token* ein.
++
+Die Seite zeigt *Token akzeptiert*.
+. Wählen Sie unter *Administratorkonto* das wiederherzustellende Konto aus.
+. Geben Sie das neue Passwort unter *Neues Passwort* und *Passwort wiederholen* ein und klicken Sie dann auf *Neues Passwort festlegen*.
++
+.Token akzeptiert und das neue Passwort eingegeben
+image::ROOT:webgui/forgot-password-recovery-token.png["Seite Mit dem Blickfeld-Support wiederherstellen mit einem Beispieltoken unter Token, Token akzeptiert, Administratorkonto admin, beiden ausgefüllten Passwortfeldern und der Schaltfläche Neues Passwort festlegen",400]
+. Wenn die Seite *Das Passwort von*, gefolgt vom Konto, *wurde festgelegt.* zeigt, klicken Sie auf *Anmelden*.
++
+.Das Passwort wurde festgelegt
+image::ROOT:webgui/forgot-password-recovered.png["Grüne Leiste Das Passwort von admin wurde festgelegt. mit der Schaltfläche Anmelden",400]
+
+[[_advanced]]
+== Fehlerbehebung
+
+Das Etikett fehlt oder ist nicht lesbar::
+Die Seriennummer steht auch auf dem Etikett des Versandkartons. Der QR-Code auf diesem Etikett enthält die Seriennummer und das Initialpasswort als Klartext, getrennt durch einen Doppelpunkt.
++
+.Inhalt des QR-Codes: Seriennummer und Initialpasswort
+image::operation:qr-code-content.svg["Dekodierter QR-Code mit dem Inhalt ABC123XYZ:password1234",400]
++
+Viele Kamera-Apps reagieren nur auf Links oder Kontakte in einem QR-Code. Verwenden Sie eine App, die Klartext anzeigt.
+Wenn keines der beiden Etiketten verfügbar ist, richten Sie das Gerät durch Tippen darauf ein.
+
+Der Hostname `qb2-ABC123XYZ.local` lässt sich nicht auflösen::
+Öffnen Sie das Gerät über die IP-Adresse, die der DHCP-Server ihm zugewiesen hat, zum Beispiel `https://192.168.1.42/`, und fahren Sie mit der Zertifikatswarnung fort. Ohne DHCP-Server verwenden Sie die xref:firmware_networking.adoc#_fall_back_ip_address[Fallback-IP-Adresse].
+
+Die Seite meldet `Exceeded maximum number of login attempts - Please retry in` eine Anzahl von Sekunden::
+Nach fünf falschen Passwörtern verweigert das Gerät weitere Versuche für bis zu fünf Minuten. Warten Sie die angezeigte Zeit ab und melden Sie sich dann mit dem richtigen Passwort an.
+
+Die Seite meldet *Das Tippen konnte nicht erkannt werden.*::
+Das Gerät hat das dreimalige Tippen nicht rechtzeitig erkannt. Versuchen Sie es erneut. Das Tippen funktioniert möglicherweise nicht in jeder Umgebung; schlägt es wiederholt fehl, verwenden Sie *Mit dem Blickfeld-Support wiederherstellen*.
+
+Das Token wird abgelehnt::
+*Dieses Token gilt für ein anderes Gerät.* oder *Dieses Token gilt für einen früheren Wiederherstellungscode. Senden Sie den aktuellen an den Blickfeld-Support.*: Der Wiederherstellungscode hat sich geändert, nach einem Neustart oder spätestens nach 24 Stunden. Senden Sie den aktuellen.

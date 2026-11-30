@@ -25,7 +25,7 @@ service DistortionCorrection {
     level: LEVEL_AUTHORIZED
   };
   option (.blickfeld.base.protocol_maturity_service) = {
-    level: LEVEL_EXPERIMENTAL
+    level: LEVEL_MAINTAINED
   };
   // Enable the distortion correction. If available, the user configuration will be taken, otherwise the factory configuration will be
   // used.

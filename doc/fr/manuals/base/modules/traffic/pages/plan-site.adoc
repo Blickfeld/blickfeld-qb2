@@ -1,0 +1,68 @@
+= Planifier une installation de trafic
+:page-lang: fr
+:page-translation: ai
+
+Chaque voie correspond à une zone de voie de circulation, et chaque véhicule qui quitte une zone est signalé par un événement.
+Prévoyez un capteur dédié aux voies de circulation, voir xref:manual-qb2:people:how-it-works.adoc#_one_processing_per_sensor[Un traitement par capteur].
+
+[[_choose_the_mounting]]
+== Choisir le montage
+
+Le suivi s'attend à ce que les véhicules roulent vers le capteur, dans la direction dans laquelle le capteur regarde, et la partie la plus dense du motif de balayage doit se trouver sur la voie.
+Le motif de balayage pour le trafic comporte une bande dense à faible élévation, la ligne centrale fovéale, voir xref:setup:scan-pattern.adoc#_which_pattern_to_choose[Choisir selon l'application]. L'orientation du capteur détermine où cette bande se situe sur la route.
+
+.Trois manières de monter un Qb2 pour le trafic
+image::shared:explainers/traffic-mounting.svg["Trois panneaux : un capteur au-dessus de la voie avec la bande dense le long du centre de la voie, un capteur en bord de route tourné en roulis pour que la bande dense suive aussi le centre de la voie, et un capteur monté horizontalement et incliné vers le bas au-dessus de deux voies",720]
+
+[cols="1,2,2",options="header"]
+|===
+| Montage | Emplacement | Ce qu'il faut aligner
+
+| Vertical, au-dessus de la voie
+| Au-dessus de la voie, par exemple sur un mât de feu de signalisation ou un portique, le capteur étant tourné en orientation verticale.
+| La ligne centrale fovéale s'étend le long de la voie. Alignez-la sur le centre de la voie.
+
+| Vertical, sur le côté
+| En bord de route, également tourné en orientation verticale.
+| Tournez le capteur en roulis vers la voie, de sorte que la ligne centrale fovéale suive le centre de la voie, comme depuis le dessus.
+
+| Horizontal
+| Au-dessus ou à côté de la route, en orientation normale. Observe deux voies.
+| Inclinez le capteur vers le bas, de sorte que la bande dense traverse la route et couvre les deux voies.
+|===
+
+Dans toutes les configurations :
+
+* Orientez le capteur face au sens de circulation, de sorte que les véhicules viennent vers le capteur.
+* Vérifiez l'orientation dans le Visualiseur avant de dessiner les zones : les points les plus denses doivent se trouver sur la voie, et sur les deux voies pour un montage horizontal.
+* Un véhicule sur une voie proche du capteur peut masquer un véhicule sur une voie plus éloignée. Un montage au-dessus de la voie évite ce problème.
+
+Chaque véhicule doit être vu dans plusieurs images pour que sa vitesse puisse être estimée.
+Plus la circulation est rapide et plus la zone est courte, moins il y a d'images qui voient chaque véhicule. Prévoyez une zone aussi longue que le champ de vision le permet, et utilisez la fréquence d'images élevée du motif de trafic. Le mode d'image *Montée* déforme les objets rapides de manière plus homogène que *Montée et descente*.
+
+[[_lay_out_one_zone_per_lane]]
+== Disposer une zone par voie
+
+Chaque voie que vous souhaitez signaler séparément a besoin de sa propre zone de voie de circulation.
+
+* Dessinez la zone le long de la voie, le long de l'axe y du capteur, avec l'étiquette de la zone tournée vers le capteur. Les véhicules se déplacent dans le sens y négatif, vers le capteur.
+* Faites se terminer l'extrémité la plus proche du capteur là où se termine le champ de vision du capteur. Un véhicule est signalé lorsqu'il quitte la zone à cet endroit.
+* Rendez chaque zone aussi large que sa voie, et ne laissez pas les zones de voies voisines se chevaucher.
+
+.Placement de plusieurs zones, une par voie
+image::operation:traffic-lane-placement.svg[Vue en plan d'un capteur avec plusieurs zones de voie de circulation s'éloignant de lui,480]
+
+.Placement d'une zone unique, centrée dans le champ de vision
+image::operation:traffic-lane-placement-single.svg[Vue en plan d'un capteur avec une seule zone de voie de circulation au centre de son champ de vision,480]
+
+Chaque zone a une *Vitesse attendue*, la vitesse habituelle sur sa voie.
+
+[[_cabling_and_mounting]]
+== Câblage et montage
+
+Les recommandations de câblage et de montage sont les mêmes que pour tout appareil Qb installé en extérieur :
+
+* Maintenez chaque câble PoE en dessous de 80 m, et utilisez des switches PoE à bande passante Gbit conformes à IEEE 802.3af ou 802.3at.
+* Tournez la bague du connecteur M12 jusqu'à ce qu'elle soit serrée. Ne tournez que la bague, pas le connecteur lui-même. Le capteur n'est IP67 que si le câble est correctement raccordé.
+* Faites d'abord descendre le câble à partir du capteur, voir xref:installation_and_integration:power_and_network_ethernet_interface.adoc#_cabling_best_practices[Bonnes pratiques de câblage], et prévoyez une protection contre les surtensions sur les mâts.
+* Montez le capteur sur une structure qui ne vibre pas, voir xref:installation_and_integration:mounting.adoc[]. Un mouvement du capteur déplace les zones par rapport à la route.

@@ -1,0 +1,17 @@
+[#_blickfeld_push_config_Authentication]
+= Authentication
+
+Authentication definition
+
+.Available fields in blickfeld.push.config.Authentication
+|===
+| Field | Type | Default | Unit
+
+.2+| *user* | optional string| - | - 
+3+| the user name used for authentication
+
+.2+| *password* | optional string| - | - 
+3+| the password used for authentication
+
+|===
+

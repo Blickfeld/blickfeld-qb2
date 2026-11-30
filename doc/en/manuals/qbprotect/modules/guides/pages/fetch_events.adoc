@@ -1,0 +1,61 @@
+= Stream events and alarms
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:imagesdir: ../assets/images
+
+The `Event` service in `blickfeld_qb2.percept_processing.services` queries and streams the events of the zones.
+An intrusion event of a security zone carries the zone identifier, the timestamps of the start and end of the intrusion and the properties of the intruding objects.
+
+[.only-traffic]
+A traffic lane zone reports each vehicle as an event, see xref:manual-qb2:guides:stream_vehicles.adoc[].
+
+The examples use the xref:developer:client_libraries/python.adoc[Python library] and sign in with an xref:working_principles:authentication.adoc#_application_key[application key]. Replace `qb2-xxxxxxxxx` with the hostname or IP address of your sensor and `application-key-for-qb2-xxxxxxxxx` with the secret of your key.
+
+[[_stream_alarms]]
+== Stream the alarms of all security zones
+
+include::shared:partial$security/api-events-example.adoc[]
+
+The examples below show the `Event` service step by step.
+
+== Stream events
+
+This example prints each event.
+
+[source,python]
+----
+include::example$events_stream.py[]
+----
+
+Output when a person enters a zone, the first two events, one field per line and long lists cut with `...`:
+
+[,console]
+----
+include::example$events_stream.out[]
+----
+
+== Handle zone intrusion details
+
+This example prints the UUID of the zone and the position of each object when an intrusion starts:
+
+[source,python]
+----
+include::example$events_intrusion_details.py[]
+----
+
+Output:
+
+[,console]
+----
+include::example$events_intrusion_details.out[]
+----
+
+== Save events to a file
+
+This example writes each event as one line of JSON into the file `events.log`, as soon as it arrives, until you press kbd:[Ctrl+C].
+
+[source,python]
+----
+include::example$events_to_file.py[]
+----

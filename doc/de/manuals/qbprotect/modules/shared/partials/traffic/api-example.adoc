@@ -1,0 +1,20 @@
+Streamen Sie mit dem Python-Client jedes Fahrzeug, das eine Fahrspurzone verlässt. Installieren Sie die xref:developer:client_libraries/python.adoc[Bibliothek `blickfeld_qb2`], speichern Sie das Skript unten als `stream_vehicles.py` und starten Sie es mit dem Hostnamen des Sensors und dem Geheimnis eines in der WebGUI erzeugten xref:working_principles:authentication.adoc#_application_key[Anwendungsschlüssels]:
+
+[source,console]
+----
+pip install -U blickfeld_qb2
+python3 stream_vehicles.py qb2-<serial number> <application key>
+----
+
+[source,python]
+.stream_vehicles.py
+----
+include::shared:attachment$stream_vehicles.py[]
+----
+
+Ausgabe (Beispiel):
+
+[source,console]
+----
+include::shared:example$stream_vehicles.out[]
+----

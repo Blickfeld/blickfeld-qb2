@@ -1,0 +1,731 @@
+= Créer et modifier des zones
+:page-lang: fr
+:page-translation: ai
+
+Une zone est une boîte dans la scène qui évalue ce qui se passe à l'intérieur.
+
+[.not-basic]
+Vous créez et modifiez les zones dans *Configuration* > *Gestion des zones*, par-dessus le nuage de points en direct.
+
+[IMPORTANT.not-basic]
+====
+Les zones sont placées par rapport au sol. Les boutons *Créer une zone* restent grisés avec la mention *Configuration du capteur non terminée* tant que le capteur n'a pas été aligné dans xref:sensor-setup.adoc[Configuration du capteur].
+====
+
+[.not-basic]
+[[_the_zone_management_view]]
+== La vue Gestion des zones
+
+Le panneau de gauche contient *Créer une zone* et la *Liste des zones*[.not-volume]#, et en dessous la ligne *Détection*#. Le nuage de points affiche chaque zone sous forme de boîte. Lorsque vous sélectionnez une zone, ses paramètres s'ouvrent à droite.
+
+[.only-security]
+.Panneau Gestion des zones
+image::ROOT:webgui/zone-management-panel.png["Panneau Gestion des zones avec l'icône d'aide à côté du titre, les boutons Créer une zone Sécurité, Exclusion et Occupation, la Liste des zones avec les icônes de test et de duplication, deux zones désactivées dessinées en hachuré, et la ligne Détection en bas",290]
+
+[.only-volume]
+.Boutons Créer une zone, avec le tas pour une zone de volume
+image::ROOT:webgui/volume-create-zone.png["Gestion des zones avec son bouton Aide et la section Créer une zone avec trois boutons : les ciseaux pour une zone d'exclusion, le tas pour une zone de volume et l'œil pour une zone d'occupation",288]
+
+[[_create_zone_buttons]]
+=== Boutons Créer une zone
+
+Survolez un bouton pour lire sa description.
+Le capteur exécute une seule application à la fois ; ne créez donc que les zones de votre application.
+
+[.only-security]
+image:ROOT:icons/shield-check.svg[Bouclier avec une coche,16] *Sécurité*:: Détecte si une intrusion s'est produite ou non. Voir <<_set_a_security_zone>>.
+
+[.only-qb2]
+image:ROOT:icons/shield-check.svg[Bouclier avec une coche,16] *Sécurité*:: Détecte si une intrusion s'est produite ou non. Avec la stratégie *Direction*, elle compte les personnes qui la traversent, et avec la stratégie *Objet*, elle liste les personnes qui s'y trouvent, voir xref:manual-qb2:people:how-it-works.adoc[].
+
+[.only-volume]
+image:ROOT:icons/volume-zone-icon-v2.svg[Tas,16] *Volume*:: Mesure la quantité d'un tas de matériau. Voir <<_set_a_volume_zone>>.
+
+[.only-traffic]
+image:ROOT:icons/truck.svg[Camion,16] *Voie de circulation*:: Suit et classe les véhicules dans l'espace défini. Voir xref:manual-qb2:traffic:set-up-lanes.adoc[].
+
+[.not-basic]
+image:ROOT:icons/scissors.svg[Ciseaux,16] *Exclusion*:: Exclut les points situés à l'intérieur de la zone du traitement ultérieur. Voir <<_exclusion>>.
+
+[.not-basic]
+image:ROOT:icons/eye.svg[Œil,16] *Occupation*:: Détecte si une région est occupée ou non. Voir <<_occupancy>>.
+
+[.only-traffic]
+Tant qu'une zone de voie de circulation est activée, le capteur évalue uniquement les zones de voie de circulation et les zones d'exclusion, voir xref:manual-qb2:people:how-it-works.adoc#_one_processing_per_sensor[Un traitement par capteur].
+
+[[_list_of_zones]]
+=== Liste des zones
+
+Chaque zone est listée par son nom ; une zone désactivée est grisée. Le bouton image:ROOT:icons/copy.svg[Copier,16] duplique une zone.
+[.only-security]#Sur les zones de sécurité, image:ROOT:icons/science.svg[Fiole,16] déclenche un <<_test_a_security_zone,événement de test>>.#
+[.only-volume]#Sur les zones de volume, image:ROOT:icons/cube.svg[Cube,16] affiche ou masque la carte de volume et image:ROOT:icons/tare.svg[Balance,16] <<_tare_an_empty_zone,tare le volume>>.#
+
+[.not-basic]
+[[_create_a_zone]]
+== Créer une zone
+
+. Dans la barre latérale, cliquez sur *Configuration* > *Gestion des zones*.
+. Sous *Créer une zone*, cliquez sur le bouton du type de zone.
++
+La nouvelle zone est ajoutée à la liste avec un nom tel que `Exclusion Zone 1` et ses paramètres s'ouvrent à droite. Elle n'existe que dans le navigateur tant que vous ne l'avez pas appliquée.
+. Définissez le nom, la position et la taille, voir <<_place_the_zone>>.
+. Définissez les conditions du type de zone.
+. Cliquez sur *Appliquer*.
+
+[.only-security]
+Une nouvelle zone de sécurité commence comme zone *Objet* qui déclenche une alarme pour les *Grands objets* et les *Objets moyens*, avec une *Couverture minimale* de sabotage de 50 % et une *Durée de maintien* de 3 s.
+
+[.only-volume]
+Une nouvelle zone de volume est nommée `Volume Zone 1` et commence comme une boîte de 1 × 1 × 1 m posée sur le sol à l'origine, avec la *Forme de la zone* *Boîte* et une *Résolution* de 0,2 m.
+
+[.not-basic]
+[[_edit_a_zone]]
+== Modifier une zone
+
+. Dans la *Liste des zones*, cliquez sur la zone. Sa boîte est mise en surbrillance dans le nuage de points et ses paramètres s'ouvrent à droite.
+. Modifiez ce dont vous avez besoin.
+. Cliquez sur *Appliquer* pour enregistrer les modifications et fermer le panneau.
+
+Les boutons en bas du panneau :
+
+[cols="1,4",options="header"]
+|===
+| Bouton | Effet
+
+| *Appliquer*
+| Enregistre la zone sur le capteur et ferme le panneau. Grisé tant que le nom est vide ou qu'une valeur n'est pas valide.
+
+| *Fermer*
+| Ferme le panneau. Pour une zone qui n'a jamais été appliquée, *Fermer* est grisé ; appliquez-la ou supprimez-la.
+
+| *Annuler*
+| Remplace *Fermer* dès que vous avez modifié quelque chose. Restaure le dernier état appliqué.
+
+| image:ROOT:icons/delete.svg[Corbeille rouge,16]
+| Cliquez et maintenez enfoncé pour supprimer la zone. Une zone qui n'a jamais été appliquée est simplement abandonnée.
+|===
+
+Cliquer sur une autre zone applique d'abord les modifications de la zone actuelle. Si elles ne peuvent pas être appliquées, la WebGUI demande s'il faut les abandonner.
+
+[.not-basic]
+[[_place_the_zone]]
+== Placer la zone
+
+. Cliquez sur le champ en haut du panneau et saisissez un nom. Une zone a besoin d'un nom.
+. Laissez activé le commutateur d'activation à côté du nom. Une zone désactivée reste dans la liste mais n'est pas évaluée.
+. Sous *Transformation*, cliquez sur *Déplacer*, *Pivoter* ou *Échelle*, puis définissez *x*, *y* et *z* avec les curseurs ou saisissez les valeurs :
++
+[cols="1,3,2",options="header"]
+|===
+| Mode | Ce que définissent *x*, *y* et *z* | Plage
+
+| *Déplacer*
+| La position du centre de la zone, en m.
+| -25 à 25 m sur les curseurs
+
+| *Pivoter*
+| La rotation autour de chaque axe, en degrés.
+| -180 à 180°
+
+| *Échelle*
+| La taille de la boîte le long de chaque axe, en m.
+| 0,1 à 50 m
+|===
++
+Vous pouvez également faire glisser les flèches dessinées sur la zone sélectionnée dans le nuage de points.
++
+[.not-volume]
+.Une zone sélectionnée avec ses poignées dans le nuage de points, *Échelle* active
+image::ROOT:webgui/zone-transform-scale.png["Gestion des zones avec la zone de sécurité Pre-Alarm sélectionnée : ses points sont dessinés en jaune, une paire de poignées rouge, verte et bleue se trouve à un coin de la boîte, et les paramètres à droite affichent Transformation Échelle avec x 1.18 m, y 25.5 m et z 2.18 m",800]
+
+Une zone de forme polygonale ne peut pas être transformée dans la WebGUI.
+
+[.only-volume]
+Une zone de volume ne peut être tournée qu'autour de *z*.
+
+[.not-volume.not-basic]
+Une zone de sécurité *Direction* ne peut pas être mise à l'échelle le long de *y*, car sa profondeur ne compte pas pour la traversée.
+
+Les axes suivent le xref:working_principles:coordinate_system.adoc[système de coordonnées].
+
+[.only-volume]
+[[_set_a_volume_zone]]
+== Paramétrer une zone de volume
+
+Une zone de volume mesure le matériau qu'elle contient : un tas, un bunker ou une aire de stockage.
+Chaque point à l'intérieur de la zone compte comme du matériau ; la zone doit donc contenir le matériau et rien d'autre.
+
+. Dans la *Liste des zones*, cliquez sur la zone de volume, ou créez-en une sous *Créer une zone* avec image:ROOT:icons/volume-zone-icon-v2.svg[Tas,16] *Volume*. Sa description indique *Mesure la quantité d'un tas de matériau*.
+. <<_place_the_zone_around_the_material,Placez la zone autour du matériau>>, par exemple sous le nom `Bunker 1`.
+. Choisissez la <<_choose_the_zone_shape,*Forme de la zone*>>.
+. Définissez les paramètres <<_set_the_volume_map,*Carte de volume*>> et <<_suppress_disturbed_measurements,*Sortie*>>.
+. Cliquez sur *Appliquer*.
++
+Sa valeur apparaît avec la mesure suivante.
+
+.Paramètres d'une zone de volume en forme de cône
+image::ROOT:webgui/volume-zone-settings.png["Paramètres de la zone de volume Bunker 1 avec le nom et le commutateur pour désactiver la zone, Transformation Déplacer x y z, Forme de la zone Boîte et Cône avec Cône sélectionné, Hauteur du cylindre 1 m, Carte de volume avec Résolution, Angle de talus naturel et Volume à vide, en dessous le volume mesuré à cet instant et le bouton Tarer sur la mesure actuelle, Sortie avec Couverture minimale et la couverture mesurée à cet instant, Lier des zones d'occupation et les boutons Supprimer, Fermer et Appliquer",384]
+
+[[_place_the_zone_around_the_material]]
+=== Placer la zone autour du matériau
+
+Dessinez une zone de volume pour chaque bunker, tas ou espace dont vous voulez une valeur distincte.
+
+. Sous *Transformation*, cliquez sur *Échelle* et définissez la taille : *x* et *y* selon la surface au sol du bunker ou du tas, *z* selon son niveau de remplissage le plus élevé possible.
+. Cliquez sur *Déplacer* et placez la zone au-dessus du matériau. La zone doit reposer sur le sol.
+. Cliquez sur *Pivoter* pour tourner la zone autour de *z* si le bunker n'est pas aligné sur les axes.
+. Vérifiez de côté, dans la vue 3D, que le fond de la zone repose sur le sol et que son sommet se trouve au-dessus du matériau le plus haut.
+
+Laissez les murs, les piliers, les convoyeurs à bande et les machines en dehors de la zone. Ils sont mesurés comme du matériau.
+Lorsqu'un élément ne peut pas être laissé en dehors, <<_exclude_walls_and_machines,couvrez-le avec une zone d'exclusion>>.
+
+[[_choose_the_zone_shape]]
+=== Choisir la forme de la zone
+
+*Forme de la zone* détermine quelle partie de la zone est mesurée : *Boîte* ou *Cône*.
+
+[cols="1,3,2",options="header"]
+|===
+| Forme | Effet | À utiliser pour
+
+| *Boîte*
+| Tout ce qui se trouve dans la boîte est mesuré.
+| Bunkers rectangulaires et aires de stockage ouvertes.
+
+| *Cône*
+a| Seul un cône inscrit dans la boîte est mesuré. Sa base remplit le fond de la boîte et sa pointe touche le sommet.
+
+[[help-volume-zone-cylinder-height]]*Hauteur du cylindre*:: La hauteur en m d'un cylindre sous le cône. Le cône ne se rétrécit qu'au-dessus de cette hauteur. À 0 m, la zone est un simple cône. La valeur doit être inférieure à la hauteur de la zone ; sinon le champ affiche *La valeur doit être inférieure à <hauteur> m.*
+| Tas coniques ; avec une *Hauteur du cylindre*, un silo rond ou un tas rond sur une base verticale.
+|===
+
+Dans le Visualiseur, le cylindre d'une zone conique est dessiné comme une enveloppe transparente à l'intérieur de la boîte.
+
+[[_set_the_volume_map]]
+=== Définir la carte de volume
+
+Le fond de la zone est divisé en carreaux carrés, la <<_how_the_volume_is_computed,carte de volume>>.
+
+[cols="2,5,1",options="header"]
+|===
+| Paramètre | Effet | Nouvelles zones
+
+| [[help-volume-zone-tile-size]]*Résolution*
+| La longueur d'arête d'un carreau, en m, de 0,1 à 0,5 m. Des carreaux plus petits suivent la surface de plus près et saisissent les petits tas et les arêtes, mais chacun a besoin de ses propres points ; davantage de carreaux restent donc sans points et sont complétés. 0,2 m convient à la plupart des tas.
+| 0,2 m
+
+| [[help-volume-zone-angle-of-repose]]*Angle de talus naturel*
+| La pente la plus raide que le matériau conserve, en degrés de 0 à 90. Le capteur l'utilise pour compléter les flancs qu'il ne voit pas. Le blé sec, par exemple, tient environ 27°. Reprenez-le de la fiche technique du matériau, ou mesurez-le sur un tas fraîchement déversé. Définissez-le pour chaque tas dont un flanc n'est pas visible par le capteur ; lorsque la zone est vue de tous les côtés et que la couverture est élevée, il a peu d'effet.
+| 0°
+
+| [[help-volume-zone-tare]]*Volume à vide*
+| Le volume, en m³, soustrait de chaque mesure.
+| 0 m³
+|===
+
+[[_tare_an_empty_zone]]
+=== Tarer une zone vide
+
+Certaines zones mesurent un volume même lorsqu'elles sont vides, par exemple parce que le fond du bunker est surélevé.
+La tare le soustrait de chaque mesure.
+
+. Videz la zone, ou attendez qu'elle soit vide.
+. Dans la *Liste des zones*, fermez la zone si elle est ouverte. Les boutons à côté d'une zone ne s'affichent que lorsqu'elle n'est pas sélectionnée.
+. Cliquez sur la balance à côté de la zone, *Volume à vide*.
++
+Le capteur prend le volume de la mesure suivante comme *Volume à vide* et l'enregistre immédiatement. Avec un long intervalle de mesure, cela peut prendre jusqu'à un intervalle. La balance devient alors jaune.
++
+.Une zone avec une tare : la balance est jaune
+image::ROOT:webgui/volume-zone-tare.png["Liste des zones avec Bunker 1, Bunker 2 et Driveway, la balance jaune à côté de Bunker 1 sous le pointeur de la souris et son infobulle Cliquez pour réinitialiser le volume à vide",312]
+
+Pour supprimer la tare, cliquez à nouveau sur la balance jaune, *Cliquez pour réinitialiser le volume à vide*. *Volume à vide* revient à 0.
+
+Vous pouvez également tarer dans les paramètres de la zone ouverte : cliquez sur *Tarer sur la mesure actuelle* sous *Volume à vide*, puis sur *Appliquer*. Cela ajoute à la tare le volume mesuré à cet instant.
+
+[NOTE]
+====
+Ne tarez que lorsque la zone ne contient aucun matériau. Le matériau qui s'y trouve à ce moment est soustrait de toutes les mesures suivantes.
+====
+
+Lorsque vous déplacez, redimensionnez ou changez la forme d'une zone qui a une tare, ou que vous modifiez sa *Résolution*, la WebGUI remet *Volume à vide* à 0 lorsque vous cliquez sur *Appliquer*, sauf si vous avez également modifié vous-même *Volume à vide*. Tarez ensuite à nouveau la zone vide.
+
+[[_suppress_disturbed_measurements]]
+=== Écarter les mesures perturbées
+
+Les chargeuses sur pneus, les camions et les personnes dans une zone ou devant elle masquent une partie du matériau ou sont mesurés comme du matériau.
+Deux paramètres empêchent que de telles mesures soient transmises :
+
+[cols="2,4,1",options="header"]
+|===
+| Paramètre | Effet | Nouvelles zones
+
+| [[help-volume-zone-minimum-coverage]]*Couverture minimale*
+| Sous *Sortie*, en %. La couverture est la part des carreaux que le capteur a réellement mesurés, par opposition à ceux qui ont été complétés. Lorsque la couverture d'une mesure est inférieure à cette valeur, la zone ne fournit aucune valeur. 0 % transmet chaque mesure.
+| 0 %
+
+| *Lier des zones d'occupation*
+| La zone ne fournit aucune valeur tant que l'une des zones d'occupation liées est occupée.
+| Aucune
+|===
+
+Pour lier une zone d'occupation :
+
+. Créez une <<_occupancy,zone d'occupation>> là où les véhicules circulent ou stationnent, avec image:ROOT:icons/eye.svg[Œil,16] *Occupation* sous *Créer une zone*, et cliquez sur *Appliquer*.
+. Ouvrez la zone de volume.
+. Sous *Lier des zones d'occupation*, choisissez la zone d'occupation sous *Ajouter*.
+. Cliquez sur *Appliquer*.
+
+Pour supprimer une liaison, cliquez sur le nom de la zone liée ; son infobulle indique *Supprimer le lien*.
+
+.Sortie d'une zone de volume avec une couverture minimale et une zone d'occupation liée
+image::ROOT:webgui/volume-zone-output.png["Section Sortie des paramètres de la zone avec Couverture minimale 50 % et Lier des zones d'occupation avec la zone liée Driveway et la liste Ajouter Sélectionner une zone d'occupation",379]
+
+[[_exclude_walls_and_machines]]
+=== Exclure les murs et les machines
+
+Une <<_exclusion,zone d'exclusion>> supprime les points qu'elle contient avant toute mesure de volume.
+Utilisez-la pour les parties de la scène qui se trouvent dans une zone de volume ou devant elle mais ne sont pas du matériau : un mur, un pilier, une trémie, une machine à l'arrêt.
+
+. Sous *Créer une zone*, cliquez sur image:ROOT:icons/scissors.svg[Ciseaux,16] *Exclusion*.
+. Placez la zone d'exclusion au plus près de l'objet et ajustez sa taille ; le matériau qui s'y trouve est également supprimé.
+. Cliquez sur *Appliquer*.
+
+[[_check_the_zone]]
+=== Vérifier la zone
+
+. Dans la barre latérale, cliquez sur image:ROOT:icons/material-visibility.svg[Œil,16] *Visualiseur*.
+. Attendez la mesure suivante.
+. Vérifiez que l'étiquette de la zone affiche un volume et que la xref:volume:read-measurements.adoc[carte de volume] couvre le matériau.
+
+[#_how_the_volume_is_computed%collapsible]
+.Comment le volume est calculé
+====
+À chaque mesure, la zone prend les points situés dans sa forme, après que les zones d'exclusion ont supprimé les leurs. Lorsqu'elle ne contient aucun point, elle ne fournit aucune valeur.
+
+. Le fond de la zone est divisé en carreaux carrés de la carte de volume, dont la longueur d'arête est la *Résolution*. La hauteur de chaque carreau est la hauteur moyenne des points situés au-dessus, après qu'un filtre a supprimé les valeurs aberrantes.
+. Les carreaux sans points sont complétés. Les carreaux situés à l'intérieur de l'espace des carreaux mesurés reçoivent une hauteur interpolée à partir des carreaux mesurés qui les entourent. Les carreaux situés en dehors de cet espace sont extrapolés à partir des carreaux mesurés les plus proches avec l'*Angle de talus naturel*. Cela donne une bonne estimation pour un tas déversé par le haut, mais le matériau retiré d'un flanc qu'aucun capteur ne voit n'est pas détecté.
+. Les hauteurs de carreaux qui dépassent la forme de la zone, comme la paroi d'un cône, sont coupées à la forme.
+. Le volume est la somme des volumes de tous les carreaux, en m³, moins le *Volume à vide*. La couverture est la part des carreaux situés dans la forme de la zone qui reposent sur des points mesurés.
+
+Le volume, la couverture et la hauteur de chaque carreau sont affichés dans le xref:volume:read-measurements.adoc[Visualiseur] et disponibles par l'API : les paramètres dans xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc#_blickfeld_percept_pipeline_config_ZoneAlgorithm_Volume[ZoneAlgorithm.Volume], le résultat dans xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_Volume[State.Volume].
+====
+
+[.not-volume.not-basic]
+[[_set_a_security_zone]]
+== Paramétrer une zone de sécurité
+
+*Stratégie* sélectionne la manière dont la zone détecte une intrusion.
+
+[cols="1,3",options="header"]
+|===
+| Stratégie | Détecte
+
+| <<_object,*Objet*>>
+| des objets suivis d'une taille sélectionnée à l'intérieur de la zone
+
+| <<_points,*Points*>>
+| un certain nombre de points en mouvement à l'intérieur de la zone
+
+| <<_direction,*Direction*>>
+| des objets suivis qui traversent la zone dans le sens de sa flèche ; pas pour les zones polygonales
+|===
+
+*Objet* et *Direction* travaillent sur les objets que le xref:operation:object_tracking/index.adoc[suivi d'objets] détecte.
+Avec plusieurs capteurs dans une configuration, une zone de sécurité n'est évaluée sur le champ de vision combiné que lorsque les capteurs fonctionnent en essaim, voir xref:sensor-setup.adoc#_add_another_sensor[Ajouter un autre capteur].
+
+. Dans la *Liste des zones*, cliquez sur la zone de sécurité, ou créez-en une avec *Sécurité* sous *Créer une zone*.
+. Sous *Transformation*, placez la zone.
+. Sous *Stratégie*, cliquez sur *Points*, *Objet* ou *Direction*.
++
+Les *Conditions d'intrusion* situées en dessous changent selon la stratégie.
++
+.Nom, Transformation et Stratégie en haut des paramètres
+image::ROOT:webgui/zone-config-top.png["Paramètres de la zone de sécurité Pre-Alarm avec le nom, le commutateur d'activation, Transformation Déplacer avec x, y et z, Stratégie Points Objet Direction avec Objet sélectionné, les Conditions d'intrusion et les boutons Supprimer, Fermer et Appliquer",384]
+. Sous *Conditions d'intrusion*, définissez les conditions de la stratégie, décrites ci-dessous.
+. Sous *Sortie*, définissez la *Durée de maintien*.
+. Facultativement, sous *Lier des zones d'occupation*, choisissez une zone d'occupation qui met cette zone en sourdine tant qu'elle est occupée.
+. Sous *Sabotage*, définissez la *Couverture minimale*.
++
+Pendant que vous configurez la zone, le panneau affiche sa couverture actuelle sous le champ, par exemple *Couverture 99 %*.
+Lorsque le capteur observe moins de 20 % de la surface de la zone, un avertissement prend sa place, par exemple *Le capteur n'observe que 5 % de la surface de la zone, ce qui est trop peu pour une alarme de sabotage fiable. Déplacez la zone là où une plus grande partie de la scène derrière elle est visible.* Le champ et *Appliquer* passent au rouge, et l'application de la zone demande une confirmation.
+Déplacez la zone ou modifiez sa forme jusqu'à ce que l'avertissement disparaisse.
++
+.Partie inférieure des paramètres d'une zone de sécurité basée sur les objets
+image::ROOT:webgui/zone-config-bottom.png["Conditions d'intrusion avec les tailles d'objets, Direction du mouvement, Point d'intrusion Centre Tout point, Longueur minimale de piste, Durée de vie minimale, Intensité minimale, Durée minimale d'intrusion, Sortie Durée de maintien 3 s, Lier des zones d'occupation et Sabotage Couverture minimale 50 % avec la couverture mesurée en dessous",384]
+. Cliquez sur *Appliquer*.
+. Traversez la zone, ou faites-la traverser par quelqu'un, et observez la zone passer au rouge dans le nuage de points. Vérifiez l'alarme dans l'xref:security:event-history.adoc[historique des événements] du Visualiseur.
+
+[[_object]]
+=== Objet
+
+Sous *Conditions d'intrusion*, un objet doit remplir toutes les conditions pour déclencher une intrusion.
+
+[cols="2,5,1",options="header"]
+|===
+| Paramètre | Effet | Nouvelles zones
+
+| [[help-security-zone-object-sizes]]*Taille d'objet*
+| Les commutateurs *Grands objets*, *Objets moyens* et *Petits objets* sélectionnent les tailles d'objets qui déclenchent une alarme. Au moins un doit être activé. Grands : voitures, groupes de personnes, grands animaux. Moyens : une personne seule, debout et dégagée. Petits : petits animaux, oiseaux.
+| Grands et moyens
+
+| [[help-security-zone-movement-direction]]*Direction du mouvement*
+| Lorsque cette option est activée, seuls les déplacements dans le sens de la flèche de la zone déclenchent une intrusion. Faites pivoter la zone pour changer le sens.
+| Désactivé
+
+| [[help-security-zone-turnaround-detection]]*Détection de demi-tour*
+| Affiché lorsque *Direction du mouvement* est activée. Une personne qui fait demi-tour à l'intérieur de la zone déclenche également une intrusion, au prix de davantage de fausses alarmes.
+| Désactivé
+
+| [[help-security-zone-intrusion-point]]*Point d'intrusion*
+| *Centre* utilise le point central de l'objet. *Tout point* utilise n'importe quel point de l'objet et est plus sensible.
+| *Centre*
+
+| [[help-security-zone-minimum-track-length]]*Longueur minimale de piste*
+| Distance en m sur laquelle l'objet doit avoir été suivi avant qu'une alarme ne soit déclenchée.
+| 0 m
+
+| [[help-security-zone-minimum-lifetime]]*Durée de vie minimale*
+| Durée en s pendant laquelle l'objet doit avoir existé avant qu'une alarme ne soit déclenchée.
+| 0 s
+
+| [[help-security-zone-minimum-intensity]]*Intensité minimale*
+| Intensité moyenne minimale de l'objet pour une alarme. Elle filtre les fausses alarmes dont l'intensité diffère nettement de celle des objets réels. 0 accepte tous les objets.
+| 0
+
+| [[help-security-zone-minimum-intruding-duration]]*Durée minimale d'intrusion*
+| Durée en s que l'intrusion doit atteindre avant que l'alarme ne soit déclenchée. 0 déclenche l'alarme dès la première détection.
+| 0 s
+
+| [[help-security-zone-intrusion-confidence]]*Confiance d'intrusion*
+| Affiché lorsque *Durée minimale d'intrusion* est supérieure à 0. La part des images, sur cette durée, de 5 à 100 % par pas de 5, dans lesquelles l'intrusion doit être présente avant que l'alarme ne soit déclenchée. En dessous de 100 %, de brèves interruptions sont tolérées.
+| 100 %
+|===
+
+[#_how_the_object_zone_decides.only-security%collapsible]
+.Comment la zone d'objets décide
+====
+La zone prend en entrée les objets suivis par le xref:operation:object_tracking/index.adoc[suivi d'objets] et décide en deux étapes.
+
+*Filtrer les objets intrus.* Un objet est intrus lorsque son centre, ou avec le *Point d'intrusion* *Tout point* l'un quelconque de ses points, se trouve dans la boîte de la zone, et lorsqu'il remplit les conditions d'intrusion :
+
+* Sa taille fait partie des tailles d'objets sélectionnées. Les limites entre les tailles peuvent être xref:operation:object_tracking/classification.adoc#_size_based_classification[ajustées].
+* Son intensité moyenne atteint l'*Intensité minimale*.
+* Il n'est pas marqué comme faisant partie de l'arrière-plan. Seule l'API peut faire compter également de tels objets.
+* Au moins un capteur le voit actuellement.
+* Avec *Direction du mouvement* activée : il se déplace horizontalement à au moins 0,1 km/h, un minimum que l'API peut modifier, et sa direction s'écarte de moins de 60° de la flèche. Sans *Détection de demi-tour*, un objet qui se trouvait dans la zone sans être intrus ne devient pas intrus en se tournant dans cette direction.
+
+L'état d'intrusion de la zone est actif tant qu'au moins un objet est intrus.
+
+*Filtrage des alarmes.* L'alarme est déclenchée lorsqu'au moins un objet intrus a atteint la *Durée de vie minimale* et la *Longueur minimale de piste*, et lorsque la confiance d'intrusion sur la *Durée minimale d'intrusion* atteint la *Confiance d'intrusion*.
+Une fois les conditions terminées, l'alarme est maintenue pendant la *Durée de maintien*.
+====
+
+[[_points]]
+=== Points
+
+La zone compte les points en mouvement qu'elle contient et n'a pas besoin du suivi d'objets. Elle constitue ainsi la solution de repli lorsque les intrus ne peuvent pas être détectés comme des objets, par exemple parce que la visibilité est très mauvaise ou que la forme des objets varie.
+Ses paramètres sont difficiles à régler et elle peut déclencher de nombreuses fausses alarmes ; utilisez <<_object>> chaque fois que possible.
+
+Sous *Conditions d'intrusion* :
+
+[cols="2,5,1",options="header"]
+|===
+| Paramètre | Effet | Nouvelles zones
+
+| [[help-security-zone-minimum-points]]*Points minimum*
+| Nombre de points en mouvement à l'intérieur de la zone à partir duquel une intrusion est déclenchée. Au moins 1.
+| 15
+
+| [[help-security-zone-maximum-points]]*Points maximum*
+| Nombre de points au-delà duquel l'intrusion prend fin. 0 désactive la limite. Sinon, il doit être supérieur à *Points minimum*.
+| 0
+
+| *Durée minimale d'intrusion*, *Confiance d'intrusion*
+| Comme pour <<_object>>.
+| 0 s, 100 %
+|===
+
+[#_how_the_point_zone_decides.only-security%collapsible]
+.Comment la zone de points décide
+====
+La zone prend en entrée la partie du xref:operation:motion_detection/index.adoc[nuage de points de premier plan] qu'elle contient et décide en deux étapes.
+
+*Compter les points.* Les points de premier plan situés dans la boîte de la zone sont comptés. Le comptage est lissé par deux filtres :
+
+* Moyenne glissante : la moyenne des trois derniers comptages.
+* Hystérésis : le comptage ne change que lorsqu'il diffère de sa dernière valeur de plus d'un seuil, 10 % des points minimum mais pas plus de 10 points.
+
+La zone est en intrusion tant que le comptage lissé atteint les *Points minimum*, reste inférieur ou égal aux *Points maximum* s'ils sont définis, et que l'image actuelle comporte au moins un point dans la zone.
+
+*Filtrage des alarmes.* Tant que la zone est en intrusion, l'alarme est déclenchée lorsque la confiance d'intrusion sur la *Durée minimale d'intrusion* atteint la *Confiance d'intrusion*.
+Une fois l'intrusion terminée, l'alarme est maintenue pendant la *Durée de maintien*.
+====
+
+[[_direction]]
+=== Direction
+
+Sous *Conditions d'intrusion*, choisissez les tailles d'objets comme pour <<_object>>. La zone déclenche une alarme pour les objets qui la traversent dans le sens de sa flèche, l'axe y positif de la zone, et ignore les objets qui la traversent dans l'autre sens. Faites-la pivoter jusqu'à ce que la flèche pointe dans le sens qui doit déclencher une alarme.
+
+[#_how_the_directional_zone_decides.only-security%collapsible]
+.Comment la zone directionnelle décide
+====
+La zone prend en entrée les objets suivis par le xref:operation:object_tracking/index.adoc[suivi d'objets] et décide en deux étapes.
+
+*Filtrer les objets.* La zone sélectionne les objets suivis proches d'elle : les objets dont le centre se trouve à moins de 5 m de sa boîte.
+Parmi eux, elle conserve les objets dont la taille fait partie des tailles d'objets sélectionnées, qu'au moins un capteur voit actuellement et qui ont un historique de piste d'au moins trois positions.
+
+*Détecter la direction.* Pour chaque objet restant, la zone vérifie si le segment le plus récent de sa xref:operation:object_tracking/tracking.adoc#_algorithm[trajectoire] traverse, à l'intérieur de la zone, le plan médian de celle-ci, le plan x-z passant par son centre.
+Un objet qui le traverse dans le sens de l'axe y positif de la zone est un intrus, et l'alarme de la zone est déclenchée.
+
+L'objet reste un intrus tant qu'il est suivi et vu par un capteur, sauf s'il retraverse le plan dans le sens opposé.
+Lorsqu'il ne reste plus aucun intrus, l'alarme prend fin après la *Durée de maintien*.
+====
+
+[[_output_linked_zones_and_tampering]]
+=== Sortie, zones liées et sabotage
+
+[cols="2,5,1",options="header"]
+|===
+| Paramètre | Effet | Nouvelles zones
+
+| [[help-security-zone-hold-duration]]*Durée de maintien*
+| Sous *Sortie*. L'alarme reste active pendant ce temps, en s, après la fin de l'intrusion. Avec 0, elle prend fin dès que ses conditions ne sont plus remplies. Avec une *Couverture minimale* supérieure à 0, elle doit être d'au moins 3 s.
+| 3 s
+
+| [[help-security-zone-link-occupancy-zones]]*Lier des zones d'occupation*
+| Désactive l'état de cette zone tant que l'une des zones d'occupation liées est occupée. À côté de *Ajouter*, choisissez une zone dans la liste *Sélectionner une zone d'occupation*. Pour supprimer une liaison, cliquez sur la zone liée, puis sur *Supprimer le lien*.
+| Aucune
+
+| [[help-security-zone-tampering]]*Couverture minimale*
+| Sous *Sabotage*. Une alarme de sabotage est déclenchée lorsque la part de la zone visible par le capteur, en %, est inférieure à cette valeur. 0 % désactive l'alarme de sabotage.
+| 50 %
+|===
+
+[#_how_tampering_is_detected.only-security%collapsible]
+.Comment le sabotage est détecté
+====
+La couverture est la part des rayons laser qui atteignent la zone dans la scène vide et l'atteignent encore.
+Elle reste proche de 100 % tant que rien ne masque le capteur, quelle que soit la faible part de la zone que voit le capteur ; une zone dont le capteur n'observe qu'une petite partie ne peut donc pas détecter de manière fiable un capteur masqué. C'est pourquoi la WebGUI avertit lorsque le capteur observe moins de 20 % de la surface de la zone, voir l'étape *Sabotage* ci-dessus.
+
+Un intrus masque la vue de la zone dans laquelle il se trouve. Une baisse de la couverture pendant qu'une intrusion est détectée ou que son alarme est maintenue ne déclenche donc aucun sabotage ; si la couverture est encore trop faible à la fin de l'alarme, l'alarme de sabotage est déclenchée à ce moment.
+Une alarme de sabotage active avant l'intrusion reste active.
+Une baisse de la couverture avant que l'intrusion ne soit détectée, par exemple parce que l'intrus masque la vue en entrant, déclenche une alarme de sabotage en plus de l'alarme d'intrusion.
+
+Tant qu'au moins une zone définit une couverture minimale, le capteur détecte qu'il est masqué à partir de la couverture de ces zones. Sinon, il utilise le débit de points qu'il renvoie dans son ensemble, un seul verdict pour tout le capteur.
+
+Dans un essaim, le leader ne déclenche l'alarme de sabotage que lorsque *chaque* capteur qui observe la zone est en dessous de la couverture minimale. Les capteurs qui ne voient qu'une petite partie de la zone sont écartés, de sorte qu'un capteur qui ne fait qu'effleurer un coin de la zone ne peut pas supprimer l'alarme d'un capteur dont la vue est entièrement masquée.
+====
+
+[.not-basic]
+[[_zone_types]]
+== Types de zones
+
+Chaque zone évalue sa propre entrée, par exemple les points qu'elle contient ou les objets suivis, avec l'algorithme de son type, et transmet un état.
+
+[.not-basic]
+[[_exclusion]]
+=== Exclusion
+
+Une zone d'exclusion n'a qu'un nom, le commutateur d'activation et sa transformation, et aucun état.
+Elle retire du traitement les points qu'elle contient : toutes les autres zones[.not-volume]##, ainsi que le suivi d'objets,## ne voient que le reste du nuage de points.
+[.only-traffic]#Pour les voies de circulation, les points sont retirés du premier plan avant la détection des véhicules.#
+
+[.only-volume]
+Son utilisation dans une zone de volume est décrite dans <<_exclude_walls_and_machines>>.
+
+[#_where_to_use_an_exclusion_zone.not-basic%collapsible]
+.Où utiliser une zone d'exclusion
+====
+[.not-volume]
+[cols="2,4",options="header"]
+|===
+| Application | Effet de la zone
+
+| Végétation : arbres, haies et herbes hautes qui bougent au vent
+| Empêche que les feuilles en mouvement soient détectées comme des objets ou ajoutent du bruit à une zone.
+
+| Drapeaux, banderoles, surfaces d'eau et autres éléments en mouvement permanent
+| Tient leur mouvement à l'écart du suivi d'objets et des zones.
+
+| Espaces situés hors du site protégé, par exemple une route ou un trottoir public le long d'une clôture, ou une propriété voisine
+| Ignore les personnes et les véhicules qui s'y trouvent.
+
+| Machines et portes qui bougent en fonctionnement normal
+| Ignore leur mouvement à l'intérieur d'une zone qui reste évaluée autour d'elles.
+|===
+
+[.not-volume]
+Les changements lents, comme la végétation qui pousse, sont également intégrés avec le temps à l'arrière-plan par la xref:operation:motion_detection/dynamic.adoc[détection de mouvement dynamique].
+
+[.only-volume]
+[cols="2,4",options="header"]
+|===
+| Application | Effet de la zone
+
+| Plafonds, toits, murs et piliers à l'intérieur d'une zone de volume
+| Les retire de la mesure, afin qu'ils n'ajoutent pas un décalage constant au volume.
+
+| Machines, convoyeurs et goulottes au-dessus du matériau ou dans celui-ci
+| Les retire de la mesure, qu'ils soient immobiles ou en mouvement.
+
+| Végétation en bordure d'une cour ouverte
+| Tient les feuilles en mouvement à l'écart de la carte de volume.
+|===
+====
+
+[.not-basic]
+[[_occupancy]]
+=== Occupation
+
+Une zone d'occupation indique si elle est occupée ou libre, à partir du nombre de points dans sa boîte, en mouvement ou non. Elle signale aussi les éléments immobiles, n'a pas besoin que le changement soit détecté comme un objet, et peut désactiver d'autres zones tant qu'elle est occupée.
+
+Elle a un nom, le commutateur d'activation, sa transformation et ces paramètres :
+
+[.not-basic]
+[cols="2,5,1",options="header"]
+|===
+| Paramètre | Effet | Nouvelles zones
+
+| [[help-occupancy-zone-minimum-points]]*Points minimum*
+| Sous *Conditions d'occupation*. Le nombre de points nécessaires pour que la zone soit considérée comme occupée.
+| 15
+
+| *Inverser l'état*
+| Sous *Sortie*. Signale la zone comme occupée tant qu'elle contient moins de points que *Points minimum*, et comme libre sinon. Utilisez-le, par exemple, pour détecter qu'une grue se trouve en position de repos.
+| Désactivé
+
+| *Générer des événements*
+| Sous *Sortie*. Émet un événement lorsque la zone devient occupée et un autre lorsqu'elle redevient libre, et les liste dans l'historique des événements[.not-volume]##, où ils peuvent être rejoués##. Ils ne déclenchent pas l'alarme de l'appareil.
+| Désactivé
+|===
+
+La zone compte les points qu'elle contient, en mouvement ou non, réduits à un point par cube de 5 cm, afin que le comptage ne dépende pas de la distance au capteur.
+
+[.only-volume]
+Ses événements sont listés dans l'*Historique des événements* à côté du Visualiseur, mais ne peuvent pas être rejoués dans une configuration de volume : l'entrée affiche image:ROOT:icons/eye-slash.svg[Œil barré,16] avec l'infobulle *Aucune relecture du mouvement pour cet événement*.
+
+[#_where_to_use_an_occupancy_zone.not-basic%collapsible]
+.Où utiliser une zone d'occupation
+====
+[cols="2,4,2",options="header"]
+|===
+| Application | Effet de la zone | Paramètres adaptés
+
+| [.only-security]#Mettre en sourdine une zone de sécurité à un portail tant que le portail est ouvert, ou tant qu'une machine travaille dans un espace#
+| Tant que la zone d'occupation est occupée, la <<_set_a_security_zone,zone de sécurité>> liée ne déclenche aucune alarme. Placez-la là où se trouve le battant ouvert du portail ou la machine.
+| Liez-la sous *Lier des zones d'occupation* de la zone de sécurité.
+
+| [.only-security]#Signaler qu'une porte, un portail ou un rideau métallique a été ouvert#
+| Signale le changement d'état sans le détecter comme un objet, et le liste dans l'historique des événements sans déclencher l'alarme de l'appareil.
+| *Générer des événements* activé ; *Inverser l'état* lorsque c'est la porte fermée qui remplit la zone.
+
+| [.only-security]#Signaler qu'un objet a été retiré, par exemple un véhicule de sa place de stationnement ou des marchandises de leur emplacement#
+| Signale la zone comme occupée dès que l'objet n'est plus là.
+| *Inverser l'état* et *Générer des événements* activés.
+
+| [.only-qb2]#Signaler si une zone d'attente ou une section de quai est occupée#
+| Signale l'espace comme occupé, même lorsque les personnes qui s'y trouvent restent immobiles. Voir xref:manual-qb2:people:how-it-works.adoc#_know_whether_an_area_is_occupied_with_an_occupancy_zone[Savoir si une zone est occupée avec une zone d'occupation].
+| *Inverser l'état* pour signaler que l'espace est devenu vide.
+
+| [.only-qb2]#Signaler l'état d'un portail, d'une porte ou d'un rideau métallique#
+| Signale le changement sans le détecter comme un objet.
+| *Générer des événements* activé pour lister chaque changement dans l'historique des événements.
+
+| [.only-volume]#Ignorer les mesures de volume tant qu'une chargeuse sur pneus ou un camion masque le matériau#
+| Tant que la zone d'occupation est occupée, une zone de volume liée ne fournit aucune valeur. Voir <<_suppress_disturbed_measurements>>.
+| Placez-la au-dessus de la voie d'accès devant le tas, et liez-la sous *Lier des zones d'occupation* de la zone de volume.
+
+| [.only-volume]#Signaler si un camion stationne dans un quai de chargement#
+| Signale le quai comme occupé tant que le camion y stationne.
+| *Générer des événements* activé pour lister chaque stationnement dans l'historique des événements.
+
+| [.only-volume]#Signaler l'état d'un portail, d'une porte ou d'un rideau métallique#
+| Signale le changement sans le détecter comme un objet.
+| *Inverser l'état* lorsque c'est la porte fermée qui remplit la zone.
+|===
+====
+
+[#_how_the_occupancy_zone_counts.not-basic%collapsible]
+.Comment la zone d'occupation compte
+====
+La zone prend en entrée les points qu'elle contient, après que les <<_exclusion,zones d'exclusion>> ont supprimé les leurs.
+
+. Les points sont https://www.open3d.org/docs/latest/tutorial/geometry/pointcloud.html#Voxel-downsampling[sous-échantillonnés sur une grille de voxels uniforme] de 5 cm, une taille de voxel que l'API peut modifier. Chaque voxel occupé conserve un point, la moyenne des points qu'il contient.
+. Les points restants sont comptés.
+[.not-volume]#Dans le traitement de sécurité, le comptage est lissé : il est moyenné sur les trois dernières images et ne change que lorsqu'il varie de plus d'un petit seuil.#
+. La zone est occupée lorsque le comptage atteint les *Points minimum*. Avec une ligne de base adaptative, que seule l'API active, la ligne de base actuelle est d'abord soustraite du comptage.
+. Le résultat définit l'état. Avec *Inverser l'état* activé, l'indicateur `occupied` est inversé.
+. Avec la ligne de base adaptative activée, la ligne de base est ensuite mise à jour avec un filtre exponentiel du comptage, selon la constante de temps définie par l'API. Après un redémarrage, la ligne de base part du comptage actuel.
+====
+
+[.only-traffic]
+[[_traffic_lane]]
+=== Voie de circulation
+
+Une zone de voie de circulation a un nom, le commutateur d'activation, sa transformation et la *Vitesse attendue* sous *Suivi*. Configurez-la comme dans xref:manual-qb2:traffic:set-up-lanes.adoc[]. La manière dont une voie suit, mesure et classe les véhicules est expliquée dans xref:manual-qb2:traffic:how-it-works.adoc[].
+
+[.not-basic]
+[[_duplicate_a_zone]]
+== Dupliquer une zone
+
+. Dans la *Liste des zones*, cliquez sur image:ROOT:icons/copy.svg[Copier,16] de la zone. Son infobulle indique *Dupliquer la zone*.
++
+Une copie avec tous les paramètres et la même position est ajoutée à la liste, avec le prochain numéro libre dans son nom, et ses paramètres s'ouvrent.
+. Déplacez la copie à l'endroit voulu.
+. Cliquez sur *Appliquer*. D'ici là, la copie n'existe que dans le navigateur.
+
+[.only-security]
+[[_test_a_security_zone]]
+== Tester une zone de sécurité
+
+Un événement de test vérifie le chemin entre la zone et un système de gestion vidéo ou tout autre élément raccordé, sans que personne ne pénètre dans la zone.
+
+[CAUTION]
+====
+L'événement de test remplace l'état de la zone et atteint tout ce qui est raccordé au capteur. Prévenez d'abord la personne qui surveille les alarmes de ce site.
+====
+
+. Dans la *Liste des zones*, cliquez sur image:ROOT:icons/science.svg[Fiole,16] à côté de la zone de sécurité. Son infobulle indique *Injecter un événement de test (intrusion ou sabotage)*.
++
+Un menu avec *Intrusion* et *Sabotage* s'ouvre.
++
+image::ROOT:webgui/zone-test-menu.png["Liste des zones avec le menu de la fiole de la zone de sécurité Pre-Alarm ouvert, affichant Intrusion et Sabotage",320]
+. Cliquez sur *Intrusion* ou *Sabotage*.
+. Vérifiez que l'événement arrive là où il doit arriver, par exemple dans le système de gestion vidéo.
+. Dans l'historique des événements du Visualiseur, l'événement de test est marqué de image:ROOT:icons/science.svg[Fiole,16] et ne peut pas être rejoué.
+
+[.not-volume.not-basic]
+[[_detection_settings]]
+== Paramètres de détection
+
+La ligne *Détection* en bas du panneau de gauche xref:background.adoc[réinitialise l'arrière-plan] et ouvre les paramètres de détection avec image:ROOT:icons/cog.svg[Engrenage,16], qui est grisé tant qu'une zone est sélectionnée.
+
+[.not-basic]
+[[_troubleshooting]]
+== Dépannage
+
+Un bouton sous *Créer une zone* est absent::
+La licence du capteur n'inclut pas ce type de zone. Voir xref:manuals::index.adoc#_product_comparison[Comparaison des produits].
+
+[.only-volume]
+*Appliquer* est grisé pour une zone de volume::
+La zone n'a pas de nom, la *Résolution* vaut 0, ou la *Hauteur du cylindre* n'est pas inférieure à la hauteur de la zone.
+
+[.only-volume]
+La balance de la tare est absente à côté de la zone::
+La zone est sélectionnée ou désactivée. Fermez la zone avec *Fermer*, ou activez-la.
+
+Quitter Gestion des zones déclenche une question sur des modifications non enregistrées::
+La zone ouverte comporte des modifications non appliquées. Cliquez sur *OK* pour les abandonner, ou sur *Annuler* pour rester et les appliquer.
+
+[.only-security]
+Une zone de sécurité affiche *Veuillez sélectionner au moins une taille d'objet.*::
+Activez au moins l'une des options *Grands objets*, *Objets moyens* et *Petits objets*.
+
+[.only-security]
+Une zone basée sur les points affiche *Le nombre minimal de points doit être inférieur au nombre maximal, ou réglez le maximum sur 0 pour le désactiver.*::
+Abaissez *Points minimum*, ou réglez *Points maximum* sur 0.
+
+[.only-security]
+L'historique des événements n'est pas affiché à côté de Gestion des zones::
+Il est replié pendant que vous modifiez les zones. Ouvrez le Visualiseur pour consulter les événements.

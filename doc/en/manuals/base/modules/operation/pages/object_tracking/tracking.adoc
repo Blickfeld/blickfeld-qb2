@@ -1,0 +1,56 @@
+= Tracking
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+Tracking is the second step of xref:object_tracking/index.adoc[object tracking]. It follows the detected objects over time, so each object keeps one identity for as long as it is in the scene.
+Tracking has no settings in the WebGUI.
+
+From the tracking, every object gets:
+
+* A unique ID that it keeps from frame to frame.
+* Its lifetime, velocity and orientation.
+* The distance it has travelled, and its path.
+
+[.only-security]
+The object-based and the directional security zones use these attributes, for example a xref:setup:zones.adoc#_object[minimum lifetime or a minimum track length] before an alarm.
+
+[.only-qb2]
+The security zones that count people use this tracking: the ID tells the persons apart, and the path tells whether a person crossed the counting line.
+
+[NOTE.only-traffic]
+====
+Traffic lanes do not use this tracking. Each lane tracks its vehicles with a tracker of its own, see xref:manual-qb2:traffic:how-it-works.adoc#_tracking[traffic lane tracking].
+====
+
+== Parameters
+
+All parameters and their default values are listed in the xref:protocol:blickfeld/percept_pipeline/config/tracking.adoc[API definition].
+
+== Limitations
+
+Hard to parameterize:: The tracking has many parameters, and they influence each other. Changed values can amplify unwanted behaviour. Keep the defaults unless Blickfeld Support advises otherwise.
+
+== Algorithm
+
+The tracking identifies each object consistently over its whole lifetime, with a motion model that assumes constant velocity. It works in three stages per frame.
+
+=== Predict tracks
+
+The position of every tracked object in the next frame is predicted from its position, orientation and velocity.
+The constant velocity model, together with the configured acceleration noise, gives predictions that are scattered along the path of the object.
+
+During the prediction, the existence probability of each track is multiplied by the configured survival probability.
+
+=== Update tracks
+
+The detected objects are matched to the predicted states of all tracks.
+When a detection fits a prediction and the motion model, the track is updated: it takes the measured position, a newly estimated velocity and an orientation derived from the difference between its last positions.
+
+Every track that was updated with a new detection gains existence probability.
+
+=== Create and delete tracks
+
+Every detected object that matches no track starts a new track with a unique ID. The new track starts at the position of the detection with a default existence probability.
+
+A track that matches no detected object loses existence probability with every frame. The track is deleted when its existence probability falls below the minimum existence probability.

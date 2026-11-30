@@ -1,0 +1,71 @@
+= Utilizar la nube de puntos en su sistema
+:page-lang: es
+:page-translation: ai
+
+// tag::body[]
+// tag::lead[]
+QbBasic entrega la nube de puntos 3D del sensor a su propio software, que procesa los puntos.
+Se integra en sistemas de fabricantes OEM e integradores, robots y montajes de investigación.
+Usted configura el sensor en la WebGUI y obtiene la nube de puntos a través de la API.
+// end::lead[]
+
+// tag::details[]
+[[_applications]]
+== Aplicaciones
+
+La nube de puntos sirve para cualquier aplicación en la que su propio software interprete la escena, por ejemplo:
+
+[cols="2,3,3",options="header"]
+|===
+| Aplicación | Qué recibe su software | Indicación de configuración
+
+| Robots y plataformas móviles
+| Una nube de puntos 3D del entorno, para detectar obstáculos y cartografiar el entorno.
+| Obtenga la nube de puntos con el controlador de ROS 2 o una biblioteca cliente. Elija una frecuencia de fotogramas adecuada a la velocidad de la plataforma.
+
+| Cartografía y supervisión espacial
+| Coordenadas cartesianas e intensidad de cada retorno, con marcas de tiempo, para crear un modelo 3D de la escena.
+| Una frecuencia de fotogramas baja proporciona la nube de puntos más densa por fotograma.
+
+| Sistemas de fabricantes OEM e integradores, como el análisis de multitudes o las infraestructuras inteligentes
+| Los datos en bruto para sus propios análisis, en su propio hardware.
+| Cree una clave de aplicación para su software y ajuste desde él el patrón de escaneo si su sistema necesita cambiarlo.
+
+| Investigación y desarrollo
+| Hasta tres retornos por pulso láser y los datos de la unidad de medición inercial integrada.
+| Empiece con las guías que obtienen la nube de puntos.
+|===
+
+[[_what_qbbasic_delivers]]
+== Qué ofrece QbBasic
+
+* Coordenadas cartesianas e intensidad de cada retorno, hasta tres retornos por pulso láser, con marcas de tiempo.
+* Datos de aceleración de la unidad de medición inercial integrada.
+* El Visor de la WebGUI para comprobar la nube de puntos en directo.
+* Patrones de escaneo que usted configura: de 1 a 50 fotogramas por segundo, de 2 a 400 líneas de escaneo por fotograma y una separación horizontal de 0,25°, 0,5° o 0,75°.
+* Una API gRPC protegida con TLS, con bibliotecas cliente para Python y C++ y un controlador para ROS 2.
+* Gestión de usuarios y claves de aplicación.
+
+Todos los productos se comparan en xref:manuals::index.adoc#_product_comparison[Comparación de productos].
+
+[[_set_it_up]]
+== Configuración
+
+. Monte el sensor y conéctelo, consulte xref:installation_and_integration:mounting.adoc[] y xref:installation_and_integration:power_and_network_ethernet_interface.adoc[].
+. Inicie sesión por primera vez y proteja el sensor, consulte xref:operation:authentication.adoc[].
+. Cree el patrón de escaneo que necesita su software, consulte xref:setup:scan-pattern.adoc#_create_a_custom_pattern[Crear un patrón personalizado].
+. Compruebe la nube de puntos en el Visor, consulte xref:introduction:viewer.adoc[].
+. Cree una clave de aplicación para su software, consulte xref:working_principles:authentication.adoc[].
+
+[[_fetch_the_point_cloud]]
+== Obtener la nube de puntos
+
+Instale una biblioteca cliente y obtenga los primeros fotogramas:
+
+* xref:developer:client_libraries/index.adoc[Bibliotecas cliente] para Python, C++ y ROS 2.
+* xref:guides:core_processing_point_cloud.adoc[] y xref:guides:core_processing_point_cloud_o3d.adoc[].
+* xref:guides:system_scan_pattern.adoc[] desde su software.
+
+Las coordenadas se indican en el sistema de coordenadas del sensor, consulte xref:working_principles:coordinate_system.adoc[].
+// end::details[]
+// end::body[]

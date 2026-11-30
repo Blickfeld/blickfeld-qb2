@@ -1,0 +1,40 @@
+= QbVolume
+:page-lang: ja
+:page-translation: ai
+:page-pagination: next
+
+image::qbvolume.png[QbVolume,210,float=right]
+
+QbVolumeは、独立した堆積物、バンカー、サイロ、その他の保管エリアにあるバルク材の体積を測定します。センサーは体積と表面マップを設定可能な間隔でデバイス上で算出し、MQTT、Blickfeld FlowまたはAPI経由で結果をお客様のシステムに送信します。本マニュアルは、体積測定に使用するQb2にも適用されます。
+
+QbVolumeは幅広い用途に使用できます。xref:volume:how-it-works.adoc#_applications[用途]を参照してください。本マニュアルでは、設置場所の計画から、お客様のシステムでの最初の体積測定までのQbVolumeの導入を説明します。
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:volume:plan-site.adoc[設置する]*
+
+要件を定め、設置場所をシミュレーションし、センサーを計画して取り付けます。
+
+a|
+*xref:setup:configuration-dashboard.adoc[セットアップする]*
+
+センサーをアライメントし、ビューアでポイントクラウドを確認し、体積ゾーンを描いて風袋引きし、測定間隔を設定します。
+
+a|
+*xref:operation:push.adoc[接続する]*
+
+体積情報をMQTT経由、Blickfeld Flow、またはAPIを通じてお客様のシステムに送信するか、Blickfeld Dashboardを使用します。
+
+a|
+*xref:volume:read-measurements.adoc[運用する]*
+
+各ゾーンの体積、体積マップ、カバレッジを読み取ります。
+|===
+
+センサーを初めてお使いですか？xref:volume:how-it-works.adoc[]では、ポイントクラウドから結果までのすべてのステップを説明しています。最近の変更点はxref:releases:whats-new.adoc[]に記載されています。
+
+[IMPORTANT]
+====
+これらのページは、各製品に同梱されているxref:attachment$qb2_quick_start_manual_and_safety_information.pdf[クイックスタートマニュアル]を補足するものです。その安全情報は常に適用され、本ドキュメントよりも優先されます。
+====

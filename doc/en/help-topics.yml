@@ -1,0 +1,26 @@
+# The help the WebGUI shows, built into help.json of every component listed here.
+# Each view points at the page that documents it, as module:page.adoc, or at one section of it.
+# Fields need no entry: every definition list term with an anchor [[help-<id>]] becomes the field <id>.
+components:
+- manual-qbprotect
+- manual-qbvolume
+- manual-qb2
+- manual-qbbasic
+views:
+  login: operation:authentication.adoc
+  dashboard: operation:webgui-tour.adoc#_dashboard
+  viewer: introduction:viewer.adoc
+  configuration: setup:configuration-dashboard.adoc
+  sensor-setup: setup:sensor-setup.adoc
+  zone-management: setup:zones.adoc
+  scan-pattern: setup:scan-pattern.adoc
+  network-setup: operation:firmware_networking.adoc
+  time-synchronization: operation:time_synchronization.adoc
+  push: operation:push.adoc
+  flow: operation:blickfeld_flow.adoc
+  firmware: maintenance:firmware.adoc
+  diagnostics: maintenance:diagnostics.adoc
+  maintenance: maintenance:maintenance.adoc
+  user-account: working_principles:authentication.adoc
+  user-management: working_principles:user-management.adoc
+  event-history: security:event-history.adoc

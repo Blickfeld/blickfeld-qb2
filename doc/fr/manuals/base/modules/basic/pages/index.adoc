@@ -1,0 +1,71 @@
+= Utiliser le nuage de points dans votre système
+:page-lang: fr
+:page-translation: ai
+
+// tag::body[]
+// tag::lead[]
+QbBasic fournit le nuage de points 3D du capteur à votre propre logiciel, qui traite les points.
+Il est intégré dans des systèmes OEM et d'intégrateurs, des robots et des installations de recherche.
+Vous configurez le capteur dans la WebGUI et récupérez le nuage de points via l'API.
+// end::lead[]
+
+// tag::details[]
+[[_applications]]
+== Applications
+
+Le nuage de points sert toute application dans laquelle votre propre logiciel interprète la scène, par exemple :
+
+[cols="2,3,3",options="header"]
+|===
+| Application | Ce que reçoit votre logiciel | Conseil de mise en service
+
+| Robots et plateformes mobiles
+| Un nuage de points 3D de l'environnement, pour détecter les obstacles et cartographier les alentours.
+| Récupérez le nuage de points avec le pilote ROS 2 ou une bibliothèque cliente. Choisissez une fréquence d'images adaptée à la vitesse de la plateforme.
+
+| Cartographie et surveillance spatiale
+| Les coordonnées cartésiennes et l'intensité de chaque écho, avec horodatages, pour construire un modèle 3D de la scène.
+| Une fréquence d'images basse donne le nuage de points le plus dense par image.
+
+| Systèmes OEM et d'intégrateurs, comme l'analyse de foules ou les infrastructures intelligentes
+| Les données brutes pour vos propres analyses, sur votre propre matériel.
+| Créez une clé d'application pour votre logiciel et définissez le motif de balayage depuis celui-ci si votre système doit le changer.
+
+| Recherche et développement
+| Jusqu'à trois échos par impulsion laser et les données de la centrale inertielle intégrée.
+| Commencez par les guides qui récupèrent le nuage de points.
+|===
+
+[[_what_qbbasic_delivers]]
+== Ce que fournit QbBasic
+
+* Coordonnées cartésiennes et intensité pour chaque écho, jusqu'à trois échos par impulsion laser, avec horodatages.
+* Données d'accélération de la centrale inertielle intégrée.
+* Le Visualiseur de la WebGUI pour contrôler le nuage de points en direct.
+* Des motifs de balayage que vous configurez vous-même : 1 à 50 images par seconde, 2 à 400 lignes de balayage par image, un espacement horizontal de 0,25°, 0,5° ou 0,75°.
+* Une API gRPC sécurisée par TLS avec des bibliothèques clientes pour Python et C++ et un pilote ROS 2.
+* La gestion des utilisateurs et les clés d'application.
+
+Tous les produits sont comparés dans xref:manuals::index.adoc#_product_comparison[Comparaison des produits].
+
+[[_set_it_up]]
+== Mise en service
+
+. Montez le capteur et raccordez-le, voir xref:installation_and_integration:mounting.adoc[] et xref:installation_and_integration:power_and_network_ethernet_interface.adoc[].
+. Connectez-vous pour la première fois et sécurisez le capteur, voir xref:operation:authentication.adoc[].
+. Créez le motif de balayage dont votre logiciel a besoin, voir xref:setup:scan-pattern.adoc#_create_a_custom_pattern[Créer un motif personnalisé].
+. Contrôlez le nuage de points dans le Visualiseur, voir xref:introduction:viewer.adoc[].
+. Créez une clé d'application pour votre logiciel, voir xref:working_principles:authentication.adoc[].
+
+[[_fetch_the_point_cloud]]
+== Récupérer le nuage de points
+
+Installez une bibliothèque cliente et récupérez les premières images :
+
+* xref:developer:client_libraries/index.adoc[Bibliothèques clientes] pour Python, C++ et ROS 2.
+* xref:guides:core_processing_point_cloud.adoc[] et xref:guides:core_processing_point_cloud_o3d.adoc[].
+* xref:guides:system_scan_pattern.adoc[] depuis votre logiciel.
+
+Les coordonnées sont exprimées dans le système de coordonnées du capteur, voir xref:working_principles:coordinate_system.adoc[].
+// end::details[]
+// end::body[]

@@ -1,0 +1,119 @@
+= Avigilon Unity
+:page-lang: ja
+:page-translation: ai
+
+ONVIFを介してセンサーをAvigilon Unityに追加し、センサーが動かされたときにAvigilon Unity Clientでアラームを作動させます。
+センサーのxref:onvif/quick_setup.adoc[ONVIFセットアップ]で得たユーザー名とパスワードが必要です。
+
+[NOTE]
+====
+手順は以下の環境でテストされています。
+
+* Avigilon Unity Client 8.6.0.8 (build 1746566476)
+* Avigilon Unity Admin Tool 8.6.0.8
+* Avigilon Unity Server 8.6.0.8
+====
+
+[[add-device]]
+== センサーの追加
+
+[IMPORTANT]
+====
+Avigilon Unityは、センサーが追加された時点で、`tns1:Blickfeld/IntrusionZone\{Name}` などのセキュリティゾーンのBlickfeldイベントトピックを読み込みます。これらを使用するには、先にWebGUIでセキュリティゾーンを作成し、ゾーンを追加した後はセンサーをAvigilon Unity Clientに再度追加してください。ゾーンをデータ内で示す標準トピック `tns1:RuleEngine/FieldDetector/ObjectsInside` では、どちらも不要です。
+====
+
+. Avigilon Unity Clientを起動し、**Site Login**タブでアクティブなAvigilon Unity Serverに接続します。
+. **Site Setup**タブでアクティブなサーバーを選択し、**Connect/Disconnect Devices**をクリックします。
++
+.サイトセットアップのConnect/Disconnect Devices
+image::operation:onvif/vms/avigilon/add/connect_disconnect.png["Connect/Disconnect Devicesボタンがある、Avigilon Unity Clientのサイトセットアップ",800]
+. **Find Device**をクリックし、**Device Type**を**ONVIF**に設定します。**IP Address/Hostname**にセンサーのホスト名またはIPアドレスを入力し、ONVIFのユーザー名とパスワードを入力します。**OK**をクリックします。
++
+.センサーの検索
+image::operation:onvif/vms/avigilon/add/add.png["デバイスタイプONVIF、センサーのホスト名、制御ポート80、認証情報が入力されたFind Deviceダイアログ",800]
+. 検出されたデバイスの一覧で``QbProtect``を選択し、デバイス情報を確認して**Connect**をクリックします。
++
+.検出されたセンサーの接続
+image::operation:onvif/vms/avigilon/add/add_discovered.png["QbProtectとそのデバイス情報が表示された、検出されたデバイスの一覧",800]
+. **Connection Type**を**Primary**に、**Network Type**を**LAN**に設定し、**OK**をクリックします。
++
+.接続のプロパティ
+image::operation:onvif/vms/avigilon/add/add_properties.png["接続タイプPrimary、ネットワークタイプLANが設定されたプロパティダイアログ",400]
+. **Connected Devices**に``QbProtect``が表示されることを確認します。
++
+.接続されたセンサー
+image::operation:onvif/vms/avigilon/add/add_connected.png["Connected状態のQbProtectが表示されたConnected Devices",800]
+. **View**タブにポイントクラウドの映像が表示されます。
++
+.Avigilon Unity Clientに表示されたセンサーの映像
+image::operation:onvif/vms/avigilon/add/add_result.png["センサーのライブ映像が表示されたAvigilon Unity ClientのViewタブ",800]
+
+[[_use_the_events]]
+== イベントの使用
+
+この例では、センサーのxref:onvif/events.adoc[イベント]``TamperingMoved``がアラームを作動させます。
+Avigilon Unityは現在のイベントトピックにのみ対応しており、ファームウェア2.9以前でONVIFをセットアップしたセンサーのトピックには対応していません。
+
+[[configure-events]]
+=== イベント処理の設定
+
+. Avigilon Unity Clientが開いていない場合は起動し、アクティブなAvigilon Unity Serverに接続します。
+. **Setup**タブでセンサーをクリックし、**ONVIF Event Subscription**をクリックします。
++
+.センサーのONVIF Event Subscription
+image::operation:onvif/vms/avigilon/events/event_subscription.png["ONVIF Event Subscriptionボタンがある、Avigilon Unity Clientのセンサーのセットアップ",800]
+. **Add**をクリックします。一覧にセンサーのイベントが表示されます。
++
+.センサーのイベント
+image::operation:onvif/vms/avigilon/events/exposed.png["センサーのイベント一覧が表示されたONVIF Event Subscriptionダイアログ",800]
+. イベント``TamperingMoved``を選択し、**OK**をクリックします。
++
+.``TamperingMoved``のサブスクリプション
+image::operation:onvif/vms/avigilon/events/add_moved.png["ルールトリガーとしてTamperingMovedが設定されたONVIF Event Subscriptionダイアログ",800]
+
+[[configure-alarms]]
+=== アラームルールチェーンの設定
+
+. **Site Setup**タブでアクティブなサーバーを選択し、**Alarms**をクリックして**Add**をクリックします。
+. **Alarm Trigger Source**を**External Software Event**に設定し、**Next**をクリックします。
++
+.アラームのトリガーソース
+image::operation:onvif/vms/avigilon/events/alarm_trigger_source.png["アラームトリガーソースExternal Software Eventが設定されたAdd Alarmダイアログ",800]
+. リンクするデバイスとして``QbProtect``を選択し、**Next**をクリックします。
++
+.アラームのリンクデバイス
+image::operation:onvif/vms/avigilon/events/alarm_linked_device.png["リンクデバイスとしてQbProtectが選択されたAdd Alarmダイアログ",800]
+. **Alarm Recipients**でユーザーを選択し、**Next**をクリックします。**Alarm Acknowledgment Action**はスキップして**Next**をクリックします。
++
+.アラームの受信者
+image::operation:onvif/vms/avigilon/events/alarm_recipients.png["アラーム受信者の一覧が表示されたAdd Alarmダイアログ",800]
+. アラームに``Alarm Moved``などの名前を付け、**Finish**をクリックします。
++
+.アラームの名前
+image::operation:onvif/vms/avigilon/events/alarm_final.png["名前Alarm Movedが入力されたAdd Alarmダイアログ",800]
+. **Site Setup**タブでアクティブなサーバーを選択し、**Rules**をクリックして**Add**をクリックします。
+. **Device Events**で**ONVIF event started**をオンにします。
++
+.ルールのイベント
+image::operation:onvif/vms/avigilon/events/rule_started.png["ONVIF event startedがオンになったRule Setupダイアログ",800]
+. **any ONVIF event**をクリックし、サブスクライブしたイベント``TamperingMoved``を選択します。
++
+.ルールのONVIFイベント
+image::operation:onvif/vms/avigilon/events/rule_source_event.png["TamperingMovedが選択されたSelect ONVIF Eventsダイアログ",800]
+. **any camera**をクリックし、``QbProtect``を選択して**Next**をクリックします。
++
+.ルールのカメラ
+image::operation:onvif/vms/avigilon/events/rule_source_camera.png["QbProtectが選択されたSelect Camerasダイアログ",800]
+. **User Notification Actions**で**Display on-screen message**をオンにします。
+. **Alarm Actions**で**Trigger an alarm**をオンにします。**an alarm**をクリックし、``Alarm Moved``を選択して**Next**をクリックします。
++
+.ルールのアクション
+image::operation:onvif/vms/avigilon/events/rule_actions.png["ルールのアクションとアラームAlarm Movedが選択されたRule Setupダイアログ",800]
+. もう一度**Next**をクリックしてデジタル入力をスキップします。ルールに``Rule Moved``などの名前を付け、スケジュールを**Always**に設定し、**Rule is enabled**をオンにして**Finish**をクリックします。
++
+.ルールのプロパティ
+image::operation:onvif/vms/avigilon/events/rule_final.png["名前Rule Moved、スケジュールAlways、Rule is enabledが設定されたRule Setupダイアログ",800]
+. **View**タブに移動します。センサーが動かされると、イベント``TamperingMoved``がアラームを作動させます。
++
+.センサーを動かすとAvigilon Unity Clientでアラームが作動
+image::operation:onvif/vms/avigilon/events/alarm_result.png["センサーの映像、画面上のメッセージ、アラームAlarm Movedが表示されたAvigilon Unity ClientのViewタブ",800]

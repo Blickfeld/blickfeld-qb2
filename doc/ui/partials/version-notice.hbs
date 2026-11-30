@@ -1,0 +1,7 @@
+{{#if (and page.versions (ne page.componentVersion.version 'master'))}}
+{{#each page.versions}}
+{{#if (eq ./version 'master')}}
+<div class="version-notice" lang="{{@root.site.keys.lang}}" dir="{{@root.site.keys.dir}}">{{t 'earlierRelease'}} <a href="{{{relativize ./url}}}">{{t 'latestRelease'}}</a></div>
+{{/if}}
+{{/each}}
+{{/if}}

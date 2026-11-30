@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 442" width="640" height="442" data-i18n="true"
+     role="img" aria-label="Imagen pendiente: VLC media player reproduciendo el flujo RTSP del sensor con la nube de puntos renderizada">
+  <title>Marcador de posición</title>
+  <desc>
+    Imagen pendiente: VLC media player reproduciendo el flujo RTSP del sensor con la nube de puntos renderizada
+  </desc>
+
+  <rect x="4" y="4" width="632" height="434" rx="10" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-width="2" stroke-dasharray="10 7" opacity=".7"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".55"><rect x="300.0" y="177" width="40" height="30" rx="4"/><path d="M304.0 203 L315.0 191 L323.0 198 L329.0 193 L336.0 203"/><circle cx="329.0" cy="185" r="3"/></g>
+  <text font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="currentColor" x="320" y="235" text-anchor="middle">Imagen pendiente: VLC media player reproduciendo el flujo</text>
+  <text font-family="system-ui, sans-serif" font-size="15" font-weight="500" fill="currentColor" x="320" y="257" text-anchor="middle">RTSP del sensor con la nube de puntos renderizada</text>
+</svg>

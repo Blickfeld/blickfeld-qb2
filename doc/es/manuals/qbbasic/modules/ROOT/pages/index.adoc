@@ -1,0 +1,35 @@
+= QbBasic
+:page-lang: es
+:page-translation: ai
+:page-pagination: next
+
+image::qbbasic.png[QbBasic,210,float=right]
+
+include::basic:page$index.adoc[tag=lead]
+
+[.cards,cols="1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:installation_and_integration:mounting.adoc[Instalarlo]*
+
+Monte el sensor, conéctelo e inicie sesión por primera vez.
+
+a|
+*xref:setup:scan-pattern.adoc[Configurarlo]*
+
+Cree el patrón de escaneo que necesita su software y compruebe la nube de puntos en el Visor.
+
+a|
+*xref:developer:client_libraries/index.adoc[Conectarlo]*
+
+Obtenga la nube de puntos con las bibliotecas cliente para Python y C++, o con el controlador de ROS 2.
+|===
+
+include::basic:page$index.adoc[tag=details]
+
+Los cambios recientes se encuentran en xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+Estas páginas complementan el xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Manual de inicio rápido] que se suministra con cada unidad. Su información de seguridad se aplica en todo momento y prevalece sobre esta documentación.
+====

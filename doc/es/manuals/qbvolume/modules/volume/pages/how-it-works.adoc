@@ -1,0 +1,54 @@
+= Cómo mide QbVolume el volumen
+:page-lang: es
+:page-translation: ai
+
+QbVolume mide el volumen de material a granel, como arena, grava, pienso o residuos, a partir de la superficie que ven los sensores.
+
+El sensor no mide en cada fotograma. A un intervalo fijo, toma una nube de puntos y calcula a partir de ella el volumen de cada zona de volumen:
+
+. *Nube de puntos.* El sensor captura una nube de puntos. Varios sensores fusionan las suyas en una sola.
+. *Recorte.* Cada zona conserva solo los puntos que se encuentran dentro de su caja o de su cono.
+. *Mapa de volumen.* Cada celda de la base de la zona toma la altura de los puntos situados sobre ella.
+. *Cálculo de los huecos de volumen.* Las celdas que el material oculta al sensor se interpolan a partir de sus vecinas o se extrapolan con el ángulo de reposo del material.
+. *Resultado.* El volumen de la zona en m³ y la cobertura: qué parte de la zona se ha medido en lugar de estimarse.
+
+.El mapa de volumen: celdas medidas y el lado oculto rellenado con el ángulo de reposo
+image::shared:explainers/volume-map.svg[Sección transversal animada de un montón de material y su mapa de volumen,480]
+
+[[_applications]]
+== Aplicaciones
+
+QbVolume mide material que está almacenado en un lugar fijo y que el sensor ve desde arriba.
+
+Acopios en una nave o en un patio abierto:: El volumen de cada acopio de material a granel.
+Búnkeres y boxes:: El volumen del material en cada búnker o box.
+Silos y acopios redondos:: El volumen del material en un silo redondo, o de un acopio redondo sobre una base vertical.
+Grandes áreas de almacenamiento:: El volumen de cada zona en un área demasiado grande para un solo sensor, a partir de las nubes de puntos fusionadas de varios sensores.
+Áreas de almacenamiento con palas cargadoras y camiones:: El volumen de las existencias, sin los vehículos que las cargan o descargan.
+Carga de camiones:: El volumen de la carga de un camión detenido en una zona de carga.
+Inventario y existencias mínimas:: El volumen de cada zona, transmitido a un sistema de gestión de materiales o ERP.
+// TODO verify: truck load measurement with volume zones (zone placement on varying trucks, interval vs. dwell time, whether Blickfeld uses another solution for trucks driving through).
+
+[[_measurement_interval]]
+== Intervalo de medición
+
+De forma predeterminada, el sensor mide cada 10 segundos, a partir de una sola nube de puntos.
+*Modo de disparo* ajusta un intervalo más largo, de hasta varios días, consulte xref:setup:sensor-setup.adoc#_process_at_an_interval[Procesar a intervalos].
+
+[[_the_volume_map]]
+== El mapa de volumen
+
+La base de la zona se divide en celdas cuadradas. La longitud del lado de una celda es la *Resolución* del mapa de volumen, 0,2 m de forma predeterminada.
+La altura de cada celda es la altura media de los puntos situados sobre ella.
+Una resolución menor sigue la superficie con más precisión; una mayor da una superficie más basta.
+
+.Mapas de volumen de dos búnkeres en zonas con forma de caja, vistos desde arriba y coloreados según la altura
+image::ROOT:webgui/volume-how-top.png["Vista superior de dos zonas de volumen con forma de caja una junto a otra, Bunker 1 y Bunker 2, con mapas de volumen coloreados desde el azul en la parte delantera, pasando por el verde y el amarillo, hasta el naranja y el rojo hacia la pared trasera",420]
+
+[[_volume_and_coverage]]
+== Volumen y cobertura
+
+Una cobertura baja significa que una gran parte del resultado es estimada.
+Una *Cobertura mínima* en la zona impide que se notifiquen esas mediciones, por ejemplo mientras una pala cargadora está delante del montón.
+Una zona de ocupación vinculada hace lo mismo mientras un vehículo se encuentra en un área determinada.
+Ambas se describen en xref:setup:zones.adoc#_suppress_disturbed_measurements[Descartar mediciones perturbadas].

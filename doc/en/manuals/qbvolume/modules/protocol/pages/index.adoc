@@ -1,0 +1,380 @@
+= API reference
+
+Your own software reads the results of the sensor and changes its settings through a https://grpc.io/[gRPC] API.
+The services below are the ones you need most, grouped by task. The <<_all_services,list of all services>> and the navigation under *API reference* lead to the complete reference.
+
+== How the API is organised
+
+The API is divided into packages, one per software module of the sensor, for example `system` for the firmware, network and scan pattern, or `secure` for accounts and application keys.
+
+[.not-basic]
+`percept_pipeline` configures the processing, for example the zones, and `percept_processing` delivers its results, for example the zone states and events.
+
+Each package has up to three parts:
+
+* `services`: the gRPC services with their methods. A method answers with one response or with a stream of responses.
+* `config`: the settings that the services read and write.
+* `data`: the messages that the services deliver.
+
+A method is addressed by package, service and method, for example `/blickfeld.system.services.Firmware/GetStatus`.
+The xref:developer:client_libraries/python.adoc[Python library] names the same service `blickfeld_qb2.system.services.Firmware` and its methods in snake case, for example `get_status()`.
+Field names are snake case in Python and lower camel case in JSON, for example in a xref:guides:flow_qb2_method.adoc[Qb method node] of Blickfeld Flow.
+
+The reference of a service lists its methods with their request and response messages; the field types link to the `config` and `data` messages.
+The `.proto` files are published on https://github.com/Blickfeld/blickfeld-qb2[GitHub].
+
+Every service carries its maturity at the top of its reference page.
+A service marked _experimental_ here is not yet officially released nor maintained: it can change or disappear in any release without notice. A service marked _deprecated_ still works but will be removed; use the service named in its description. See xref:protocol:blickfeld/base/options/protocol_maturity.adoc[].
+
+== Connect and sign in
+
+The sensor serves the API over TLS, on port 55551.
+Each program signs in with an application key, created in the WebGUI with the lowest access level that is enough for the program, see xref:working_principles:authentication.adoc#_application_key[Application keys] and xref:working_principles:authentication.adoc#_access_level[Access levels].
+
+The xref:developer:client_libraries/index.adoc[client libraries] for Python and C++ open the encrypted connection and sign in with the key, see xref:developer:client_libraries/python.adoc[] and xref:developer:client_libraries/cpp.adoc[].
+
+[.only-security]
+== Zones and alarms
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/percept_processing/services/event.adoc[Event] (`percept_processing`)
+| `Stream`, `Get`
+| Receive the alarms as they start and end: intrusion and tampering of the security zones, motion, and occupied and freed occupancy zones. `Stream` also reads the stored events, from an event `id` on. See xref:guides:fetch_events.adoc#_stream_alarms[Stream the alarms of all security zones] and xref:guides:fetch_events.adoc[].
+
+| xref:protocol:blickfeld/percept_processing/services/states.adoc[States] (`percept_processing`)
+| `Stream`, `Get`
+| Read the current state of every zone, for example `alarm` and `tampered` of a xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_Security[security zone].
+
+| xref:protocol:blickfeld/percept_pipeline/services/zone.adoc[Zone] (`percept_pipeline`)
+| `List`, `Store`, `Delete`, `Watch`
+| Create and change the security, exclusion and occupancy zones. Their settings are the message xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc[ZoneAlgorithm].
+
+| xref:protocol:blickfeld/percept_processing/services/history.adoc[History] (`percept_processing`)
+| `StreamRange`
+| Read the objects, states and foreground point cloud captured around an event, to analyse an alarm or tune the zones.
+
+| xref:protocol:blickfeld/toolkit/services/event_export.adoc[EventExport] (`toolkit`)
+| `Stream`
+| Download events with their point clouds, objects and states as one archive.
+
+| xref:protocol:blickfeld/percept_processing/services/objects.adoc[Objects] (`percept_processing`)
+| `Stream`
+| Receive every tracked object with its position and size class.
+|===
+
+[.only-security]
+== Video management systems
+
+A video management system connects over xref:operation:onvif/index.adoc[ONVIF] and RTSP, not over this API.
+The API sets up what it uses:
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/secure/services/application_key.adoc[ApplicationKey] (`secure`)
+| `List`, `Create`, `Delete`
+| Create the key that the video management system signs in with. ONVIF and RTSP need `access_http` in its xref:protocol:blickfeld/secure/config/application_key.adoc[configuration].
+
+| xref:protocol:blickfeld/video/services/visualization.adoc[Visualization] (`video`)
+| `Get`, `Set`
+| Change how the RTSP video shows the scene and its overlay, for example the header and the footer.
+
+| xref:protocol:blickfeld/video/services/health.adoc[Health] (`video`)
+| `Get`, `Watch`
+| Check the health of the video.
+|===
+
+[.only-security]
+== Scene and sensors
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/percept_pipeline/services/data_source.adoc[DataSource] (`percept_pipeline`)
+| `Get`, `Set`, `Watch`
+| Set the sensors whose point clouds are processed together and their poses.
+
+| xref:protocol:blickfeld/percept_pipeline/services/perception.adoc[Perception] (`percept_pipeline`)
+| `Get`, `Set`, `ResetBackground`
+| Change the processing settings, for example the background subtraction, and learn the background again.
+|===
+
+[.only-volume]
+== Volume zones and measurements
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/percept_processing/services/states.adoc[States] (`percept_processing`)
+| `Get`, `Stream`
+| Read the measured volume and its coverage in the xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_Volume[State.Volume] of every volume zone, and `occupied` of the occupancy zones. See xref:guides:read_volumes.adoc[].
+
+| xref:protocol:blickfeld/percept_pipeline/services/zone.adoc[Zone] (`percept_pipeline`)
+| `List`, `Store`, `Delete`, `Watch`, `GetTareVolume`
+| Create and change the volume, exclusion and occupancy zones; their settings are the message xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc#_blickfeld_percept_pipeline_config_ZoneAlgorithm_Volume[ZoneAlgorithm.Volume]. `GetTareVolume` measures the volume of a zone without offsets, to tare it.
+
+| xref:protocol:blickfeld/percept_processing/services/volume_map.adoc[VolumeMap] (`percept_processing`)
+| `Stream`
+| Receive the xref:protocol:blickfeld/percept_processing/data/volume_map.adoc[volume map] of one volume zone.
+|===
+
+[.only-volume]
+== Measurement interval and sensors
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/percept_pipeline/services/data_source.adoc[DataSource] (`percept_pipeline`)
+| `Get`, `Set`, `Watch`
+| Set the measurement interval with `trigger` (xref:protocol:blickfeld/percept_pipeline/config/data_source.adoc#_blickfeld_percept_pipeline_config_DataSource_Trigger[Trigger], in Hz), and the sensors whose point clouds are measured together and their poses. In the WebGUI, see xref:setup:sensor-setup.adoc#_process_at_an_interval[Process at an interval].
+|===
+
+[.only-qb2]
+== Traffic lanes
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/percept_processing/services/event.adoc[Event] (`percept_processing`)
+| `Stream`, `Get`
+| Receive each vehicle that leaves a traffic lane zone, with its class, speed and size, in xref:protocol:blickfeld/percept_processing/data/event.adoc#_blickfeld_percept_processing_data_Event_Traffic[Event.Traffic]. See xref:guides:stream_vehicles.adoc[].
+
+| xref:protocol:blickfeld/percept_processing/services/states.adoc[States] (`percept_processing`)
+| `Stream`, `Get`
+| Read the vehicles in each traffic lane zone right now, in xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_TrafficLane[State.TrafficLane].
+
+| xref:protocol:blickfeld/percept_pipeline/services/zone.adoc[Zone] (`percept_pipeline`)
+| `List`, `Store`, `Delete`, `Watch`
+| Create and change the traffic lane zones; their settings are the message xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc#_blickfeld_percept_pipeline_config_ZoneAlgorithm_TrafficLane[ZoneAlgorithm.TrafficLane].
+|===
+
+[.only-qb2]
+== People counting and occupancy
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/percept_processing/services/event.adoc[Event] (`percept_processing`)
+| `Stream`, `Get`
+| Count the entries: each `security_zone_intrusion_started` of a zone is one, and occupancy zones report when they are occupied and freed. See xref:guides:fetch_events.adoc[].
+
+| xref:protocol:blickfeld/percept_processing/services/states.adoc[States] (`percept_processing`)
+| `Stream`, `Get`
+| Read the persons in each zone right now: the `objects` of the xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_TraversalSecurity[TraversalSecurity] and xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_ObjectBasedSecurity[ObjectBasedSecurity] states, and `occupied` of the xref:protocol:blickfeld/percept_processing/data/state.adoc#_blickfeld_percept_processing_data_State_Occupancy[Occupancy] state. See xref:people:how-it-works.adoc[].
+
+| xref:protocol:blickfeld/percept_processing/services/objects.adoc[Objects] (`percept_processing`)
+| `Stream`
+| Receive every tracked object with its position and size class, to count persons in any area.
+
+| xref:protocol:blickfeld/percept_pipeline/services/zone.adoc[Zone] (`percept_pipeline`)
+| `List`, `Store`, `Delete`, `Watch`
+| Create and change the zones that count and monitor; their settings are the message xref:protocol:blickfeld/percept_pipeline/config/zone_algorithm.adoc[ZoneAlgorithm].
+|===
+
+[.only-basic]
+== Point cloud
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/core_processing/services/point_cloud.adoc[PointCloud] (`core_processing`)
+| `Stream`, `Get`, `SetFilter`, `GetFilter`
+| Receive the point cloud frame by frame, and filter it on the sensor. See xref:guides:core_processing_point_cloud.adoc[].
+
+| xref:protocol:blickfeld/system/services/scan_pattern.adoc[ScanPattern] (`system`)
+| `Get`, `Set`, `List`, `Store`, `GetLimits`
+| Set the field of view, the scanlines and the point spacing. See xref:guides:system_scan_pattern.adoc[].
+
+| xref:protocol:blickfeld/core_processing/services/acceleration.adoc[Acceleration] (`core_processing`)
+| `GetFiltered`, `Stream`
+| Read the accelerometer, for example to find the tilt of the sensor.
+
+| xref:protocol:blickfeld/hardware/services/device_operation.adoc[DeviceOperation] (`hardware`)
+| `Start`, `Stop`, `Get`, `Watch`
+| Keep the sensor scanning while no client is connected, so that the first frame arrives without the startup.
+|===
+
+[.not-basic]
+== Push and Blickfeld Flow
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/push/services/push.adoc[Push] (`push`)
+| `List`, `Store`, `Delete`, `Enable`, `Disable`, `Watch`
+| Configure xref:operation:push.adoc[Push], which sends the results to an MQTT broker without a program of your own.
+
+| xref:protocol:blickfeld/flow/services/flow.adoc[Flow] (`flow`)
+| `List`, `Get`, `Store`, `Delete`, `Reload`
+| Read and store the flows of xref:operation:blickfeld_flow.adoc[Blickfeld Flow].
+|===
+
+[.not-basic]
+== Recordings, point cloud and scan pattern
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/toolkit/services/record.adoc[Record] (`toolkit`)
+| `Stream`
+| Record the point clouds and the results of the processing as one archive. See xref:guides:recording.adoc[].
+
+| xref:protocol:blickfeld/percept_processing/services/point_cloud.adoc[PointCloud] (`percept_processing`)
+| `Stream`
+| Receive the point cloud of all sensors of the setup in one coordinate system, or only its foreground.
+
+| xref:protocol:blickfeld/core_processing/services/point_cloud.adoc[PointCloud] (`core_processing`)
+| `Stream`, `Get`
+| Receive the point cloud of this sensor alone. See xref:guides:core_processing_point_cloud.adoc[].
+
+| xref:protocol:blickfeld/system/services/scan_pattern.adoc[ScanPattern] (`system`)
+| `Get`, `Set`, `List`, `Store`
+| Set the field of view and the scanlines. See xref:guides:system_scan_pattern.adoc[].
+|===
+
+== Health and diagnostics
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/diagnostics/services/health.adoc[Health] (`diagnostics`)
+| `Get`, `Watch`, `SetConfig`, `GetConfig`
+| Read the health of the sensor over all its modules and ignore known conditions. See xref:guides:diagnostics_health.adoc[].
+
+| xref:protocol:blickfeld/diagnostics/services/incidents.adoc[Incidents] (`diagnostics`)
+| `List`, `Watch`, `Acknowledge`
+| Read, follow and acknowledge the incidents of the sensor. See xref:guides:diagnostics_health.adoc#_read_the_incidents_and_the_health_history[Read the incidents and the health history].
+
+| xref:protocol:blickfeld/diagnostics/services/report.adoc[Report] (`diagnostics`)
+| `Generate`
+| Create the encrypted diagnostics report for Blickfeld Support.
+
+| xref:protocol:blickfeld/diagnostics/services/self_test.adoc[SelfTest] (`diagnostics`)
+| `Run`
+| Run the self tests of the sensor.
+
+| xref:protocol:blickfeld/diagnostics/services/log.adoc[Log] (`diagnostics`)
+| `Stream`
+| Read the log of the sensor.
+|===
+
+== Firmware, network and time
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/system/services/firmware.adoc[Firmware] (`system`)
+| `GetStatus`, `FetchAndInstall`, `UploadAndInstall`, `WatchStatus`
+| Read the installed firmware and install another one. See xref:guides:system_firmware_update.adoc[].
+
+| xref:protocol:blickfeld/system/services/network.adoc[Network] (`system`)
+| `GetConfig`, `SetConfig`, `GetStatus`
+| Set the IP addresses of the sensor. See xref:guides:system_network_configuration.adoc[].
+
+| xref:protocol:blickfeld/system/services/time_synchronization.adoc[TimeSynchronization] (`system`)
+| `Get`, `Set`
+| Set the NTP servers or the time by hand, and the time zone.
+
+| xref:protocol:blickfeld/hardware/services/recovery.adoc[Recovery] (`hardware`)
+| `Get`, `AttemptBoot`
+| Find out why the sensor is in recovery mode. See xref:guides:hardware_recovery_mode.adoc[].
+|===
+
+== Accounts and access
+
+[cols="2,2,5",options="header"]
+|===
+| Service | Methods | Use it to
+
+| xref:protocol:blickfeld/secure/services/application_key.adoc[ApplicationKey] (`secure`)
+| `List`, `Create`, `Delete`
+| Manage the application keys that programs sign in with.
+
+| xref:protocol:blickfeld/secure/services/account.adoc[Account] (`secure`)
+| `List`, `Create`, `Get`, `Store`, `Delete`
+| Manage the user accounts.
+
+| xref:protocol:blickfeld/secure/services/firewall.adoc[Firewall] (`secure`)
+| `Get`, `Set`
+| Decide which ports of the sensor answer. See xref:guides:security_hardening.adoc[].
+|===
+
+[#_all_services]
+== All services
+
+Every package and its services, in the order of the navigation under *API reference*:
+
+[cols="1,4",options="header"]
+|===
+| Package | Services
+
+| `beam_deflection_control`
+| xref:protocol:blickfeld/beam_deflection_control/services/health.adoc[Health]
+
+| `compute_module`
+| xref:protocol:blickfeld/compute_module/services/health.adoc[Health]
+
+| `config`
+| xref:protocol:blickfeld/config/services/storage.adoc[Storage]
+
+| `core_processing`
+| xref:protocol:blickfeld/core_processing/services/acceleration.adoc[Acceleration], xref:protocol:blickfeld/core_processing/services/distortion_correction.adoc[DistortionCorrection], xref:protocol:blickfeld/core_processing/services/health.adoc[Health], xref:protocol:blickfeld/core_processing/services/point_cloud.adoc[PointCloud], xref:protocol:blickfeld/core_processing/services/tap.adoc[Tap] (experimental)
+
+| `detector`
+| xref:protocol:blickfeld/detector/services/health.adoc[Health]
+
+| `diagnostics`
+| xref:protocol:blickfeld/diagnostics/services/health.adoc[Health], xref:protocol:blickfeld/diagnostics/services/incidents.adoc[Incidents], xref:protocol:blickfeld/diagnostics/services/log.adoc[Log], xref:protocol:blickfeld/diagnostics/services/report.adoc[Report], xref:protocol:blickfeld/diagnostics/services/self_test.adoc[SelfTest], xref:protocol:blickfeld/diagnostics/services/time_series.adoc[TimeSeries], xref:protocol:blickfeld/diagnostics/services/tunnel.adoc[Tunnel]
+
+| `flow`
+| xref:protocol:blickfeld/flow/services/credentials.adoc[Credentials], xref:protocol:blickfeld/flow/services/flow.adoc[Flow], xref:protocol:blickfeld/flow/services/settings.adoc[Settings]
+
+| `hardware`
+| xref:protocol:blickfeld/hardware/services/compute_module.adoc[ComputeModule], xref:protocol:blickfeld/hardware/services/device_operation.adoc[DeviceOperation], xref:protocol:blickfeld/hardware/services/identification.adoc[Identification], xref:protocol:blickfeld/hardware/services/recovery.adoc[Recovery], xref:protocol:blickfeld/hardware/services/serial.adoc[Serial]
+
+| `hemispherical`
+| xref:protocol:blickfeld/hemispherical/services/calibration.adoc[Calibration], xref:protocol:blickfeld/hemispherical/services/health.adoc[Health]
+
+| `laser`
+| xref:protocol:blickfeld/laser/services/health.adoc[Health]
+
+| `percept_pipeline`
+| xref:protocol:blickfeld/percept_pipeline/services/camera.adoc[Camera] (experimental), xref:protocol:blickfeld/percept_pipeline/services/data_source.adoc[DataSource], xref:protocol:blickfeld/percept_pipeline/services/health.adoc[Health], xref:protocol:blickfeld/percept_pipeline/services/perception.adoc[Perception], xref:protocol:blickfeld/percept_pipeline/services/zone.adoc[Zone]
+
+| `percept_processing`
+| xref:protocol:blickfeld/percept_processing/services/camera.adoc[Camera] (experimental), xref:protocol:blickfeld/percept_processing/services/event.adoc[Event], xref:protocol:blickfeld/percept_processing/services/health.adoc[Health] (deprecated), xref:protocol:blickfeld/percept_processing/services/history.adoc[History], xref:protocol:blickfeld/percept_processing/services/objects.adoc[Objects], xref:protocol:blickfeld/percept_processing/services/point_cloud.adoc[PointCloud], xref:protocol:blickfeld/percept_processing/services/states.adoc[States], xref:protocol:blickfeld/percept_processing/services/volume_map.adoc[VolumeMap]
+
+| `push`
+| xref:protocol:blickfeld/push/services/destination.adoc[Destination], xref:protocol:blickfeld/push/services/health.adoc[Health], xref:protocol:blickfeld/push/services/push.adoc[Push]
+
+| `secure`
+| xref:protocol:blickfeld/secure/services/access_control.adoc[AccessControl], xref:protocol:blickfeld/secure/services/account.adoc[Account], xref:protocol:blickfeld/secure/services/application_key.adoc[ApplicationKey], xref:protocol:blickfeld/secure/services/authentication.adoc[Authentication], xref:protocol:blickfeld/secure/services/device_credentials.adoc[DeviceCredentials], xref:protocol:blickfeld/secure/services/firewall.adoc[Firewall], xref:protocol:blickfeld/secure/services/health.adoc[Health], xref:protocol:blickfeld/secure/services/license.adoc[License], xref:protocol:blickfeld/secure/services/recovery.adoc[Recovery] (experimental), xref:protocol:blickfeld/secure/services/session.adoc[Session], xref:protocol:blickfeld/secure/services/setup.adoc[Setup] (experimental)
+
+| `services_proxy`
+| xref:protocol:blickfeld/services_proxy/services/health.adoc[Health], xref:protocol:blickfeld/services_proxy/services/tunnel.adoc[Tunnel]
+
+| `system`
+| xref:protocol:blickfeld/system/services/firmware.adoc[Firmware], xref:protocol:blickfeld/system/services/health.adoc[Health], xref:protocol:blickfeld/system/services/network.adoc[Network], xref:protocol:blickfeld/system/services/scan_pattern.adoc[ScanPattern], xref:protocol:blickfeld/system/services/time_synchronization.adoc[TimeSynchronization]
+
+| `toolkit`
+| xref:protocol:blickfeld/toolkit/services/event_export.adoc[EventExport], xref:protocol:blickfeld/toolkit/services/preset.adoc[Preset], xref:protocol:blickfeld/toolkit/services/record.adoc[Record]
+
+| `video`
+| xref:protocol:blickfeld/video/services/health.adoc[Health], xref:protocol:blickfeld/video/services/visualization.adoc[Visualization]
+|===
+
+The data types of a package are in its `config` and `data` folders in the navigation; `base` holds the types that all packages share, for example the geometry.

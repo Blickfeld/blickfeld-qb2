@@ -1,0 +1,91 @@
+[#_blickfeld_diagnostics_data_Incident]
+= Incident
+
+An incident of the device, on a swarm leader of the swarm, from its start to its end. 
+ 
+An incident is a module which fails (or has a warning) not because another module does, see 
+`Health.incidents`. It is kept once its module was a cause for 5 s, so a module which is one only for a moment, as 
+its own cause is not reported yet or recovered first, is no incident. It ends as soon as its module is no cause any 
+more, one which is a cause again within a minute after that continues. It is kept with the error flags of the 
+modules, not with their reasons.
+
+.Available fields in blickfeld.diagnostics.data.Incident
+|===
+| Field | Type | Default | Unit
+
+.2+| *id* | uint64| - | - 
+3+| Identifier of the incident, unique on the device
+
+.2+| *device* | string| - | - 
+3+| Serial number of the device of the cause, empty if the device has no serial number of its own
+
+.2+| *module* | string| - | - 
+3+| Module which causes the incident, as named in `Health.Module`, `device` or the software module serving several 
+modules, see `Health.Incident.module`
+
+.2+| *state* | xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| Worst state of the module during the incident
+
+.2+| *start* | https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp[google.protobuf.Timestamp] | - | - 
+3+| Start of the incident
+
+.2+| *end* | https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp[google.protobuf.Timestamp] | - | - 
+3+| End of the incident, the time its module stopped causing it. Not set while it is ongoing.
+
+.2+| *affected_modules* | repeated xref:blickfeld/diagnostics/data/incident.adoc#_blickfeld_diagnostics_data_Incident_Affected[Affected] | - | - 
+3+| Modules which were not OK because of it, with the worst state they were in
+
+.2+| *recurrences* | uint32| - | - 
+3+| Number of times its module was a cause again within a minute after the incident ended
+
+.2+| *acknowledgement* | xref:blickfeld/diagnostics/data/incident.adoc#_blickfeld_diagnostics_data_Incident_Acknowledgement[Acknowledgement] | - | - 
+3+| Set once a user acknowledged the incident
+
+.2+| *error_flags* | xref:blickfeld/diagnostics/data/error_flags.adoc[ErrorFlags] | - | - 
+3+| Error flags of the cause which were set during the incident
+
+|===
+
+[#_blickfeld_diagnostics_data_Incident_Affected]
+== Affected
+
+A module which was not OK because of the cause of the incident
+
+.Available fields in blickfeld.diagnostics.data.Incident.Affected
+|===
+| Field | Type | Default | Unit
+
+.2+| *device* | string| - | - 
+3+| Serial number of the device of the module
+
+.2+| *module* | string| - | - 
+3+| Module, as named in `Health.Module`
+
+.2+| *state* | xref:blickfeld/base/data/health.adoc#_blickfeld_base_data_Health_State[base.data.Health.State] | - | - 
+3+| Worst state of the module during the incident
+
+.2+| *distance* | uint32| - | - 
+3+| Number of dependencies between the cause and this module
+
+.2+| *error_flags* | xref:blickfeld/diagnostics/data/error_flags.adoc[ErrorFlags] | - | - 
+3+| Error flags of the module which were set during the incident
+
+|===
+
+[#_blickfeld_diagnostics_data_Incident_Acknowledgement]
+== Acknowledgement
+
+Acknowledgement of the incident by a user
+
+.Available fields in blickfeld.diagnostics.data.Incident.Acknowledgement
+|===
+| Field | Type | Default | Unit
+
+.2+| *time* | https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp[google.protobuf.Timestamp] | - | - 
+3+| Time of the acknowledgement
+
+.2+| *comment* | string| - | - 
+3+| Comment of the user
+
+|===
+

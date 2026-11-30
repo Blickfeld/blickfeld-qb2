@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+import "blickfeld/base/options.proto";
+import "google/protobuf/empty.proto";
+package blickfeld.core_processing.services;
+
+option (.blickfeld.base.access_control_file) = {
+  level: LEVEL_AUTHORIZED
+};
+
+// A recognized series of three taps
+message TapWatchResponse {
+  // Timestamp of the acceleration samples completing the series, in nanoseconds
+  uint64 timestamp = 1;
+}
+
+// The tap service tells when the device has been tapped three times in an even rhythm, e.g. as proof of physical
+// access to it, or to trigger an action on a device without a screen.
+service Tap {
+  option (.blickfeld.base.access_control_service) = {
+    level: LEVEL_AUTHORIZED
+  };
+  option (.blickfeld.base.protocol_maturity_service) = {
+    level: LEVEL_EXPERIMENTAL
+  };
+  // Sends a message for every series of three alike taps recognized from now on
+  rpc Watch(.google.protobuf.Empty) returns (stream .blickfeld.core_processing.services.TapWatchResponse) {
+    option (.blickfeld.base.access_control_method) = {
+      read_only: true
+    };
+  }
+}
+

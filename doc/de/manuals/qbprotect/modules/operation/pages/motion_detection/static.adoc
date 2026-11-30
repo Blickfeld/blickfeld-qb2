@@ -1,0 +1,83 @@
+= Statische Bewegungserkennung
+:page-lang: de
+:page-translation: ai
+:stem: latexmath
+
+Die statische Bewegungserkennung vergleicht jeden Frame mit einem festen Modell der leeren Szene, das einmal eingelernt und beibehalten wird, bis Sie es zurücksetzen.
+
+[[_application]]
+== Anwendung
+
+Verwenden Sie die statische Bewegungserkennung für feste, klar abgegrenzte Innenszenen.
+Jede Veränderung in der Szene bleibt Vordergrund.
+
+[[_parameters]]
+== Parameter
+
+In der WebGUI befinden sich die Einstellungen unter *Hintergrundsubtraktion* in den xref:setup:background.adoc#_choose_static_or_dynamic_motion_detection[*Erkennungseinstellungen*], mit dem *Typ* *Statisch*.
+Für die API siehe xref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc#_blickfeld_percept_pipeline_config_BackgroundSubtraction_Static[Static].
+
+[cols="2,5,1,2",options="header"]
+|===
+| Einstellung | Wirkung | Standard | Bereich
+
+| *Initialisierungsframes*
+| Die Anzahl der Frames, aus denen das Hintergrundmodell aufgebaut wird. Mehr Frames ergeben ein genaueres Modell der Szene. In der API: `num_initialization_frames`.
+| 10
+| 1 bis 30
+
+| *Mindestabstand*
+| Der Abstand, den ein Punkt vom Hintergrundmodell haben muss, um Vordergrund zu sein. Ein kleinerer Abstand macht die statische Bewegungserkennung empfindlicher und kann Rauschen oder Fehldetektionen verursachen. In der API: `min_distance`.
+| 0,15 m
+| 0,05 bis 0,5 m
+|===
+
+[[_limitations]]
+== Einschränkungen
+
+[cols="1,3",options="header"]
+|===
+| Situation | Was geschieht
+
+| Der Sensor wird verschoben oder gedreht
+| Die gesamte Szene wird als Vordergrund gemeldet. Setzen Sie den Hintergrund zurück, nachdem der Sensor absichtlich bewegt wurde.
+
+| Dauerhafte Veränderungen der Szene
+| Ein in der Szene platziertes Objekt bleibt Vordergrund, bis der Hintergrund zurückgesetzt wird.
+
+| Entfernte Objekte
+| Wird ein statisches Objekt entfernt, das Teil des Modells ist, wird der Bereich dahinter als Vordergrund gemeldet. So wird ein Objekt gemeldet, das nicht vorhanden ist, bis der Hintergrund zurückgesetzt wird.
+
+| Das aktive xref:setup:scan-pattern.adoc[Scanmuster] ist dichter als das, mit dem das Modell eingelernt wurde
+| Vordergrundartefakte erscheinen in der Szene. Lernen Sie das Modell mit einem Muster ein, das mindestens so dicht ist wie jedes Muster, das Sie betreiben werden.
+|===
+
+[.only-security]
+In einer xref:setup:zones.adoc#_set_a_security_zone[Sicherheitszone] löst ein in der Szene platziertes Objekt einen Daueralarm aus.
+
+[[_how_the_model_works]]
+== Wie das Modell arbeitet
+
+[[_background_model]]
+=== Hintergrundmodell
+
+Anders als die xref:motion_detection/dynamic.adoc#_background_model[dynamische Bewegungserkennung] arbeitet das statische Modell in kartesischen Koordinaten: Es ist eine Punktwolke der Szene.
+
+[[_lifecycle]]
+==== Lebenszyklus
+
+Ist ein Hintergrundmodell gespeichert, wird es beim Start der Verarbeitung geladen und sofort angewendet, ohne Initialisierungsphase.
+
+Ist kein Modell gespeichert, wird es aus der Live-Punktwolke eingelernt: Die ersten Frames, so viele wie konfiguriert, bilden das Modell, das gespeichert wird, sobald es vollständig ist.
+Das Zurücksetzen des Hintergrunds verwirft das gespeicherte Modell und lernt auf dieselbe Weise ein neues ein.
+
+Das Modell bleibt erhalten, wenn sich das xref:working_principles:scan_pattern.adoc[Scanmuster] des Sensors ändert.
+
+[[_algorithm]]
+=== Algorithmus
+
+Die statische Bewegungserkennung vergleicht jeden Punkt der Eingangspunktwolke mit dem nächstgelegenen Punkt des Hintergrundmodells.
+Punkte, die näher am Modell liegen als *Mindestabstand*, sind Hintergrund, alle anderen Punkte sind Vordergrund.
+
+.Punkte nahe dem Hintergrundmodell werden entfernt (vereinfachtes 2D-Beispiel)
+image::background-subtraction-static.svg["Eine Reihe von Punkten entlang zweier Modellpunkte mit einem Kreis des Mindestabstands um jeden: Die Punkte innerhalb der Kreise sind als Hintergrund klassifiziert, die Punkte außerhalb als Vordergrund"]

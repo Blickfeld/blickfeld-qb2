@@ -1,0 +1,41 @@
+= How the LiDAR measures
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+:imagesdir: ../assets/images
+:stem: latexmath
+
+The Qb device is a scanning LiDAR (Light Detection and Ranging) sensor.
+It measures the distance to everything in its field of view and delivers the result as a 3D point cloud, frame by frame.
+How the path of the beam forms a frame is explained in xref:scan_pattern.adoc[].
+
+== Time of flight
+
+The sensor emits short laser pulses and detects the small portion of light that an object reflects back.
+It measures the time between the emission of a pulse and the detection of its reflection, the time of flight.
+The distance stem:[d] is the speed of light stem:[c] multiplied by the measured round-trip time stem:[t], divided by 2:
+
+[stem]
+++++
+d = \frac{c \times t}{2}
+++++
+
+The laser source is a laser diode with a wavelength of 905 nm and a beam divergence of 0.25° x 0.25°. The laser is Class 1 and eye-safe.
+How densely the sensor fires along a scanline depends on the scan pattern.
+A Uniform pattern computes the most homogeneous point cloud it can produce from its settings; a Classic pattern fires at a fixed horizontal spacing of 0.25°, 0.5° or 0.75°. See xref:setup:scan-pattern.adoc[].
+
+== MEMS scanner
+
+The sensor deflects the laser beam with Blickfeld's MEMS scanner: two beam deflection units, mounted perpendicular to each other.
+The first mirror deflects the beam vertically, the second one horizontally.
+While the scanner runs, both mirrors oscillate. Their combined movement defines the path of the laser beam and creates the eye-shaped scan pattern that is typical for Qb devices.
+
+.Working principle of the sensor
+[[WORKING_PRINCIPLE]]
+image::working_principles:lidar-operating-principle.svg["Schematic of the laser source, the beam splitter, the two beam deflection units, an object in the field of view and the photodetector"]
+. Laser source
+. Laser pulse
+. Beam splitter
+. Beam deflection units
+. Object within the field of view
+. Photodetector

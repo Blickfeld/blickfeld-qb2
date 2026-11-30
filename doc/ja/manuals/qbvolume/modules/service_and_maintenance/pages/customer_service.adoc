@@ -1,0 +1,76 @@
+= サポートと修理
+:page-lang: ja
+:page-translation: ai
+
+[WARNING]
+====
+センサーのハウジングは絶対に開けないでください。
+内部にはクラス3Bのレーザーが組み込まれており、通電中は危険な電圧がかかっています。
+センサーには、お客様が保守できる部品は含まれていません。修理は、Blickfeldが認定した技術者のみが行うことができます。
+
+明らかな損傷や異常な動作が見られるセンサーは使用しないでください。
+====
+
+Blickfeldサポートは、Qbデバイスに関する技術的な質問、問題、修理依頼に対応します。
+ケーブルは現場で交換できます。ケーブルは外部から接続されており、センサーの一部ではありません。
+[.not-security]#アンテナも交換できます。Blickfeldが提供するアンテナのみを使用してください。#
+
+[[_contact_blickfeld_support]]
+== Blickfeldサポートへの連絡
+
+[%autowidth,cols="1h,3"]
+|===
+| 電子メール
+| support@blickfeld.com
+
+| オンラインフォーム
+| https://www.blickfeld.com/contact
+|===
+
+WebGUIのリカバリーページでは、カード**Blickfeldサポートに問い合わせる**から同じオンラインフォームにリンクしています。
+
+アクセサリー、取付ソリューション、ライセンスについては、sales@blickfeld.com にお問い合わせください。
+
+[[_what_to_include_in_a_request]]
+== 問い合わせに含める情報
+
+* シリアル番号とインストールされているファームウェア。WebGUI下部のステータスバーに、``S/N:``と``Firmware:``に続けて両方が表示されます。シリアル番号は、デバイスラベルと輸送用の箱のラベルにも記載されています。
+* 問題の説明。何が起きているか、いつからか、その前に何を変更したか。
+* 問題が発生している間に作成したxref:maintenance:diagnostics.adoc#_download_a_diagnostics_report[診断レポート]。
+* xref:maintenance:diagnostics.adoc#_run_the_self_test[セルフテスト]の結果ファイル。
+
+まずxref:maintenance:troubleshooting.adoc[]を確認してください。
+
+[[_remote_access_for_blickfeld_support]]
+== Blickfeldサポートのリモートアクセス
+
+デバイスがアウトバウンドのHTTPS接続を開ける場合、Blickfeldサポートはデバイス上で直接問題を分析できます。
+これを許可するには、**システム** > **メンテナンス**の**Blickfeld Services**を使用します。許可しない場合、サポートはお送りいただいた診断レポートをもとに対応します。
+
+[[_send_a_device_in_for_repair]]
+== Blickfeldへのデバイスの送付
+
+IMPORTANT: 事前の承認なしにデバイスをBlickfeldに送付しないでください。
+
+Blickfeldサポートが原因の特定を支援し、修理が必要かどうかをお客様と一緒に判断します。
+デバイスを送付するには、Blickfeldサポートに連絡してください。サポートが返送を承認し、梱包と発送の手順をお送りします。
+
+[[_take_a_device_out_of_service]]
+== デバイスの使用を終了する
+
+[[_store_the_device]]
+=== デバイスを保管する
+
+* デバイスの電源を切り、元の梱包材に入れて乾燥した場所に保管します。
+* データシートに記載された長期保管の環境条件を守って保管します。
+* クイックスタートマニュアルはデバイスと一緒に保管します。
+
+[[_dispose_of_the_device]]
+=== デバイスを廃棄する
+
+. **すべて消去** によるxref:maintenance:maintenance.adoc#_reset_to_the_factory_state[工場出荷時設定へのリセット]で、IPアドレスやデバイス名など、デバイスに保存されている個人データを消去します。
+. 地域の条例、規制、法律に従って、環境に配慮した方法でデバイスを廃棄します。
+
+EU域内では、デバイスに車輪付きゴミ箱に×印を付けた記号（WEEE指令2012/19/EU）が表示されています。分別されていない一般廃棄物として廃棄しないでください。デバイスと、一緒に納品された電子部品は、電子廃棄物の分別回収に出してください。
+
+ドイツのお客様は、使用を終了したデバイスをBlickfeldに返却できます。詳細は support@blickfeld.com にお問い合わせください。

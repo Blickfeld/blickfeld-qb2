@@ -1,0 +1,159 @@
+= Service: Setup
+
+CAUTION: This API is not yet officially released nor maintained.
+
+Setting up a device which has no admin account yet: as delivered without one, or after a factory reset. 
+ 
+The admin account is created on a Claim stream, by a client which proves to have the device at hand, by one of: 
+ 
+ tapping the device three times, after `wait_for_taps` on the same stream 
+ the initial password on the label of the device, sent with the admin account 
+ 
+A device which offers neither, e.g. QbOS without an initial password, takes a client on one of its own subnets.
+
+.Available methods
+|===
+| Method | Request | Response
+
+| *xref:#GetOptions[]* | https://protobuf.dev/reference/protobuf/google.protobuf/#empty[google.protobuf.Empty]| xref:blickfeld/secure/services/setup.adoc#_blickfeld_secure_services_SetupGetOptionsResponse[SetupGetOptionsResponse]
+| *xref:#Claim[]* | xref:blickfeld/secure/services/setup.adoc#_blickfeld_secure_services_SetupClaimRequest[SetupClaimRequest]Stream | xref:blickfeld/secure/services/setup.adoc#_blickfeld_secure_services_SetupClaimResponse[SetupClaimResponse]Stream 
+|===
+[#GetOptions]
+== GetOptions
+
+Get whether the device waits to be set up, and what this client has to prove.
+
+[#_blickfeld_secure_services_SetupGetOptionsResponse]
+=== Response
+
+Response with what setting up the device takes
+
+.Available fields in blickfeld.secure.services.SetupGetOptionsResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *needs_setup* | bool| - | - 
+3+| Whether the device has no admin account and waits to be set up.
+
+.2+| *proof_required* | bool| - | - 
+3+| Whether this client has to prove to have the device at hand: always, unless the device offers no proof and the 
+client is on one of its subnets.
+
+.2+| *taps_available* | bool| - | - 
+3+| Whether tapping the device three times proves it.
+
+.2+| *label_password_available* | bool| - | - 
+3+| Whether the initial password on the label of the device proves it.
+
+|===
+
+[#Claim]
+== Claim
+
+Set the device up step by step. Only permitted over a secure channel. 
+ 
+A request is `wait_for_taps` or `admin`. `wait_for_taps` answers STATE_WAITING_FOR_TAPS, then STATE_TAPPED once 
+the device has been tapped, or STATE_EXPIRED. It is refused while another stream waits for the taps or has been 
+tapped. `admin` creates the admin account and answers STATE_SET_UP with a token of it, which ends the stream. 
+A refused step is answered with `refusal` on the stream, which stays open for the next step.
+
+[#_blickfeld_secure_services_SetupClaimRequest]
+=== Request Stream
+
+A step of setting the device up
+
+.Available fields in blickfeld.secure.services.SetupClaimRequest
+|===
+| Field | Type | Default | Unit
+
+.2+| *wait_for_taps* | xref:blickfeld/secure/services/setup.adoc#_blickfeld_secure_services_SetupClaimRequest_WaitForTaps[WaitForTaps] | - | - 
+3+| wait for the taps
+
+.2+| *admin* | xref:blickfeld/secure/services/setup.adoc#_blickfeld_secure_services_SetupClaimRequest_Admin[Admin] | - | - 
+3+| create the admin account
+
+|===
+
+[#_blickfeld_secure_services_SetupClaimRequest_WaitForTaps]
+==== Wait For Taps
+
+Wait for the device to be tapped three times
+
+[#_blickfeld_secure_services_SetupClaimRequest_Admin]
+==== Admin
+
+Create the admin account
+
+.Available fields in blickfeld.secure.services.SetupClaimRequest.Admin
+|===
+| Field | Type | Default | Unit
+
+.2+| *name* | optional string| - | - 
+3+| Name of the admin account, `admin` if empty.
+
+.2+| *password* | string| - | - 
+3+| its password
+
+.2+| *label_password* | optional string| - | - 
+3+| The initial password on the label of the device, if that is the proof.
+
+|===
+
+[#_blickfeld_secure_services_SetupClaimResponse]
+=== Response Stream
+
+State of setting the device up
+
+.Available fields in blickfeld.secure.services.SetupClaimResponse
+|===
+| Field | Type | Default | Unit
+
+.2+| *state* | xref:blickfeld/secure/services/setup.adoc#_blickfeld_secure_services_SetupClaimResponse_State[State] | - | - 
+3+| current state
+
+.2+| *time_left* | uint32| - | s 
+3+| time left in STATE_WAITING_FOR_TAPS or STATE_TAPPED when this message was sent
+
+.2+| *token* | string| - | - 
+3+| Token of the admin account, set in STATE_SET_UP.
+
+.2+| *refusal* | xref:blickfeld/secure/services/setup.adoc#_blickfeld_secure_services_SetupClaimResponse_Refusal[Refusal] | - | - 
+3+| Set if the last step was refused. The state is the one the claim kept.
+
+|===
+
+[#_blickfeld_secure_services_SetupClaimResponse_Refusal]
+==== Refusal
+
+Why a step was refused
+
+.Available fields in blickfeld.secure.services.SetupClaimResponse.Refusal
+|===
+| Field | Type | Default | Unit
+
+.2+| *code* | uint32| - | - 
+3+| gRPC status code: PERMISSION_DENIED without a proof, INVALID_ARGUMENT for the admin account, 
+FAILED_PRECONDITION when the step can not be taken now
+
+.2+| *message* | string| - | - 
+3+| what to tell the user
+
+|===
+
+[#_blickfeld_secure_services_SetupClaimResponse_State]
+==== State
+
+States of a claim
+
+.Available values for blickfeld.secure.services.SetupClaimResponse.State enum
+[cols='25h,5,~']
+|===
+| Name | Value | Description
+
+| STATE_UNSPECIFIED ^| 0 | not set
+| STATE_WAITING_FOR_TAPS ^| 1 | waiting for the device to be tapped three times
+| STATE_TAPPED ^| 2 | the device has been tapped, waiting for the admin account
+| STATE_EXPIRED ^| 3 | the deadline passed
+| STATE_SET_UP ^| 4 | the admin account has been created
+|===
+

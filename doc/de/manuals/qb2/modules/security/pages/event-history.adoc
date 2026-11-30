@@ -1,0 +1,150 @@
+= Ereignisse prüfen
+:page-lang: de
+:page-translation: ai
+
+Die *Ansicht* listet im Bereich *Ereignishistorie* rechts, was die Zonen gemeldet haben: Eindringen und Sabotage von Sicherheitszonen, die Zustandswechsel von Belegungszonen, die Ereignisse erzeugen[.only-traffic]##, und Fahrzeuge auf Fahrspuren##.
+Jeder Eintrag kann in der Punktwolke zum Zeitpunkt seines Auftretens angezeigt werden, und die meisten lassen sich wiedergeben.
+
+[NOTE.not-basic]
+====
+[.not-volume]
+Der Bereich erscheint, solange *Ereignishistorie* in den xref:setup:background.adoc[Erkennungseinstellungen] eingeschaltet ist[.only-qb2]## und der Sensor die Sicherheits- oder Verkehrsverarbeitung ausführt##.
+
+[.not-security]
+[.only-qb2]##Solange eine Volumenzone aktiviert ist, erscheint der Bereich##[.only-volume]##Der Bereich erscheint## nur, wenn eine Belegungszone *Ereignisse erzeugen* eingeschaltet hat.
+
+Während Sie Zonen bearbeiten, ist er eingeklappt.
+====
+
+[[_read_the_event_history]]
+== Ereignishistorie lesen
+
+. Klicken Sie in der Seitenleiste links auf *Ansicht*.
++
+Der Bereich *Ereignishistorie* klappt rechts auf und listet die neuesten Ereignisse zuerst. In Fenstern schmaler als 1280 Pixel ist er anfangs eingeklappt; öffnen Sie ihn mit image:ROOT:icons/chevron-double-left.svg[Doppelpfeil,16] am unteren Rand der Ansicht.
++
+Die Einträge sind nach dem Alter ihrer Ereignisse gruppiert, etwa *vor einem Tag*. Ereignisse, die noch nicht beendet sind, sind unter *läuft noch* gruppiert. Ein neues Ereignis blinkt kurz auf, wenn es eintrifft.
+. Um ältere Ereignisse zu sehen, klicken Sie am Ende der Liste auf *Mehr laden*.
+
+.Ereignishistorie in der Ansicht
+image::ROOT:webgui/event-history.png["Bereich Ereignishistorie mit einem laufenden Eintrag «Pre-Alarm» ausgelöst und früheren Einträgen, gruppiert unter vor einer Minute und vor wenigen Minuten, jeweils mit Uhrzeit, Dauer, Größe Mittel und Strecke",384]
+
+Jeder Eintrag zeigt:
+
+[cols="1,4",options="header"]
+|===
+| Teil | Was er zeigt
+
+| Titel
+| Die Zone in Guillemets und was geschehen ist: *«Zone» ausgelöst*, *«Zone» Sabotage erkannt* oder *«Zone» belegt*.[.only-traffic]## Bei einer Fahrspur die Klasse des Fahrzeugs.##
+
+| Zeit
+| Der Zeitpunkt, zu dem das Ereignis begann. Bewegen Sie den Mauszeiger darüber, um Datum und Zeitzone zu sehen.
+
+| Details
+a| Die vom Sensor gemessenen Fakten. Bewegen Sie den Mauszeiger über jedes, um seine Bedeutung zu sehen.
+
+* *Dauer*, mit einer Stoppuhr. Sie zählt hoch, solange das Ereignis andauert. *Abgebrochen* bedeutet, dass der Sensor angehalten hat, bevor das Ereignis endete, seine Dauer ist daher nicht bekannt.
+* Für ein eingedrungenes Objekt: seine *Größenklasse*, zum Beispiel *Groß*, oder seine vorhergesagte Klasse, und die *Verfolgte Strecke* in m. Bei mehreren Objekten wird das größte beschrieben.
+* Für eine punktbasierte Zone: *In der Zone gemessene Punkte*.
+* *Konfidenz, dass das Eindringen echt ist*, nur wenn sie unter 100 % liegt.
+* Für Sabotage: die *Abdeckung, die das Gerät noch sah* und die Abdeckung, unterhalb derer die Zone Sabotage meldet.
+* Für Belegung: *In der Zone gemessene Punkte* und *Adaptive Basislinie, mit der die Punkte verglichen wurden*.
+* *Regen* oder *Nebel*, wenn das Wetter die Messung verworfen hat. Der Tooltip lautet *Messung verworfen: Regen* oder *Messung verworfen: Nebel*.
+|===
+
+[.only-traffic]
+Bei einem Fahrzeug sind die Details seine *Geschwindigkeit* in km/h, markiert, wenn sie über dem liegt, was die Fahrspur erwartet, seine *Länge* und seine *Höhe*, siehe xref:manual-qb2:traffic:read-vehicles.adoc[].
+
+[[_show_an_event_in_the_point_cloud]]
+== Ereignis in der Punktwolke anzeigen
+
+. Bewegen Sie die Maus über einen Eintrag.
++
+Die Punktwolke zeigt den Moment des Ereignisses: die Zonenzustände, das auslösende Objekt und die Vordergrundpunkte. Wenn Sie die Maus aus der Liste bewegen, kehrt die Anzeige zur Live-Ansicht zurück.
+. Klicken Sie auf den Eintrag, um ihn anzuheften.
++
+Der Eintrag wird hervorgehoben und bleibt in der Punktwolke.
+. Klicken Sie erneut auf den angehefteten Eintrag oder auf image:ROOT:icons/cross.svg[Kreuz,16] in der Wiedergabeleiste, um zur Live-Ansicht zurückzukehren.
+
+Ein Ereignis wird auf der Punktwolke *Standard* dargestellt; der *Modus* der Punktwolke in der Ansicht kehrt zurück, wenn Sie das Ereignis verlassen.
+
+[.not-volume]
+.Ein angeheftetes Ereignis: Die Zone, die den Alarm ausgelöst hat, ist rot dargestellt
+image::ROOT:webgui/event-history-pinned.png["Ansicht mit einem angehefteten Ereignis, der Sicherheitszone Pre-Alarm in Rot, der Person, die es ausgelöst hat, der Wiedergabeleiste und der Kopfzeile mit dem Zeitpunkt des Ereignisses",800]
+
+[[_replay_an_event]]
+== Ereignis wiedergeben
+
+[.only-volume]
+Ereignisse einer Volumeneinrichtung lassen sich nicht wiedergeben: Der Sensor zeichnet um sie herum keine Frames auf.
+
+[.not-volume]
+. Klicken Sie auf den Eintrag, um ihn anzuheften.
++
+Die Wiedergabeleiste unter der Szene umfasst die 10 Sekunden vor und nach dem Ereignis, mit einem Punkt am Moment des Ereignisses. Sie füllt sich grau, während der Sensor die aufgezeichneten Frames sendet.
+. Klicken Sie auf image:ROOT:icons/material-play-arrow.svg[Abspielen,16] oder drücken Sie kbd:[Space].
++
+Die verfolgten Objekte bewegen sich entlang ihrer Pfade, und die Zonen ändern ihre Zustände wie aufgezeichnet. Die Leiste ist rot, wo eine Zone ein Eindringen gemeldet hat, orange, wo die Szene oder eine Zone sabotiert wurde, und blau, wo eine Zone belegt war.
+Hat eine Kamera das Ereignis gefilmt, öffnet sich ihr Video mit dem Ereignis und folgt der Wiedergabe. Drücken Sie kbd:[P], um es aus- oder einzublenden.
+. Gehen Sie mit image:ROOT:icons/material-skip-previous.svg[Vorheriger Frame,16] und image:ROOT:icons/material-skip-next.svg[Nächster Frame,16] oder kbd:[←] und kbd:[→] Frame für Frame weiter. Klicken Sie in die Leiste oder ziehen Sie den Schieberegler, um zu einem Moment zu springen; die Wiedergabe hält dort an.
+. Um die Geschwindigkeit zu ändern, klicken Sie auf *Wiedergabegeschwindigkeit*, die Schaltfläche, die die Geschwindigkeit zeigt, und wählen Sie 0.25x bis 4x. Wiedergaben beginnen mit 2x; eine gewählte Geschwindigkeit gilt für jede spätere Wiedergabe in Ihrem Browser.
+. Klicken Sie auf image:ROOT:icons/cross.svg[Kreuz,16], *Ereignis schließen und zur Live-Ansicht zurückkehren*, um die Wiedergabe zu beenden.
+
+[.only-security]
+.Ein wiedergegebenes Ereignis: die Wiedergabeleiste unter der Szene
+image::ROOT:webgui/event-history-replay.png["Ansicht bei der Wiedergabe eines angehefteten Eindringens in Pre-Alarm, die Person in der Zone rot dargestellt, und unter der Szene die Wiedergabeleiste mit den Frame-Schritten, der Abspielschaltfläche, der Zeit 00:07 von 00:16, der Leiste rot, wo die Zone das Eindringen gemeldet hat, dem Frame-Zähler 15 von 34, der Geschwindigkeit 2x und dem Kreuz; der angeheftete Eintrag ist in der Ereignishistorie hervorgehoben",800]
+
+[.not-volume]
+Der Sensor bewahrt die aufgezeichneten Frames nur für die neuesten Ereignisse auf und verliert sie bei einem Neustart. Ein älteres Ereignis lässt sich nicht wiedergeben: Seine Wiedergabeleiste ist deaktiviert.
+Konnte nur ein Teil der Frames gelesen werden, spielt die Leiste diesen Teil ab und zeigt ein Warnzeichen.
+
+[.only-qb2]
+Solange eine Volumenzone aktiviert ist, lassen sich Ereignisse nicht wiedergeben.
+
+[.only-security]
+Testereignisse, die mit image:ROOT:icons/science.svg[Laborkolben,16] in der xref:setup:zones.adoc#_test_a_security_zone[Zonenverwaltung] ausgelöst wurden, sind mit image:ROOT:icons/science.svg[Laborkolben,16] markiert und haben keine Wiedergabe.
+
+[[_export_events]]
+== Ereignisse exportieren
+
+. Klicken Sie auf das Winkelsymbol oben rechts im Bereich.
++
+Neben *Ereignishistorie* erscheinen die Schaltflächen image:ROOT:icons/pause-circle.svg[Pause,16], image:ROOT:icons/arrow-up-tray.svg[Hochladen,16] und image:ROOT:icons/arrow-down-tray.svg[Herunterladen,16] sowie ein Kontrollkästchen an jedem Eintrag.
+. Markieren Sie optional die zu exportierenden Ereignisse. Ohne Auswahl werden alle Ereignisse exportiert.
+. Klicken Sie auf image:ROOT:icons/arrow-down-tray.svg[Herunterladen,16]. Ihr Tooltip lautet *Alle Ereignisse exportieren* oder *<n> ausgewählte Ereignisse exportieren*.
++
+Der Bereich zeigt *Laufender Ereignisexport* mit der bisher erreichten Größe, dann *Archiv des Ereignisexports wird abgeschlossen …*.
+. Der Browser speichert eine Datei namens `events_<sensor>_<date>_<time>.zip`.
+. Entfernen Sie die Häkchen der Ereignisse, die Sie für den Export markiert haben.
+
+Das Archiv enthält die Metadaten und für jedes Ereignis den Vordergrund, die Objekte und die Zustände um es herum. Öffnen Sie es später auf einem anderen Computer, oder geben Sie es weiter, zum Beispiel an den Blickfeld-Support.
+
+.Ereignishistorie mit eingeblendeten Werkzeugen
+image::ROOT:webgui/event-history-tools.png["Kopfzeile der Ereignishistorie mit den Schaltflächen zum Pausieren, Hochladen und Herunterladen und einem Kontrollkästchen an jedem Eintrag",384]
+
+[[_open_an_exported_archive]]
+== Exportiertes Archiv öffnen
+
+. Klicken Sie auf das Winkelsymbol oben rechts im Bereich.
+. Klicken Sie auf image:ROOT:icons/arrow-up-tray.svg[Hochladen,16], *Ereignisexport vom lokalen Gerät visualisieren*, und wählen Sie ein `.zip`-Archiv.
++
+Der Titel des Bereichs ändert sich zu *Wiedergabe der Ereignishistorie* und listet die Ereignisse des Archivs. Zeigen Sie sie an und geben Sie sie wieder wie oben beschrieben; das Kameravideo stammt aus dem Archiv.
+. Um zu den Live-Daten zurückzukehren, klicken Sie auf image:ROOT:icons/cross.svg[Kreuz,16], *Visualisierung des Ereignisexports beenden und wieder mit Live-Daten verbinden*.
+
+[[_pause_the_event_history]]
+== Ereignishistorie pausieren
+
+Die Schaltfläche image:ROOT:icons/pause-circle.svg[Pause,16], *Ereignishistorie pausieren*, beendet das Speichern von Ereignissen auf dem Sensor.
+Der Bereich zeigt dann *Die Ereignishistorie ist pausiert. Ereignisse werden erzeugt, aber nicht gespeichert.* Klicken Sie auf *Fortsetzen*, um sie wieder zu speichern.
+
+[CAUTION]
+====
+Das Pausieren ist eine Einstellung des Sensors, nicht Ihres Browsers. Es gilt für alle, die den Sensor verwenden. Alarme werden auch bei pausierter Historie ausgelöst, können aber nachträglich nicht geprüft werden.
+====
+
+[[_advanced]]
+== Fehlerbehebung
+
+Ein Ereignis ist nicht in der Liste::
+Ereignisse von Zonen, die nicht mehr existieren, werden nicht aufgeführt.

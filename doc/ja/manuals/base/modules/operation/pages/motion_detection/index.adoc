@@ -1,0 +1,44 @@
+= 動体検知
+:page-lang: ja
+:page-translation: ai
+:stem: latexmath
+
+動体検知は、各フレームをシーンの静的な背景と、動いている前景とに分離します。
+前景だけが次の処理に渡されます。
+
+[.not-volume.not-basic]
+前景は、xref:object_tracking/index.adoc[オブジェクト追跡]とセキュリティゾーン[.only-traffic]##、およびxref:manual-qb2:traffic:how-it-works.adoc[車線ゾーン]（前景の中から車両を見つけて追跡します）##に渡されます。
+
+.未加工のポイントクラウドから前景ポイントクラウドへの変換（簡略図）
+image::background-subtraction.svg["未加工のポイントクラウド、背景モデル、前景ポイントクラウドを点の格子で示した図：背景モデルに一致するポイントは除去され、前景のポイントだけが残ります"]
+
+技術用語では https://en.wikipedia.org/wiki/Foreground_detection[背景差分（background subtraction）]と呼ばれます。
+WebGUIとxref:protocol:blickfeld/percept_pipeline/config/background_subtraction.adoc[API]ではこの名称を使用しています。
+[.not-volume]##種類は**検出設定**の**背景差分**で選択し、そこでxref:setup:background.adoc[背景を学習]します。##
+
+[[_choose_the_kind_of_motion_detection]]
+== 動体検知の種類を選ぶ
+
+[cols="1,2,2",options="header"]
+|===
+| | xref:motion_detection/dynamic.adoc[動的] | xref:motion_detection/static.adoc[静的]
+
+| 用途
+| 屋外や変化するシーン。植生、天候、時々移動される物体があるシーン
+| 固定され、明確に定義された屋内のシーン
+
+| シーンの恒久的な変化
+| 時間の経過とともに背景になります
+| 背景をリセットするまで前景のままです
+
+| スキャンパターンの変更後
+| 自動的に再学習されます
+| 保持されますが、少なくとも同じ密度のパターンで学習されている必要があります
+
+| 背景モデル
+| 各レーザー光線に沿った距離の混合ガウス分布
+| 直交座標系で表したシーンのポイントクラウド
+|===
+
+[.only-security]
+静的動体検知では、セキュリティゾーンに置き去りにされた物体（たとえば手荷物）は前景のままです。

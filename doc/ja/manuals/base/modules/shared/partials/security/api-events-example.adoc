@@ -1,0 +1,20 @@
+Pythonクライアントを使用して、すべてのセキュリティゾーンのアラームをストリーミングします。xref:developer:client_libraries/python.adoc[``blickfeld_qb2``ライブラリ]をインストールし、下のスクリプトを``stream_alarms.py``として保存し、センサーのホスト名とWebGUIで作成したxref:working_principles:authentication.adoc#_application_key[アプリケーションキー]のシークレットを指定して実行してください。
+
+[source,console]
+----
+pip install -U blickfeld_qb2
+python3 stream_alarms.py qb2-<serial number> <application key>
+----
+
+[source,python]
+.stream_alarms.py
+----
+include::shared:attachment$stream_alarms.py[]
+----
+
+人がゾーンを通過したときの出力（例）：
+
+[source,console]
+----
+include::shared:example$stream_alarms.out[]
+----

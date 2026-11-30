@@ -1,0 +1,658 @@
+/* The review layer of a preview, in the colours of the documentation site and the WebGUI */
+
+:root {
+  --rv-yellow: #ffe063;
+  --rv-yellow-strong: #f5c518;
+  --rv-dark: #33383a;
+  --rv-text: #333;
+  --rv-muted: #5d5d5d;
+  --rv-line: #e1e1e1;
+  --rv-line-strong: #c1c1c1;
+  --rv-surface: #fafafa;
+  --rv-green: #64cdbf;
+  --rv-red: #d32f2f;
+  --rv-link: #1565c0;
+  --rv-radius: 4px;
+}
+
+/* Marks of the blocks that wait for review, are flagged or marked as reviewed */
+
+.rv-on .doc .rv-new {
+  --rv-mark: var(--rv-yellow-strong);
+}
+
+.rv-on .doc .rv-flag {
+  --rv-mark: var(--rv-red);
+}
+
+.rv-on .doc .rv-done {
+  --rv-mark: var(--rv-green);
+}
+
+.rv-on.rv-loading .doc :is(.rv-new, .rv-flag, .rv-done) {
+  --rv-mark: var(--rv-line-strong);
+}
+
+.rv-on.rv-loading .nav-menu .nav-link[data-rv-state]::after {
+  color: var(--rv-line-strong);
+}
+
+.rv-on .doc :is(.rv-new, .rv-flag):not(.sect1, .sect2, .sect3, .sect4, .sect5, .sect6),
+.rv-on .doc :is(.sect1, .sect2, .sect3, .sect4, .sect5, .sect6):is(.rv-new, .rv-flag) > :is(h2, h3, h4, h5, h6) {
+  box-shadow: -8px 0 0 -5px var(--rv-mark);
+}
+
+.rv-note {
+  margin: 0.25rem 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 3px solid var(--rv-red);
+  border-radius: 0 var(--rv-radius) var(--rv-radius) 0;
+  background: #fdecea;
+  color: var(--rv-text);
+  font-size: 0.85rem;
+}
+
+.rv-source {
+  display: none;
+  margin: 0.25rem 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 3px solid var(--rv-line-strong);
+  border-radius: 0 var(--rv-radius) var(--rv-radius) 0;
+  background: var(--rv-surface);
+  color: var(--rv-muted);
+  font-size: 0.85rem;
+}
+
+.rv-english .rv-source {
+  display: block;
+}
+
+.rv-source > :first-child {
+  margin-top: 0;
+}
+
+/* Buttons, shared by the margin, the forms, the threads and the panel */
+
+.rv-gutter button,
+.rv-form button,
+.rv-thread-actions button,
+.rv-panel button,
+.rv-selection {
+  box-sizing: border-box;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rv-line-strong);
+  border-radius: var(--rv-radius);
+  background: #fff;
+  color: var(--rv-dark);
+  font: 500 0.8rem/1.2 Roboto, sans-serif;
+  cursor: pointer;
+}
+
+.rv-gutter button:hover,
+.rv-form button:hover,
+.rv-thread-actions button:hover,
+.rv-panel button:hover:not(:disabled) {
+  border-color: var(--rv-dark);
+}
+
+.rv-form button.is-primary,
+.rv-panel button.is-primary,
+.rv-selection {
+  border-color: var(--rv-yellow-strong);
+  background: var(--rv-yellow);
+}
+
+.rv-form button.is-primary:hover,
+.rv-panel button.is-primary:hover:not(:disabled),
+.rv-selection:hover {
+  border-color: var(--rv-dark);
+}
+
+.rv-panel button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The + and ✓ next to the block or navigation entry under the pointer */
+
+.rv-gutter {
+  display: none;
+  position: fixed;
+  z-index: 25;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rv-on .rv-gutter.is-shown {
+  display: flex;
+}
+
+.rv-gutter button {
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.rv-gutter button:hover {
+  background: var(--rv-yellow);
+}
+
+.rv-gutter button[hidden] {
+  display: none;
+}
+
+.rv-gutter button.is-approved,
+.rv-gutter button.is-approved:hover {
+  border-color: var(--rv-green);
+  background: var(--rv-green);
+  color: #fff;
+}
+
+.rv-on .doc .rv-target,
+.rv-on .nav-menu .rv-target {
+  outline: 1px dashed var(--rv-line-strong);
+  outline-offset: 3px;
+}
+
+.rv-selection {
+  position: absolute;
+  z-index: 20;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+}
+
+/* Forms */
+
+.rv-form {
+  position: relative;
+  z-index: 10;
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rv-line);
+  border-radius: var(--rv-radius);
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  font: 0.875rem/1.45 Roboto, sans-serif;
+}
+
+.rv-form blockquote {
+  margin: 0 0 0.5rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 3px solid var(--rv-line-strong);
+  color: var(--rv-muted);
+}
+
+.rv-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--rv-line-strong);
+  border-radius: var(--rv-radius);
+  font: inherit;
+  resize: vertical;
+}
+
+.rv-form textarea:focus {
+  border-color: var(--rv-dark);
+  outline: none;
+}
+
+.rv-form .rv-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+/* Threads of the merge request, in the page */
+
+.rv-threads {
+  margin: 0.25rem 0 1rem;
+}
+
+.rv-thread {
+  margin: 0.5rem 0;
+  overflow: hidden;
+  border: 1px solid var(--rv-line);
+  border-inline-start: 3px solid var(--rv-dark);
+  border-radius: var(--rv-radius);
+  background: var(--rv-surface);
+  font: 0.875rem/1.45 Roboto, sans-serif;
+}
+
+.rv-thread.is-resolved {
+  border-inline-start-color: var(--rv-line-strong);
+  cursor: pointer;
+}
+
+.rv-thread.is-resolved:not(.is-expanded) .rv-thread-note:not(:first-child),
+.rv-thread.is-resolved:not(.is-expanded) .rv-thread-actions,
+.rv-thread.is-resolved:not(.is-expanded) .rv-thread-quote,
+.rv-thread.is-resolved:not(.is-expanded) .rv-thread-text {
+  display: none;
+}
+
+.rv-thread.is-resolved:not(.is-expanded) .rv-thread-head::after {
+  content: " \00b7 resolved, click to show";
+}
+
+.rv-thread-where {
+  padding: 0.5rem 0.75rem 0;
+  color: var(--rv-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.rv-thread-note {
+  padding: 0.5rem 0.75rem;
+}
+
+.rv-thread-note + .rv-thread-note {
+  border-top: 1px solid var(--rv-line);
+}
+
+.rv-thread-note.is-pending {
+  background: #fff9db;
+}
+
+.rv-thread-head {
+  margin-bottom: 0.2rem;
+  color: var(--rv-muted);
+  font-size: 0.8rem;
+}
+
+.rv-thread-head strong {
+  color: var(--rv-dark);
+}
+
+.rv-thread-quote {
+  display: -webkit-box;
+  margin: 0.2rem 0 0.35rem;
+  padding-inline-start: 0.5rem;
+  overflow: hidden;
+  border-inline-start: 2px solid var(--rv-line-strong);
+  color: var(--rv-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.rv-thread-text {
+  color: var(--rv-text);
+  white-space: pre-wrap;
+}
+
+.rv-thread-text a {
+  color: var(--rv-link);
+}
+
+.rv-thread-text code {
+  padding: 0 0.2em;
+  border-radius: 3px;
+  background: #f0f0f0;
+  font: 0.85em "Roboto Mono", monospace;
+}
+
+.rv-thread-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.25rem 0.75rem 0.6rem;
+}
+
+.rv-thread-note .rv-thread-actions {
+  padding: 0.4rem 0 0;
+}
+
+.rv-thread-actions a {
+  margin-inline-start: auto;
+  color: var(--rv-link);
+  font-size: 0.8rem;
+}
+
+.rv-thread .rv-form {
+  margin: 0.25rem 0.75rem 0.75rem;
+  box-shadow: none;
+}
+
+/* Review state of the pages in the navigation, behind their title, and their open threads at the end */
+
+.rv-on .nav-menu .nav-link[data-rv-state]::after {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  font-size: 0.75em;
+}
+
+.rv-on .nav-menu .nav-link[data-rv-state="reviewed"]::after {
+  content: "\2713";
+  color: #2e9e8f;
+  font-weight: 700;
+}
+
+.rv-on .nav-menu .nav-link[data-rv-state="marked"]::after {
+  content: "\2713";
+  color: var(--rv-green);
+}
+
+.rv-on .nav-menu .nav-link[data-rv-state="open"]::after {
+  content: "\25CF";
+  color: var(--rv-yellow-strong);
+}
+
+.rv-on .nav-menu .nav-link[data-rv-state="blocked"]::after {
+  content: "\25CB";
+  color: var(--rv-line-strong);
+}
+
+.rv-nav-threads {
+  display: none;
+}
+
+.rv-on .rv-nav-threads {
+  display: inline-block;
+  min-width: 1.1rem;
+  margin-inline-start: 0.3rem;
+  padding: 0 0.3rem;
+  border-radius: 0.55rem;
+  background: var(--rv-dark);
+  color: #fff;
+  font-size: 0.7rem;
+  line-height: 1.1rem;
+  text-align: center;
+  vertical-align: 0.05rem;
+}
+
+/* The panel */
+
+.rv-panel {
+  position: fixed;
+  inset-inline-end: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 30;
+  width: 15rem;
+  max-height: calc(100vh - 6rem);
+  overflow: auto;
+  border: 1px solid var(--rv-line);
+  border-radius: var(--rv-radius);
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+  color: var(--rv-text);
+  font: 0.875rem/1.45 Roboto, sans-serif;
+}
+
+.rv-panel.is-closed {
+  width: auto;
+  min-width: 10rem;
+}
+
+.rv-panel header {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 3px solid var(--rv-yellow);
+  background: var(--rv-dark);
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rv-panel.is-closed header {
+  border-bottom: 0;
+}
+
+.rv-panel header strong {
+  font-weight: 500;
+}
+
+.rv-summary {
+  flex: 1;
+  white-space: nowrap;
+  color: var(--rv-yellow);
+  font-size: 0.8rem;
+  text-align: end;
+}
+
+.rv-chevron {
+  font-size: 0.8rem;
+}
+
+.rv-save {
+  white-space: nowrap;
+  color: var(--rv-line-strong);
+  font-size: 0.75rem;
+}
+
+.rv-save.is-error {
+  color: #ff8a80;
+}
+
+.rv-panel.is-closed .rv-body {
+  display: none;
+}
+
+.rv-body > * {
+  padding: 0.75rem;
+}
+
+.rv-body > * + * {
+  border-top: 1px solid var(--rv-line);
+}
+
+.rv-body > .rv-form {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff9db;
+}
+
+.rv-body h4 {
+  margin: 0 0 0.5rem;
+  color: var(--rv-muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rv-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.rv-row:first-child {
+  margin-top: 0;
+}
+
+.rv-row a {
+  color: var(--rv-link);
+}
+
+.rv-message {
+  color: var(--rv-text);
+}
+
+.rv-message.is-hint {
+  margin-top: 0.5rem;
+  color: var(--rv-muted);
+  font-size: 0.8rem;
+}
+
+.rv-message.is-error {
+  color: var(--rv-red);
+}
+
+.rv-progress {
+  height: 4px;
+  margin: 0.4rem 0 0.25rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--rv-line);
+}
+
+.rv-progress span {
+  display: block;
+  height: 100%;
+  background: var(--rv-green);
+}
+
+.rv-toggle {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  color: var(--rv-text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.rv-toggle input {
+  margin: 0;
+  accent-color: var(--rv-dark);
+}
+
+/* Assigned sections */
+
+.rv-assignment {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--rv-line);
+}
+
+.rv-assign-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--rv-line-strong);
+  border-radius: var(--rv-radius);
+  font: inherit;
+}
+
+.rv-sections {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv-sections li + li {
+  margin-top: 0.3rem;
+}
+
+.rv-sections a {
+  color: var(--rv-link);
+}
+
+.rv-sections ul {
+  margin: 0.2rem 0 0;
+  padding-inline-start: 1rem;
+}
+
+.rv-sections a[aria-current] {
+  font-weight: 600;
+}
+
+.rv-focus {
+  outline: 2px solid var(--rv-link);
+  outline-offset: 4px;
+  transition: outline-color 1.5s;
+}
+
+.rv-assign-group + .rv-assign-group {
+  margin-top: 0.3rem;
+}
+
+.rv-assign-group > summary {
+  cursor: pointer;
+}
+
+.rv-assign-group > .rv-sections {
+  margin: 0.3rem 0 0.4rem 1rem;
+}
+
+.rv-on .nav-menu .nav-link[data-rv-mine] {
+  box-shadow: inset 3px 0 0 #1565c0;
+  padding-inline-start: 0.4rem;
+}
+
+.rv-nav-assignee {
+  display: none;
+}
+
+.rv-on .rv-nav-assignee {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  padding: 0 0.35rem;
+  border: 1px solid #1565c0;
+  border-radius: 0.55rem;
+  color: #1565c0;
+  font-size: 0.7rem;
+  line-height: 1rem;
+  vertical-align: 0.05rem;
+}
+
+.rv-on .rv-nav-assignee.is-mine {
+  background: #1565c0;
+  color: #fff;
+}
+
+/* What changed in a block since a review, and the blocks removed since then */
+
+.rv-diff {
+  margin: 0.25rem 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 3px solid var(--rv-yellow-strong);
+  border-radius: 0 var(--rv-radius) var(--rv-radius) 0;
+  background: var(--rv-surface);
+  color: var(--rv-text);
+  font-family: monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.rv-diff del {
+  background: #fdecea;
+  color: #a3261a;
+}
+
+.rv-diff ins {
+  background: #e6f4ea;
+  color: #1e6b34;
+  text-decoration: none;
+}
+
+.rv-diff.rv-added {
+  padding: 0.25rem 0.75rem;
+  font-family: inherit;
+}
+
+.rv-removed {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.85rem;
+}
+
+.rv-removed summary {
+  cursor: pointer;
+  color: var(--rv-muted);
+}
+
+.rv-since {
+  max-width: 100%;
+}
+
+.rv-navigation-waits {
+  margin: 0.5rem 0;
+  padding: 0.4rem 0.5rem;
+  border-inline-start: 3px solid var(--rv-yellow-strong);
+  border-radius: var(--rv-radius);
+}
+
+.nav-menu.rv-focus {
+  outline-offset: -2px;
+}

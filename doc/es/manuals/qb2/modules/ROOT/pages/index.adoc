@@ -1,0 +1,72 @@
+= Qb2
+:page-lang: es
+:page-translation: ai
+:page-pagination: next
+
+image::qb2.png[Qb2,210,float=right]
+
+El Qb2 es el LiDAR 3D inteligente de Blickfeld. Proporciona datos de nube de puntos 3D de alta precisión e información útil, como la detección y el seguimiento de objetos, así como la activación de eventos para aplicaciones, por ejemplo, en la gestión del tráfico, las infraestructuras inteligentes y la automatización.
+El Qb2 incluye todas las funciones de la serie Qb, por ejemplo las zonas de seguridad de QbProtect y la medición de volumen de QbVolume.
+Además, este manual trata la detección de carriles de tráfico, el conteo de personas y la gestión de multitudes.
+Un Qb2 utilizado para seguridad o medición de volumen se describe en los manuales de xref:manual-qbprotect::index.adoc[QbProtect] y xref:manual-qbvolume::index.adoc[QbVolume].
+
+[cols="2,3,2",options="header"]
+|===
+| Aplicación | Qué notifica el Qb2 | Más información
+
+| Conteo de tráfico por carril
+| Un evento por cada vehículo que sale de un carril, de modo que puede contar los vehículos por carril, por clase y por periodo.
+| xref:traffic:how-it-works.adoc#_applications[Aplicaciones de tráfico]
+
+| Velocidad, tamaño y clase de los vehículos
+| La velocidad, la longitud, la anchura y la altura de cada vehículo, y su clase en la clasificación de vehículos 8+1.
+| xref:traffic:how-it-works.adoc[]
+
+| Conteo de personas en entradas
+| Cada persona que pasa de una en una por una puerta, un torniquete o un control de seguridad, en cada sentido.
+| xref:people:how-it-works.adoc#_applications[Aplicaciones de conteo de personas]
+
+| Ocupación de áreas
+| Si un área como un andén o una zona de espera está ocupada o vacía, y las personas seguidas dentro de ella.
+| xref:people:how-it-works.adoc#_applications[Aplicaciones del conteo de personas]
+|===
+
+Un sensor ejecuta carriles de tráfico o conteo de personas, no ambos.
+
+[IMPORTANT]
+====
+El conteo de personas utiliza las zonas de seguridad y de ocupación, descritas en el manual de xref:manual-qbprotect::index.adoc[QbProtect]. No es un producto terminado: no cuenta las personas en una multitud densa, no sigue colas ni estima tiempos de espera. Consulte xref:people:how-it-works.adoc[].
+====
+
+Este manual acompaña a un Qb2 desde la planificación de la instalación hasta el primer vehículo o recuento en su sistema.
+
+[.cards,cols="1,1,1,1",frame=none,grid=none]
+|===
+a|
+*xref:traffic:plan-site.adoc[Instalarlo]*
+
+Planifique el montaje sobre el xref:traffic:plan-site.adoc[carril] o el xref:people:plan-site.adoc[paso], y después monte y conecte el sensor.
+
+a|
+*xref:setup:configuration-dashboard.adoc[Configurarlo]*
+
+Elija el patrón de escaneo, alinee el sensor, compruebe la nube de puntos en el Visor y disponga xref:traffic:set-up-lanes.adoc[una zona de carril de tráfico por carril] o las xref:setup:zones.adoc[zonas que cuentan personas].
+
+a|
+*xref:operation:push.adoc[Conectarlo]*
+
+Envíe vehículos, eventos y estados de zona a su sistema a través de MQTT, con Blickfeld Flow o a través de la API.
+
+a|
+*xref:traffic:read-vehicles.adoc[Operarlo]*
+
+Lea los xref:traffic:read-vehicles.adoc[datos de vehículos], o los eventos de las zonas que cuentan personas en el xref:security:event-history.adoc[historial de eventos].
+|===
+
+¿Es la primera vez que usa el sensor? xref:traffic:how-it-works.adoc[] y xref:people:how-it-works.adoc[] explican el procesamiento que hay detrás de los resultados, y xref:operation:motion_detection/index.adoc[] y xref:operation:object_tracking/index.adoc[] entran en los detalles. Léalos antes de configurar la escena.
+Los cambios recientes se encuentran en xref:releases:whats-new.adoc[].
+
+[IMPORTANT]
+====
+Estas páginas complementan el xref:attachment$qb2_quick_start_manual_and_safety_information.pdf[Manual de inicio rápido] que se suministra con cada unidad. Su información de seguridad se aplica en todo momento y prevalece sobre esta documentación.
+====

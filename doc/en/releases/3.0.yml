@@ -1,0 +1,116 @@
+version: '3.0'
+codename: AMINA
+date: '2026-08-28'
+url: https://github.com/Blickfeld/blickfeld-qb2/releases/tag/v3.0
+intro: Swarm mode becomes more robust, a VMS can discover the device over ONVIF, and processing gets faster.
+highlights:
+- title: More robust swarm mode
+  text: "Swarm mode has advanced with more robust data fusion and improved performance and stability across multi-sensor installations.\n\nThe leader-sensor now continues operating even if individual sensors become unreachable and clearly reports which sensors could not be synchronized. Occupancy zones are evaluated across the entire Swarm, while zone coverage and tampering detection now also work across multiple sensors. Each sensor reports how much of a zone remains visible, and an alarm is triggered only when none of the suitably positioned sensors can sufficiently observe the zone. In addition, all sensors in the Swarm are synchronized to a common time base. The leader-sensor can provide time synchronization to the other sensors, allowing the installation to remain synchronized even without an external time server."
+  image: https://github.com/user-attachments/assets/9b6ced54-63d5-4f00-baff-a09d46f9e7a5
+  application: platform
+  qbbasic: false
+  summary: When single sensors drop out, the leader sensor keeps working and names the sensors it could not synchronize. Occupancy zones, zone coverage and tampering detection take every sensor of the swarm into account, and without an external time server the leader serves as the common time source.
+  see:
+  - manual-qbprotect:operation:sensor_setup.adoc
+  - setup:zones.adoc#_occupancy
+  - protocol:blickfeld/system/config/time_synchronization.adoc
+  - protocol:blickfeld/percept_pipeline/config/data_source.adoc
+- title: Automatic ONVIF device discovery
+  text: Devices can now be automatically discovered on the network via ONVIF WS-Discovery, allowing compatible video management systems to detect them without manual IP configuration. This simplifies and accelerates the setup of new installations. Discovery settings can be configured directly on the device or through the video management system, including the option to disable device discovery.
+  image: https://github.com/user-attachments/assets/422e4e31-634f-42ec-b2fb-03f1fada10be
+  application: security
+  summary: A compatible VMS finds the device on the network through ONVIF WS-Discovery, so you no longer enter its IP address by hand. You can configure discovery, or turn it off, on the device or from the VMS.
+  see:
+  - operation:onvif/quick_setup.adoc
+  - operation:onvif/vms/index.adoc
+- title: Better vehicle detection and classification
+  text: Vehicle detection and classification have been optimized for intersections and other demanding traffic scenarios. Vehicles are now detected more accurately in terms of their dimensions and shape, resulting in more reliable tracking and classification. The vehicle classification model has been trained with additional real-world traffic data, improving the classification of motorbikes and buses in particular.
+  image: https://github.com/user-attachments/assets/dbabff39-a400-4646-bff7-7ad707fbdd39
+  application: traffic
+  summary: Vehicles at intersections and in other demanding scenes are detected with more accurate dimensions and shape, which makes tracking and classification more reliable. The classification model was trained with more real traffic data and recognises motorbikes and buses better.
+  see:
+  - operation:object_tracking/classification.adoc
+  - traffic:how-it-works.adoc
+- title: Lower latency and CPU load
+  text: On-device processing has been significantly optimized, reducing point cloud and event latency while also lowering CPU load and frame loss. In addition, zone coverage evaluation and overall system responsiveness have also been improved. These performance improvements are particularly noticeable in demanding scenarios with many detected objects, large zone configurations, and multi-sensor Swarm installations.
+  image: https://github.com/user-attachments/assets/754765e0-bf77-4516-adb3-3caf44a4cdec
+  application: platform
+  summary: Point clouds arrive with less latency, the CPU load is lower and fewer frames are lost, most noticeably in busy scenes.
+  see: []
+- title: Refreshed WebGUI with a top-down map
+  text: The web interface has been updated with a refined and consistent design across all views, including improved typography and controls in both light and dark mode. The Flow editor has also been aligned with the updated interface. Additionally, the 3D viewer now includes a 2D top-down map for easier orientation within the scene. Also, existing zones can now be duplicated with a single click, simplifying zone configuration.
+  image: https://github.com/user-attachments/assets/ef7eb0f2-a725-4ec6-b1d3-3752b04afc99
+  application: platform
+  summary: The WebGUI has an updated design in light and dark mode, and the 3D viewer adds a 2D top-down map for orientation.
+  see:
+  - introduction:viewer.adoc
+- title: Duplicate zones and a matching Flow editor
+  application: platform
+  qbbasic: false
+  summary: Zone management duplicates a zone with one click, and the Flow editor shares the updated design of the WebGUI.
+  see:
+  - setup:zones.adoc#_duplicate_a_zone
+  - operation:blickfeld_flow.adoc
+- title: Blickfeld Flow on Node-RED 5.0
+  text: "Device credentials can now be securely stored and reused across nodes, while streams automatically reconnect after interruptions. Schema-based guidance, JSON validation, direct method testing, importable example flows, and an integrated guide further simplify the configuration and testing of Flow applications.\n\nBlickfeld Flow has also been upgraded to the latest Node-RED 5.0, bringing the newest editor capabilities and up-to-date components."
+  image: https://github.com/user-attachments/assets/9341330f-60dd-4b87-85d8-d6e7aaaa19c5
+  application: platform
+  qbbasic: false
+  summary: Flow stores device credentials once for reuse across nodes and reconnects streams after an interruption. Schema guidance, JSON validation, method testing, example flows and a built-in guide help you build and test flows, and Flow runs on Node-RED 5.0.
+  see:
+  - operation:blickfeld_flow.adoc
+  - guides:flow_qb2_method.adoc
+  - protocol:blickfeld/flow/services/credentials.adoc
+- title: Tampering defaults for new security zones
+  text: New security zones now use optimized default settings for tampering detection.
+  image:
+  application: security
+  summary: A new security zone starts with tampering detection settings that are tuned as defaults.
+  see:
+  - setup:zones.adoc#_output_linked_zones_and_tampering
+- title: Release swarm followers in the WebGUI
+  text: Swarm followers can now be released directly from the web interface, and their individual web interfaces can be accessed without an additional login.
+  image:
+  application: platform
+  qbbasic: false
+  summary: You release a follower from the swarm in the WebGUI, and you open the WebGUI of a follower without logging in again.
+  see:
+  - protocol:blickfeld/percept_pipeline/config/data_source.adoc
+- title: Operating system upgrade
+  text: The device operating system has been upgraded, resulting in significant performance improvements and security enhancements.
+  image:
+  application: platform
+  summary: The operating system of the device is upgraded, which makes it considerably faster and more secure.
+  see: []
+gallery: []
+sections:
+- title: Patch Release v3.0.9
+  text: "- Enhanced ONVIF compatibility: Fixes for daylight saving time, network capabilities, device discovery and WS-Addressing\n- Bugfix: Improve RTSP-over-HTTP tunneling for ONVIF clients\n- Bugfix: Fix JSON and flattened JSON payloads for data push\n- Bugfix: Resolve race condition in video service\n- Improved session stability by renewing authentication tokens before they expire"
+- title: Downgrade supported after update
+  text: Even though this is a major release, we kept it backwards compatibility to v2.17. Please note that a downgrade is not possible below v2.17.8 due to security enhancements.
+- title: Bundle selection
+  text: Devices running firmware below v2.17.8 should use the qb-bundle-legacy for this update. Once on v2.17.8 or newer, the **qb-family** bundle is used for all subsequent updates.
+breaking:
+- Update a device that runs firmware older than 2.17.8 with the qb-bundle-legacy bundle; from 2.17.8 on, use the qb-family bundle.
+- Plan for the fact that after the update you can downgrade only to 2.17.8 or newer.
+fixes:
+- A device that stops responding recovers on its own, without a power cycle (3.0).
+- text: Motion replay in the alarm history stays reliable after the device has run for a long time (3.0).
+  application: security
+- text: Objects close to the sensor are detected better (3.0).
+  qbbasic: false
+- text: Motion events are filtered, so the event history has no unnecessary entries (3.0).
+  qbbasic: false
+- text: Colors in the RTSP video stream are more accurate (3.0).
+  application: security
+- The viewer reconnects on its own after an interrupted connection (3.0).
+- Every password field can show the password (3.0).
+- text: ONVIF handles daylight saving time, network capabilities, device discovery and WS-Addressing correctly (3.0.9).
+  application: security
+- text: RTSP over HTTP tunneling works better with ONVIF clients (3.0.9).
+  application: security
+- text: Data push sends correct JSON and flattened JSON payloads (3.0.9).
+  qbbasic: false
+- text: A race condition in the video service is resolved (3.0.9).
+  application: security
+- Sessions stay logged in because authentication tokens are renewed before they expire (3.0.9).

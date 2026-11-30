@@ -1,0 +1,78 @@
+= Set the scan pattern
+:page-lang: en
+:page-translation: source
+:page-review: reviewed
+
+The `ScanPattern` service sets the field of view, the number of scanlines and the angle spacing, that is the density of the points on a scanline. To choose a scan pattern and set it in the WebGUI, see xref:setup:scan-pattern.adoc[].
+The examples use the xref:developer:client_libraries/python.adoc[Python library] and sign in with an xref:working_principles:authentication.adoc#_application_key[application key]. Replace `qb2-xxxxxxxxx` with the hostname or IP address of your sensor and `application-key-for-qb2-xxxxxxxxx` with the secret of your key.
+
+== Set the scan pattern
+
+The method xref:protocol:blickfeld/system/services/scan_pattern.adoc#Set[Set] applies a scan pattern. The example sets a vertical field of view of 50°, 36 scanlines each up and down and a horizontal angle spacing of 0.5°.
+
+NOTE: The scan pattern decides the maximum frame rate of the point cloud stream.
+
+[source,python]
+----
+include::example$scan_pattern_set.py[]
+----
+
+== Store a scan pattern
+
+The method xref:protocol:blickfeld/system/services/scan_pattern.adoc#Store[Store] stores the scan pattern on the sensor under a name without applying it, to apply it later over the API, see <<_apply_a_stored_scan_pattern>>, or in the WebGUI. The example continues the one above and stores its `scan_pattern`.
+
+[source,python]
+----
+include::example$scan_pattern_store.py[]
+----
+
+== Get the active scan pattern
+
+The method xref:protocol:blickfeld/system/services/scan_pattern.adoc#Get[Get] returns the scan pattern the sensor runs.
+
+[source,python]
+----
+include::example$scan_pattern_get.py[]
+----
+
+Output after the examples above, one field per line:
+
+[,console]
+----
+include::example$scan_pattern_get.out[]
+----
+
+== List the stored scan patterns
+
+The method xref:protocol:blickfeld/system/services/scan_pattern.adoc#List[List] returns the stored scan patterns.
+
+[source,python]
+----
+include::example$scan_pattern_list.py[]
+----
+
+Output after the examples above, one field per line:
+
+[,console]
+----
+include::example$scan_pattern_list.out[]
+----
+
+[[_apply_a_stored_scan_pattern]]
+== Apply a stored scan pattern
+
+The method xref:protocol:blickfeld/system/services/scan_pattern.adoc#Set[Set] also applies a stored scan pattern by its `name`. The example applies the scan pattern stored above.
+
+[source,python]
+----
+include::example$scan_pattern_set_stored.py[]
+----
+
+== Delete a stored scan pattern
+
+The method xref:protocol:blickfeld/system/services/scan_pattern.adoc#Delete[Delete] removes a stored scan pattern. The example removes the one stored above. The scan pattern the sensor runs stays unchanged: as the example above applied the deleted one, `get` still returns its `name`, although no stored scan pattern has that name any more.
+
+[source,python]
+----
+include::example$scan_pattern_delete.py[]
+----

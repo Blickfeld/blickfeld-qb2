@@ -26,15 +26,21 @@ message Health {
     // Name of the HTTP user-agent used by VMS client
     string user_agent = 4;
   }
-  // Conditions that make the ONVIF module not OK. Evaluated only while a VMS client is subscribed.
+  // Conditions that make the ONVIF module not OK
   message ErrorFlags {
-    // The percept module did not answer the zone list watch or the event stream. Causes STATE_FAILED; zone and
-    // tampering events are not delivered to the VMS clients. Resolves when the percept module is available again,
-    // check its health otherwise.
+    // The percept module did not answer the zone list watch or the event stream. Evaluated only while a VMS client
+    // is subscribed. Causes STATE_FAILED; zone and tampering events are not delivered to the VMS clients. Resolves
+    // when the percept module is available again, check its health otherwise.
     bool percept_unreachable = 1;
-    // The diagnostics module did not answer the health watch. Causes STATE_FAILED; the health events are not delivered
-    // to the VMS clients. Resolves when the diagnostics module is available again, e.g. after its restart.
+    // The diagnostics module did not answer the health watch. Evaluated only while a VMS client is subscribed.
+    // Causes STATE_FAILED; the health events are not delivered to the VMS clients. Resolves when the diagnostics
+    // module is available again, e.g. after its restart.
     bool diagnostics_unreachable = 2;
+    // A VMS client logs in with the right credentials, but the time of its WS-UsernameToken is more than 5 minutes
+    // from the device's clock, so its requests are refused. Causes STATE_WARNING; the reason names the client's IP,
+    // user, HTTP user agent and offset. Resolves when the client logs in within the time, or 5 minutes after its
+    // last refusal. Synchronize the client's clock, e.g. with the time server of the device.
+    bool vms_time_skew = 3;
   }
   // High-level health state of module
   .blickfeld.base.data.Health.State state = 1;
